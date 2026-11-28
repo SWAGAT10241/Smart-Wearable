@@ -1,6 +1,6 @@
 # TrailGuard / SWAAS — Claude Assistant Directives
 
-> **Single Source of Truth:** All work in this repository must strictly adhere to the policies, 7 zero-tolerance architectural invariants, persona assignments, and verification gates defined in [`AGENTS.md`](file:///Users/swagatsouravdhar/WEB%20DEVELOPMENT/TrailGuard/AGENTS.md).
+> **Single Source of Truth:** All work in this repository must strictly adhere to the policies, 7 zero-tolerance architectural invariants, persona assignments, and verification gates defined in [`AGENTS.md`](AGENTS.md).
 
 ---
 
