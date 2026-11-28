@@ -9,10 +9,11 @@
 The backend enforces strict **Controller-Service separation** and adheres to safety-critical invariants:
 
 - **Incident Coordinator:** Not a continuous health data lake. Normal health telemetry stays on-device; cloud ingestion is strictly emergency-bounded ($\le 6$ hours).
-- **Cryptographic Device Ingestion:** Hardware requests are authenticated using pre-provisioned Ed25519 digital signatures (`X-Device-Signature`) and anti-replay nonces.
-- **Fail-Closed Security Auditing:** Access to protected historical health records must record an immutable entry to `AuditLog` *before* reading from the database; fails closed with `AUDIT_FAILURE` (HTTP 500) if the log write fails.
-- **Ephemeral Retention:** Automatic MongoDB TTL indexes purge WebSocket tickets in 60 seconds and emergency sessions in 48 hours.
-- **Session-Scoped WebSockets:** Real-time telemetry is delivered via single-use tickets over `/live` using subprotocol authentication (`trailguard, ticket.<ticket>`).
+- **Cryptographic Device Ingestion:** Hardware requests are authenticated using pre-provisioned Ed25519 digital signatures (`X-Device-Signature`), SHA-256 payload digests, and anti-replay nonces.
+- **Fail-Closed Security Auditing (Invariant 3):** Access to protected historical health records must record an immutable entry to `AuditLog` *before* reading from the database; fails closed with `AUDIT_FAILURE` (HTTP 500) if the log write fails.
+- **Ephemeral Retention (Invariant 5):** Automatic MongoDB TTL indexes purge WebSocket tickets in 60 seconds and emergency sessions in 48 hours.
+- **Session-Scoped WebSockets (Invariant 6):** Real-time telemetry is delivered via single-use tickets over `/live` using subprotocol authentication (`trailguard, ticket.<ticket>`). No query-string credentials.
+- **Polyglot Gateway Integration:** Interfaces with the standalone Go ingestion gateway (`services/gateway-go`) for high-concurrency binary stream unpacking and pub/sub routing.
 
 ---
 
@@ -23,8 +24,8 @@ backend/
 ├── config/              # Frozen, schema-validated configuration (env.js, db.js)
 ├── controllers/         # Request validation & HTTP dispatching (asyncHandler, AppError)
 ├── services/            # Pure business logic & cryptography (devicePairingService, emergencySessionService)
-├── routes/              # Thin Express route definitions with rate limiters
-├── models/              # Mongoose schemas with automated TTL purge indexes
+├── routes/              # Thin Express route definitions with rate limiters (authLimiter, telemetryLimiter)
+├── models/              # Mongoose schemas with automated TTL purge indexes (EmergencySession, WebSocketTicket)
 ├── realtime/            # Session-scoped WebSocket manager (socketManager.js)
 ├── middleware/          # Security (deviceAuthMiddleware, authMiddleware, rateLimiter)
 ├── scripts/             # Authority key generation & device provisioning CLIs
@@ -105,16 +106,16 @@ All API endpoints follow standardized REST design and error responses (`{ "succe
 | **Telemetry** | `/api/vitals`, `/api/location` | Ephemeral sensor ingestion during active emergency sessions |
 | **Realtime** | `/live` | Session-scoped WebSockets authenticated via single-use tickets |
 
-> 📖 **Complete Endpoint Specifications & Schemas:** See the [Official API Architecture Wiki](https://github.com/SWAGAT10241/Smart-Wearable/wiki/05---API-Architecture) and [Real-Time Communication Wiki](https://github.com/SWAGAT10241/Smart-Wearable/wiki/17---Real-Time-Communication).
-
 ---
 
-## 🧪 Testing
+## 🧪 Testing & Pre-Deployment Verification
+
+All changes must pass automated regression testing and the **[20-Point Pre-Deployment Security Checklist](../.agents/rules/pre-deployment-security.md)**:
 
 ```bash
 # Run isolated in-memory unit & security test suites
 pnpm test
 
-# Run individual test suite
-./node_modules/.bin/jest tests/securityHardening.test.js
+# Run individual security hardening suite
+./node_modules/.bin/jest tests/securityHardening.test.js tests/deviceAuth.test.js
 ```
