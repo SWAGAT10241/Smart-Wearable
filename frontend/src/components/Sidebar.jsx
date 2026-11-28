@@ -205,7 +205,7 @@ export default function Sidebar() {
             onClick={toggleCollapse}
             title={isCollapsed ? "Expand sidebar ( [ )" : "Collapse sidebar ( [ )"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-white/10 bg-white/5 text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-white/10 bg-white/5 text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
           >
             {isCollapsed ? (
               <HiOutlineChevronRight className="h-4 w-4 text-[var(--brand-teal)]" />
@@ -224,7 +224,7 @@ export default function Sidebar() {
             onClick={() => setIsSearchOpen(true)}
             title="Quick Incident & Action Search ( ⌘K )"
             aria-label="Search incidents"
-            className="mb-3 flex h-9 w-9 self-center items-center justify-center rounded-[var(--radius-lg)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
+            className="mb-3 flex h-9 w-9 self-center items-center justify-center rounded-[var(--radius-lg)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
           >
             <HiOutlineMagnifyingGlass className="h-4 w-4" />
           </button>
@@ -233,7 +233,7 @@ export default function Sidebar() {
             type="button"
             onClick={() => setIsSearchOpen(true)}
             title="Quick Incident & Telemetry Jump ( ⌘K )"
-            className="mb-3 flex w-full items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.2)] backdrop-blur-md transition hover:border-teal-400/40 hover:bg-[var(--brand-navy-card-hover)] hover:text-white cursor-pointer"
+            className="mb-3 flex w-full items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition hover:border-teal-400/40 hover:bg-[var(--brand-navy-card-hover)] hover:text-white cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <HiOutlineMagnifyingGlass className="h-4 w-4 text-[var(--brand-teal)]" />
@@ -260,14 +260,14 @@ export default function Sidebar() {
               <span
                 className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
                   connected
-                    ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-                    : "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.7)]"
+                    ? "bg-emerald-400 shadow-[0_0_8px_oklch(0.85_0.22_155/0.9)]"
+                    : "bg-rose-500 shadow-[0_0_8px_oklch(0.65_0.24_25/0.7)]"
                 }`}
               />
             </span>
           </div>
         ) : (
-          <div className="mb-3 flex items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 font-mono text-[10px] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all">
+          <div className="mb-3 flex items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 font-mono text-[10px] shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition-all">
             {/* Cloud WebSocket Link */}
             <div
               className="flex items-center gap-1.5"
@@ -276,10 +276,10 @@ export default function Sidebar() {
               {connected ? (
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_oklch(0.85_0.22_155/0.9)]" />
                 </span>
               ) : (
-                <span className="h-2 w-2 rounded-full shrink-0 bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.7)]" />
+                <span className="h-2 w-2 rounded-full shrink-0 bg-rose-500 shadow-[0_0_8px_oklch(0.65_0.24_25/0.7)]" />
               )}
               <span className={connected ? "text-emerald-400 font-semibold tracking-wider" : "text-rose-400 font-semibold tracking-wider"}>
                 {connected ? "WS ACTIVE" : "WS OFFLINE"}
@@ -293,7 +293,7 @@ export default function Sidebar() {
             >
               <HiOutlineSignal
                 className={`h-3.5 w-3.5 shrink-0 ${
-                  bleConnected ? "text-[var(--brand-teal)] drop-shadow-[0_0_6px_rgba(45,212,191,0.6)]" : "text-slate-400"
+                  bleConnected ? "text-[var(--brand-teal)] drop-shadow-[0_0_6px_oklch(0.85_0.16_175/0.6)]" : "text-slate-400"
                 }`}
               />
               <span className={bleConnected ? "text-[var(--brand-teal)] font-semibold tracking-wider" : "text-slate-400 tracking-wider"}>

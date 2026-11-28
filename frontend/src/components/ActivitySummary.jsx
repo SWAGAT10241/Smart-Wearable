@@ -1,69 +1,120 @@
+import { useId } from "react";
 import { GiRunningShoe } from "react-icons/gi";
 import { LuAlarmClock } from "react-icons/lu";
 import { FaMountainSun } from "react-icons/fa6";
 import { ImFire } from "react-icons/im";
 
 /* =======================================================
- * Mini Graph
+ * Mini Sparkline with Area Fill & Live Trend Pulse
  * ======================================================= */
 
-function MiniGraph({ points = [], color }) {
+function MiniGraph({ points = [], strokeColor, gradientId }) {
   if (!Array.isArray(points) || points.length < 2) {
-    return <div className="mt-[var(--space-2)] h-[var(--dash-activity-graph-height)] w-full" />;
+    return (
+      <div className="mt-2 h-9 w-full flex items-center">
+        <div className="h-0.5 w-full bg-slate-200/40 dark:bg-slate-800/40 rounded-full" />
+      </div>
+    );
   }
 
   const min = Math.min(...points);
   const max = Math.max(...points);
   const range = max - min || 1;
-  const width = 150;
-  const height = 32;
-  const padding = 2;
+  const width = 160;
+  const height = 36;
+  const padding = 3;
 
-  const path = points
-    .map((value, index) => {
-      const x = padding + (index / (points.length - 1)) * (width - padding * 2);
-      const y =
-        height - padding - ((value - min) / range) * (height - padding * 2);
+  const coords = points.map((value, index) => {
+    const x = padding + (index / (points.length - 1)) * (width - padding * 2);
+    const y = height - padding - ((value - min) / range) * (height - padding * 2);
+    return { x, y };
+  });
 
-      return `${index ? "L" : "M"} ${x} ${y}`;
-    })
+  const linePath = coords
+    .map((c, i) => `${i ? "L" : "M"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
     .join(" ");
+
+  const lastCoord = coords[coords.length - 1];
+
+  // Closed area polygon for smooth gradient fill under trace
+  const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${height} L ${coords[0].x.toFixed(1)} ${height} Z`;
 
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="mt-[var(--space-2)] h-[var(--dash-activity-graph-height)] w-full"
+      className="mt-2 h-9 w-full overflow-visible"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={strokeColor} stopOpacity="0.32" />
+          <stop offset="100%" stopColor={strokeColor} stopOpacity="0.0" />
+        </linearGradient>
+      </defs>
+
+      {/* Filled Area Under Sparkline */}
+      <path d={areaPath} fill={`url(#${gradientId})`} />
+
+      {/* Crisp Main Line Trace */}
       <path
-        d={path}
+        d={linePath}
         fill="none"
-        stroke={color}
-        strokeWidth="2"
+        stroke={strokeColor}
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+
+      {/* Live Endpoint Value Pulse Dot */}
+      <circle
+        cx={lastCoord.x}
+        cy={lastCoord.y}
+        r="3"
+        fill={strokeColor}
+        className="animate-pulse"
+      />
+      <circle
+        cx={lastCoord.x}
+        cy={lastCoord.y}
+        r="5.5"
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth="1"
+        opacity="0.45"
       />
     </svg>
   );
 }
 
 /* =======================================================
- * Activity Styles
+ * Activity Color Tokens (Pure OKLCH & Hex)
  * ======================================================= */
 
-const ACTIVITY_STYLES = {
+const METRIC_PALETTES = {
   distance: {
-    color: "var(--action-primary)",
+    stroke: "#14b8a6",
+    boxBg: "oklch(0.75 0.16 175 / 0.12)",
+    boxBorder: "oklch(0.75 0.16 175 / 0.35)",
+    boxColor: "oklch(0.85 0.16 175)",
   },
   duration: {
-    color: "var(--status-info)",
+    stroke: "#38bdf8",
+    boxBg: "oklch(0.75 0.15 230 / 0.12)",
+    boxBorder: "oklch(0.75 0.15 230 / 0.35)",
+    boxColor: "oklch(0.85 0.15 230)",
   },
   elevation: {
-    color: "var(--status-info)",
+    stroke: "#34d399",
+    boxBg: "oklch(0.80 0.18 155 / 0.12)",
+    boxBorder: "oklch(0.80 0.18 155 / 0.35)",
+    boxColor: "oklch(0.88 0.18 155)",
   },
   calories: {
-    color: "var(--status-warning)",
+    stroke: "#f59e0b",
+    boxBg: "oklch(0.78 0.18 65 / 0.12)",
+    boxBorder: "oklch(0.78 0.18 65 / 0.35)",
+    boxColor: "oklch(0.88 0.18 65)",
   },
 };
 
@@ -77,56 +128,60 @@ function SummaryItem({
   unit,
   sub,
   icon,
-  color,
+  palette,
   graphPoints,
 }) {
-  return (
-    <div className="flex min-w-0 items-center gap-[var(--card-gap)] px-[var(--dash-activity-item-px)] py-[var(--dash-activity-item-py)] transition-colors hover:bg-[var(--surface-hover)]">
-      {/* Icon */}
+  const gradientId = useId();
 
+  return (
+    <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-all hover:bg-slate-500/5 cursor-default">
+      {/* Tactical Icon Box */}
       <div
-        className="flex h-[var(--dash-icon-box-lg)] w-[var(--dash-icon-box-lg)] shrink-0 items-center justify-center rounded-full border"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105"
         style={{
-          background: `linear-gradient(145deg, ${color}25, ${color}08)`,
-          borderColor: `${color}45`,
-          boxShadow: `0 0 16px ${color}20, inset 0 0 10px ${color}15`,
-          color,
+          background: palette.boxBg,
+          borderColor: palette.boxBorder,
+          color: palette.boxColor,
+          boxShadow: `0 0 16px ${palette.stroke}25`,
         }}
       >
-        <span className="text-[length:var(--dash-activity-icon-size)]">{icon}</span>
+        <span className="text-xl">{icon}</span>
       </div>
 
-      {/* Content */}
-
+      {/* Metric Content & Sparkline */}
       <div className="min-w-0 flex-1">
-        <div className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+        <div className="text-[11px] font-black uppercase tracking-wider text-[var(--color-text-secondary)] font-mono">
           {label}
         </div>
 
-        <div className="mt-[var(--space-1)] flex items-baseline gap-[var(--space-1)]">
-          <span className="truncate text-xl font-bold leading-none tracking-[-0.025em] tabular-nums text-[var(--color-text)] sm:text-2xl">
+        <div className="mt-0.5 flex items-baseline gap-1">
+          <span className="truncate text-xl sm:text-2xl font-black leading-none tracking-tight tabular-nums text-[var(--color-text)] font-mono">
             {value ?? "--"}
           </span>
 
           {unit && value != null && (
-            <span className="text-sm font-semibold text-[var(--color-text-secondary)]">
+            <span className="text-xs font-bold text-[var(--color-text-secondary)] font-mono">
               {unit}
             </span>
           )}
         </div>
 
-        <div className="mt-[var(--space-1)] text-xs font-medium text-[var(--color-text-muted)]">
+        <div className="mt-0.5 text-[11px] font-medium text-[var(--color-text-muted)] truncate">
           {sub}
         </div>
 
-        <MiniGraph points={graphPoints} color={color} />
+        <MiniGraph
+          points={graphPoints}
+          strokeColor={palette.stroke}
+          gradientId={gradientId}
+        />
       </div>
     </div>
   );
 }
 
 /* =======================================================
- * Activity Summary
+ * Activity Summary Main Container
  * ======================================================= */
 
 export default function ActivitySummary({
@@ -145,9 +200,9 @@ export default function ActivitySummary({
       label: "DISTANCE",
       value: distance != null ? Number(distance).toFixed(1) : null,
       unit: "km",
-      sub: distance != null ? "Trail distance" : "No activity data",
+      sub: distance != null ? "Total trail distance" : "No activity data",
       icon: <GiRunningShoe />,
-      ...ACTIVITY_STYLES.distance,
+      palette: METRIC_PALETTES.distance,
       graphPoints: distancePoints,
     },
     {
@@ -155,9 +210,9 @@ export default function ActivitySummary({
       label: "DURATION",
       value: duration,
       unit: "",
-      sub: duration != null ? "Active trail time" : "No activity data",
+      sub: duration != null ? "Active time on trail" : "No activity data",
       icon: <LuAlarmClock />,
-      ...ACTIVITY_STYLES.duration,
+      palette: METRIC_PALETTES.duration,
       graphPoints: durationPoints,
     },
     {
@@ -168,9 +223,9 @@ export default function ActivitySummary({
           ? Math.round(elevationGain).toLocaleString()
           : null,
       unit: "m",
-      sub: elevationGain != null ? "Total ascent" : "No elevation data",
+      sub: elevationGain != null ? "Total vertical ascent" : "No elevation data",
       icon: <FaMountainSun />,
-      ...ACTIVITY_STYLES.elevation,
+      palette: METRIC_PALETTES.elevation,
       graphPoints: elevationPoints,
     },
     {
@@ -178,48 +233,36 @@ export default function ActivitySummary({
       label: "CALORIES",
       value: calories != null ? Math.round(calories).toLocaleString() : null,
       unit: "kcal",
-      sub: calories != null ? "Estimated burn" : "No calorie data",
+      sub: calories != null ? "Estimated energy burn" : "No calorie data",
       icon: <ImFire />,
-      ...ACTIVITY_STYLES.calories,
+      palette: METRIC_PALETTES.calories,
       graphPoints: caloriePoints,
     },
   ];
 
   return (
-    <section className="overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+    <section className="overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition-all">
       {/* Header */}
-
-      <div className="border-b border-[var(--color-border)] px-[var(--card-padding)] py-[var(--space-4)]">
-        <div className="flex items-center justify-between gap-[var(--card-gap)]">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
-              Activity Summary
-            </h2>
-
-            <p className="mt-[var(--space-0-5)] text-xs text-[var(--color-text-muted)]">
-              Today's trail activity
-            </p>
-          </div>
-
-          <span className="rounded-full border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[length:var(--dash-badge-text-size)] font-semibold uppercase tracking-wide text-[var(--color-accent)]">
-            TODAY
-          </span>
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-3.5">
+        <div>
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
+            Activity Summary
+          </h2>
+          <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
+            Today's telemetry metrics and physiological energy expenditure
+          </p>
         </div>
+
+        <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400 shadow-xs">
+          TODAY · ACTIVE
+        </span>
       </div>
 
-      {/* Four activity metrics only */}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
-        {items.map(({ key, ...itemProps }, index) => (
-          <div
-            key={key}
-            className={`relative ${
-              index > 0
-                ? "after:absolute after:left-0 after:top-6 after:h-[calc(100%-3rem)] after:w-px after:bg-[var(--color-border)]"
-                : ""
-            }`}
-          >
-            <SummaryItem {...itemProps} />
+      {/* 4-Column Metric Grid with 1px Tactical Dividers */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
+        {items.map((item) => (
+          <div key={item.key} className="min-w-0">
+            <SummaryItem {...item} />
           </div>
         ))}
       </div>

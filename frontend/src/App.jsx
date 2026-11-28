@@ -9,6 +9,7 @@ import { LiveDataProvider } from "./context/LiveDataContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import FallAlertModal from "./components/FallAlertModal";
 import ErrorBoundary from "./components/common/ErrorBoundary";
+import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
 
 // Dynamic route-based code splitting for minimal initial bundle size
 const Login = lazy(() => import("./pages/Login"));
@@ -43,27 +44,29 @@ export default function App() {
           <DeviceProvider>
             <LiveDataProvider>
               <BrowserRouter>
-                <FallAlertModal />
+                <SmoothScrollProvider>
+                  <FallAlertModal />
 
-                <Suspense fallback={<RouteLoadingFallback />}>
-                  <Routes>
-                    <Route path="/" element={<Landing />} />
-                    <Route path="/landing" element={<Landing />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/oauth-success" element={<OAuthSuccess />} />
-                    <Route path="/complete-profile" element={<CompleteProfile />} />
+                  <Suspense fallback={<RouteLoadingFallback />}>
+                    <Routes>
+                      <Route path="/" element={<Landing />} />
+                      <Route path="/landing" element={<Landing />} />
+                      <Route path="/login" element={<Login />} />
+                      <Route path="/register" element={<Register />} />
+                      <Route path="/oauth-success" element={<OAuthSuccess />} />
+                      <Route path="/complete-profile" element={<CompleteProfile />} />
 
-                    <Route element={<ProtectedRoute />}>
-                      <Route path="/dashboard" element={<Dashboard />} />
-                      <Route path="/history" element={<History />} />
-                      <Route path="/settings" element={<Settings />} />
-                      <Route path="/about" element={<About />} />
-                    </Route>
+                      <Route element={<ProtectedRoute />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/history" element={<History />} />
+                        <Route path="/settings" element={<Settings />} />
+                        <Route path="/about" element={<About />} />
+                      </Route>
 
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </Suspense>
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </Suspense>
+                </SmoothScrollProvider>
               </BrowserRouter>
             </LiveDataProvider>
           </DeviceProvider>
