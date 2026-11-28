@@ -1,10 +1,17 @@
 import { useState, useEffect } from "react";
+import {
+  IoAlertCircleOutline,
+  IoCheckmarkCircleOutline,
+  IoWarningOutline,
+  IoLocationOutline,
+  IoSpeedometerOutline,
+  IoCallOutline,
+} from "react-icons/io5";
 import { fallsApi } from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 import { useLiveData } from "../context/LiveDataContext";
-import Button from "../components/auth/Button";
 
-// Per design.md §4.6 — full-screen, cannot be dismissed by clicking outside,
+// Per design.md §4.6 — full-screen emergency modal, cannot be dismissed by clicking outside,
 // auto-escalates to SOS if the wearer doesn't respond in time.
 export default function FallAlertModal() {
   const { activeFall, dismissFall } = useLiveData();
@@ -45,49 +52,145 @@ export default function FallAlertModal() {
   const handleUserOkay = () => handleStatus("confirmed_false_alarm");
   const handleAlertReceived = () => handleStatus("resolved");
 
+  const severity = (activeFall.severity || "moderate").toLowerCase();
+  const isSevere = severity === "severe";
+
   return (
-    <div className="tg-modal-backdrop fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/45">
-      <div className="tg-modal-card flex w-[560px] max-w-[92vw] flex-col items-center gap-[var(--modal-gap)] rounded-[var(--modal-radius)] border-2 border-red-600 bg-[var(--color-surface)] p-[var(--modal-padding)] text-center shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
-        <div className="flex h-[var(--mobile-nav-height)] w-[var(--mobile-nav-height)] items-center justify-center rounded-full bg-red-100">
-          <span className="h-7 w-7 rounded-full bg-red-600" />
+    <div
+      role="alertdialog"
+      aria-modal="true"
+      aria-label="Critical Fall Detection Alert"
+      data-lenis-prevent="true"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 backdrop-blur-md bg-black/75 animate-fadeIn"
+    >
+      <div
+        data-lenis-prevent="true"
+        className="relative flex w-[540px] max-w-[94vw] flex-col items-center gap-4 rounded-2xl border-2 bg-white dark:bg-[#0c1017] p-6 sm:p-7 text-center shadow-[0_24px_64px_oklch(0_0_0/0.65)] transition-all overflow-hidden"
+        style={{
+          borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
+        }}
+      >
+        {/* Top Emergency Beacon Radar Animation */}
+        <div className="relative flex h-16 w-16 items-center justify-center">
+          <span
+            className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+            style={{
+              background: isSevere
+                ? "oklch(0.65 0.22 25 / 0.4)"
+                : "oklch(0.75 0.18 70 / 0.4)",
+            }}
+          />
+          <div
+            className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg"
+            style={{
+              background: isSevere ? "oklch(0.26 0.12 25)" : "oklch(0.26 0.10 70)",
+              borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
+              color: isSevere ? "oklch(0.96 0.20 25)" : "oklch(0.96 0.16 70)",
+            }}
+          >
+            <IoWarningOutline className="h-8 w-8 animate-bounce" />
+          </div>
         </div>
-        <span className="rounded-full bg-red-100 px-[var(--space-2-5)] py-[var(--space-1)] text-[var(--font-size-2xs)] font-bold tracking-[0.08em] text-red-700">
-          {(activeFall.severity || "moderate").toUpperCase()} SEVERITY
+
+        {/* Severity Badge */}
+        <span
+          className="rounded-full px-3 py-0.5 font-mono text-[10px] font-black uppercase tracking-widest border shadow-xs"
+          style={
+            isSevere
+              ? {
+                  background: "oklch(0.26 0.12 25)",
+                  borderColor: "oklch(0.65 0.22 25)",
+                  color: "oklch(0.96 0.20 25)",
+                }
+              : {
+                  background: "oklch(0.26 0.10 70)",
+                  borderColor: "oklch(0.65 0.18 70)",
+                  color: "oklch(0.96 0.16 70)",
+                }
+          }
+        >
+          {severity.toUpperCase()} KINEMATIC IMPACT EVENT
         </span>
-        <h1 className="m-0 text-[var(--font-size-3xl)] font-bold text-[var(--color-text)]">
-          Fall Detected
-        </h1>
-        <p className="m-0 max-w-[440px] text-sm text-[var(--color-text-secondary)]">
-          Detected just now
-          {activeFall.latitude && activeFall.longitude
-            ? ` near ${activeFall.latitude.toFixed(4)}, ${activeFall.longitude.toFixed(4)}`
-            : ""}
-          {activeFall.tiltAngle
-            ? `. Tilt angle ${activeFall.tiltAngle}°.`
-            : "."}
-        </p>
 
-        <div className="mt-1 flex w-full gap-[var(--space-3-5)]">
-          <Button variant="primary" onClick={handleUserOkay} disabled={busy}>
-            User is OK
-          </Button>
+        {/* Main Alert Headline */}
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Fall Detected
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+            Emergency response protocol initiated · Confirm wearer safety immediately
+          </p>
+        </div>
 
-          <Button
-            variant="danger"
+        {/* Telemetry Metric Snapshot Strip */}
+        <div className="w-full grid grid-cols-2 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <IoLocationOutline className="h-4 w-4 text-teal-500 shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[9px] font-bold text-slate-500 uppercase">GPS Location</div>
+              <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
+                {activeFall.latitude && activeFall.longitude
+                  ? `${activeFall.latitude.toFixed(4)}, ${activeFall.longitude.toFixed(4)}`
+                  : "Awaiting GNSS fix"}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 min-w-0">
+            <IoSpeedometerOutline className="h-4 w-4 text-amber-500 shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[9px] font-bold text-slate-500 uppercase">Impact Vector</div>
+              <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
+                {activeFall.tiltAngle ? `${activeFall.tiltAngle}° Repose` : "High-G Shock"}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Controls */}
+        <div className="mt-1 flex w-full flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            onClick={handleUserOkay}
+            disabled={busy}
+            className="flex-1 flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            style={{
+              background: "oklch(0.24 0.10 155)",
+              border: "1.5px solid oklch(0.60 0.18 155)",
+              color: "oklch(0.96 0.16 155)",
+            }}
+          >
+            <IoCheckmarkCircleOutline className="text-lg" />
+            <span>I'm Safe · False Alarm</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleAlertReceived}
             disabled={busy}
+            className="flex-1 flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            style={{
+              background: "oklch(0.26 0.12 25)",
+              border: "1.5px solid oklch(0.65 0.22 25)",
+              color: "oklch(0.96 0.20 25)",
+            }}
           >
-            Alert Received
-          </Button>
+            <IoAlertCircleOutline className="text-lg" />
+            <span>Confirm Alert · Dispatch SOS</span>
+          </button>
         </div>
 
-        <p className="m-0 max-w-[440px] text-[12px] text-[var(--color-text-secondary)]">
-          Emergency contact
-          {user?.emergencyContactName
-            ? `, ${user.emergencyContactName},`
-            : ""}{" "}
-          will be notified according to the TrailGuard emergency protocol.
-        </p>
+        {/* Safety Protocol & Contact Information */}
+        <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <IoCallOutline className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+          <span>
+            Designated contact{" "}
+            <strong className="text-slate-700 dark:text-slate-300">
+              {user?.emergencyContactName || "Rescue Coordinator"}
+            </strong>{" "}
+            will receive automatic dispatch telemetry.
+          </span>
+        </div>
       </div>
     </div>
   );

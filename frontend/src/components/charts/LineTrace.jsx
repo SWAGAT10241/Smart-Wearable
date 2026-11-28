@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useId } from "react";
 
 /**
  * Line trace chart component for continuous sensors (Heart Rate, Atmospheric Pressure).
- * Renders smooth SVG polyline with dynamic scaling and min/max guide lines.
+ * Renders smooth SVG polyline with gradient area fill and dynamic scaling.
  */
 export default function LineTrace({
   color,
@@ -10,6 +10,7 @@ export default function LineTrace({
   emptyText = "Waiting for data...",
   sensorType = "generic",
 }) {
+  const gradientId = useId();
   const values = Array.isArray(samples)
     ? samples
         .map((item) => {
@@ -120,6 +121,8 @@ export default function LineTrace({
   const safeLastValue = Math.min(Math.max(lastValue, chartMin), chartMax);
   const lastY = 6 + ((chartMax - safeLastValue) / range) * (height - 12);
 
+  const areaPoints = `${points} ${lastX},${height} 4,${height}`;
+
   return (
     <div className="relative grid h-[86px] grid-cols-[34px_minmax(0,1fr)] gap-2">
       <div className="flex h-full flex-col justify-between py-1">
@@ -139,6 +142,13 @@ export default function LineTrace({
           className="h-full w-full"
           preserveAspectRatio="none"
         >
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={color} stopOpacity="0.25" />
+              <stop offset="100%" stopColor={color} stopOpacity="0.0" />
+            </linearGradient>
+          </defs>
+
           {[0, 1, 2].map((index) => {
             const y = 6 + (index / 2) * (height - 12);
             return (
@@ -155,11 +165,18 @@ export default function LineTrace({
             );
           })}
 
+          {/* Area fill under curve */}
+          <polygon
+            points={areaPoints}
+            fill={`url(#${gradientId})`}
+            opacity={isBaseline ? 0.4 : 1}
+          />
+
           <polyline
             points={points}
             fill="none"
             stroke={color}
-            strokeWidth={isBaseline ? "1.8" : "2"}
+            strokeWidth={isBaseline ? "1.8" : "2.2"}
             strokeDasharray={isBaseline ? "4 3" : undefined}
             opacity={isBaseline ? 0.6 : 1}
             strokeLinecap="round"
@@ -181,9 +198,18 @@ export default function LineTrace({
           <circle
             cx={lastX}
             cy={lastY}
-            r="2.5"
+            r="3"
             fill={color}
             opacity={isBaseline ? 0.7 : 1}
+          />
+          <circle
+            cx={lastX}
+            cy={lastY}
+            r="5.5"
+            fill="none"
+            stroke={color}
+            strokeWidth="1"
+            opacity={isBaseline ? 0.3 : 0.5}
           />
         </svg>
 
