@@ -166,6 +166,18 @@ export default function LineTrace({
             strokeLinejoin="round"
           />
 
+          {sensorType === "heart" && (
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2={height}
+              stroke="var(--brand-teal, #2dd4bf)"
+              strokeWidth="1.5"
+              className="animate-oscilloscope-beam-wide"
+            />
+          )}
+
           <circle
             cx={lastX}
             cy={lastY}
@@ -176,7 +188,7 @@ export default function LineTrace({
         </svg>
 
         {isBaseline && (
-          <span className="absolute right-1.5 top-1 rounded bg-white/90 dark:bg-black/60 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-black/15 dark:border-white/10 backdrop-blur-sm shadow-xs">
+          <span className="absolute right-1.5 top-1 rounded bg-white dark:bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-xs">
             Standby
           </span>
         )}

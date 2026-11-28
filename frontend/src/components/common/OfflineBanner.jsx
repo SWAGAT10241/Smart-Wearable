@@ -22,7 +22,7 @@ export default function OfflineBanner() {
   if (!isOffline) return null;
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-600 dark:text-amber-400 backdrop-blur-sm animate-fadeIn">
+    <div className="flex items-center justify-between gap-3 rounded-[14px] border border-amber-500/30 bg-amber-500/15 px-4 py-2 text-xs font-semibold text-amber-600 dark:text-amber-400 animate-fadeIn">
       <div className="flex items-center gap-2">
         <IoCloudOfflineOutline className="h-4 w-4 shrink-0 text-amber-500" />
         <span>

@@ -80,7 +80,7 @@ export default function NotFound() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,212,191,0.08),transparent_70%)]" />
 
       {/* Main Container Card */}
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border border-white/10 bg-[var(--brand-navy-card-hover)]/90 p-6 text-center shadow-2xl backdrop-blur-xl sm:p-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border border-white/10 bg-[var(--brand-navy-card-hover)] p-6 text-center shadow-2xl sm:p-10">
         
         {/* Animated Sonar Radar Beacon */}
         <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
@@ -95,7 +95,7 @@ export default function NotFound() {
           </div>
 
           {/* Status Badge */}
-          <span className="absolute -bottom-2 z-20 flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300 backdrop-blur-md">
+          <span className="absolute -bottom-2 z-20 flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-950 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
             <IoRadioOutline className="h-2.5 w-2.5 animate-pulse text-amber-400" />
             NO FIX
           </span>
@@ -125,7 +125,7 @@ export default function NotFound() {
         {/* Interactive Animated Re-Route Form */}
         <form
           onSubmit={handleRouteSubmit}
-          className="mb-6 flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-md sm:flex-row sm:items-center"
+          className="mb-6 flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 sm:flex-row sm:items-center"
         >
           <div className="relative flex-1">
             <IoSearchOutline className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

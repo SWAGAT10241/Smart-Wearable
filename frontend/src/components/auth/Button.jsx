@@ -13,8 +13,11 @@ export default function Button({
     px-[var(--btn-padding-x)]
     text-[var(--font-size-md)]
     font-semibold
-    transition-all
-    active:scale-[0.99]
+    transition-all duration-200 ease-out
+    hover:-translate-y-1
+    hover:scale-[1.02]
+    active:translate-y-0
+    active:scale-[0.97]
     disabled:cursor-not-allowed
     disabled:opacity-60
   `;
@@ -26,9 +29,11 @@ export default function Button({
       gap-[var(--btn-gap)]
       bg-[var(--action-primary)]
       text-[var(--text-on-action)]
-      shadow-[0_8px_18px_rgba(16,185,129,0.22)]
+      shadow-[0_4px_14px_rgba(16,185,129,0.25)]
       hover:bg-[var(--action-primary-hover)]
-      hover:shadow-[0_10px_24px_rgba(16,185,129,0.28)]
+      hover:-translate-y-0.5
+      hover:shadow-[0_8px_22px_rgba(16,185,129,0.32)]
+      active:translate-y-0
     `,
 
     // Secondary action
@@ -39,9 +44,11 @@ export default function Button({
       border-[var(--border-default)]
       bg-[var(--surface-elevated)]
       text-[var(--text-primary)]
-      shadow-[0_4px_12px_rgba(0,0,0,0.1)]
+      shadow-[0_2px_8px_rgba(0,0,0,0.06)]
       hover:bg-[var(--surface-hover)]
       hover:border-[var(--border-focus)]
+      hover:-translate-y-0.5
+      active:translate-y-0
     `,
 
     // Blue / brand button

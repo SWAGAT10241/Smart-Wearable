@@ -11,88 +11,88 @@ import { LineTrace, BarTrace, GaugeBar, TemperatureGauge } from "./charts";
 const STATUS_COLORS = {
   dark: {
     live: {
-      text: "oklch(0.92 0.18 155)",
-      bg: "oklch(0.45 0.15 155 / 0.25)",
-      border: "oklch(0.68 0.18 155 / 0.50)",
-      dot: "oklch(0.88 0.20 155)",
+      text: "oklch(0.96 0.16 155)",
+      bg: "oklch(0.24 0.10 155)",
+      border: "oklch(0.60 0.18 155)",
+      dot: "oklch(0.85 0.22 155)",
     },
     normal: {
-      text: "oklch(0.92 0.18 155)",
-      bg: "oklch(0.45 0.15 155 / 0.25)",
-      border: "oklch(0.68 0.18 155 / 0.50)",
-      dot: "oklch(0.88 0.20 155)",
+      text: "oklch(0.96 0.16 155)",
+      bg: "oklch(0.24 0.10 155)",
+      border: "oklch(0.60 0.18 155)",
+      dot: "oklch(0.85 0.22 155)",
     },
     optimal: {
-      text: "oklch(0.92 0.18 155)",
-      bg: "oklch(0.45 0.15 155 / 0.25)",
-      border: "oklch(0.68 0.18 155 / 0.50)",
-      dot: "oklch(0.88 0.20 155)",
+      text: "oklch(0.96 0.16 155)",
+      bg: "oklch(0.24 0.10 155)",
+      border: "oklch(0.60 0.18 155)",
+      dot: "oklch(0.85 0.22 155)",
     },
     nominal: {
-      text: "oklch(0.92 0.18 155)",
-      bg: "oklch(0.45 0.15 155 / 0.25)",
-      border: "oklch(0.68 0.18 155 / 0.50)",
-      dot: "oklch(0.88 0.20 155)",
+      text: "oklch(0.96 0.16 155)",
+      bg: "oklch(0.24 0.10 155)",
+      border: "oklch(0.60 0.18 155)",
+      dot: "oklch(0.85 0.22 155)",
     },
     mild: {
-      text: "oklch(0.92 0.18 70)",
-      bg: "oklch(0.50 0.15 70 / 0.25)",
-      border: "oklch(0.72 0.18 70 / 0.50)",
-      dot: "oklch(0.88 0.18 70)",
+      text: "oklch(0.96 0.16 70)",
+      bg: "oklch(0.26 0.10 70)",
+      border: "oklch(0.65 0.18 70)",
+      dot: "oklch(0.88 0.20 70)",
     },
     warning: {
-      text: "oklch(0.92 0.18 70)",
-      bg: "oklch(0.50 0.15 70 / 0.25)",
-      border: "oklch(0.72 0.18 70 / 0.50)",
-      dot: "oklch(0.88 0.18 70)",
+      text: "oklch(0.96 0.16 70)",
+      bg: "oklch(0.26 0.10 70)",
+      border: "oklch(0.65 0.18 70)",
+      dot: "oklch(0.88 0.20 70)",
     },
     alert: {
-      text: "oklch(0.92 0.22 25)",
-      bg: "oklch(0.50 0.18 25 / 0.28)",
-      border: "oklch(0.70 0.22 25 / 0.55)",
-      dot: "oklch(0.88 0.22 25)",
+      text: "oklch(0.96 0.20 25)",
+      bg: "oklch(0.26 0.12 25)",
+      border: "oklch(0.65 0.22 25)",
+      dot: "oklch(0.88 0.24 25)",
     },
     sos: {
-      text: "oklch(0.92 0.22 25)",
-      bg: "oklch(0.50 0.18 25 / 0.28)",
-      border: "oklch(0.70 0.22 25 / 0.55)",
-      dot: "oklch(0.88 0.22 25)",
+      text: "oklch(0.96 0.20 25)",
+      bg: "oklch(0.26 0.12 25)",
+      border: "oklch(0.65 0.22 25)",
+      dot: "oklch(0.88 0.24 25)",
     },
     low: {
-      text: "oklch(0.92 0.18 70)",
-      bg: "oklch(0.50 0.15 70 / 0.25)",
-      border: "oklch(0.72 0.18 70 / 0.50)",
-      dot: "oklch(0.88 0.18 70)",
+      text: "oklch(0.96 0.16 70)",
+      bg: "oklch(0.26 0.10 70)",
+      border: "oklch(0.65 0.18 70)",
+      dot: "oklch(0.88 0.20 70)",
     },
     high: {
-      text: "oklch(0.92 0.22 25)",
-      bg: "oklch(0.50 0.18 25 / 0.28)",
-      border: "oklch(0.70 0.22 25 / 0.55)",
-      dot: "oklch(0.88 0.22 25)",
+      text: "oklch(0.96 0.20 25)",
+      bg: "oklch(0.26 0.12 25)",
+      border: "oklch(0.65 0.22 25)",
+      dot: "oklch(0.88 0.24 25)",
     },
     cold: {
-      text: "oklch(0.92 0.14 230)",
-      bg: "oklch(0.45 0.12 230 / 0.25)",
-      border: "oklch(0.68 0.14 230 / 0.50)",
-      dot: "oklch(0.85 0.16 230)",
+      text: "oklch(0.96 0.14 230)",
+      bg: "oklch(0.24 0.10 230)",
+      border: "oklch(0.65 0.16 230)",
+      dot: "oklch(0.85 0.18 230)",
     },
     humid: {
-      text: "oklch(0.92 0.18 70)",
-      bg: "oklch(0.50 0.15 70 / 0.25)",
-      border: "oklch(0.72 0.18 70 / 0.50)",
+      text: "oklch(0.96 0.16 70)",
+      bg: "oklch(0.26 0.10 70)",
+      border: "oklch(0.65 0.18 70)",
       dot: "oklch(0.88 0.18 70)",
     },
     dry: {
-      text: "oklch(0.92 0.18 70)",
-      bg: "oklch(0.50 0.15 70 / 0.25)",
-      border: "oklch(0.72 0.18 70 / 0.50)",
+      text: "oklch(0.96 0.16 70)",
+      bg: "oklch(0.26 0.10 70)",
+      border: "oklch(0.65 0.18 70)",
       dot: "oklch(0.88 0.18 70)",
     },
     standby: {
-      text: "oklch(0.88 0.04 250)",
-      bg: "rgba(255, 255, 255, 0.12)",
-      border: "rgba(255, 255, 255, 0.24)",
-      dot: "oklch(0.82 0.04 250)",
+      text: "oklch(0.92 0.04 250)",
+      bg: "oklch(0.22 0.04 250)",
+      border: "oklch(0.45 0.06 250)",
+      dot: "oklch(0.70 0.04 250)",
     },
   },
   light: {
@@ -176,8 +176,8 @@ const STATUS_COLORS = {
     },
     standby: {
       text: "oklch(0.28 0.04 250)",
-      bg: "rgba(255, 255, 255, 0.95)",
-      border: "rgba(0, 0, 0, 0.22)",
+      bg: "#ffffff",
+      border: "oklch(0.20 0.01 240 / 0.22)",
       dot: "oklch(0.38 0.04 250)",
     },
   },
@@ -185,114 +185,114 @@ const STATUS_COLORS = {
 
 const STYLES = {
   heart: {
-    color: "oklch(0.48 0.28 22)",
-    darkColor: "oklch(0.72 0.20 22)",
+    color: "oklch(0.55 0.24 25)",
+    darkColor: "oklch(0.75 0.19 25)",
     lightBg:
-      "linear-gradient(175deg, oklch(0.86 0.13 22) 0%, oklch(0.93 0.05 22) 42%, oklch(0.97 0.02 22) 100%)",
+      "linear-gradient(180deg, oklch(0.985 0.015 25) 0%, #ffffff 32%, #ffffff 100%)",
     darkBg:
-      "linear-gradient(180deg, oklch(0.21 0.050 22 / 0.75) 0%, rgba(15, 23, 42, 0.95) 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.50 0.28 22)",
-    dropletDeep: "oklch(0.34 0.26 22)",
-    dropletDarkBase: "rgba(15, 23, 42, 0.90)",
-    dropletDarkRim: "oklch(0.62 0.12 22 / 0.50)",
+      "linear-gradient(180deg, #161a29 0%, #0f172a 45%, #0b0f19 100%)",
+    dropletColor: "oklch(0.58 0.22 25)",
+    dropletDeep: "oklch(0.40 0.24 25)",
+    dropletDarkBase: "#0f172a",
+    dropletDarkRim: "oklch(0.70 0.14 25 / 0.50)",
     lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.48 0.28 22), transparent)",
+      "linear-gradient(90deg, transparent, oklch(0.55 0.24 25 / 0.40), transparent)",
     darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.72 0.20 22 / 0.70), transparent)",
-    lightBorder: "oklch(0.48 0.28 22 / 0.75)",
-    darkBorder: "oklch(0.58 0.12 22 / 0.35)",
+      "linear-gradient(90deg, transparent, oklch(0.75 0.19 25 / 0.60), transparent)",
+    lightBorder: "oklch(0.88 0.02 25)",
+    darkBorder: "oklch(0.30 0.03 25)",
     lightShadow:
-      "0 14px 34px -4px oklch(0.50 0.28 22 / 0.30), 0 4px 12px -2px oklch(0.50 0.28 22 / 0.18)",
+      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
     darkShadow:
-      "0 10px 25px -3px rgba(0, 0, 0, 0.60), 0 4px 10px -2px rgba(0, 0, 0, 0.40)",
+      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   oxygen: {
-    color: "oklch(0.42 0.22 155)",
-    darkColor: "oklch(0.74 0.18 155)",
+    color: "oklch(0.58 0.18 165)",
+    darkColor: "oklch(0.76 0.16 165)",
     lightBg:
-      "linear-gradient(175deg, oklch(0.86 0.11 155) 0%, oklch(0.93 0.05 155) 42%, oklch(0.97 0.02 155) 100%)",
+      "linear-gradient(180deg, oklch(0.985 0.015 165) 0%, #ffffff 32%, #ffffff 100%)",
     darkBg:
-      "linear-gradient(180deg, oklch(0.21 0.045 155 / 0.75) 0%, rgba(15, 23, 42, 0.95) 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.44 0.22 155)",
-    dropletDeep: "oklch(0.32 0.20 155)",
-    dropletDarkBase: "rgba(15, 23, 42, 0.90)",
-    dropletDarkRim: "oklch(0.62 0.11 155 / 0.50)",
+      "linear-gradient(180deg, #10222a 0%, #0f172a 45%, #0b0f19 100%)",
+    dropletColor: "oklch(0.56 0.18 165)",
+    dropletDeep: "oklch(0.38 0.18 165)",
+    dropletDarkBase: "#0f172a",
+    dropletDarkRim: "oklch(0.70 0.12 165 / 0.50)",
     lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.44 0.22 155), transparent)",
+      "linear-gradient(90deg, transparent, oklch(0.58 0.18 165 / 0.40), transparent)",
     darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.74 0.18 155 / 0.70), transparent)",
-    lightBorder: "oklch(0.44 0.22 155 / 0.75)",
-    darkBorder: "oklch(0.58 0.11 155 / 0.35)",
+      "linear-gradient(90deg, transparent, oklch(0.76 0.16 165 / 0.60), transparent)",
+    lightBorder: "oklch(0.88 0.02 165)",
+    darkBorder: "oklch(0.30 0.03 165)",
     lightShadow:
-      "0 14px 34px -4px oklch(0.44 0.22 155 / 0.30), 0 4px 12px -2px oklch(0.44 0.22 155 / 0.18)",
+      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
     darkShadow:
-      "0 10px 25px -3px rgba(0, 0, 0, 0.60), 0 4px 10px -2px rgba(0, 0, 0, 0.40)",
+      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   temperature: {
-    color: "oklch(0.48 0.22 45)",
-    darkColor: "oklch(0.76 0.17 55)",
+    color: "oklch(0.65 0.18 60)",
+    darkColor: "oklch(0.78 0.16 60)",
     lightBg:
-      "linear-gradient(175deg, oklch(0.87 0.12 55) 0%, oklch(0.93 0.05 55) 42%, oklch(0.97 0.02 55) 100%)",
+      "linear-gradient(180deg, oklch(0.985 0.015 60) 0%, #ffffff 32%, #ffffff 100%)",
     darkBg:
-      "linear-gradient(180deg, oklch(0.21 0.045 55 / 0.75) 0%, rgba(15, 23, 42, 0.95) 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.50 0.24 55)",
-    dropletDeep: "oklch(0.38 0.22 50)",
-    dropletDarkBase: "rgba(15, 23, 42, 0.90)",
-    dropletDarkRim: "oklch(0.62 0.11 55 / 0.50)",
+      "linear-gradient(180deg, #1c1c24 0%, #0f172a 45%, #0b0f19 100%)",
+    dropletColor: "oklch(0.60 0.18 60)",
+    dropletDeep: "oklch(0.42 0.18 60)",
+    dropletDarkBase: "#0f172a",
+    dropletDarkRim: "oklch(0.70 0.12 60 / 0.50)",
     lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.50 0.24 55), transparent)",
+      "linear-gradient(90deg, transparent, oklch(0.65 0.18 60 / 0.40), transparent)",
     darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.76 0.17 55 / 0.70), transparent)",
-    lightBorder: "oklch(0.50 0.24 55 / 0.75)",
-    darkBorder: "oklch(0.58 0.11 55 / 0.35)",
+      "linear-gradient(90deg, transparent, oklch(0.78 0.16 60 / 0.60), transparent)",
+    lightBorder: "oklch(0.88 0.02 60)",
+    darkBorder: "oklch(0.30 0.03 60)",
     lightShadow:
-      "0 14px 34px -4px oklch(0.50 0.24 55 / 0.30), 0 4px 12px -2px oklch(0.50 0.24 55 / 0.18)",
+      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
     darkShadow:
-      "0 10px 25px -3px rgba(0, 0, 0, 0.60), 0 4px 10px -2px rgba(0, 0, 0, 0.40)",
+      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   humidity: {
-    color: "oklch(0.42 0.22 235)",
-    darkColor: "oklch(0.74 0.17 235)",
+    color: "oklch(0.60 0.18 235)",
+    darkColor: "oklch(0.76 0.16 235)",
     lightBg:
-      "linear-gradient(175deg, oklch(0.86 0.11 235) 0%, oklch(0.93 0.05 235) 42%, oklch(0.97 0.02 235) 100%)",
+      "linear-gradient(180deg, oklch(0.985 0.015 235) 0%, #ffffff 32%, #ffffff 100%)",
     darkBg:
-      "linear-gradient(180deg, oklch(0.21 0.045 235 / 0.75) 0%, rgba(15, 23, 42, 0.95) 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.44 0.22 235)",
-    dropletDeep: "oklch(0.32 0.20 235)",
-    dropletDarkBase: "rgba(15, 23, 42, 0.90)",
-    dropletDarkRim: "oklch(0.62 0.11 235 / 0.50)",
+      "linear-gradient(180deg, #111e2e 0%, #0f172a 45%, #0b0f19 100%)",
+    dropletColor: "oklch(0.58 0.18 235)",
+    dropletDeep: "oklch(0.40 0.18 235)",
+    dropletDarkBase: "#0f172a",
+    dropletDarkRim: "oklch(0.70 0.12 235 / 0.50)",
     lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.44 0.22 235), transparent)",
+      "linear-gradient(90deg, transparent, oklch(0.60 0.18 235 / 0.40), transparent)",
     darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.74 0.17 235 / 0.70), transparent)",
-    lightBorder: "oklch(0.44 0.22 235 / 0.75)",
-    darkBorder: "oklch(0.58 0.11 235 / 0.35)",
+      "linear-gradient(90deg, transparent, oklch(0.76 0.16 235 / 0.60), transparent)",
+    lightBorder: "oklch(0.88 0.02 235)",
+    darkBorder: "oklch(0.30 0.03 235)",
     lightShadow:
-      "0 14px 34px -4px oklch(0.44 0.22 235 / 0.30), 0 4px 12px -2px oklch(0.44 0.22 235 / 0.18)",
+      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
     darkShadow:
-      "0 10px 25px -3px rgba(0, 0, 0, 0.60), 0 4px 10px -2px rgba(0, 0, 0, 0.40)",
+      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   pressure: {
-    color: "oklch(0.42 0.26 280)",
-    darkColor: "oklch(0.74 0.19 280)",
+    color: "oklch(0.58 0.20 285)",
+    darkColor: "oklch(0.76 0.18 285)",
     lightBg:
-      "linear-gradient(175deg, oklch(0.85 0.13 280) 0%, oklch(0.93 0.05 280) 42%, oklch(0.97 0.02 280) 100%)",
+      "linear-gradient(180deg, oklch(0.985 0.015 285) 0%, #ffffff 32%, #ffffff 100%)",
     darkBg:
-      "linear-gradient(180deg, oklch(0.21 0.050 280 / 0.75) 0%, rgba(15, 23, 42, 0.95) 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.40 0.28 280)",
-    dropletDeep: "oklch(0.28 0.24 280)",
-    dropletDarkBase: "rgba(15, 23, 42, 0.90)",
-    dropletDarkRim: "oklch(0.62 0.12 280 / 0.50)",
+      "linear-gradient(180deg, #17182c 0%, #0f172a 45%, #0b0f19 100%)",
+    dropletColor: "oklch(0.54 0.20 285)",
+    dropletDeep: "oklch(0.38 0.20 285)",
+    dropletDarkBase: "#0f172a",
+    dropletDarkRim: "oklch(0.70 0.12 285 / 0.50)",
     lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.40 0.28 280), transparent)",
+      "linear-gradient(90deg, transparent, oklch(0.58 0.20 285 / 0.40), transparent)",
     darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.74 0.19 280 / 0.70), transparent)",
-    lightBorder: "oklch(0.40 0.28 280 / 0.75)",
-    darkBorder: "oklch(0.58 0.12 280 / 0.35)",
+      "linear-gradient(90deg, transparent, oklch(0.76 0.18 285 / 0.60), transparent)",
+    lightBorder: "oklch(0.88 0.02 285)",
+    darkBorder: "oklch(0.30 0.03 285)",
     lightShadow:
-      "0 14px 34px -4px oklch(0.40 0.28 280 / 0.30), 0 4px 12px -2px oklch(0.40 0.28 280 / 0.18)",
+      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
     darkShadow:
-      "0 10px 25px -3px rgba(0, 0, 0, 0.60), 0 4px 10px -2px rgba(0, 0, 0, 0.40)",
+      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
 };
 
@@ -334,9 +334,9 @@ export default function StatCard({
   const statusPalette = STATUS_COLORS[statusThemeKey] || STATUS_COLORS.light;
   const statusStyle = statusPalette[statusKey] || statusPalette.normal;
 
-  const iconBoxBg = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(255, 255, 255, 0.95)";
+  const iconBoxBg = isDark ? "oklch(1 0 0 / 0.08)" : "#ffffff";
   const iconBoxBorder = isDark
-    ? "rgba(255, 255, 255, 0.16)"
+    ? "oklch(1 0 0 / 0.16)"
     : style.lightBorder;
   const iconBoxShadow = isDark
     ? "inset 0 1px 1px rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.35)"
@@ -349,45 +349,45 @@ export default function StatCard({
   const currentCardShadow = isDark ? style.darkShadow : style.lightShadow;
 
   const currentDropletGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.15) 20%, ${style.dropletDarkRim} 55%, ${style.dropletDarkBase} 100%)`
-    : `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.35) 18%, ${style.dropletColor} 55%, ${style.dropletDeep} 100%)`;
+    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 30%, ${style.dropletColor} 70%, ${style.dropletDeep} 100%)`
+    : `radial-gradient(circle at 35% 30%, #ffffff 0%, oklch(0.96 0.04 165) 15%, ${style.dropletColor} 65%, ${style.dropletDeep} 100%)`;
 
   const currentDropletShadow = isDark
-    ? `inset 0 1.5px 3px rgba(255,255,255,0.40), inset 0 -2px 4px ${style.dropletDarkRim}, 0 4px 12px rgba(0,0,0,0.50)`
-    : `inset 0 2.5px 5px rgba(255,255,255,0.95), inset 0 -3px 6px ${style.dropletDeep}, 0 6px 14px -1px rgba(0,0,0,0.20), 0 2px 6px ${style.dropletColor}40`;
+    ? `inset 0 1.5px 3px rgba(255,255,255,0.90), inset 0 -3px 6px ${style.dropletDeep}, 0 6px 16px -2px rgba(0,0,0,0.70), 0 0 12px ${style.dropletDarkRim}`
+    : `inset 0 2px 4px rgba(255,255,255,0.98), inset 0 -3px 6px ${style.dropletDeep}, 0 4px 12px rgba(15,23,42,0.10)`;
 
   const currentSatelliteGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.15) 20%, ${style.dropletDarkRim} 60%, ${style.dropletDarkBase} 100%)`
-    : `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.35) 20%, ${style.dropletColor} 60%, ${style.dropletDeep} 100%)`;
+    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 35%, ${style.dropletDeep} 100%)`
+    : `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.dropletColor} 65%, ${style.dropletDeep} 100%)`;
 
   const currentMicroGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.70) 0%, ${style.dropletDarkRim} 70%, ${style.dropletDarkBase} 100%)`
-    : `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.98) 0%, ${style.dropletColor} 70%, ${style.dropletDeep} 100%)`;
+    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 45%, ${style.dropletDeep} 100%)`
+    : `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.dropletColor} 70%, ${style.dropletDeep} 100%)`;
 
   const currentRipple1Border = isDark
-    ? "1px solid rgba(255, 255, 255, 0.06)"
-    : "1.5px solid rgba(255, 255, 255, 0.75)";
+    ? `1.5px solid ${style.dropletDarkRim}`
+    : "1.5px solid rgba(15, 23, 42, 0.08)";
   const currentRipple1Shadow = isDark
-    ? "0 0 0 1px rgba(255, 255, 255, 0.03)"
-    : `0 0 0 1px ${style.dropletColor}40, inset 0 0 16px ${style.dropletColor}25`;
+    ? `0 0 14px ${style.dropletDarkRim}`
+    : "0 0 12px rgba(0, 0, 0, 0.03)";
 
   const currentRipple2Border = isDark
-    ? "1px solid rgba(255, 255, 255, 0.03)"
-    : "1px solid rgba(255, 255, 255, 0.50)";
+    ? `1px solid ${style.dropletDarkRim}`
+    : "1px solid rgba(15, 23, 42, 0.05)";
   const currentRipple2Shadow = isDark
-    ? "none"
-    : `0 0 0 1px ${style.dropletColor}25`;
+    ? `0 0 8px ${style.dropletDarkRim}`
+    : "0 0 8px rgba(0, 0, 0, 0.02)";
 
   return (
     <article
-      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/50 hover:shadow-2xl"
+      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-400 dark:hover:border-teal-400 hover:shadow-2xl"
       style={{
         background: currentCardBg,
         borderColor: currentBorder,
         boxShadow: currentCardShadow,
       }}
     >
-      {/* Harmonized Liquid Ripple & 3D Water Droplet Layer (Shared Across Light & Dark) */}
+      {/* Signature Circular Dew Drop & Tactile Ripple Layer */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
         aria-hidden="true"
@@ -398,7 +398,7 @@ export default function StatCard({
           style={{
             border: currentRipple1Border,
             boxShadow: currentRipple1Shadow,
-            opacity: isDark ? 0.20 : 0.85,
+            opacity: isDark ? 0.80 : 0.85,
           }}
         />
 
@@ -408,15 +408,15 @@ export default function StatCard({
           style={{
             border: currentRipple2Border,
             boxShadow: currentRipple2Shadow,
-            opacity: isDark ? 0.12 : 0.65,
+            opacity: isDark ? 0.60 : 0.65,
           }}
         />
 
-        {/* Primary 3D Water Droplet */}
+        {/* Primary 3D Circular Dew Drop */}
         <div
           className="absolute top-9 right-4 h-9 w-9 rounded-full transition-transform duration-300"
           style={{
-            borderRadius: "56% 44% 48% 52% / 60% 55% 45% 40%",
+            borderRadius: "50%",
             background: currentDropletGradient,
             boxShadow: currentDropletShadow,
           }}
@@ -425,39 +425,40 @@ export default function StatCard({
           <div
             className="absolute top-1 left-1.5 h-2 w-3.5 rounded-full rotate-[-35deg]"
             style={{
-              background: isDark ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.95)",
-              filter: "blur(0.3px)",
+              background: "#ffffff",
+              filter: "blur(0.2px)",
             }}
           />
         </div>
 
-        {/* Secondary 3D Water Droplet (Satellite drop) */}
+        {/* Secondary Circular Dew Drop (Satellite drop) */}
         <div
           className="absolute top-3 right-28 h-5 w-5 rounded-full"
           style={{
-            borderRadius: "52% 48% 46% 54% / 55% 58% 42% 45%",
+            borderRadius: "50%",
             background: currentSatelliteGradient,
             boxShadow: isDark
-              ? `inset 0 1px 2px rgba(255,255,255,0.40), inset 0 -1.5px 3px ${style.dropletDarkRim}, 0 3px 8px rgba(0,0,0,0.45)`
-              : `inset 0 1.5px 3px rgba(255,255,255,0.9), inset 0 -2px 4px ${style.dropletDeep}, 0 3px 8px -1px rgba(0,0,0,0.20), 0 1px 4px ${style.dropletColor}`,
+              ? `inset 0 1px 2px #ffffff, inset 0 -1.5px 3px ${style.dropletDeep}, 0 3px 8px -1px rgba(0,0,0,0.50), 0 0 6px ${style.dropletDarkRim}`
+              : `inset 0 1.5px 3px #ffffff, inset 0 -2px 4px ${style.dropletDeep}, 0 3px 8px -1px rgba(15,23,42,0.15), 0 1px 4px ${style.dropletColor}`,
           }}
         >
           <div
             className="absolute top-0.5 left-1 h-1 w-1.5 rounded-full rotate-[-30deg]"
             style={{
-              background: isDark ? "rgba(255, 255, 255, 0.50)" : "rgba(255, 255, 255, 0.90)",
+              background: "#ffffff",
             }}
           />
         </div>
 
-        {/* Micro Bead Water Droplet 3 */}
+        {/* Micro Bead Dew Drop 3 */}
         <div
           className="absolute top-14 right-16 h-3 w-3 rounded-full"
           style={{
+            borderRadius: "50%",
             background: currentMicroGradient,
             boxShadow: isDark
-              ? `inset 0 1px 2px rgba(255,255,255,0.40), 0 2px 4px rgba(0,0,0,0.45)`
-              : `inset 0 1px 2px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.18)`,
+              ? `inset 0 1px 1.5px #ffffff, 0 2px 4px rgba(0,0,0,0.50), 0 0 4px ${style.dropletDarkRim}`
+              : `inset 0 1px 1.5px #ffffff, 0 2px 4px rgba(15,23,42,0.12)`,
           }}
         />
       </div>
@@ -496,7 +497,7 @@ export default function StatCard({
 
           {/* Tactical Status Flag Pill */}
           <span
-            className="shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider font-mono border backdrop-blur-sm shadow-xs"
+            className="shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider font-mono border shadow-xs"
             style={{
               background: statusStyle.bg,
               borderColor: statusStyle.border,
@@ -528,7 +529,7 @@ export default function StatCard({
         </div>
 
         {/* Recessed Tactical Display Screen (86px height across all 5 cards) */}
-        <div className="mb-3 flex h-[86px] w-full flex-col justify-center overflow-hidden rounded-xl border border-black/15 dark:border-white/10 bg-white/75 dark:bg-black/35 backdrop-blur-md p-2 shadow-inner">
+        <div className="mb-3 flex h-[86px] w-full flex-col justify-center overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-inner">
           {variant === "ppg" && (
             <LineTrace
               color={isDark ? style.darkColor : style.color}
@@ -574,7 +575,7 @@ export default function StatCard({
 
         {/* Normal Range Reference Indicator */}
         {normalRange && (
-          <div className="mb-3 flex items-center gap-2 rounded-lg border border-black/15 dark:border-white/10 bg-white/75 dark:bg-black/30 px-2.5 py-1 backdrop-blur-md">
+          <div className="mb-3 flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 px-2.5 py-1 shadow-xs">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
               style={{ background: "#10b981" }}

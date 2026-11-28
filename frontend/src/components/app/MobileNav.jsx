@@ -11,7 +11,7 @@ export default function MobileNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--mobile-nav-height)] items-center justify-around border-t border-[var(--color-border)] bg-[color:var(--color-surface)]/95 px-[var(--space-3)] pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_28px_rgba(16,42,67,0.08)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--mobile-nav-height)] items-center justify-around border-t border-[var(--color-border)] bg-[color:var(--color-surface)] px-[var(--space-3)] pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_28px_rgba(16,42,67,0.08)] lg:hidden"
     >
       {items.map(({ to, label, Icon }) => (
         <NavLink

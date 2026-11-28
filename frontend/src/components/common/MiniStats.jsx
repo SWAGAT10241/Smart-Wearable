@@ -11,12 +11,12 @@ export default function MiniStats({ items = [] }) {
   if (!Array.isArray(items) || items.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-3 rounded-xl border border-black/15 dark:border-white/10 bg-white/75 dark:bg-black/30 backdrop-blur-md p-2">
+    <div className="grid grid-cols-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-xs">
       {items.map(([label, value], index) => (
         <div
           key={`${label}-${index}`}
           className={`min-w-0 text-center ${
-            index > 0 ? "border-l border-black/15 dark:border-white/10" : ""
+            index > 0 ? "border-l border-slate-200 dark:border-slate-800" : ""
           } px-1.5`}
         >
           <div className="truncate font-mono text-xs font-black tabular-nums text-slate-950 dark:text-white sm:text-sm">

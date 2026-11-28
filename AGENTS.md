@@ -188,6 +188,7 @@ Every agent MUST uphold the following 7 invariants. **A client-side check is nev
 6. **NEVER commit plain-text credentials or API secrets:** All secrets must be loaded from validated environment configurations via `config/env.js`.
 7. **NEVER invent new database schemas or remove TTL indexes:** All emergency data must expire automatically.
 8. **NEVER introduce AI-generated visual slop:** Follow [.agents/rules/anti-slop-ui.md](file:///Users/swagatsouravdhar/WEB%20DEVELOPMENT/TrailGuard/.agents/rules/anti-slop-ui.md) for all frontend tasks (no clipped gradient headlines, no pinging pill eyebrows, no 60 FPS full-page background canvas orbs, no spinning conic border beams, no nested squircles, and no fake sci-fi HUD jargon).
+9. **NEVER mix legacy color models (Strict OKLCH & Hex Exclusivity):** Follow [.agents/rules/color-standards.md](file:///Users/swagatsouravdhar/WEB%20DEVELOPMENT/TrailGuard/.agents/rules/color-standards.md). All theme tokens, semantic scales, and dynamic palettes must strictly use `oklch(L C H)` or `oklch(L C H / alpha)` for perceptual uniformity across Dark and Light modes. Solid root canvases may use 6-digit Hex (`#FFFFFF`, `#0F172A`). `hsl()`, `hsla()`, and raw legacy RGB formats are strictly prohibited and omitted.
 
 ---
 

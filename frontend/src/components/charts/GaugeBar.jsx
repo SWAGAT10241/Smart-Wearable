@@ -73,7 +73,7 @@ export default function GaugeBar({ pct = 0, color }) {
       {/* Standby Watermark Badge (Aligned with Heart Rate, Humidity, and Pressure) */}
       {isStandby && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <span className="rounded-md bg-white/90 dark:bg-black/60 backdrop-blur-md px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-black/15 dark:border-white/10 shadow-sm">
+          <span className="rounded-md bg-white dark:bg-slate-900 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm">
             Standby
           </span>
         </div>

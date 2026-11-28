@@ -229,8 +229,9 @@ export default function SearchModal({ isOpen, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Command & Incident Search"
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-16 sm:pt-24"
+      aria-label="Incident Search & Command Palette"
+      className="fixed inset-0 z-[120] flex items-start justify-center p-4 pt-20 sm:pt-28 bg-slate-950/80 animate-fadeIn"
+      onClick={onClose}
     >
       {/* Backdrop */}
       <div

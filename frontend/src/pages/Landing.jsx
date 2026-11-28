@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
+import Motion3DCard from "../components/ui/Motion3DCard";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
 import {
@@ -40,6 +41,414 @@ function BorderBeamCard({ children, className = "", isDark = true }) {
     >
       {children}
     </div>
+  );
+}
+
+/* =========================================================================
+   1B. HERO INTERACTIVE TELEMETRY CONSOLE
+   ========================================================================= */
+function HeroTelemetryConsole({ isDark = true }) {
+  const [activeTab, setActiveTab] = useState("vitals"); // "vitals" | "kinematics" | "mesh"
+  const [pulse, setPulse] = useState(74);
+
+  // Subtle real-time heartbeat oscillation (72-76 bpm)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPulse((prev) => 72 + Math.floor(Math.sin(Date.now() / 1500) * 4));
+    }, 1200);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <Motion3DCard maxTilt={8} scale={1.015}>
+      <div
+        className={`rounded-2xl border p-5 sm:p-6 transition-all duration-300 shadow-2xl ${
+          isDark
+            ? "border-slate-800 bg-[#0c1017] text-slate-100"
+            : "border-slate-200 bg-white text-slate-900 shadow-slate-200/60"
+        }`}
+      >
+      {/* Console Top Header */}
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3.5 text-xs ${
+          isDark ? "border-slate-800" : "border-slate-200"
+        }`}
+      >
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span className="font-semibold tracking-wide">
+            ESP32-S3 Live Console
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span>Ed25519 Verified</span>
+          <span>·</span>
+          <span>868 MHz Mesh</span>
+        </div>
+      </div>
+
+      {/* Interactive Tabs */}
+      <div
+        className={`mt-3.5 flex items-center gap-1.5 rounded-lg p-1 text-xs font-mono ${
+          isDark ? "bg-slate-900/80 border border-slate-800/80" : "bg-slate-100 border border-slate-200/80"
+        }`}
+      >
+        {[
+          { id: "vitals", label: "Vitals & PPG", icon: IoPulseOutline },
+          { id: "kinematics", label: "Kinematic Engine", icon: IoSpeedometerOutline },
+          { id: "mesh", label: "LoRa 15km Mesh", icon: IoRadioOutline },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md transition-all cursor-pointer font-medium ${
+                isActive
+                  ? isDark
+                    ? "bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/30 font-semibold shadow-xs"
+                    : "bg-white text-cyan-700 border border-slate-200 font-semibold shadow-xs"
+                  : isDark
+                  ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{tab.label}</span>
+              <span className="sm:hidden">{tab.id.toUpperCase()}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab 1: Vitals & PPG */}
+      {activeTab === "vitals" && (
+        <div className="mt-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                GNSS Position Lock
+              </div>
+              <div
+                className={`text-sm font-semibold mt-0.5 ${
+                  isDark ? "text-white" : "text-slate-900"
+                }`}
+              >
+                Sector IV (Mont Blanc Ridge)
+              </div>
+              <div className="font-mono text-xs text-slate-400 mt-0.5 tabular-nums">
+                45.8326° N, 6.8652° E
+              </div>
+            </div>
+
+            <div className="text-right">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                Altitude
+              </div>
+              <div className="text-xl font-bold font-mono text-emerald-500 dark:text-emerald-400 tabular-nums">
+                2,840 m
+              </div>
+              <div className="font-mono text-[10px] text-slate-400 tabular-nums">
+                Baro: 712 hPa
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`rounded-xl border p-3.5 ${
+              isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center justify-between font-mono text-xs mb-2">
+              <span className="text-slate-400 flex items-center gap-1.5">
+                <IoPulseOutline className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="font-medium text-slate-300 dark:text-slate-300">
+                  MAX30100 Optical PPG
+                </span>
+              </span>
+              <span className="text-emerald-500 dark:text-emerald-400 font-bold tabular-nums">
+                {pulse} BPM · 99% SpO2
+              </span>
+            </div>
+
+            {/* PPG Pulse Waveform */}
+            <div className="relative h-10 w-full overflow-hidden">
+              <svg className="h-full w-full" viewBox="0 0 200 40" preserveAspectRatio="none">
+                <path
+                  d="M0,20 L30,20 L40,8 L50,32 L60,18 L70,20 L110,20 L120,5 L130,35 L140,15 L150,20 L200,20"
+                  fill="none"
+                  stroke="#10B981"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="40"
+                  stroke="#34d399"
+                  strokeWidth="2"
+                  className="animate-oscilloscope-beam"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div
+            className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-mono text-xs ${
+              isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-cyan-400" />
+              <span className="text-slate-400">SAR Basecamp HQ Link:</span>
+            </div>
+            <span className="text-cyan-600 dark:text-cyan-400 font-semibold tabular-nums">
+              11.4 km · -68 dBm (Strong)
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Kinematic Engine */}
+      {activeTab === "kinematics" && (
+        <div className="mt-4 space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <div
+              className={`rounded-xl border p-3 ${
+                isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+              }`}
+            >
+              <div className="text-[10px] font-mono text-slate-400 uppercase">Current Force (G)</div>
+              <div className="text-xl font-bold font-mono text-[#00D4FF] mt-1 tabular-nums">
+                0.98 G
+              </div>
+              <div className="text-[10px] text-emerald-500 mt-0.5">● Nominal Gravity Vector</div>
+            </div>
+            <div
+              className={`rounded-xl border p-3 ${
+                isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+              }`}
+            >
+              <div className="text-[10px] font-mono text-slate-400 uppercase">Impact Threshold</div>
+              <div className="text-xl font-bold font-mono text-amber-400 mt-1 tabular-nums">
+                &gt; 3.0 G
+              </div>
+              <div className="text-[10px] text-slate-400 mt-0.5">Emergency Fall Threshold</div>
+            </div>
+          </div>
+
+          <div
+            className={`rounded-xl border p-3.5 font-mono text-xs ${
+              isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center justify-between text-slate-400 text-[11px] mb-1.5">
+              <span>MPU-6050 6-Axis DMP</span>
+              <span className="text-emerald-500 font-semibold">200 Hz Sampling</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center text-xs mt-2">
+              <div className="rounded border border-slate-700/50 p-1.5">
+                <div className="text-[9px] text-slate-400">ACCEL X</div>
+                <div className="font-bold text-slate-200 tabular-nums">+0.04g</div>
+              </div>
+              <div className="rounded border border-slate-700/50 p-1.5">
+                <div className="text-[9px] text-slate-400">ACCEL Y</div>
+                <div className="font-bold text-slate-200 tabular-nums">-0.12g</div>
+              </div>
+              <div className="rounded border border-slate-700/50 p-1.5">
+                <div className="text-[9px] text-slate-400">ACCEL Z</div>
+                <div className="font-bold text-slate-200 tabular-nums">+0.98g</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+            <span>Autonomous Fall Lock:</span>
+            <span className="text-emerald-500 font-semibold">Armed · 30s Reversal Window</span>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: LoRa 15km Mesh Link */}
+      {activeTab === "mesh" && (
+        <div className="mt-4 space-y-4">
+          <div
+            className={`rounded-xl border p-3.5 ${
+              isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center justify-between text-xs font-mono mb-2">
+              <span className="text-slate-400">SX1278 Sub-GHz Transceiver</span>
+              <span className="text-cyan-400 font-semibold">+20 dBm (100mW)</span>
+            </div>
+            <div className="space-y-2 text-xs">
+              <div className="flex justify-between items-center text-slate-300">
+                <span className="text-slate-400">Hop 1: Mont Blanc Ridge Relay</span>
+                <span className="font-mono text-emerald-400 tabular-nums">4.8 km · SNR +8.2 dB</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span className="text-slate-400">Hop 2: Alpine Valley Gateway</span>
+                <span className="font-mono text-emerald-400 tabular-nums">6.6 km · SNR +5.4 dB</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300 border-t border-slate-800 pt-1.5">
+                <span className="text-slate-400">Total Mesh Reach:</span>
+                <span className="font-mono font-bold text-white tabular-nums">11.4 km to Basecamp</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-mono text-xs ${
+              isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="text-slate-400">Cellular / Cloud Need:</span>
+            </div>
+            <span className="text-emerald-400 font-semibold">0% (Completely Off-Grid)</span>
+          </div>
+        </div>
+      )}
+      </div>
+    </Motion3DCard>
+  );
+}
+
+/* =========================================================================
+   1C. HOW IT WORKS 3-STEP VISUAL TIMELINE SECTION
+   ========================================================================= */
+function HowItWorksSection({ isDark = true }) {
+  const steps = [
+    {
+      number: "01",
+      title: "Equip & Local Pair",
+      description:
+        "Instant 0.5s local BLE pairing with Ed25519 keys. Completely offline with zero account friction.",
+      specTag: "Ed25519 · Zero-Cloud",
+      icon: IoShieldCheckmarkOutline,
+    },
+    {
+      number: "02",
+      title: "Edge Kinematics Watch",
+      description:
+        "Continuous 200Hz motion and pulse evaluation saved strictly in an on-device 7-day rolling buffer.",
+      specTag: "7-Day Local Buffer",
+      icon: IoPulseOutline,
+    },
+    {
+      number: "03",
+      title: "Autonomous SAR Dispatch",
+      description:
+        "Severe impacts (>3.0g) or uncancelled SOS broadcast live GPS up to 15 km over LoRa mesh in <60s.",
+      specTag: "15 km LoRa Mesh",
+      icon: IoRadioOutline,
+    },
+  ];
+
+  return (
+    <section
+      id="how-it-works"
+      className={`relative z-10 border-b px-4 py-16 sm:px-6 sm:py-20 lg:px-8 transition-colors duration-500 ${
+        isDark ? "border-white/[0.06] bg-[#080b12]" : "border-slate-200/80 bg-slate-50/80"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section Heading */}
+        <div className="max-w-xl">
+          <div className="flex items-center gap-2 font-mono text-xs text-cyan-500 dark:text-cyan-400 font-semibold uppercase tracking-wider">
+            <IoShieldCheckmarkOutline className="h-4 w-4" />
+            <span>Workflow</span>
+          </div>
+          <h2
+            className={`mt-2 text-2xl sm:text-3xl font-bold tracking-tight ${
+              isDark ? "text-white" : "text-slate-900"
+            }`}
+          >
+            How TrailGuard Protects in 3 Steps
+          </h2>
+          <p
+            className={`mt-2 text-sm leading-relaxed ${
+              isDark ? "text-slate-400" : "text-slate-600"
+            }`}
+          >
+            Decentralized safety from the trailhead to extreme backcountry terrain.
+          </p>
+        </div>
+
+        {/* 3-Step Timeline Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {steps.map((step) => {
+            const Icon = step.icon;
+            return (
+              <Motion3DCard key={step.number} maxTilt={9} scale={1.02}>
+                <div
+                  className={`h-full group relative rounded-2xl border p-6 transition-all duration-300 hover:border-cyan-500/40 hover:shadow-lg ${
+                    isDark
+                      ? "border-slate-800 bg-[#0c1017] text-slate-100"
+                      : "border-slate-200 bg-white text-slate-900 shadow-sm"
+                  }`}
+                >
+                  {/* Step Pill & Icon */}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-2xl font-black text-cyan-500 dark:text-cyan-400">
+                      {step.number}
+                    </span>
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                        isDark
+                          ? "border-slate-800 bg-slate-900/80 text-cyan-400"
+                          : "border-slate-200 bg-slate-50 text-cyan-600"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    className={`mt-4 text-base font-bold tracking-tight ${
+                      isDark ? "text-white" : "text-slate-900"
+                    }`}
+                  >
+                    {step.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p
+                    className={`mt-2 text-xs leading-relaxed ${
+                      isDark ? "text-slate-400" : "text-slate-600"
+                    }`}
+                  >
+                    {step.description}
+                  </p>
+
+                  {/* Bottom Technical Spec Pill */}
+                  <div
+                    className={`mt-4 flex items-center justify-between border-t pt-3 text-xs font-mono ${
+                      isDark ? "border-slate-800/80 text-slate-400" : "border-slate-100 text-slate-500"
+                    }`}
+                  >
+                    <span className="text-[11px] text-slate-400">Spec:</span>
+                    <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400">
+                      {step.specTag}
+                    </span>
+                  </div>
+                </div>
+              </Motion3DCard>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -167,7 +576,7 @@ function InteractiveBentoGrid({ isDark = true }) {
   return (
     <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* Featured Bento 1: Optical PPG Pulse Vitals */}
-      <div className="md:col-span-2 rounded-3xl border p-6 sm:p-7 backdrop-blur-2xl border-white/[0.08] bg-[#0c0d14]/80 transition-all duration-300 hover:border-cyan-500/40">
+      <div className="md:col-span-2 rounded-3xl border border-slate-800 bg-[#0c0d14] p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40">
         <div className="flex items-center justify-between font-mono text-xs text-emerald-400 border-b border-slate-800 pb-3">
           <span className="flex items-center gap-1.5">
             <IoPulseOutline className="h-4 w-4" />
@@ -201,6 +610,15 @@ function InteractiveBentoGrid({ isDark = true }) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="40"
+                  stroke="#34d399"
+                  strokeWidth="2"
+                  className="animate-oscilloscope-beam"
+                />
               </svg>
             </div>
           </div>
@@ -208,7 +626,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       </div>
 
       {/* Featured Bento 2: LoRa SX1278 Sub-GHz Radio */}
-      <div className="rounded-3xl border p-6 sm:p-7 backdrop-blur-2xl border-white/[0.08] bg-[#0c0d14]/80 transition-all duration-300 hover:border-blue-500/40">
+      <div className="rounded-3xl border border-slate-800 bg-[#0c0d14] p-6 sm:p-7 transition-all duration-300 hover:border-blue-500/40">
         <div className="flex items-center justify-between font-mono text-xs text-blue-400 border-b border-slate-800 pb-3">
           <span className="flex items-center gap-1.5">
             <IoRadioOutline className="h-4 w-4" />
@@ -225,7 +643,7 @@ function InteractiveBentoGrid({ isDark = true }) {
           <p className="mt-2 text-xs text-slate-400 leading-relaxed">
             Operates on license-free 868MHz frequencies with +20dBm power, reaching through alpine pine canopy without cellular towers.
           </p>
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-3 font-mono text-xs">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-[#131722] p-3 font-mono text-xs">
             <span className="text-slate-400">Sensitivity:</span>
             <span className="text-cyan-300 font-bold">-148 dBm</span>
           </div>
@@ -233,7 +651,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       </div>
 
       {/* Bento 3: MPU6050 6-DoF Kinematics */}
-      <div className="rounded-3xl border p-6 sm:p-7 backdrop-blur-2xl border-white/[0.08] bg-[#0c0d14]/80 transition-all duration-300 hover:border-cyan-500/40">
+      <div className="rounded-3xl border border-slate-800 bg-[#0c0d14] p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40">
         <div className="flex items-center justify-between font-mono text-xs text-cyan-400 border-b border-slate-800 pb-3">
           <span className="flex items-center gap-1.5">
             <IoSpeedometerOutline className="h-4 w-4" />
@@ -250,7 +668,7 @@ function InteractiveBentoGrid({ isDark = true }) {
           <p className="mt-2 text-xs text-slate-400 leading-relaxed">
             Detects freefall deceleration (&lt;0.2g), impact shock (&gt;3.0g), and post-impact repose angle to dismiss false trips.
           </p>
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-3 font-mono text-xs">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-[#131722] p-3 font-mono text-xs">
             <span className="text-slate-400">Current Shock:</span>
             <span className="text-emerald-400 font-bold">0.98g Nominal</span>
           </div>
@@ -258,7 +676,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       </div>
 
       {/* Bento 4: NEO-6M Multi-GNSS Satellite */}
-      <div className="rounded-3xl border p-6 sm:p-7 backdrop-blur-2xl border-white/[0.08] bg-[#0c0d14]/80 transition-all duration-300 hover:border-amber-500/40">
+      <div className="rounded-3xl border border-slate-800 bg-[#0c0d14] p-6 sm:p-7 transition-all duration-300 hover:border-amber-500/40">
         <div className="flex items-center justify-between font-mono text-xs text-amber-400 border-b border-slate-800 pb-3">
           <span className="flex items-center gap-1.5">
             <IoCompassOutline className="h-4 w-4" />
@@ -275,7 +693,7 @@ function InteractiveBentoGrid({ isDark = true }) {
           <p className="mt-2 text-xs text-slate-400 leading-relaxed">
             Maintains continuous 2.5m accuracy even when hiking through deep granite ravines and dense cloud cover.
           </p>
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-3 font-mono text-xs">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-[#131722] p-3 font-mono text-xs">
             <span className="text-slate-400">Satellites Tracked:</span>
             <span className="text-amber-300 font-bold">12 Locked</span>
           </div>
@@ -283,7 +701,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       </div>
 
       {/* Bento 5: ESP32-S3 Compute & Cryptography */}
-      <div className="rounded-3xl border p-6 sm:p-7 backdrop-blur-2xl border-white/[0.08] bg-[#0c0d14]/80 transition-all duration-300 hover:border-rose-500/40">
+      <div className="rounded-3xl border border-slate-800 bg-[#0c0d14] p-6 sm:p-7 transition-all duration-300 hover:border-rose-500/40">
         <div className="flex items-center justify-between font-mono text-xs text-rose-400 border-b border-slate-800 pb-3">
           <span className="flex items-center gap-1.5">
             <IoLayersOutline className="h-4 w-4" />
@@ -336,8 +754,8 @@ function TacticalRadarTerminal({ isDark = true }) {
 
   return (
     <div
-      className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-2xl transition-all duration-300 ${
-        isDark ? "border-white/[0.08] bg-[#0c0d14]/85 shadow-2xl" : "border-slate-200 bg-white/90 shadow-xl"
+      className={`rounded-3xl border p-6 sm:p-8 transition-all duration-300 ${
+        isDark ? "border-slate-800 bg-[#0c0d14] shadow-2xl" : "border-slate-200 bg-white shadow-xl"
       }`}
     >
       {/* Simulation Stage Pills */}
@@ -363,12 +781,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("normal")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition cursor-pointer text-xs ${
+            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
               simMode === "normal"
-                ? "bg-emerald-600 text-white shadow-sm"
+                ? "bg-emerald-600 text-white shadow-sm hover:shadow"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900"
+                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             Nominal
@@ -376,12 +794,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("impact")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition cursor-pointer text-xs ${
+            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
               simMode === "impact"
-                ? "bg-amber-600 text-white shadow-sm"
+                ? "bg-amber-600 text-white shadow-sm hover:shadow"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900"
+                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             Simulate Fall
@@ -389,12 +807,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("sos")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition cursor-pointer text-xs ${
+            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
               simMode === "sos"
-                ? "bg-rose-600 text-white shadow-sm"
+                ? "bg-rose-600 text-white shadow-sm hover:shadow"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900"
+                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             Emergency SOS
@@ -467,14 +885,14 @@ function TacticalRadarTerminal({ isDark = true }) {
                   <button
                     type="button"
                     onClick={() => setSimMode("normal")}
-                    className="rounded-full bg-emerald-600 px-4 py-1.5 font-medium text-white hover:bg-emerald-500 cursor-pointer shadow-sm"
+                    className="rounded-full bg-emerald-600 px-4 py-1.5 font-medium text-white hover:bg-emerald-500 hover:-translate-y-0.5 hover:shadow active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
                   >
                     I&apos;m Okay (Cancel)
                   </button>
                   <button
                     type="button"
                     onClick={() => setSimMode("sos")}
-                    className="rounded-full bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-500 cursor-pointer shadow-sm"
+                    className="rounded-full bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-500 hover:-translate-y-0.5 hover:shadow active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
                   >
                     Dispatch Now
                   </button>
@@ -591,7 +1009,7 @@ function SwaasProblemSolutionSection({ isDark = true }) {
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3.5 py-1 font-mono text-xs font-medium text-[#00D4FF] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3.5 py-1 font-mono text-xs font-medium text-[#00D4FF]">
             <IoAlertCircleOutline className="h-4 w-4" />
             <span>THE WILDERNESS SAFETY PROBLEM VS SOLUTION</span>
           </div>
@@ -614,112 +1032,78 @@ function SwaasProblemSolutionSection({ isDark = true }) {
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Left: The Critical Problem */}
           <div
-            className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-xl ${
+            className={`rounded-3xl border p-6 sm:p-8 ${
               isDark
-                ? "border-rose-500/20 bg-rose-950/10 shadow-[0_0_30px_rgba(244,63,94,0.06)]"
-                : "border-rose-200 bg-rose-50/50"
+                ? "border-rose-900/60 bg-[#140a10] shadow-xl"
+                : "border-rose-200 bg-rose-50"
             }`}
           >
-            <div className="flex items-center gap-2.5 font-mono text-xs font-semibold text-rose-400">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500" />
-              <span>THE VULNERABILITY · LEGACY SAFETY TOOLS</span>
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-rose-400">
+              <span className="flex h-2 w-2 rounded-full bg-rose-500" />
+              <span>THE PROBLEM · TRADITIONAL WEARABLES</span>
             </div>
             <h3
-              className={`mt-4 text-xl font-bold tracking-tight ${
+              className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
                 isDark ? "text-rose-100" : "text-rose-900"
               }`}
             >
-              Minutes Lost When Consciousness Fails
+              Minutes Lost in Cellular Dead Zones
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-400">
-              When an alpine operator or field engineer suffers impact trauma, manual SOS triggers cannot be pressed, and cellular dead zones silence companion phones.
+              Standard smartwatches require cellular reception or manual button presses—failing during unconscious falls.
             </p>
 
-            <div className="mt-6 space-y-4 font-mono text-xs">
-              <div className="flex items-start gap-3">
-                <IoTimeOutline className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-rose-300">Unconscious Traumatic Falls:</span>
-                  <span className="text-slate-400 ml-1.5">
-                    Traditional SOS buttons require conscious human activation, causing hours of delay during head injury.
-                  </span>
-                </div>
+            <div className="mt-5 space-y-3 font-mono text-xs">
+              <div className="flex items-center gap-2.5 text-slate-300">
+                <IoTimeOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <span>Requires manual SOS button activation</span>
               </div>
-
-              <div className="flex items-start gap-3">
-                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-rose-300">100% Cellular Dependency:</span>
-                  <span className="text-slate-400 ml-1.5">
-                    Consumer wearables fail as soon as teams enter canyons, ridges, or deep timber beyond cellular coverage.
-                  </span>
-                </div>
+              <div className="flex items-center gap-2.5 text-slate-300">
+                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <span>100% reliant on cellular network coverage</span>
               </div>
-
-              <div className="flex items-start gap-3">
-                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-rose-300">False-Alarm Dispatch Costs:</span>
-                  <span className="text-slate-400 ml-1.5">
-                    Unfiltered accelerometers generate false helicopter dispatches, eroding rescue authority trust.
-                  </span>
-                </div>
+              <div className="flex items-center gap-2.5 text-slate-300">
+                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <span>Frequent false alarms with no haptic cancel</span>
               </div>
             </div>
           </div>
 
-          {/* Right: The SWAAS Autonomous Solution */}
+          {/* Right: The SWAAS Solution */}
           <div
-            className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-xl ${
+            className={`rounded-3xl border p-6 sm:p-8 ${
               isDark
-                ? "border-[#00D4FF]/30 bg-[#0A1224]/80 shadow-[0_0_35px_rgba(0,212,255,0.12)]"
-                : "border-cyan-200 bg-cyan-50/50"
+                ? "border-cyan-800/60 bg-[#061424] shadow-xl"
+                : "border-cyan-200 bg-cyan-50"
             }`}
           >
-            <div className="flex items-center gap-2.5 font-mono text-xs font-semibold text-[#00D4FF]">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#00D4FF]">
               <span className="flex h-2 w-2 rounded-full bg-cyan-400" />
-              <span>THE SWAAS ARCHITECTURE · PROVEN RESCUE OUTCOME</span>
+              <span>THE SOLUTION · TRAILGUARD SWAAS</span>
             </div>
             <h3
-              className={`mt-4 text-xl font-bold tracking-tight ${
+              className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
                 isDark ? "text-white" : "text-slate-900"
               }`}
             >
               Under 60-Second Autonomous Dispatch
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-300">
-              SWAAS closes every gap with firmware-level intelligence: autonomous kinematic confirmation, peer-to-peer LoRa radio hops, and zero false alarms.
+              On-wrist kinematics paired with 15 km LoRa mesh radio directly alerts rescuers—no cell towers required.
             </p>
 
-            <div className="mt-6 space-y-4 font-mono text-xs">
-              <div className="flex items-start gap-3">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#00D4FF]">3-Stage Kinematic Engine:</span>
-                  <span className="text-slate-300 ml-1.5">
-                    Evaluates micro-freefall, &gt;3.0g shock impact, and horizontal repose before initiating dispatch.
-                  </span>
-                </div>
+            <div className="mt-5 space-y-3 font-mono text-xs">
+              <div className="flex items-center gap-2.5 text-slate-200">
+                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <span>Autonomous 3-stage fall confirmation (&gt;3.0g)</span>
               </div>
-
-              <div className="flex items-start gap-3">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#00D4FF]">15 km Sub-GHz LoRa Mesh:</span>
-                  <span className="text-slate-300 ml-1.5">
-                    Emergency packets travel ridge-to-ridge across repeater drones directly to basecamp with zero cellular towers.
-                  </span>
-                </div>
+              <div className="flex items-center gap-2.5 text-slate-200">
+                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <span>15 km LoRa mesh network reach to basecamp</span>
               </div>
-
-              <div className="flex items-start gap-3">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#00D4FF]">30s Haptic Wrist Reversal:</span>
-                  <span className="text-slate-300 ml-1.5">
-                    Vibrating countdown allows conscious hikers to instantly cancel false trips with a single wrist tap.
-                  </span>
-                </div>
+              <div className="flex items-center gap-2.5 text-slate-200">
+                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <span>30s vibrating wrist cancel to dismiss false trips</span>
               </div>
             </div>
           </div>
@@ -744,21 +1128,21 @@ function SarAirborneExtractionSection({ isDark = true }) {
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-amber-400 font-medium">
             <IoShieldCheckmarkOutline className="h-4 w-4" />
-            <span>Search & Rescue (SAR) Airborne Extraction</span>
+            <span>Mountain Search & Rescue (SAR) Support</span>
           </div>
           <h2
             className={`mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            Direct Handshake with Mountain Rescue Aviation
+            Direct Handshake with Mountain Rescue Teams
           </h2>
           <p
             className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
               isDark ? "text-slate-400" : "text-slate-600"
             }`}
           >
-            When an uncancelled fall occurs, TrailGuard dispatches cryptographic coordinates directly to regional emergency flight command with zero reliance on consumer cellular towers.
+            When an uncancelled fall occurs, TrailGuard dispatches cryptographic coordinates directly to regional emergency responders with zero reliance on consumer cellular towers.
           </p>
         </div>
 
@@ -766,16 +1150,16 @@ function SarAirborneExtractionSection({ isDark = true }) {
           {/* Real Photograph with Taste-Skill Micro-Hover Zoom */}
           <div className="lg:col-span-7">
             <div
-              className={`group relative overflow-hidden rounded-[var(--card-radius)] border backdrop-blur-2xl transition-all duration-500 ${
+              className={`group relative overflow-hidden rounded-[var(--card-radius)] border transition-all duration-500 ${
                 isDark
-                  ? "border-white/[0.08] bg-[#0c0d16]/80 shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
-                  : "border-slate-200 bg-white/90 shadow-xl"
+                  ? "border-slate-800 bg-[#0c0d16] shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+                  : "border-slate-200 bg-white shadow-xl"
               }`}
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={sarHelicopterImg}
-                  alt="Mountain Search and Rescue Tactical Helicopter"
+                  alt="Mountain Search and Rescue Helicopter"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                 />
@@ -798,8 +1182,8 @@ function SarAirborneExtractionSection({ isDark = true }) {
           {/* Tactical Specs List */}
           <div className="lg:col-span-5 space-y-4">
             <div
-              className={`rounded-[var(--radius-xl)] border p-5 backdrop-blur-xl transition-all ${
-                isDark ? "border-white/[0.06] bg-[#0c0d16]/60" : "border-slate-200 bg-white/70"
+              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
+                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
               <div className="flex items-center justify-between font-mono text-xs text-cyan-400 font-semibold">
@@ -815,8 +1199,8 @@ function SarAirborneExtractionSection({ isDark = true }) {
             </div>
 
             <div
-              className={`rounded-[var(--radius-xl)] border p-5 backdrop-blur-xl transition-all ${
-                isDark ? "border-white/[0.06] bg-[#0c0d16]/60" : "border-slate-200 bg-white/70"
+              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
+                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
               <div className="flex items-center justify-between font-mono text-xs text-emerald-400 font-semibold">
@@ -832,8 +1216,8 @@ function SarAirborneExtractionSection({ isDark = true }) {
             </div>
 
             <div
-              className={`rounded-[var(--radius-xl)] border p-5 backdrop-blur-xl transition-all ${
-                isDark ? "border-white/[0.06] bg-[#0c0d16]/60" : "border-slate-200 bg-white/70"
+              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
+                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
               <div className="flex items-center justify-between font-mono text-xs text-amber-400 font-semibold">
@@ -1209,7 +1593,7 @@ function CinematicHelicopterFlybyOverlay({ onComplete }) {
         <span>SAR Airborne Dispatch · Routing</span>
       </div>
 
-      <div className="absolute bottom-8 font-mono text-xs text-slate-300 tracking-wider bg-black/80 px-5 py-2 rounded-full border border-slate-700/60 backdrop-blur-md">
+      <div className="absolute bottom-8 font-mono text-xs text-slate-300 tracking-wider bg-black px-5 py-2 rounded-full border border-slate-700">
         TRANSFERRING TO SECURE ACCOUNT REGISTRATION...
       </div>
     </div>
@@ -1241,6 +1625,7 @@ export default function Landing() {
       const sectionIds = [
         "overview",
         "problem-solution",
+        "how-it-works",
         "sensors",
         "mesh",
         "sar-extraction",
@@ -1311,10 +1696,10 @@ export default function Landing() {
       {/* Floating Navigation Bar */}
       <header className="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto max-w-5xl rounded-full border px-5 py-2.5 backdrop-blur-2xl transition-all duration-300 ${
+          className={`mx-auto max-w-5xl rounded-full border px-5 py-2.5 transition-all duration-300 ${
             isDark
-              ? "border-white/[0.08] bg-[#0c0d12]/85 text-slate-200 shadow-xl"
-              : "border-slate-200/80 bg-white/85 text-slate-800 shadow-md"
+              ? "border-slate-800 bg-[#0c0d16] text-slate-200 shadow-2xl"
+              : "border-slate-200 bg-white text-slate-800 shadow-md"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -1338,6 +1723,7 @@ export default function Landing() {
               {[
                 { id: "#overview", label: "Overview", key: "overview" },
                 { id: "#problem-solution", label: "Problem/Solution", key: "problem-solution" },
+                { id: "#how-it-works", label: "How It Works", key: "how-it-works" },
                 { id: "#sensors", label: "Sensors", key: "sensors" },
                 { id: "#mesh", label: "LoRa Mesh", key: "mesh" },
                 { id: "#sar-extraction", label: "SAR Unit", key: "sar-extraction" },
@@ -1404,7 +1790,7 @@ export default function Landing() {
 
               <Link
                 to="/dashboard"
-                className="flex items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] shadow-sm transition hover:bg-[#38BDF8] active:scale-[0.98]"
+                className="flex items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] shadow-sm transition-all duration-200 hover:bg-[#38BDF8] hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] active:translate-y-0 active:scale-[0.97]"
               >
                 <span>ACCESS WEB DASHBOARD</span>
                 <IoArrowForwardOutline className="h-3.5 w-3.5" />
@@ -1425,58 +1811,64 @@ export default function Landing() {
               {/* Field Reliability Category Header */}
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
                 <IoShieldCheckmarkOutline className="h-4 w-4" />
-                <span>Mission-Critical Workforce Safety · 99.999% LoRa Uptime</span>
+                <span>Autonomous Fall Rescue · 99.999% LoRa Uptime</span>
               </div>
 
               {/* Bold Headline Communicating Core Benefit */}
               <h1
-                className={`mt-4 max-w-[660px] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight ${
-                  isDark
-                    ? "text-white"
-                    : "text-slate-900"
+                className={`mt-4 max-w-[640px] text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight ${
+                  isDark ? "text-white" : "text-slate-900"
                 }`}
               >
-                Zero Lone-Worker Fatalities:{" "}
-                <span className={isDark ? "text-slate-200" : "text-slate-700"}>
-                  Off-Grid Telemetry and Fall Rescue for Wilderness Operations
-                </span>
+                Off-Grid Telemetry and Fall Rescue for Wilderness Operations
               </h1>
 
               {/* Supporting Subheading Clarifying What the Product Does */}
-              <p className={`mt-4 max-w-[580px] text-base leading-relaxed sm:text-lg ${
+              <p className={`mt-3 max-w-[520px] text-base leading-relaxed sm:text-lg ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                SWAAS equips field engineers, mining crews, and alpine operators with autonomous 
-                wrist telemetry and 15 km LoRa mesh relays—triggering verified rescue dispatches in under 
-                60 seconds without relying on cellular towers or cloud streaming.
+                Autonomous fall detection and 15 km LoRa mesh telemetry for wilderness operators and hikers. Zero cellular needed. 100% private.
               </p>
 
-              {/* Single Primary Call-to-Action Button with Animated SAR Helicopter Launch */}
-              <div className="mt-8 flex flex-col items-start gap-3.5">
+              {/* Primary Call-to-Action with Animated SAR Helicopter Launch + Secondary Live Simulator */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={handleStartTrial}
-                  className="group relative inline-flex items-center gap-3 rounded-xl bg-[#00D4FF] px-8 py-3.5 text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(0,212,255,0.35)] transition-all duration-300 hover:bg-[#38BDF8] hover:shadow-[0_0_45px_rgba(0,212,255,0.5)] active:scale-[0.98] cursor-pointer"
+                  className="group relative inline-flex items-center gap-3 rounded-xl bg-[#00D4FF] px-7 py-3.5 text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(0,212,255,0.35)] transition-all duration-300 hover:bg-[#38BDF8] hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(0,212,255,0.5),0_10px_25px_rgba(0,0,0,0.3)] active:translate-y-0 active:scale-[0.97] cursor-pointer"
                 >
-                  <span>Start Free Trial</span>
+                  <span>Start 14-Day Pilot</span>
                   <IoArrowForwardOutline className="text-xl transition-transform duration-300 group-hover:translate-x-1.5" />
                 </button>
 
-                {/* Risk Reversals & Enterprise Guarantees */}
-                <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                    14-day hardware pilot kit
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                    No credit card required
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                    ITAR & OSHA compliant
-                  </span>
-                </div>
+                <a
+                  href="#simulator"
+                  onClick={(e) => smoothScrollTo(e, "#simulator")}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:shadow-lg active:translate-y-0 active:scale-[0.97] cursor-pointer ${
+                    isDark
+                      ? "border-slate-800 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-slate-700"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  <IoRadioOutline className="h-4 w-4 text-cyan-500" />
+                  <span>Launch Live Simulator</span>
+                </a>
+              </div>
+
+              {/* Risk Reversals & Enterprise Guarantees */}
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  14-day hardware pilot kit
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  No credit card required
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  CE, FCC & RoHS Compliant
+                </span>
               </div>
 
               {/* Floating Indicators */}
@@ -1502,70 +1894,9 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Hardware Telemetry Live Status Card */}
+            {/* Hardware Telemetry Live Interactive Console */}
             <div className="lg:col-span-5">
-              <BorderBeamCard isDark={isDark}>
-                <div className="flex items-center justify-between border-b pb-3 text-xs border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    <span className="font-medium text-slate-200">Live Device Telemetry</span>
-                  </div>
-                  <span className="text-slate-400 font-mono text-[11px]">868 MHz · 12 Locked</span>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between">
-                  <div>
-                    <div className="text-[11px] text-slate-400">GPS Position</div>
-                    <div className="text-sm font-semibold text-white mt-0.5">
-                      Sector IV (Mont Blanc)
-                    </div>
-                    <div className="font-mono text-xs text-slate-400 mt-0.5">
-                      45.8326° N, 6.8652° E
-                    </div>
-                  </div>
-
-                  <div className="text-right">
-                    <div className="text-[11px] text-slate-400">Elevation</div>
-                    <div className="text-xl font-bold font-mono text-emerald-400">
-                      2,840 m
-                    </div>
-                    <div className="font-mono text-[10px] text-slate-400">
-                      Baro: 712 hPa
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 rounded-xl border p-3 border-slate-800 bg-slate-900/60">
-                  <div className="flex items-center justify-between font-mono text-[10px] mb-1.5">
-                    <span className="text-slate-400 flex items-center gap-1">
-                      <IoPulseOutline className="h-3 w-3 text-emerald-400" />
-                      <span>Optical PPG Biosensor</span>
-                    </span>
-                    <span className="text-emerald-400 font-semibold">74 BPM · 99% SpO2</span>
-                  </div>
-
-                  <div className="relative h-10 w-full overflow-hidden">
-                    <svg className="h-full w-full" viewBox="0 0 200 40" preserveAspectRatio="none">
-                      <path
-                        d="M0,20 L30,20 L40,8 L50,32 L60,18 L70,20 L110,20 L120,5 L130,35 L140,15 L150,20 L200,20"
-                        fill="none"
-                        stroke="#10B981"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-mono text-xs border-slate-800 bg-slate-900/40">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-cyan-400" />
-                    <span className="text-slate-300">Basecamp HQ Link:</span>
-                  </div>
-                  <span className="text-cyan-300 font-semibold">11.4 km · -68 dBm</span>
-                </div>
-              </BorderBeamCard>
+              <HeroTelemetryConsole isDark={isDark} />
             </div>
           </div>
         </div>
@@ -1576,6 +1907,9 @@ export default function Landing() {
 
       {/* SWAAS Problem vs Solution Section */}
       <SwaasProblemSolutionSection isDark={isDark} />
+
+      {/* How It Works 3-Step Timeline */}
+      <HowItWorksSection isDark={isDark} />
 
       {/* Interactive Bento Grid (Sensor Specifications) */}
       <section
@@ -1596,7 +1930,7 @@ export default function Landing() {
               Embedded Wearable Sensor & Edge Architecture
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              Modular hardware architecture optimized for extreme battery life, military RF propagation, and zero-cloud dependence.
+              Modular hardware architecture optimized for extreme battery life, long-range sub-GHz RF propagation, and zero-cloud dependence.
             </p>
           </div>
 
@@ -1638,7 +1972,7 @@ export default function Landing() {
               Autonomous Fall Detection & Dispatch
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              Test the real-time kinematic fallback engine and 360° tactical LoRa radar terminal that triggers during alpine trauma.
+              Test the real-time kinematic fallback engine and 360° LoRa mesh radar terminal that triggers during emergency falls.
             </p>
           </div>
 
@@ -1659,40 +1993,40 @@ export default function Landing() {
           <div className="max-w-xl">
             <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
               <IoLockClosedOutline className="h-4 w-4" />
-              <span>Defense-Grade Privacy</span>
+              <span>Complete Biometric Privacy</span>
             </div>
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}>
-              Zero Surveillance Architecture
+              Zero-Surveillance Privacy
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              TrailGuard is an emergency coordinator, never a corporate health tracker. Your biometric sovereignty is mathematically guaranteed.
+              TrailGuard is an emergency coordinator, never a commercial tracker. Your biometric privacy is absolute.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               {
-                title: "Local-First 7-Day Encrypted Buffer",
+                title: "Local-First 7-Day Buffer",
                 tag: "Invariant 01",
-                desc: "All continuous PPG and motion data resides strictly inside on-device SQLite. Data auto-purges after 7 rolling days. Zero background cloud streaming.",
+                desc: "Continuous vitals and motion stay on-device in encrypted SQLite. Auto-purges after 7 days with zero cloud streaming.",
               },
               {
-                title: "Emergency-Bounded 6-Hour Window",
+                title: "Emergency 6-Hour Window",
                 tag: "Invariant 02",
-                desc: "Cloud telemetry sync is mechanically impossible unless an authorized emergency session is active. Replay is capped strictly to the incident plus preceding 6 hours.",
+                desc: "Cloud sync activates only during an authorized emergency, strictly capped to the incident plus preceding 6 hours.",
               },
               {
-                title: "Fail-Closed Cryptographic Audit",
+                title: "Fail-Closed Security Audit",
                 tag: "Invariant 03",
-                desc: "Every responder access to biometric records writes an immutable entry to AuditLog before reading. If audit write fails, system immediately aborts (HTTP 500).",
+                desc: "Responder data access writes an immutable audit log before reading. If the log fails, data access halts immediately.",
               },
             ].map((pillar) => (
               <div
                 key={pillar.title}
-                className={`rounded-2xl border p-5 backdrop-blur-md ${
-                  isDark ? "border-white/[0.07] bg-[#0c0d14]/80" : "border-slate-200 bg-white shadow-xs"
+                className={`rounded-2xl border p-5 ${
+                  isDark ? "border-slate-800 bg-[#0c0d14]" : "border-slate-200 bg-white shadow-xs"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono text-[10px] text-cyan-400 font-medium">

@@ -79,7 +79,7 @@ export default function Register() {
 
   return (
     <AuthLayout headline="Set up your safety profile.">
-      <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/90 shadow-2xl backdrop-blur-2xl">
+      <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
         <CardHeader className="space-y-4 pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">

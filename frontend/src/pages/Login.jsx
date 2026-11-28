@@ -54,7 +54,7 @@ export default function Login() {
         </>
       }
     >
-      <Card className="w-full max-w-[var(--auth-card-max-width)] border border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/90 shadow-2xl backdrop-blur-2xl">
+      <Card className="w-full max-w-[var(--auth-card-max-width)] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">

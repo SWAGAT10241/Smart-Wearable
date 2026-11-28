@@ -40,7 +40,7 @@ export default function AuthLayout({ headline, children }) {
         backgroundPosition: "center",
       }}
     >
-      <div className="absolute inset-0 bg-[var(--surface-canvas)]/75 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 bg-[var(--surface-canvas)]" />
 
       {/* Gradients */}
       <div className="hidden lg:block absolute inset-y-0 left-0 w-[52%] bg-gradient-to-b from-[var(--surface-canvas)] via-[var(--surface-canvas)]/90 to-transparent" />

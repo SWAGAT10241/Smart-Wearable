@@ -14,8 +14,8 @@ export default function NotificationBell({ notifications = [] }) {
         className="
           relative flex h-10 w-10 items-center justify-center
           rounded-full text-[var(--color-text-secondary)]
-          transition hover:bg-[var(--color-surface)]
-          hover:shadow-sm
+          transition-all duration-200 hover:bg-[var(--color-surface)]
+          hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.92]
         "
       >
         <IoIosNotificationsOutline size={28} />
