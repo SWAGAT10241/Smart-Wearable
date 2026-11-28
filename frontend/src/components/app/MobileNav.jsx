@@ -11,7 +11,7 @@ export default function MobileNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--mobile-nav-height)] items-center justify-around border-t border-[var(--color-border)] bg-[color:var(--color-surface)] px-[var(--space-3)] pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_28px_rgba(16,42,67,0.08)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--mobile-nav-height)] items-center justify-around border-t border-[var(--color-border)] bg-[var(--color-surface)] px-[var(--space-3)] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_oklch(0_0_0/0.12)] lg:hidden backdrop-blur-md"
     >
       {items.map(({ to, label, Icon }) => (
         <NavLink
@@ -19,15 +19,26 @@ export default function MobileNav() {
           to={to}
           viewTransition
           className={({ isActive }) =>
-            `flex min-w-[var(--mobile-nav-height)] flex-col items-center gap-[var(--space-1)] rounded-[var(--radius-lg)] px-[var(--space-3)] py-[var(--space-2)] text-[var(--font-size-3xs)] font-semibold transition ${
+            `relative flex min-w-[64px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 text-[10px] font-bold transition-all active:scale-95 ${
               isActive
-                ? "bg-teal-400/10 text-teal-700"
-                : "text-[var(--color-text-muted)]"
+                ? "text-teal-600 dark:text-teal-300 bg-teal-500/10 shadow-xs"
+                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
             }`
           }
         >
-          <Icon aria-hidden="true" size={20} />
-          <span>{label}</span>
+          {({ isActive }) => (
+            <>
+              {/* Active Tab Top Indicator Bar */}
+              {isActive && (
+                <span
+                  className="absolute -top-[1px] inset-x-4 h-[2px] rounded-full"
+                  style={{ background: "oklch(0.75 0.16 175)" }}
+                />
+              )}
+              <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+              <span className="font-mono tracking-tight">{label}</span>
+            </>
+          )}
         </NavLink>
       ))}
     </nav>
