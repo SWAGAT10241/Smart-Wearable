@@ -127,7 +127,7 @@ unavailable; live connection state and stale telemetry are shown separately.
   The version 1
   telemetry contract and executable app-side validation/reference sequencing
   rules are documented in the
-  [architecture document](../../../docs/architecture/day-3-device-and-api-architecture.md#telemetry-envelope).
+  [architecture document](../../docs/architecture/day-3-device-and-api-architecture.md#telemetry-envelope).
   Do not transmit sensor, location, or control data over this initial pairing
   service.
 * Sensor drivers in `hardware/Drivers` are MicroPython experiments and have
