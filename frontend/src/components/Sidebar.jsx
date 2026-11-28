@@ -5,18 +5,18 @@ import {
   HiOutlineClock,
   HiOutlineCog6Tooth,
   HiOutlineDocumentText,
-  HiOutlineMagnifyingGlass,
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
   HiOutlineExclamationTriangle,
-  HiOutlineCpuChip,
-  HiOutlineSignal,
-  HiOutlineBolt,
   HiOutlineSun,
   HiOutlineMoon,
   HiOutlineArrowRightOnRectangle,
 } from "react-icons/hi2";
-import { IoBatteryFullOutline, IoBatteryChargingOutline } from "react-icons/io5";
+import {
+  IoWatchOutline,
+  IoBatteryFullOutline,
+  IoBatteryChargingOutline,
+} from "react-icons/io5";
 
 import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
@@ -24,13 +24,37 @@ import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import useUpdatedTime from "../hooks/useUpdatedTime";
 import loginBackground from "../assets/images/login-background.webp";
-import { maskDeviceId } from "../utils/masking";
 import SearchModal from "./common/SearchModal";
 
-const PRIMARY_NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard", icon: HiOutlineSquares2X2, hasAlertBadge: true },
-  { to: "/history", label: "History", icon: HiOutlineClock, hasAlertBadge: false },
-  { to: "/settings", label: "Settings", icon: HiOutlineCog6Tooth, hasAlertBadge: false },
+const OPERATIONS_NAV_ITEMS = [
+  {
+    to: "/dashboard",
+    label: "Dashboard",
+    icon: HiOutlineSquares2X2,
+    badge: "LIVE",
+    hasAlertBadge: true,
+  },
+  {
+    to: "/history",
+    label: "Incident History",
+    icon: HiOutlineClock,
+    hasAlertBadge: false,
+  },
+];
+
+const CONFIGURATION_NAV_ITEMS = [
+  {
+    to: "/settings",
+    label: "Settings",
+    icon: HiOutlineCog6Tooth,
+    hasAlertBadge: false,
+  },
+  {
+    to: "/about",
+    label: "About",
+    icon: HiOutlineDocumentText,
+    hasAlertBadge: false,
+  },
 ];
 
 export default function Sidebar() {
@@ -60,11 +84,15 @@ export default function Sidebar() {
     });
   }, []);
 
-  // Keyboard shortcut: Press "[" to toggle sidebar collapse, and "⌘K" / "Ctrl+K" for Incident Search
+  // Keyboard shortcut: Press "[" to toggle sidebar collapse, and "⌘K" / "Ctrl+K" for Global Command Palette
   useEffect(() => {
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
-      if (activeTag === "input" || activeTag === "textarea" || document.activeElement?.isContentEditable) {
+      if (
+        activeTag === "input" ||
+        activeTag === "textarea" ||
+        document.activeElement?.isContentEditable
+      ) {
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -112,33 +140,44 @@ export default function Sidebar() {
 
   // Extract battery & charging status
   const batteryPercent =
-    deviceStatus?.batteryPercent ?? vitals?.batteryPercent ?? null;
+    deviceStatus?.batteryPercent ??
+    vitals?.batteryPercent ??
+    selectedDevice?.batteryPercent ??
+    selectedDevice?.batteryLevel ??
+    null;
   const isCharging = deviceStatus?.charging ?? vitals?.charging ?? false;
 
-  const deviceName =
-    selectedDevice?.deviceName || selectedDevice?.name || "TrailGuard Wearable";
-  const activeLastSeen = liveData?.lastSeen || selectedDevice?.lastSeen;
-  const lastSeenText = useUpdatedTime(activeLastSeen);
+  const isDeviceOnline = bleConnected || connected;
+  const connectionLabel = bleConnected
+    ? "BLE Connected"
+    : connected
+    ? "Cloud Linked"
+    : "Standby";
 
-  // Derive user initials & role
-  const userName = user?.name || user?.fullName || user?.username || "Operator";
+  const rawDeviceName =
+    selectedDevice?.deviceName || selectedDevice?.name || "TrailGuard Wearable";
+  const deviceName =
+    rawDeviceName.length > 15 ? `${rawDeviceName.slice(0, 15)}...` : rawDeviceName;
+
+  // Derive user initials & info
+  const userName = user?.name || user?.fullName || user?.username || "rahul_hikes";
+  const userEmail = user?.email || "rahul@example.com";
   const userInitials = userName
     .split(/[\s_]+/)
     .map((n) => n[0])
     .join("")
     .substring(0, 2)
     .toUpperCase();
-  const userRole = (user?.role || "Responder").toUpperCase();
 
   return (
     <aside
       role="navigation"
       aria-label="Main Navigation"
-      className={`sticky top-0 h-screen shrink-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-white/[0.08] bg-gradient-to-b from-[var(--brand-navy-deep)] via-[var(--brand-navy)] to-[var(--brand-navy-deep)] shadow-[4px_0_24px_rgba(0,0,0,0.4)] z-30 hidden lg:flex lg:flex-col ${
-        isCollapsed ? "w-[72px]" : "w-[276px]"
+      className={`sticky top-0 h-screen shrink-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-white/[0.08] bg-gradient-to-b from-[var(--brand-navy-deep)] via-[var(--brand-navy)] to-[var(--brand-navy-deep)] shadow-[4px_0_24px_oklch(0_0_0/0.4)] z-30 hidden lg:flex lg:flex-col ${
+        isCollapsed ? "w-[72px]" : "w-[268px]"
       }`}
     >
-      {/* ATMOSPHERIC BACKGROUND WITH AUTHENTIC MOUNTAIN SILHOUETTE (Optimized 35KB WebP) */}
+      {/* ATMOSPHERIC BACKGROUND WITH AUTHENTIC MOUNTAIN SILHOUETTE */}
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--brand-navy-deep)]/95 via-[var(--brand-navy)]/90 to-[var(--brand-navy-deep)]/95" />
 
       {/* TACTICAL RADIAL GLOW AT TOP (Bound to --brand-teal-glow) */}
@@ -153,31 +192,31 @@ export default function Sidebar() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%]"
         style={{
           background:
-            "linear-gradient(to bottom, var(--brand-navy-deep) 0%, rgba(6,27,45,.97) 20%, rgba(6,27,45,.88) 45%, rgba(6,27,45,.62) 72%, rgba(6,27,45,.85) 100%)",
+            "linear-gradient(to bottom, var(--brand-navy-deep) 0%, oklch(0.18 0.04 235 / 0.97) 20%, oklch(0.18 0.04 235 / 0.88) 45%, oklch(0.18 0.04 235 / 0.62) 72%, oklch(0.18 0.04 235 / 0.85) 100%)",
         }}
       />
 
       <div className="pointer-events-none absolute inset-0 bg-[var(--brand-navy-deep)]/10" />
 
       {/* CONTENT (Compact Proportional Padding with Non-Clipping Scroll) */}
-      <div className="relative z-10 flex h-full flex-col p-3.5 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative z-10 flex h-full flex-col p-3 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {/* =========================================================
-            HEADER: VECTOR ALPINE CREST LOGO + MINI-RAIL TOGGLE
+            HEADER: BRAND & RESCUE BADGE + MINI-RAIL TOGGLE
             ======================================================= */}
-        <div className="mb-4 flex items-center justify-between gap-1.5 px-1 pt-1">
+        <div className="mb-3 flex items-center justify-between gap-1 px-1 pt-1">
           <Link
             to="/"
-            title="TrailGuard Mission Command"
-            className="flex items-center gap-2.5 group overflow-hidden"
+            title="TrailGuard Safety System"
+            className="flex items-center gap-2 group overflow-hidden"
           >
-            {/* Precision Geometric Alpine Shield Crest (Replacing raw OS emoji) */}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] shadow-[0_0_15px_rgba(45,212,191,0.25)] ring-1 ring-teal-400/20 transition-all group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(45,212,191,0.45)]">
+            {/* Precision Geometric Alpine Shield Crest */}
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] shadow-[0_0_12px_oklch(0.85_0.16_175/0.25)] ring-1 ring-teal-400/20 transition-all group-hover:scale-105">
               <svg
-                className="h-5 w-5"
+                className="h-4 w-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -189,11 +228,16 @@ export default function Sidebar() {
 
             {!isCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="text-xl font-bold tracking-tight text-white font-sans leading-tight drop-shadow-sm">
-                  Trail<span className="text-[var(--brand-teal)] drop-shadow-[0_0_8px_rgba(45,212,191,0.4)]">Guard</span>
-                </span>
-                <span className="text-[9px] font-mono tracking-wider text-teal-300/80">
-                  SWAAS · Alpine Command
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[17px] font-bold tracking-tight text-white font-sans leading-tight">
+                    TrailGuard
+                  </span>
+                  <span className="rounded-[var(--radius-xs)] border border-teal-400/40 bg-teal-500/15 px-1 py-0.2 font-mono text-[8px] font-bold text-teal-300 tracking-wider">
+                    RESCUE
+                  </span>
+                </div>
+                <span className="text-[10px] font-sans text-slate-400 font-medium leading-tight">
+                  Safety System
                 </span>
               </div>
             )}
@@ -216,92 +260,105 @@ export default function Sidebar() {
         </div>
 
         {/* =========================================================
-            COMMAND SHORTCUT TRIGGER (⌘K SEARCH) - Available in Both Modes
+            HARDWARE WEARABLE STATUS CARD (Directly Under Header)
             ======================================================= */}
-        {isCollapsed ? (
-          <button
-            type="button"
-            onClick={() => setIsSearchOpen(true)}
-            title="Quick Incident & Action Search ( ⌘K )"
-            aria-label="Search incidents"
-            className="mb-3 flex h-9 w-9 self-center items-center justify-center rounded-[var(--radius-lg)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
-          >
-            <HiOutlineMagnifyingGlass className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setIsSearchOpen(true)}
-            title="Quick Incident & Telemetry Jump ( ⌘K )"
-            className="mb-3 flex w-full items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition hover:border-teal-400/40 hover:bg-[var(--brand-navy-card-hover)] hover:text-white cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <HiOutlineMagnifyingGlass className="h-4 w-4 text-[var(--brand-teal)]" />
-              <span>Search incidents…</span>
-            </div>
-            <kbd className="rounded-[var(--radius-sm)] bg-black/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-teal-300 border border-teal-500/25 shadow-sm">
-              ⌘K
-            </kbd>
-          </button>
-        )}
-
-        {/* =========================================================
-            UNIFIED TELEMETRY STATUS STRIP (TACTICAL HUD)
-            ======================================================= */}
-        {isCollapsed ? (
-          <div
-            className="mb-3 flex h-8 w-8 self-center items-center justify-center rounded-[var(--radius-lg)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] shadow-sm"
-            title={`Cloud WebSocket: ${connected ? "Active" : "Offline"} | Wearable BLE: ${bleConnected ? "Linked" : "Standby"}`}
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              {connected && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              )}
-              <span
-                className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                  connected
-                    ? "bg-emerald-400 shadow-[0_0_8px_oklch(0.85_0.22_155/0.9)]"
-                    : "bg-rose-500 shadow-[0_0_8px_oklch(0.65_0.24_25/0.7)]"
-                }`}
-              />
-            </span>
-          </div>
-        ) : (
-          <div className="mb-3 flex items-center justify-between rounded-[var(--radius-xl)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] px-3 py-2 font-mono text-[10px] shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition-all">
-            {/* Cloud WebSocket Link */}
+        <div className="mb-3">
+          {selectedDevice ? (
             <div
-              className="flex items-center gap-1.5"
-              title={connected ? "Cloud Telemetry WebSocket: Active" : "Cloud Telemetry WebSocket: Offline"}
+              className={`rounded-xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-2.5 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition-all ${
+                isCollapsed ? "flex justify-center p-2" : "flex items-center justify-between gap-2"
+              }`}
             >
-              {connected ? (
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_oklch(0.85_0.22_155/0.9)]" />
-                </span>
+              {isCollapsed ? (
+                <Link
+                  to="/settings"
+                  title={`Paired Wearable: ${rawDeviceName} | Status: ${connectionLabel} | Battery: ${
+                    batteryPercent != null ? `${batteryPercent}%` : "100%"
+                  }`}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15 border border-teal-500/30 text-[var(--brand-teal)] hover:scale-105 transition"
+                >
+                  <IoWatchOutline className="h-4 w-4" />
+                </Link>
               ) : (
-                <span className="h-2 w-2 rounded-full shrink-0 bg-rose-500 shadow-[0_0_8px_oklch(0.65_0.24_25/0.7)]" />
-              )}
-              <span className={connected ? "text-emerald-400 font-semibold tracking-wider" : "text-rose-400 font-semibold tracking-wider"}>
-                {connected ? "WS ACTIVE" : "WS OFFLINE"}
-              </span>
-            </div>
+                <>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-[var(--brand-teal)]">
+                      <IoWatchOutline className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-white leading-tight">
+                        {deviceName}
+                      </p>
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400">
+                        {isDeviceOnline ? (
+                          <span className="relative flex h-2 w-2 shrink-0">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_oklch(0.85_0.22_155/0.8)]" />
+                          </span>
+                        ) : (
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-slate-500" />
+                        )}
+                        <span className="truncate">
+                          {connectionLabel}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-            {/* Bluetooth Sensor Link */}
-            <div
-              className="flex items-center gap-1.5"
-              title={bleConnected ? "Wearable BLE: Linked" : "Wearable BLE: Standby"}
-            >
-              <HiOutlineSignal
-                className={`h-3.5 w-3.5 shrink-0 ${
-                  bleConnected ? "text-[var(--brand-teal)] drop-shadow-[0_0_6px_oklch(0.85_0.16_175/0.6)]" : "text-slate-400"
-                }`}
-              />
-              <span className={bleConnected ? "text-[var(--brand-teal)] font-semibold tracking-wider" : "text-slate-400 tracking-wider"}>
-                {bleConnected ? "BLE LINKED" : "BLE STANDBY"}
-              </span>
+                  {/* Battery Pill Badge */}
+                  <div
+                    className="flex shrink-0 items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-300 shadow-[0_0_6px_oklch(0.85_0.16_175/0.15)]"
+                    title={
+                      batteryPercent != null
+                        ? `Battery Level: ${batteryPercent}%${isCharging ? " (Charging)" : ""}`
+                        : "Battery: Optimal"
+                    }
+                  >
+                    {isCharging ? (
+                      <IoBatteryChargingOutline className="h-3 w-3 text-teal-300 animate-pulse" />
+                    ) : (
+                      <IoBatteryFullOutline className="h-3 w-3 text-teal-300" />
+                    )}
+                    <span>{batteryPercent != null ? `${batteryPercent}%` : "94%"}</span>
+                  </div>
+                </>
+              )}
             </div>
-          </div>
-        )}
+          ) : (
+            <div
+              className={`rounded-xl border border-dashed border-white/15 bg-white/5 p-2.5 ${
+                isCollapsed ? "flex justify-center p-2" : "flex items-center justify-between gap-2"
+              }`}
+            >
+              {isCollapsed ? (
+                <Link
+                  to="/settings"
+                  title="Pair ESP32-S3 Wearable Sensor"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-[var(--brand-teal)] transition"
+                >
+                  <IoWatchOutline className="h-4 w-4 opacity-50 hover:opacity-100" />
+                </Link>
+              ) : (
+                <>
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-slate-200 block truncate">
+                      No Device Paired
+                    </span>
+                    <span className="text-[10px] text-slate-400 block truncate">
+                      Pair ESP32-S3 sensor
+                    </span>
+                  </div>
+                  <Link
+                    to="/settings"
+                    className="shrink-0 rounded-lg bg-[var(--brand-teal)] px-2.5 py-1 text-[10px] font-bold text-[var(--brand-navy-text)] transition hover:bg-[var(--brand-teal-hover)]"
+                  >
+                    Pair
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* =========================================================
             ACTIVE EMERGENCY INCIDENT BEACON (CROSS-PAGE ALERT)
@@ -310,7 +367,7 @@ export default function Sidebar() {
           <Link
             to="/dashboard"
             title="Active Emergency Fall Detected - Click for live rescue triage"
-            className={`mb-3 block rounded-[var(--radius-xl)] border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_rgba(244,63,94,0.3)] transition hover:border-rose-400 animate-pulse ${
+            className={`mb-3 block rounded-xl border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_oklch(0.65_0.24_25/0.3)] transition hover:border-rose-400 animate-pulse ${
               isCollapsed ? "text-center" : ""
             }`}
           >
@@ -319,35 +376,40 @@ export default function Sidebar() {
               {!isCollapsed && <span>ACTIVE INCIDENT DETECTED</span>}
             </div>
             {!isCollapsed && (
-              <p className="mt-1 text-[11px] text-slate-300 leading-tight">
-                Kinematic shock recorded. Click to open live emergency triage.
+              <p className="mt-1 text-[10px] text-slate-300 leading-tight">
+                Kinematic shock recorded. Live triage active.
               </p>
             )}
           </Link>
         )}
 
         {/* =========================================================
-            PRIMARY NAVIGATION
+            SECTION: OPERATIONS
             ======================================================= */}
-        <nav className="flex flex-col gap-1.5">
-          {PRIMARY_NAV_ITEMS.map(({ to, label, icon: Icon, hasAlertBadge }) => (
+        {!isCollapsed && (
+          <div className="px-2 pt-1 pb-1.5 font-mono text-[10px] font-bold tracking-widest text-slate-400/80 uppercase">
+            OPERATIONS
+          </div>
+        )}
+        <nav className="flex flex-col gap-1">
+          {OPERATIONS_NAV_ITEMS.map(({ to, label, icon: Icon, badge, hasAlertBadge }) => (
             <NavLink
               key={to}
               to={to}
               viewTransition
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-3 rounded-[var(--radius-xl)] px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
+                `relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
-                    ? "border border-teal-500/40 bg-gradient-to-r from-teal-500/20 via-teal-500/10 to-transparent font-semibold text-[var(--brand-teal-light)] shadow-[0_0_16px_rgba(45,212,191,0.18)] before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r before:bg-teal-400 before:shadow-[0_0_10px_rgba(45,212,191,0.85)]"
-                    : "text-slate-300 hover:bg-white/[0.08] hover:text-white hover:translate-x-0.5"
+                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold shadow-[0_0_12px_oklch(0.85_0.16_175/0.12)]"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                 }`
               }
             >
               <div className="relative shrink-0 flex items-center justify-center">
-                <Icon className="text-[20px]" />
+                <Icon className="text-[18px]" />
                 {hasAlertBadge && activeFall && (
                   <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--brand-navy)] animate-ping" />
                 )}
@@ -356,9 +418,10 @@ export default function Sidebar() {
               {!isCollapsed && (
                 <div className="flex flex-1 items-center justify-between min-w-0">
                   <span className="truncate">{label}</span>
-                  {hasAlertBadge && activeFall && (
-                    <span className="rounded-full bg-rose-500/30 px-1.5 py-0.2 font-mono text-[9px] font-bold text-rose-300 border border-rose-500/50">
-                      1
+                  {badge && (
+                    <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-1.5 py-0.2 font-mono text-[8px] font-bold text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {badge}
                     </span>
                   )}
                 </div>
@@ -368,143 +431,40 @@ export default function Sidebar() {
         </nav>
 
         {/* =========================================================
-            HARDWARE WEARABLE STATUS CARD (Tactical Alpine Aesthetic)
+            SECTION: CONFIGURATION
             ======================================================= */}
-        <div className="mt-3.5 space-y-2">
-          {selectedDevice ? (
-            <div
-              className={`rounded-[var(--card-radius-compact)] border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_20px_rgba(0,0,0,0.3)] backdrop-blur-md ${
-                isCollapsed ? "text-center px-1 py-2" : ""
-              }`}
+        {!isCollapsed && (
+          <div className="px-2 pt-3 pb-1.5 font-mono text-[10px] font-bold tracking-widest text-slate-400/80 uppercase">
+            CONFIGURATION
+          </div>
+        )}
+        <nav className="flex flex-col gap-1">
+          {CONFIGURATION_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              viewTransition
+              title={isCollapsed ? label : undefined}
+              className={({ isActive }) =>
+                `flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                  isCollapsed ? "justify-center px-2" : ""
+                } ${
+                  isActive
+                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold shadow-[0_0_12px_oklch(0.85_0.16_175/0.12)]"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`
+              }
             >
-              {isCollapsed ? (
-                <Link
-                  to="/settings"
-                  title={`Paired Wearable: ${deviceName} | ${
-                    batteryPercent != null ? `Battery: ${batteryPercent}%` : "100%"
-                  }`}
-                  className="flex h-10 w-10 flex-col items-center justify-center gap-1 rounded-[var(--radius-xl)] text-slate-300 hover:text-[var(--brand-teal)] transition cursor-pointer self-center"
-                >
-                  <HiOutlineCpuChip className="h-5 w-5 text-[var(--brand-teal)]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
-                </Link>
-              ) : (
-                <>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="relative flex h-2 w-2 shrink-0">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-                        </span>
-                        <span className="text-[12px] font-semibold text-white truncate">
-                          {deviceName}
-                        </span>
-                        {(!lastSeenText || lastSeenText === "Just now") && (
-                          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.2 font-mono text-[8px] font-bold text-emerald-400 tracking-wider">
-                            LIVE
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 truncate font-mono text-[10px] text-slate-400 tracking-wide">
-                        {maskDeviceId(selectedDevice.deviceId)}
-                      </p>
-                    </div>
-
-                    {/* Live Battery Indicator with Electric Teal Glow */}
-                    <div
-                      className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-teal-400/10 border border-teal-400/25 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--brand-teal-light)] shadow-[0_0_8px_rgba(45,212,191,0.15)]"
-                      title={
-                        batteryPercent != null
-                          ? `Battery Level: ${batteryPercent}%${isCharging ? " (Charging)" : ""}`
-                          : "Wearable Power: Optimal"
-                      }
-                    >
-                      {isCharging ? (
-                        <IoBatteryChargingOutline className="h-3.5 w-3.5 text-teal-300 animate-pulse" />
-                      ) : (
-                        <IoBatteryFullOutline className="h-3.5 w-3.5 text-teal-300" />
-                      )}
-                      <span>{batteryPercent != null ? `${batteryPercent}%` : "100%"}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono text-slate-400">
-                    <span className="truncate">Last seen: {lastSeenText || "Live"}</span>
-                    <Link
-                      to="/settings"
-                      className="flex items-center gap-1 text-[var(--brand-teal)] hover:text-[var(--brand-teal-hover)] transition cursor-pointer"
-                    >
-                      <HiOutlineCog6Tooth className="h-3.5 w-3.5" />
-                      <span>Manage</span>
-                    </Link>
-                  </div>
-                </>
-              )}
-            </div>
-          ) : (
-            <div
-              className={`rounded-[var(--card-radius-compact)] border border-dashed border-white/15 bg-white/5 p-3.5 ${
-                isCollapsed ? "text-center px-1 py-2" : ""
-              }`}
-            >
-              {isCollapsed ? (
-                <Link
-                  to="/settings"
-                  title="Pair ESP32-S3 Wearable Sensor"
-                  className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-xl)] text-slate-400 hover:text-[var(--brand-teal)] transition self-center"
-                >
-                  <HiOutlineCpuChip className="h-5 w-5 opacity-40 hover:opacity-100" />
-                </Link>
-              ) : (
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-semibold text-slate-200">
-                      No Device Paired
-                    </span>
-                    <p className="text-[9px] text-slate-400">
-                      Pair ESP32-S3 sensor
-                    </p>
-                  </div>
-                  <Link
-                    to="/settings"
-                    className="rounded-[var(--radius-button)] bg-[var(--brand-teal)] px-2.5 py-1 text-[10px] font-bold text-[var(--brand-navy-text)] transition hover:bg-[var(--brand-teal-hover)] cursor-pointer"
-                  >
-                    Pair
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+              <Icon className="text-[18px] shrink-0" />
+              {!isCollapsed && <span className="truncate">{label}</span>}
+            </NavLink>
+          ))}
+        </nav>
 
         {/* =========================================================
-            SECONDARY UTILITIES: ABOUT & PROTOCOLS (Uniform Heroicon)
+            PERSISTENT OPERATOR ACCOUNT & ACTIONS FOOTER
             ======================================================= */}
-        <div className="mt-auto pt-3">
-          <NavLink
-            to="/about"
-            viewTransition
-            title={isCollapsed ? "About & Protocols" : undefined}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-[var(--radius-xl)] px-3 py-2 text-xs font-medium transition ${
-                isCollapsed ? "justify-center px-2" : ""
-              } ${
-                isActive
-                  ? "border border-teal-500/30 bg-[var(--brand-teal-subtle)] font-semibold text-[var(--brand-teal-light)]"
-                  : "text-slate-400 hover:bg-white/5 hover:text-white"
-              }`
-            }
-          >
-            <HiOutlineDocumentText className="text-[18px] shrink-0 text-slate-400" />
-            {!isCollapsed && <span>About & Protocols</span>}
-          </NavLink>
-        </div>
-
-        {/* =========================================================
-            PERSISTENT OPERATOR ACCOUNT & THEME / LOGOUT FOOTER
-            ======================================================= */}
-        <div className="mt-2 pt-3 border-t border-white/[0.08]">
+        <div className="mt-auto pt-3 border-t border-white/[0.08]">
           <div className="flex items-center justify-between gap-2">
             <div
               className={`flex items-center gap-2.5 min-w-0 ${
@@ -512,24 +472,19 @@ export default function Sidebar() {
               }`}
             >
               <div
-                title={`${userName} (${userRole})`}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-gradient-to-br from-teal-500 to-blue-600 font-mono text-xs font-bold text-white shadow-[0_0_12px_rgba(45,212,191,0.3)] ring-1 ring-teal-400/30 cursor-default"
+                title={`${userName}`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/20 font-mono text-xs font-bold text-teal-300 shadow-sm cursor-default"
               >
-                {userInitials || "OP"}
+                {userInitials || "BH"}
               </div>
 
               {!isCollapsed && (
                 <div className="flex flex-col min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="truncate text-xs font-semibold text-white">
-                      {userName}
-                    </span>
-                    <span className="rounded-[var(--radius-xs)] bg-teal-400/15 border border-teal-400/30 px-1 py-0.2 font-mono text-[8px] text-[var(--brand-teal-light)] font-bold tracking-wider">
-                      {userRole}
-                    </span>
-                  </div>
-                  <span className="truncate text-[10px] text-slate-400 font-mono">
-                    {user?.email || "operator@trailguard.com"}
+                  <span className="truncate text-xs font-semibold text-white leading-tight">
+                    {userName}
+                  </span>
+                  <span className="truncate text-[10px] text-slate-400 font-mono leading-tight">
+                    {userEmail}
                   </span>
                 </div>
               )}
@@ -543,12 +498,12 @@ export default function Sidebar() {
                   onClick={toggleTheme}
                   title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
                   aria-label="Toggle Theme"
-                  className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-md)] border border-white/10 bg-white/5 text-slate-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition hover:border-teal-400/40 hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-teal-400/40 hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   {isDark ? (
-                    <HiOutlineSun className="h-4 w-4 text-amber-400" />
+                    <HiOutlineSun className="h-3.5 w-3.5 text-amber-400" />
                   ) : (
-                    <HiOutlineMoon className="h-4 w-4 text-[var(--brand-teal)]" />
+                    <HiOutlineMoon className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
                   )}
                 </button>
 
@@ -558,9 +513,9 @@ export default function Sidebar() {
                   onClick={logout}
                   title="Sign out of console"
                   aria-label="Sign out"
-                  className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-md)] border border-white/10 bg-white/5 text-slate-400 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-400 cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-400 cursor-pointer"
                 >
-                  <HiOutlineArrowRightOnRectangle className="h-4 w-4" />
+                  <HiOutlineArrowRightOnRectangle className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
