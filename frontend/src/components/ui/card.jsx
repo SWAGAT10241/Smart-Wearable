@@ -3,7 +3,7 @@ import * as React from "react";
 export function Card({ className = "", ...props }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 text-slate-950 dark:text-slate-50 shadow-xl backdrop-blur-xl transition-all ${className}`}
+      className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-950 dark:text-slate-50 shadow-xl transition-all ${className}`}
       {...props}
     />
   );

@@ -495,7 +495,7 @@ export default function History() {
                 {Object.entries(groupedFalls).map(([groupTitle, items]) => (
                   <div key={groupTitle} className="space-y-2">
                     {/* Time Category Header */}
-                    <div className="flex items-center gap-2 sticky top-0 bg-[var(--surface-elevated)]/95 backdrop-blur-sm py-1 z-10">
+                    <div className="flex items-center gap-2 sticky top-0 bg-[var(--surface-elevated)] py-1 z-10">
                       <IoTimeOutline className="h-3 w-3 text-teal-400" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                         {groupTitle}

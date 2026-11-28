@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Landing.jsx": {
-    "mtime": 1795528750.0688806,
-    "seen": 1795529267.120736,
-    "ast_hash": "67aa277a11feb497d0aa8a535eea5f95",
+    "mtime": 1795548832.0111945,
+    "seen": 1795611945.758673,
+    "ast_hash": "bd28af0e72d0b2ee7028780eef2cc5ed",
     "semantic_hash": ""
   },
   "frontend/src/registerServiceWorker.js": {

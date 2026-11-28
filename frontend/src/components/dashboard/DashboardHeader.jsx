@@ -75,7 +75,7 @@ export default function DashboardHeader({
             type="button"
             onClick={() => setIsSearchOpen(true)}
             title="Search incidents, actions, navigation (⌘K)"
-            className="hidden md:flex items-center gap-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-3.5 py-2 text-xs text-[var(--color-text-secondary)] shadow-sm transition hover:border-teal-500/40 hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-text)] cursor-pointer"
+            className="hidden md:flex items-center gap-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-xs text-[var(--color-text-secondary)] shadow-sm transition-all duration-200 hover:border-teal-500/40 hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-text)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer"
           >
             <HiOutlineMagnifyingGlass className="h-4 w-4 text-teal-400 shrink-0" />
             <span>Quick search or command…</span>

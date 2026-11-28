@@ -340,8 +340,8 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
       {/* Standby overlay when location is acquiring */}
       {!hasLocation && (
-        <div className="pointer-events-none absolute inset-0 z-[999] flex items-center justify-center bg-black/20 backdrop-blur-[1px]">
-          <div className="flex items-center gap-[var(--space-2)] rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]/95 px-[var(--space-3-5)] py-[var(--space-2)] text-xs font-semibold text-[var(--color-text)] shadow-lg backdrop-blur-md">
+        <div className="pointer-events-none absolute inset-0 z-[999] flex items-center justify-center bg-black/40">
+          <div className="flex items-center gap-[var(--space-2)] rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] px-[var(--space-3-5)] py-[var(--space-2)] text-xs font-semibold text-[var(--color-text)] shadow-lg">
             <span className="relative flex h-[var(--dash-range-dot-size)] w-[var(--dash-range-dot-size)]">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status-optimal)] opacity-75" />
               <span className="relative inline-flex h-[var(--dash-range-dot-size)] w-[var(--dash-range-dot-size)] rounded-full bg-[var(--status-optimal)]" />
@@ -360,12 +360,11 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
             flex items-center gap-[var(--space-2)]
             rounded-[var(--radius-lg)]
             border border-[var(--color-border)]
-            bg-[var(--color-surface)]/95
+            bg-[var(--color-surface)]
             px-[var(--space-3)] py-[var(--space-2)]
             text-sm font-semibold
             text-[var(--color-text)]
             shadow-lg
-            backdrop-blur-md
             transition-all
             hover:bg-[var(--color-surface-alt)]
           "
@@ -386,10 +385,9 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
               overflow-hidden
               rounded-[var(--radius-xl)]
               border border-[var(--color-border)]
-              bg-[var(--color-surface)]/98
+              bg-[var(--color-surface)]
               p-[var(--space-1-5)]
               shadow-xl
-              backdrop-blur-md
             "
           >
             {Object.entries(MAP_STYLES).map(([key, style]) => (
@@ -428,13 +426,12 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
           absolute bottom-[var(--space-3)] left-[var(--space-3)] z-[1000]
           flex items-center gap-[var(--card-gap)]
           rounded-[var(--radius-lg)]
-          border border-[var(--color-border)]/80
-          bg-[var(--color-surface)]/95
+          border border-[var(--color-border)]
+          bg-[var(--color-surface)]
           px-[var(--space-3)] py-[var(--space-2)]
           text-[length:var(--dash-badge-text-size)] font-medium
           text-[var(--color-text-secondary)]
           shadow-md
-          backdrop-blur-sm
         "
       >
         <div className="flex items-center gap-[var(--space-1-5)]">
