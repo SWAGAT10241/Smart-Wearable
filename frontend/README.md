@@ -1,20 +1,25 @@
 # 🖥️ TrailGuard Rescue Web Dashboard
 
-> React 19 / Vite 6 monitoring and rescue dashboard providing real-time MapLibre GL mapping, SVG telemetry traces, and single-use WebSocket emergency coordination for TrailGuard.
+> React 19 / Vite 6 monitoring and rescue dashboard providing real-time MapLibre GL mapping, Lenis inertial smooth scrolling, Raycast-style command palette (`⌘K`), and session-scoped WebSocket emergency coordination for TrailGuard.
 
 ---
 
 ## ⚡ Key Capabilities
 
-- **Interactive Geospatial Tracking:** Real-time MapLibre GL coordinate plotting with live location markers and trace trails.
-- **Modular Telemetry Traces:** Decoupled SVG chart primitives with automatic dynamic scaling and hover tooltips:
+- **🏃 Lenis Inertial Smooth Scrolling:** Studio Freight / Darkroom Engineering Lenis smooth scroll engine delivering butter-smooth, fluid scrolling with automatic `prefers-reduced-motion` detection and route transition resets.
+- **⚡ Raycast / Linear Tactical Command Palette (`⌘K`):** Global keyboard-accessible incident search, telemetry navigation, and quick-action launcher with adaptive Light/Dark mode styling and inner scroll isolation (`data-lenis-prevent`).
+- **🎨 Strict OKLCH & Hex Color Model:** Mathematically uniform color scales across Light and Dark themes (`oklch(L C H)`), 3D tactile dew drop water bubbles, and zero legacy `rgba()` / `hsl()` formats.
+- **🗺️ Interactive Geospatial Tracking:** Real-time MapLibre GL coordinate plotting with live GNSS 3D fix indicators, crosshairs, and trail replay.
+- **📊 Modular Telemetry & Tactical Sparklines:**
+  - `ActivitySummary.jsx`: 4-column metric grid with gradient area-fill SVG sparklines and live trend pulse dots.
+  - `StatCard.jsx`: Tactile 3D dew drop cards with `tabular-nums` monospace numbers and live cardiac heartbeat oscillation.
   - `LineTrace.jsx`: Continuous heart rate ($SpO_2$) and barometric pressure curves.
   - `BarTrace.jsx`: Humidity distribution and environmental ranges.
   - `GaugeBar.jsx`: Blood oxygen ($SpO_2$) linear gauge with safety thresholds.
   - `TemperatureGauge.jsx`: Thermal spectrum gradient gauge.
-  - `MiniStats.jsx`: Compact min/avg/max telemetry metrics.
-- **Web Bluetooth (BLE) Diagnostics:** Direct browser-to-wearable diagnostic pairing via Web Bluetooth API.
-- **Secure Real-Time Feed:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` to establish session-scoped WebSocket feeds over `/live`.
+- **🛡️ Active Incident Monitoring:** Live radar pulse ring indicating continuous 50Hz 3-axis IMU sampling with high-contrast OKLCH severity flags.
+- **📱 Web Bluetooth (BLE) Diagnostics:** Direct browser-to-wearable diagnostic pairing via Web Bluetooth API.
+- **🎫 Secure Real-Time Feed:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` to establish session-scoped WebSocket feeds over `/live`.
 
 ---
 
@@ -23,20 +28,21 @@
 ```text
 frontend/
 ├── src/
-│   ├── assets/              # Images and global styles
+│   ├── assets/              # WebP optimized graphics, images, and global styles
 │   ├── components/
 │   │   ├── app/             # Application shell, navigation, & layout
 │   │   ├── auth/            # AuthCard, PhoneField, login/register forms
 │   │   ├── charts/          # Modular SVG trace charts (LineTrace, GaugeBar, etc.)
-│   │   ├── common/          # MiniStats, LoadingSpinner, ErrorBoundary
-│   │   ├── dashboard/       # Metric cards & recent event timelines
-│   │   └── devices/         # Device inventory & pairing panels
-│   ├── context/             # React Contexts (AuthContext, DeviceContext, LiveDataContext)
-│   ├── hooks/               # Custom hooks (useDashboardData, useUpdatedTime)
+│   │   ├── common/          # SmoothScrollProvider, SearchModal, MiniStats, ErrorBoundary
+│   │   ├── dashboard/       # QuickStatsGrid, LiveLocationCard, RecentEventsCard
+│   │   ├── devices/         # Device inventory & pairing panels
+│   │   └── ui/              # Motion3DCard and tactile container widgets
+│   ├── context/             # React Contexts (AuthContext, DeviceContext, LiveDataContext, ThemeContext)
+│   ├── hooks/               # Custom hooks (useDashboardData, useTelemetryHistory, useUpdatedTime)
 │   ├── lib/                 # REST apiClient, Web BLE clients, protocol decoders
-│   ├── pages/               # Route views (Dashboard, History, LiveMap, Settings)
+│   ├── pages/               # Route views (Landing, Dashboard, History, Settings, About)
 │   └── utils/               # Formatting, normalization, and metrics calculation
-├── test/                    # Vitest & React Testing Library test suites
+├── test/                    # Vitest & React Testing Library test suites (11 suites, 45 tests)
 ├── vite.config.js           # Vite 6 configuration with Rollup optimizations
 └── package.json
 ```
@@ -70,26 +76,26 @@ pnpm install
 
 ### 2. Start Development Server
 ```bash
+cd frontend
 pnpm dev
 ```
 The application will be accessible at `http://localhost:5173`.
 
 ### 3. Build for Production
 ```bash
+cd frontend
 pnpm build
 ```
 Generates production-optimized static assets in `dist/`.
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & Verification
 
 ```bash
 # Run Vitest test suites
-pnpm run test:run
+cd frontend && pnpm run test:run
 
-# Run Vitest with live file watcher
-pnpm run test:watch
+# Verify production build compilation
+cd frontend && pnpm run build
 ```
-
-> 📖 **Architecture & UI Specifications:** Refer to the [Official System Architecture Wiki](https://github.com/SWAGAT10241/Smart-Wearable/wiki/02---System-Architecture) and [Frontend Component Organization Guide](../docs/architecture/CODEBASE_ORGANIZATION.md).
