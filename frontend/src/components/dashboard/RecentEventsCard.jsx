@@ -1,20 +1,42 @@
-import { IoShieldCheckmarkOutline, IoAlertOutline } from "react-icons/io5";
+import { useState } from "react";
+import { IoShieldCheckmarkOutline, IoAlertOutline, IoSpeedometerOutline } from "react-icons/io5";
+import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
 
 export default function RecentEventsCard({ recentFalls = [] }) {
-  return (
-    <section className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all">
-      <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
-        <div className="flex items-center gap-2">
-          <IoShieldCheckmarkOutline className="h-5 w-5 text-teal-400 shrink-0" />
-          <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
-            Incident Monitor
-          </h2>
-        </div>
+  const [selectedIncident, setSelectedIncident] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-        <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
-          {recentFalls.length} today
-        </span>
-      </div>
+  const openTriage = (incident = null) => {
+    setSelectedIncident(incident);
+    setIsModalOpen(true);
+  };
+
+  return (
+    <>
+      <section className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all">
+        <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <IoShieldCheckmarkOutline className="h-5 w-5 text-teal-400 shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
+              Incident Monitor
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openTriage(recentFalls[0] || null)}
+              className="flex items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-300 hover:bg-teal-500/20 transition cursor-pointer"
+            >
+              <IoSpeedometerOutline className="h-3 w-3" />
+              <span>Triage & Risk</span>
+            </button>
+
+            <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
+              {recentFalls.length} today
+            </span>
+          </div>
+        </div>
 
       <div
         data-lenis-prevent="true"
@@ -70,7 +92,12 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               return (
                 <div
                   key={fall._id}
-                  className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-[var(--space-3)] transition hover:border-teal-400/40 relative overflow-hidden"
+                  onClick={() => openTriage(fall)}
+                  role="button"
+                  tabIndex={0}
+                  title="Click to view Kinematic Risk Breakdown and Dispatch Triage"
+                  onKeyDown={(e) => e.key === "Enter" && openTriage(fall)}
+                  className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-[var(--space-3)] transition hover:border-teal-400/40 hover:bg-white/[0.04] cursor-pointer relative overflow-hidden"
                   style={{
                     borderLeftWidth: "3px",
                     borderLeftColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
@@ -88,7 +115,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                       </div>
 
                       <div className="mt-[var(--space-0-5)] text-xs capitalize text-[var(--color-text-secondary)] font-medium">
-                        {fall.severity} impact event
+                        {fall.severity} impact event · Click for Risk Engine
                       </div>
                     </div>
 
@@ -118,5 +145,13 @@ export default function RecentEventsCard({ recentFalls = [] }) {
         )}
       </div>
     </section>
+
+    {/* Live Rescue Missions & Kinematic Risk Breakdown Modal */}
+    <ActiveRescueQueueModal
+      isOpen={isModalOpen}
+      onClose={() => setIsModalOpen(false)}
+      initialIncident={selectedIncident}
+    />
+  </>
   );
 }
