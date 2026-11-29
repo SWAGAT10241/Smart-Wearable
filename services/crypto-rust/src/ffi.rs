@@ -5,8 +5,12 @@ use std::os::raw::c_char;
 
 /// C-ABI: Verifies a canonical SWAAS Ed25519 request signature.
 /// Returns 1 on success, 0 on invalid signature, -1 on invalid arguments / error.
+///
+/// # Safety
+/// Every non-null pointer must point to a readable, NUL-terminated C string that
+/// remains valid for the duration of this call.
 #[no_mangle]
-pub extern "C" fn trailguard_verify_canonical_signature(
+pub unsafe extern "C" fn trailguard_verify_canonical_signature(
     public_key_ptr: *const c_char,
     method_ptr: *const c_char,
     path_ptr: *const c_char,
@@ -80,8 +84,12 @@ pub extern "C" fn trailguard_verify_canonical_signature(
 
 /// C-ABI: Unpacks a 56-byte compact binary telemetry packet and returns allocated JSON C-string.
 /// On failure returns null pointer. The caller must free with `trailguard_free_string`.
+///
+/// # Safety
+/// If `buffer_len` is at least 56, `buffer_ptr` must point to `buffer_len`
+/// initialized, readable bytes.
 #[no_mangle]
-pub extern "C" fn trailguard_unpack_telemetry_packet(
+pub unsafe extern "C" fn trailguard_unpack_telemetry_packet(
     buffer_ptr: *const u8,
     buffer_len: usize,
 ) -> *mut c_char {
@@ -103,8 +111,12 @@ pub extern "C" fn trailguard_unpack_telemetry_packet(
 }
 
 /// C-ABI: Frees a string allocated by `trailguard_unpack_telemetry_packet`.
+///
+/// # Safety
+/// A non-null pointer must be a live string returned by
+/// `trailguard_unpack_telemetry_packet` and must not have been freed already.
 #[no_mangle]
-pub extern "C" fn trailguard_free_string(ptr: *mut c_char) {
+pub unsafe extern "C" fn trailguard_free_string(ptr: *mut c_char) {
     if !ptr.is_null() {
         unsafe {
             let _ = CString::from_raw(ptr);

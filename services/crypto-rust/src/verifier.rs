@@ -20,9 +20,9 @@ pub fn parse_public_key(input: &[u8]) -> Result<VerifyingKey, CryptoError> {
 
     // SPKI DER format check (44 bytes total: 12 bytes prefix + 32 bytes key)
     if input.len() == 44 && input.starts_with(&ED25519_SPKI_PREFIX) {
-        let key_bytes: [u8; 32] = input[12..44].try_into().map_err(|_| {
-            CryptoError::InvalidPublicKey("Invalid SPKI key slice".to_string())
-        })?;
+        let key_bytes: [u8; 32] = input[12..44]
+            .try_into()
+            .map_err(|_| CryptoError::InvalidPublicKey("Invalid SPKI key slice".to_string()))?;
         return VerifyingKey::from_bytes(&key_bytes)
             .map_err(|e| CryptoError::InvalidPublicKey(e.to_string()));
     }
@@ -71,8 +71,9 @@ pub fn parse_signature(input: &[u8]) -> Result<Signature, CryptoError> {
 
     if let Ok(sig_str) = std::str::from_utf8(input) {
         let cleaned = sig_str.trim();
-        let decoded = decode_base64_or_hex(cleaned)
-            .map_err(|_| CryptoError::InvalidSignature("Malformed signature encoding".to_string()))?;
+        let decoded = decode_base64_or_hex(cleaned).map_err(|_| {
+            CryptoError::InvalidSignature("Malformed signature encoding".to_string())
+        })?;
 
         if decoded.len() == 64 {
             let sig_bytes: [u8; 64] = decoded.as_slice().try_into().map_err(|_| {
@@ -117,6 +118,8 @@ pub fn compute_body_sha256(body: &[u8]) -> String {
 }
 
 /// High-speed bare-metal verification of a canonical SWAAS request.
+// Keep the fixed canonical-request fields explicit without allocating a request wrapper.
+#[allow(clippy::too_many_arguments)]
 pub fn verify_canonical_request(
     public_key_raw: &[u8],
     method: &str,
@@ -130,14 +133,8 @@ pub fn verify_canonical_request(
     let verifying_key = parse_public_key(public_key_raw)?;
     let signature = parse_signature(signature_raw)?;
 
-    let canonical_message = build_canonical_message(
-        method,
-        path,
-        device_id,
-        timestamp,
-        nonce,
-        body_hash,
-    );
+    let canonical_message =
+        build_canonical_message(method, path, device_id, timestamp, nonce, body_hash);
 
     verifying_key
         .verify(canonical_message.as_bytes(), &signature)
@@ -147,7 +144,7 @@ pub fn verify_canonical_request(
 
 /// Helper to decode hex or base64 / base64url strings.
 fn decode_base64_or_hex(input: &str) -> Result<Vec<u8>, ()> {
-    if input.len() % 2 == 0 && input.chars().all(|c| c.is_ascii_hexdigit()) {
+    if input.len().is_multiple_of(2) && input.chars().all(|c| c.is_ascii_hexdigit()) {
         if let Ok(bytes) = hex::decode(input) {
             return Ok(bytes);
         }
@@ -155,7 +152,7 @@ fn decode_base64_or_hex(input: &str) -> Result<Vec<u8>, ()> {
 
     // Try base64url or standard base64 decoding with padding tolerance
     let mut padded = input.replace('-', "+").replace('_', "/");
-    while padded.len() % 4 != 0 {
+    while !padded.len().is_multiple_of(4) {
         padded.push('=');
     }
 
