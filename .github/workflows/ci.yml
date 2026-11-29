@@ -34,9 +34,9 @@ jobs:
 
       - name: Install module dependencies
         run: |
-          pnpm install --dir backend --frozen-lockfile --package-manager-strict=false
-          pnpm install --dir frontend --frozen-lockfile --package-manager-strict=false
-          pnpm install --dir mobile --frozen-lockfile --package-manager-strict=false
+          pnpm install --dir backend --frozen-lockfile
+          pnpm install --dir frontend --frozen-lockfile
+          pnpm install --dir mobile --frozen-lockfile
 
       - name: Check Module & Architectural Boundaries
         run: npx --yes dependency-cruiser@18.8.0 --config .dependency-cruiser.cjs backend/server.js frontend/src mobile/src

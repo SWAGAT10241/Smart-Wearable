@@ -26,6 +26,5 @@ jobs:
         continue-on-error: true
         with:
           fail-on-severity: critical
-          warn-on-licenses: false
           license-check: false
           retry-on-snapshot-warnings: true

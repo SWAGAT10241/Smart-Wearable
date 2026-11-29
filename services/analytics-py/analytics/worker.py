@@ -56,9 +56,14 @@ def analyze_emergency_payload(
     }
 
 
-def make_mongo_session_validator(sessions: Any) -> Callable[[str, str], bool]:
+try:
     from pymongo.errors import PyMongoError
+except ImportError:
+    class PyMongoError(Exception):
+        pass
 
+
+def make_mongo_session_validator(sessions: Any) -> Callable[[str, str], bool]:
     def validator(session_id: str, device_id: str) -> bool:
         if not isinstance(session_id, str) or not session_id:
             return False
