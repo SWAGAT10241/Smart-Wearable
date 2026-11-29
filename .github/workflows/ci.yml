@@ -29,7 +29,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.20.0
+          version: 12.21.0
           run_install: false
 
       - name: Install module dependencies
@@ -203,6 +203,27 @@ jobs:
 
       - name: Verify Docker build
         run: docker build -t gateway-go:ci .
+
+  container-images:
+    name: Polyglot Container Builds
+    runs-on: ubuntu-latest
+    env:
+      MONGO_ROOT_USER: ci-user
+      MONGO_ROOT_PASSWORD: ci-mongo-password
+      MONGO_DB_NAME: trailguard_ci
+      JWT_SECRET: ci-jwt-secret-01234567890123456789012345678901
+      SESSION_SECRET: ci-session-secret-012345678901234567890123456789
+      CLIENT_URLS: http://localhost
+      REDIS_PASSWORD: ci-redis-password
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build Go, Python, Node.js, and frontend services
+        run: docker compose build gateway analytics backend frontend
 
   crypto-rust:
     name: Rust Crypto Core Check

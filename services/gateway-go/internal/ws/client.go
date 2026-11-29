@@ -2,7 +2,8 @@ package ws
 
 import (
 	"encoding/json"
-	"log"
+	"fmt"
+	"log/slog"
 	"time"
 
 	"github.com/SWAGAT10241/Smart-Wearable/services/gateway-go/internal/auth"
@@ -44,7 +45,7 @@ func (c *Client) readPump() {
 		_, message, err := c.Conn.ReadMessage()
 		if err != nil {
 			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
-				log.Printf("[WS Client] Disconnect: %v", err)
+				slog.Info("websocket_client_disconnected", "error_type", fmt.Sprintf("%T", err))
 			}
 			break
 		}
@@ -62,7 +63,7 @@ func (c *Client) readPump() {
 			if err := frame.Validate(); err == nil {
 				c.Hub.Incoming <- &frame
 			} else {
-				log.Printf("[WS Client] Discarding invalid frame from user %s: %v", c.Session.UserID, err)
+				slog.Warn("telemetry_frame_rejected", "error_type", fmt.Sprintf("%T", err))
 			}
 		}
 	}
