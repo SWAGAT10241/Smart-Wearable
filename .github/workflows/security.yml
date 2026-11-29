@@ -17,6 +17,20 @@ permissions:
   contents: read
 
 jobs:
+  secret-scan:
+    name: Secret & Credential Leak Detection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks Secret Scanner
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   backend-audit:
     name: Backend Dependency Audit
     runs-on: ubuntu-latest
@@ -103,3 +117,22 @@ jobs:
 
       - name: Run dependency audit
         run: pnpm audit --audit-level=high
+
+  python-audit:
+    name: Python Analytics Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: pip install --no-cache-dir pip-audit
+
+      - name: Audit Python dependencies
+        if: hashFiles('services/analytics-py/requirements.txt') != ''
+        run: pip-audit -r services/analytics-py/requirements.txt
