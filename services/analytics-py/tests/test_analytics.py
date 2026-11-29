@@ -1,10 +1,12 @@
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import Mock
 from analytics.kinematics import KinematicFallDetector
 from analytics.biometrics import BiometricAnalyzer
 from analytics.kalman import GPSKalmanFilter
 from analytics.engine import AnomalyEngine
-from analytics.worker import analyze_emergency_payload
+from analytics.worker import analyze_emergency_payload, make_mongo_session_validator
 
 class TestAnalytics(unittest.TestCase):
     def setUp(self):
@@ -120,6 +122,56 @@ class TestAnalytics(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result["session_id"], "active-session-123")
 
+    def test_worker_verifies_session_state_and_device_against_mongo(self):
+        from pymongo.errors import ConnectionFailure
+
+        now = datetime.now(timezone.utc)
+        record = {
+            "sessionId": "incident",
+            "deviceId": "DEVICE",
+            "status": "active",
+            "expiresAt": now + timedelta(minutes=5),
+        }
+        sessions = Mock()
+
+        def find_one(query, projection):
+            self.assertEqual(projection, {"_id": 1})
+            if (
+                record["sessionId"] == query["sessionId"]
+                and record["deviceId"] == query["deviceId"]
+                and record["status"] in query["status"]["$in"]
+                and record["expiresAt"] > query["expiresAt"]["$gt"]
+            ):
+                return {"_id": "id"}
+            return None
+
+        sessions.find_one.side_effect = find_one
+        validator = make_mongo_session_validator(sessions)
+        frame = {"deviceId": "DEVICE", "sessionId": "incident"}
+
+        def analyze(**overrides):
+            return analyze_emergency_payload(
+                {**frame, **overrides}, self.engine, session_validator=validator
+            )
+
+        self.assertIsNotNone(analyze())
+        self.assertIsNone(analyze(deviceId="other"))
+        self.assertIsNone(analyze(deviceId={"$ne": ""}))
+        self.assertIsNone(analyze(deviceId=None))
+        self.assertIsNone(analyze(sessionId="missing"))
+        record["status"] = "escalated"
+        self.assertIsNotNone(analyze())
+        record["status"] = "resolved"
+        self.assertIsNone(analyze())
+        record["status"] = "active"
+        record["expiresAt"] = now - timedelta(seconds=1)
+        self.assertIsNone(analyze())
+        sessions.find_one.side_effect = ConnectionFailure("private connection details")
+        with self.assertLogs(level="WARNING") as logs:
+            self.assertIsNone(analyze())
+        self.assertNotIn("private connection details", logs.output[0])
+        self.assertIsNotNone(analyze(emergency=True))
+
     def test_gps_kalman_filter_session_isolation(self):
         # Session A: GPS around (45.0, 10.0)
         res_a = self.engine.process_telemetry({
@@ -145,6 +197,21 @@ class TestAnalytics(unittest.TestCase):
         self.assertEqual(res_b["smoothed_location"]["latitude"], 10.0)
         self.assertEqual(res_b["smoothed_location"]["longitude"], 20.0)
 
+    def test_worker_filter_state_uses_an_unambiguous_device_session_pair(self):
+        def analyze(device, session, latitude):
+            return analyze_emergency_payload(
+                {"deviceId": device, "sessionId": session, "emergency": True,
+                 "location": {"latitude": latitude}},
+                self.engine,
+            )["analysis"]
+
+        analyze("A:B", "C", 10)
+        same_session = analyze("A:B", "C", 11)
+        self.assertTrue(10 < same_session["smoothed_location"]["latitude"] < 11)
+        other_session = analyze("A", "B:C", 45)
+        self.assertEqual(other_session["smoothed_location"]["latitude"], 45)
+        self.assertEqual(other_session["device_id"], "A")
+
     def test_gps_filter_memory_expiry_cleanup(self):
         engine = AnomalyEngine(filter_ttl_seconds=10.0)
         engine.process_telemetry({
@@ -154,17 +221,17 @@ class TestAnalytics(unittest.TestCase):
             "longitude": 30.0,
             "altitude_m": 0,
         })
-        self.assertIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
+        self.assertIn(("DEVICE-EXPIRE", "session-old"), engine.gps_filters)
 
         # Cleanup before TTL expires -> 0 removed
         removed = engine.cleanup_expired_filters(now=time.time())
         self.assertEqual(removed, 0)
-        self.assertIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
+        self.assertIn(("DEVICE-EXPIRE", "session-old"), engine.gps_filters)
 
         # Cleanup after TTL expires (e.g. 15 seconds later) -> 1 removed
         removed_after = engine.cleanup_expired_filters(now=time.time() + 15.0)
         self.assertEqual(removed_after, 1)
-        self.assertNotIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
+        self.assertNotIn(("DEVICE-EXPIRE", "session-old"), engine.gps_filters)
 
     def test_worker_publishes_analysis_only_for_emergency_scoped_telemetry(self):
         result = analyze_emergency_payload(

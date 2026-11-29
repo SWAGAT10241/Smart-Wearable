@@ -40,12 +40,25 @@ services; development defaults bind them to loopback. Set
 and protect public ingress with the deployment's firewall and TLS termination.
 The backend and gateway join the private network; the frontend is ingress-only.
 
-The Python worker consumes `telemetry:raw` only for messages marked as an
-emergency or containing an active `sessionId`. It publishes analysis to
-`telemetry:verified` and high-risk results to `emergency:alerts`. The Node API
-is attached to the private network but intentionally does not consume those
-alerts or trigger emergency actions until the event schema and authorization
-contract are defined.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fe6f412bfbb120f6f11f524449fc4b0b590ccd95a484911fee0253cadee56e09 -->
+
+The Python worker analyzes emergency messages from `telemetry:raw`. For
+other messages it first verifies the device and session against MongoDB,
+including the session status (`active` or `escalated`) and expiry. Configure
+`ANALYTICS_MONGODB_URI` with the session database in the URI path and a
+dedicated MongoDB user granted only the `find` action on the
+`emergencysessions` collection in that database. Without that URI or when
+verification fails, the worker skips non-emergency messages. Raw Redis
+publication continues unchanged.
+
+The worker publishes analysis to `telemetry:verified` and high-risk results to
+`emergency:alerts`. The Node API intentionally does not consume those alerts or
+trigger emergency actions until the event schema and authorization contract are
+defined.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Staging release
 
