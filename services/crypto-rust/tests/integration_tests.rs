@@ -181,16 +181,18 @@ fn test_c_abi_foreign_function_interface() {
     let c_body_hash = CString::new(body_hash).unwrap();
     let c_sig = CString::new(sig_hex).unwrap();
 
-    let res = trailguard_verify_canonical_signature(
-        c_pk.as_ptr(),
-        c_method.as_ptr(),
-        c_path.as_ptr(),
-        c_device_id.as_ptr(),
-        c_timestamp.as_ptr(),
-        c_nonce.as_ptr(),
-        c_body_hash.as_ptr(),
-        c_sig.as_ptr(),
-    );
+    let res = unsafe {
+        trailguard_verify_canonical_signature(
+            c_pk.as_ptr(),
+            c_method.as_ptr(),
+            c_path.as_ptr(),
+            c_device_id.as_ptr(),
+            c_timestamp.as_ptr(),
+            c_nonce.as_ptr(),
+            c_body_hash.as_ptr(),
+            c_sig.as_ptr(),
+        )
+    };
     assert_eq!(res, 1);
 
     // Binary packet unpack via C-ABI
@@ -220,12 +222,12 @@ fn test_c_abi_foreign_function_interface() {
     };
     let packed = sample_frame.pack([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11]);
 
-    let json_ptr = trailguard_unpack_telemetry_packet(packed.as_ptr(), packed.len());
+    let json_ptr = unsafe { trailguard_unpack_telemetry_packet(packed.as_ptr(), packed.len()) };
     assert!(!json_ptr.is_null());
 
     let json_str = unsafe { CStr::from_ptr(json_ptr).to_str().unwrap() };
     assert!(json_str.contains("TRAILGUARD-AABBCCDDEEFF0011"));
     assert!(json_str.contains("\"sos_active\":true"));
 
-    trailguard_free_string(json_ptr);
+    unsafe { trailguard_free_string(json_ptr) };
 }
