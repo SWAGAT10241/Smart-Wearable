@@ -111,6 +111,7 @@ describe("Emergency Session API & Real-time Integration", () => {
       ticket: "test-ticket-mock-12345",
       expiresIn: 60,
     });
+    mockAuditLogCreate.mockResolvedValue({});
   });
 
   describe("POST /api/emergency/sessions", () => {
@@ -277,6 +278,22 @@ describe("Emergency Session API & Real-time Integration", () => {
       );
     });
 
+    test("does not return session details when access auditing fails", async () => {
+      mockEmergencySessionFindOne.mockReturnValue({
+        populate: jest.fn().mockResolvedValue({
+          sessionId: testSessionId,
+          userId: { _id: mockCurrentUser._id },
+          status: "active",
+        }),
+      });
+      mockAuditLogCreate.mockRejectedValue(new Error("Audit store unavailable"));
+
+      const response = await request(app).get(`/api/emergency/sessions/${testSessionId}`);
+
+      expect(response.statusCode).toBe(500);
+      expect(response.body.code).toBe("AUDIT_FAILURE");
+    });
+
     test.each([
       ["responder", false, false, 403],
       ["responder", false, true, 403],
@@ -350,6 +367,25 @@ describe("Emergency Session API & Real-time Integration", () => {
           status: "resolved",
         }),
       );
+    });
+
+    test("rejects resolution by a non-owner citizen before saving or broadcasting", async () => {
+      mockCurrentUser = { _id: "other-citizen-id", role: "citizen" };
+      const saveMock = jest.fn().mockResolvedValue(undefined);
+      mockEmergencySessionFindOne.mockResolvedValue({
+        sessionId: testSessionId,
+        userId: "session-owner-id",
+        status: "active",
+        save: saveMock,
+      });
+
+      const response = await request(app)
+        .patch(`/api/emergency/sessions/${testSessionId}/status`)
+        .send({ status: "resolved", resolutionNote: "Unauthorized resolution" });
+
+      expect(response.statusCode).toBe(403);
+      expect(saveMock).not.toHaveBeenCalled();
+      expect(mockBroadcastEmergencyEvent).not.toHaveBeenCalled();
     });
   });
 
