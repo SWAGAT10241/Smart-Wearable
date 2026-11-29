@@ -71,6 +71,8 @@ describe("Security Hardening & Privacy Controls", () => {
         const message = "GET /live?token=query-secret&ticket=ticket-secret&%70assword=password-secret&latitude=coordinate-secret&safe=public Bearer bearer-secret";
         logger.info(message);
         logger.info('payload={"location":[45.123,6.789],"vitals":{"heartRate":180,"spo2":80}} safe=public');
+        logger.info('payload={"password":"alpha bravo, with commas"} Authorization: Bearer header-secret-token safe=public');
+        logger.info('{"authorization":"Bearer json-secret-token"} safe=public');
         logger.info({ password: "object-secret", url: message });
         logger.info(new Error(message), { nested: [message] });
 
@@ -82,6 +84,10 @@ describe("Security Hardening & Privacy Controls", () => {
             "coordinate-secret",
             "bearer-secret",
             "object-secret",
+            "alpha bravo",
+            "with commas",
+            "header-secret-token",
+            "json-secret-token",
             "45.123",
             "6.789",
             "180",
@@ -93,7 +99,7 @@ describe("Security Hardening & Privacy Controls", () => {
           expect(output).toContain("safe=public");
           if (mode === "production") expect(() => JSON.parse(output)).not.toThrow();
         }
-        expect(log).toHaveBeenCalledTimes(4);
+        expect(log).toHaveBeenCalledTimes(6);
       } finally {
         process.env.NODE_ENV = originalEnv;
         log.mockRestore();

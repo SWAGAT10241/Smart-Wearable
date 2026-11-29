@@ -32,25 +32,58 @@ const SENSITIVE_KEYS = new Set([
   "long",
 ]);
 
+const SENSITIVE_KEY_PATTERN =
+  "(?:password|access[_-]?token|refresh[_-]?token|token|jwt|secret|client[_-]?secret|api[_-]?key|authorization|ticket|nonce|signature|private[_-]?key|user[_-]?id|device[_-]?id|session[_-]?id|latitude|longitude|lat|lng|lon|location|gps|coordinates|altitude|heart[_-]?rate|spo2|phone[_-]?number|phone)";
+
 const SENSITIVE_PATTERNS = [
   /([?&](?:access[_-]?token|refresh[_-]?token|token|ticket|password|%70assword|api[_-]?key|client[_-]?secret|authorization|signature|nonce|code|user[_-]?id|device[_-]?id|session[_-]?id|latitude|longitude|lat|lng|lon|gps|location)=)([^&\s"']+)/gi,
-  /(Bearer\s+)[^\s"']+/gi,
   /((?:mongodb(?:\+srv)?|redis):\/\/[^:/@\s]+:)[^@/\s]+(@)/gi,
-  /((?:["']?(?:password|access[_-]?token|refresh[_-]?token|token|jwt|secret|client[_-]?secret|api[_-]?key|authorization|ticket|nonce|signature|private[_-]?key|user[_-]?id|device[_-]?id|session[_-]?id|latitude|longitude|lat|lng|lon|location|gps|coordinates|altitude|heart[_-]?rate|spo2|phone[_-]?number|phone)["']?\s*[:=]\s*["']?))([^,"'\s}&]+)(["']?)/gi,
+  // Complete quoted sensitive values (handles spaces, commas, and escaped quotes)
+  new RegExp(
+    `((?:["']?${SENSITIVE_KEY_PATTERN}["']?\\s*[:=]\\s*)(["']))(?:\\\\.|[^"\\\\])*?(\\2)`,
+    "gi",
+  ),
+  // Unquoted sensitive values
+  new RegExp(
+    `((?:["']?${SENSITIVE_KEY_PATTERN}["']?\\s*[:=]\\s*))([^,"'\\s}&]+)`,
+    "gi",
+  ),
 ];
 
 function sanitizeString(str) {
   if (typeof str !== "string") return str;
   let result = str;
+
+  // 1. Redact complex objects (location, coordinates, vitals)
   result = result.replace(
     /((?:["']?(?:location|coordinates|gps|vitals|biometrics)["']?\s*[:=]\s*))(?:\{[^}]*\}|\[[^\]]*\]|\([^)]*\)|-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?)/gi,
     "$1[REDACTED]",
   );
-  result = result.replace(SENSITIVE_PATTERNS[3], "$1[REDACTED]$3");
-  result = result.replace(SENSITIVE_PATTERNS[2], "$1[REDACTED]$2");
-  for (const pattern of SENSITIVE_PATTERNS.slice(0, 2)) {
-    result = result.replace(pattern, "$1[REDACTED]");
-  }
+
+  // 2. Redact Authorization headers and structured authorization fields (scheme + credential)
+  // before generic key/value replacement runs so Bearer tokens never leak suffix credentials
+  result = result.replace(
+    /(["']?authorization["']?\s*[:=]\s*)(["'])(?:Bearer\s+|Basic\s+)?[^"']*\2/gi,
+    "$1$2[REDACTED]$2",
+  );
+  result = result.replace(
+    /(authorization\s*[:=]\s*)(?:Bearer\s+|Basic\s+)?[^\s\r\n,;]+/gi,
+    "$1[REDACTED]",
+  );
+  result = result.replace(/(Bearer\s+)[^\s"']+/gi, "$1[REDACTED]");
+
+  // 3. Redact complete quoted sensitive fields (password, tokens, secrets, PII with spaces/commas)
+  result = result.replace(SENSITIVE_PATTERNS[2], "$1[REDACTED]$3");
+
+  // 4. Redact unquoted sensitive fields
+  result = result.replace(SENSITIVE_PATTERNS[3], "$1[REDACTED]");
+
+  // 5. Redact DB connection strings
+  result = result.replace(SENSITIVE_PATTERNS[1], "$1[REDACTED]$2");
+
+  // 6. Redact URL query parameters
+  result = result.replace(SENSITIVE_PATTERNS[0], "$1[REDACTED]");
+
   return result;
 }
 

@@ -1,7 +1,8 @@
 import json
 import logging
 import os
-from typing import Any, Dict, Optional
+import time
+from typing import Any, Callable, Dict, Optional
 
 from .engine import AnomalyEngine
 
@@ -13,8 +14,10 @@ EMERGENCY_CHANNEL = "emergency:alerts"
 def _normalize_telemetry(payload: Dict[str, Any]) -> Dict[str, Any]:
     vitals = payload.get("vitals") or {}
     location = payload.get("location") or {}
+    session_id = payload.get("sessionId") or payload.get("session_id")
     return {
         "device_id": payload.get("deviceId") or payload.get("device_id", "UNKNOWN"),
+        "session_id": session_id,
         "heart_rate": vitals.get("heartRate", payload.get("heart_rate", 0)),
         "spo2": vitals.get("spo2", payload.get("spo2", 0)),
         "temperature_c": vitals.get("skinTemp", payload.get("temperature_c", 0.0)),
@@ -27,11 +30,24 @@ def _normalize_telemetry(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def analyze_emergency_payload(
-    payload: Dict[str, Any], engine: Optional[AnomalyEngine] = None
+    payload: Dict[str, Any],
+    engine: Optional[AnomalyEngine] = None,
+    session_validator: Optional[Callable[[str, str], bool]] = None,
 ) -> Optional[Dict[str, Any]]:
+    is_emergency = bool(payload.get("emergency") or payload.get("sos_active"))
     session_id = payload.get("sessionId") or payload.get("session_id")
-    if not payload.get("emergency") and not session_id:
-        return None
+    device_id = payload.get("deviceId") or payload.get("device_id", "UNKNOWN")
+
+    # Invariant 2: Non-emergency telemetry is only processed during a verified active emergency session
+    if not is_emergency:
+        if not session_id:
+            return None
+        # Verify active status and device association with trusted authority
+        if session_validator is not None:
+            if not session_validator(session_id, device_id):
+                return None
+        else:
+            return None
 
     analysis = (engine or AnomalyEngine()).process_telemetry(_normalize_telemetry(payload))
     return {
@@ -39,6 +55,24 @@ def analyze_emergency_payload(
         "session_id": session_id,
         "analysis": analysis,
     }
+
+
+def make_redis_session_validator(client: Any) -> Callable[[str, str], bool]:
+    def validator(session_id: str, device_id: str) -> bool:
+        if not session_id or not device_id:
+            return False
+        try:
+            val = client.get(f"session:{session_id}:active")
+            if val is not None:
+                return str(val).lower() in ("true", "1", "active")
+            stored_device = client.get(f"session:{session_id}:device")
+            if stored_device is not None:
+                return stored_device == device_id
+            return False
+        except Exception:
+            return False
+
+    return validator
 
 
 def _log_event(level: int, event: str, **safe_fields: str) -> None:
@@ -70,15 +104,29 @@ def main() -> None:
         client.ping()
         pubsub.subscribe(RAW_CHANNEL)
         _log_event(logging.INFO, "analytics_worker_started", channel=RAW_CHANNEL)
+        session_validator = make_redis_session_validator(client)
 
-        for message in pubsub.listen():
-            if message.get("type") != "message":
+        last_cleanup = time.time()
+        CLEANUP_INTERVAL_SECONDS = 30.0
+
+        while True:
+            # Wake up every second during idle periods to run TTL cleanup (Invariant 5)
+            message = pubsub.get_message(ignore_subscribe_messages=True, timeout=1.0)
+            now = time.time()
+            if now - last_cleanup >= CLEANUP_INTERVAL_SECONDS:
+                engine.cleanup_expired_filters(now)
+                last_cleanup = now
+
+            if not message or message.get("type") != "message":
                 continue
+
             try:
                 payload = json.loads(message["data"])
                 if not isinstance(payload, dict):
                     raise ValueError("telemetry event must be an object")
-                result = analyze_emergency_payload(payload, engine)
+                result = analyze_emergency_payload(
+                    payload, engine, session_validator=session_validator
+                )
             except (json.JSONDecodeError, TypeError, ValueError) as error:
                 _log_event(
                     logging.WARNING,
