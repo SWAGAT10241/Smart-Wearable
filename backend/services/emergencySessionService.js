@@ -187,7 +187,7 @@ async function getSessionById(sessionId, user, requestMeta = {}) {
     targetResource: `EmergencySession:${sessionId}`,
     ipAddress: requestMeta.ipAddress,
     userAgent: requestMeta.userAgent,
-  });
+  }, true);
 
   return session;
 }
@@ -223,6 +223,10 @@ async function updateSessionStatus(sessionId, { status, resolutionNote }, user, 
 
   if (status === "escalated" && !isRescueStaff) {
     throw new AppError("Only rescue responders or coordinators can escalate emergency sessions", 403, "FORBIDDEN");
+  }
+
+  if (status === "resolved" && !isOwner && !isRescueStaff) {
+    throw new AppError("Only the session owner or rescue staff can resolve an emergency session", 403, "FORBIDDEN");
   }
 
   session.status = status;
@@ -473,7 +477,11 @@ async function getHistoricalData(sessionId, user, requestMeta = {}) {
     throw new AppError("Active emergency session not found", 404, "SESSION_NOT_FOUND");
   }
 
-  const isAssigned = session.activeResponders?.some((r) => String(r.responderId) === String(user._id));
+  const isAssigned = session.activeResponders?.some((r) =>
+    String(r.responderId) === String(user._id) &&
+    r.accessExpiresAt &&
+    new Date(r.accessExpiresAt).getTime() > Date.now(),
+  );
   const isRescueCoord = ["coordinator", "admin"].includes(user.role);
 
   if (!isAssigned && !isRescueCoord) {
