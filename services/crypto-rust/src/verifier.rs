@@ -118,6 +118,8 @@ pub fn compute_body_sha256(body: &[u8]) -> String {
 }
 
 /// High-speed bare-metal verification of a canonical SWAAS request.
+// Keep the fixed canonical-request fields explicit without allocating a request wrapper.
+#[allow(clippy::too_many_arguments)]
 pub fn verify_canonical_request(
     public_key_raw: &[u8],
     method: &str,
@@ -142,7 +144,7 @@ pub fn verify_canonical_request(
 
 /// Helper to decode hex or base64 / base64url strings.
 fn decode_base64_or_hex(input: &str) -> Result<Vec<u8>, ()> {
-    if input.len() % 2 == 0 && input.chars().all(|c| c.is_ascii_hexdigit()) {
+    if input.len().is_multiple_of(2) && input.chars().all(|c| c.is_ascii_hexdigit()) {
         if let Ok(bytes) = hex::decode(input) {
             return Ok(bytes);
         }
@@ -150,7 +152,7 @@ fn decode_base64_or_hex(input: &str) -> Result<Vec<u8>, ()> {
 
     // Try base64url or standard base64 decoding with padding tolerance
     let mut padded = input.replace('-', "+").replace('_', "/");
-    while padded.len() % 4 != 0 {
+    while !padded.len().is_multiple_of(4) {
         padded.push('=');
     }
 

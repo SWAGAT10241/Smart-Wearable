@@ -21,11 +21,7 @@ impl NonceTracker {
 
     /// Validates timestamp freshness within the allowed skew window.
     pub fn validate_timestamp(&self, timestamp_ms: u64, now_ms: u64) -> Result<(), CryptoError> {
-        let diff = if now_ms >= timestamp_ms {
-            now_ms - timestamp_ms
-        } else {
-            timestamp_ms - now_ms
-        };
+        let diff = now_ms.abs_diff(timestamp_ms);
 
         if diff > self.max_skew_ms {
             return Err(CryptoError::TimestampSkew(self.max_skew_ms / 1000));
