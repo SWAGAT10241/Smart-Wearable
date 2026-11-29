@@ -354,7 +354,10 @@ describe("Phase 1 Day 7: End-to-End Architecture Integration Test Suite", () => 
         deviceId,
         status: "active",
         historicalWindowStart: sixHoursAgo,
-        activeResponders: [{ responderId }],
+        activeResponders: [{
+          responderId,
+          accessExpiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        }],
       };
 
       mockEmergencyFindOne.mockResolvedValue(mockSession);
@@ -397,7 +400,10 @@ describe("Phase 1 Day 7: End-to-End Architecture Integration Test Suite", () => 
         deviceId,
         status: "active",
         historicalWindowStart: new Date(),
-        activeResponders: [{ responderId }],
+        activeResponders: [{
+          responderId,
+          accessExpiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        }],
       };
 
       mockEmergencyFindOne.mockResolvedValue(mockSession);
@@ -421,6 +427,51 @@ describe("Phase 1 Day 7: End-to-End Architecture Integration Test Suite", () => 
       expect(thrownError.code).toBe("AUDIT_FAILURE");
       expect(mockVitalsFind).not.toHaveBeenCalled();
     });
+
+    test.each([
+      ["missing expiry", {}],
+      ["expired assignment", { accessExpiresAt: new Date(Date.now() - 1000) }],
+    ])("denies responder history access for a %s assignment", async (_name, assignment) => {
+      mockEmergencyFindOne.mockResolvedValue({
+        sessionId,
+        userId: citizenId,
+        deviceId,
+        status: "active",
+        activeResponders: [{ responderId, ...assignment }],
+      });
+
+      await expect(
+        emergencySessionService.getHistoricalData(
+          sessionId,
+          { _id: responderId, role: "responder" },
+        ),
+      ).rejects.toMatchObject({ statusCode: 403, code: "FORBIDDEN" });
+
+      expect(mockAuditCreate).not.toHaveBeenCalled();
+      expect(mockVitalsFind).not.toHaveBeenCalled();
+    });
+
+    test.each(["coordinator", "admin"])(
+      "preserves %s historical access without a responder assignment",
+      async (role) => {
+        mockEmergencyFindOne.mockResolvedValue({
+          sessionId,
+          userId: citizenId,
+          deviceId,
+          status: "active",
+          activeResponders: [],
+        });
+        mockAuditCreate.mockResolvedValue({});
+        mockVitalsFind.mockReturnValue(makeQueryChain([]));
+        mockEnvironmentFind.mockReturnValue(makeQueryChain([]));
+        mockLocationFind.mockReturnValue(makeQueryChain([]));
+        mockFallFind.mockReturnValue(makeQueryChain([]));
+
+        await expect(
+          emergencySessionService.getHistoricalData(sessionId, { _id: "rescue-id", role }),
+        ).resolves.toMatchObject({ sessionId });
+      },
+    );
   });
 
   // =========================================================================
@@ -465,7 +516,10 @@ describe("Phase 1 Day 7: End-to-End Architecture Integration Test Suite", () => 
         deviceId,
         status: "active",
         historicalWindowStart: new Date(Date.now() - 6 * 60 * 60 * 1000),
-        activeResponders: [{ responderId }],
+        activeResponders: [{
+          responderId,
+          accessExpiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        }],
       };
 
       mockEmergencyFindOne.mockResolvedValue(mockSession);
