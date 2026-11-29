@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /history
+Disallow: /settings
+Disallow: /about
+Disallow: /oauth-success
+Disallow: /complete-profile
+
+Sitemap: https://www.teaminfinitylabs.tech/sitemap.xml

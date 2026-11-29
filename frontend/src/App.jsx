@@ -23,6 +23,14 @@ const About = lazy(() => import("./pages/About"));
 const Landing = lazy(() => import("./pages/Landing"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Docs = lazy(() => import("./pages/Docs"));
+const Pilot = lazy(() => import("./pages/Pilot"));
+const Compliance = lazy(() => import("./pages/Compliance"));
+
 function RouteLoadingFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-[#070D1B]">
@@ -55,6 +63,14 @@ export default function App() {
                       <Route path="/register" element={<Register />} />
                       <Route path="/oauth-success" element={<OAuthSuccess />} />
                       <Route path="/complete-profile" element={<CompleteProfile />} />
+
+                      <Route path="/privacy" element={<Privacy />} />
+                      <Route path="/terms" element={<Terms />} />
+                      <Route path="/contact" element={<Contact />} />
+                      <Route path="/pricing" element={<Pricing />} />
+                      <Route path="/docs" element={<Docs />} />
+                      <Route path="/pilot" element={<Pilot />} />
+                      <Route path="/compliance" element={<Compliance />} />
 
                       <Route element={<ProtectedRoute />}>
                         <Route path="/dashboard" element={<Dashboard />} />
