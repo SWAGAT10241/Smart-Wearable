@@ -3,6 +3,7 @@ from analytics.kinematics import KinematicFallDetector
 from analytics.biometrics import BiometricAnalyzer
 from analytics.kalman import GPSKalmanFilter
 from analytics.engine import AnomalyEngine
+from analytics.worker import analyze_emergency_payload
 
 class TestAnalytics(unittest.TestCase):
     def setUp(self):
@@ -74,6 +75,34 @@ class TestAnalytics(unittest.TestCase):
         self.assertEqual(result["device_id"], "TRAILGUARD-TEST-001")
         self.assertTrue(result["emergency_escalation_required"])
         self.assertGreaterEqual(result["overall_risk_score"], 0.70)
+
+    def test_worker_ignores_telemetry_outside_an_emergency_session(self):
+        result = analyze_emergency_payload(
+            {
+                "deviceId": "TRAILGUARD-TEST-001",
+                "vitals": {"heartRate": 160, "spo2": 82},
+                "location": {"latitude": 45.0, "longitude": 6.0},
+            },
+            self.engine,
+        )
+
+        self.assertIsNone(result)
+
+    def test_worker_publishes_analysis_only_for_emergency_scoped_telemetry(self):
+        result = analyze_emergency_payload(
+            {
+                "deviceId": "TRAILGUARD-TEST-001",
+                "sessionId": "session-123",
+                "vitals": {"heartRate": 160, "spo2": 82},
+                "location": {"latitude": 45.0, "longitude": 6.0},
+                "emergency": True,
+            },
+            self.engine,
+        )
+
+        self.assertEqual(result["event_type"], "telemetry_analysis")
+        self.assertEqual(result["session_id"], "session-123")
+        self.assertTrue(result["analysis"]["emergency_escalation_required"])
 
 if __name__ == "__main__":
     unittest.main()

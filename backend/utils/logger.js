@@ -6,6 +6,7 @@ const SENSITIVE_KEYS = new Set([
   "secret",
   "authorization",
   "ticket",
+  "apikey",
   "heartrate",
   "spo2",
   "latitude",
@@ -15,17 +16,39 @@ const SENSITIVE_KEYS = new Set([
   "nonce",
   "signature",
   "privatekey",
+  "userid",
+  "deviceid",
+  "sessionid",
+  "altitude",
+  "altitudem",
+  "gps",
+  "coordinates",
+  "location",
+  "vitals",
+  "biometrics",
+  "lat",
+  "lng",
+  "lon",
+  "long",
 ]);
 
 const SENSITIVE_PATTERNS = [
-  /([?&](?:token|ticket|password|%70assword|latitude|longitude)=)([^&\s"']+)/gi,
+  /([?&](?:access[_-]?token|refresh[_-]?token|token|ticket|password|%70assword|api[_-]?key|client[_-]?secret|authorization|signature|nonce|code|user[_-]?id|device[_-]?id|session[_-]?id|latitude|longitude|lat|lng|lon|gps|location)=)([^&\s"']+)/gi,
   /(Bearer\s+)[^\s"']+/gi,
+  /((?:mongodb(?:\+srv)?|redis):\/\/[^:/@\s]+:)[^@/\s]+(@)/gi,
+  /((?:["']?(?:password|access[_-]?token|refresh[_-]?token|token|jwt|secret|client[_-]?secret|api[_-]?key|authorization|ticket|nonce|signature|private[_-]?key|user[_-]?id|device[_-]?id|session[_-]?id|latitude|longitude|lat|lng|lon|location|gps|coordinates|altitude|heart[_-]?rate|spo2|phone[_-]?number|phone)["']?\s*[:=]\s*["']?))([^,"'\s}&]+)(["']?)/gi,
 ];
 
 function sanitizeString(str) {
   if (typeof str !== "string") return str;
   let result = str;
-  for (const pattern of SENSITIVE_PATTERNS) {
+  result = result.replace(
+    /((?:["']?(?:location|coordinates|gps|vitals|biometrics)["']?\s*[:=]\s*))(?:\{[^}]*\}|\[[^\]]*\]|\([^)]*\)|-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?)/gi,
+    "$1[REDACTED]",
+  );
+  result = result.replace(SENSITIVE_PATTERNS[3], "$1[REDACTED]$3");
+  result = result.replace(SENSITIVE_PATTERNS[2], "$1[REDACTED]$2");
+  for (const pattern of SENSITIVE_PATTERNS.slice(0, 2)) {
     result = result.replace(pattern, "$1[REDACTED]");
   }
   return result;
@@ -53,17 +76,28 @@ function sanitizeValue(value) {
     const sanitized = {};
     for (const [k, v] of Object.entries(value)) {
       const lower = k.toLowerCase();
+      const normalized = lower.replace(/[_-]/g, "");
       if (
-        SENSITIVE_KEYS.has(lower) ||
-        lower.includes("password") ||
-        lower.includes("token") ||
-        lower.includes("secret") ||
-        lower.includes("ticket") ||
-        lower.includes("latitude") ||
-        lower.includes("longitude") ||
-        lower.includes("heartrate") ||
-        lower.includes("spo2") ||
-        lower.includes("phone")
+        SENSITIVE_KEYS.has(normalized) ||
+        normalized.includes("password") ||
+        normalized.includes("token") ||
+        normalized.includes("secret") ||
+        normalized.includes("ticket") ||
+        normalized.includes("userid") ||
+        normalized.includes("deviceid") ||
+        normalized.includes("sessionid") ||
+        normalized.includes("altitude") ||
+        normalized.includes("coordinates") ||
+        normalized.includes("latitude") ||
+        normalized.includes("longitude") ||
+        normalized.includes("heartrate") ||
+        normalized.includes("spo2") ||
+        normalized.includes("phone") ||
+        normalized.includes("apikey") ||
+        normalized === "lat" ||
+        normalized === "lng" ||
+        normalized === "lon" ||
+        normalized === "long"
       ) {
         sanitized[k] = "[REDACTED]";
       } else {
@@ -123,14 +157,58 @@ function formatLog(level, msgOrObj, ...args) {
 }
 
 const logger = {
-  info: (msg, ...args) => console.log(formatLog("info", msg, ...args)),
-  warn: (msg, ...args) => console.warn(formatLog("warn", msg, ...args)),
-  error: (msg, ...args) => console.error(formatLog("error", msg, ...args)),
+  info: (msg, ...args) => process.stdout.write(`${formatLog("info", msg, ...args)}\n`),
+  warn: (msg, ...args) => process.stderr.write(`${formatLog("warn", msg, ...args)}\n`),
+  error: (msg, ...args) => process.stderr.write(`${formatLog("error", msg, ...args)}\n`),
   debug: (msg, ...args) => {
     if (process.env.NODE_ENV !== "production") {
-      console.debug(formatLog("debug", msg, ...args));
+      process.stdout.write(`${formatLog("debug", msg, ...args)}\n`);
     }
   },
 };
+
+function installRedactedConsole() {
+  const methods = {
+    log: "info",
+    info: "info",
+    warn: "warn",
+    error: "error",
+    debug: "debug",
+    trace: "error",
+    dir: "info",
+    table: "info",
+    assert: "error",
+  };
+  const originals = new Map();
+  const wrappers = new Map();
+
+  for (const [method, level] of Object.entries(methods)) {
+    const original = console[method];
+    originals.set(method, original);
+    const wrapper = (...args) => {
+      let logArgs = args;
+      if (method === "assert") {
+        const [condition, ...assertionArgs] = args;
+        if (condition) return;
+        logArgs = assertionArgs.length > 0 ? assertionArgs : ["Assertion failed"];
+      }
+      const output = formatLog(level, logArgs[0], ...logArgs.slice(1));
+      const stream = level === "warn" || level === "error" ? process.stderr : process.stdout;
+      stream.write(`${output}\n`);
+    };
+    wrappers.set(method, wrapper);
+    console[method] = wrapper;
+  }
+
+  return () => {
+    for (const method of Object.keys(methods)) {
+      if (console[method] === wrappers.get(method)) {
+        console[method] = originals.get(method);
+      }
+    }
+  };
+}
+
+logger.installRedactedConsole = installRedactedConsole;
 
 module.exports = logger;

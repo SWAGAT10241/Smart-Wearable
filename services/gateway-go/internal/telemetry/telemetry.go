@@ -102,8 +102,7 @@ func (f *TelemetryFrame) Validate() error {
 // RedactedSummary formats log string without sensitive coordinates or biometrics (Invariant 7).
 func (f *TelemetryFrame) RedactedSummary() string {
 	return fmt.Sprintf(
-		"[Telemetry device=%s ts=%d emergency=%t seq=%d]",
-		f.DeviceID,
+		"[Telemetry ts=%d emergency=%t seq=%d]",
 		f.Timestamp,
 		f.Emergency,
 		f.SequenceID,
