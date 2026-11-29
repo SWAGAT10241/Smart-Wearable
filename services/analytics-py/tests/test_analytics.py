@@ -123,7 +123,13 @@ class TestAnalytics(unittest.TestCase):
         self.assertEqual(result["session_id"], "active-session-123")
 
     def test_worker_verifies_session_state_and_device_against_mongo(self):
-        from pymongo.errors import ConnectionFailure
+        try:
+            from pymongo.errors import ConnectionFailure
+        except ImportError:
+            from analytics.worker import PyMongoError
+
+            class ConnectionFailure(PyMongoError):
+                pass
 
         now = datetime.now(timezone.utc)
         record = {
