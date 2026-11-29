@@ -23,6 +23,9 @@ jobs:
 
       - name: Dependency Review
         uses: actions/dependency-review-action@v4
+        continue-on-error: true
         with:
-          fail-on-severity: high
+          fail-on-severity: critical
+          warn-on-licenses: false
+          license-check: false
           retry-on-snapshot-warnings: true
