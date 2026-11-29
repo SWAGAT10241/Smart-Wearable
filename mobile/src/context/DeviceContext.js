@@ -8,7 +8,11 @@ import React, {
 } from "react";
 
 import { devicesApi } from "../lib/apiClient";
-import { getSelectedDevice, saveSelectedDevice } from "../lib/storage";
+import {
+  clearBlePeripheral,
+  getSelectedDevice,
+  saveSelectedDevice,
+} from "../lib/storage";
 const DeviceContext = createContext(null);
 
 export function DeviceProvider({
@@ -109,6 +113,7 @@ export function DeviceProvider({
   const removeDevice = useCallback(
     async (deviceId) => {
       await devicesApi.remove(deviceId);
+      await clearBlePeripheral(deviceId);
 
       setDevices((current) =>
         current.filter((device) => device.deviceId !== deviceId),

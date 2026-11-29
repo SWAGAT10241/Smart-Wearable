@@ -38,11 +38,21 @@
         "FOREGROUND_SERVICE",
         "FOREGROUND_SERVICE_LOCATION",
         "FOREGROUND_SERVICE_CONNECTED_DEVICE",
+        "POST_NOTIFICATIONS",
         "WAKE_LOCK"
       ]
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "react-native-ble-manager",
+        {
+          "neverForLocation": true,
+          "isBleRequired": true,
+          "bluetoothAlwaysPermission": "TrailGuard uses Bluetooth to connect to your wearable."
+        }
+      ],
+      "./plugins/withBleForegroundService"
     ]
   }
 }
