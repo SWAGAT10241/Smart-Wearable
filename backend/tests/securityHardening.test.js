@@ -163,7 +163,10 @@ describe("Security Hardening & Privacy Controls", () => {
         userId: "victim-user-id",
         deviceId: "TG-DEVICE-1",
         status: "active",
-        activeResponders: [{ responderId: "responder-id-1" }],
+        activeResponders: [{
+          responderId: "responder-id-1",
+          accessExpiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        }],
         historicalWindowStart: new Date(Date.now() - 2 * 60 * 60 * 1000),
       };
 
