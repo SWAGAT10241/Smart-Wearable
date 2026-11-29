@@ -25,6 +25,7 @@ import {
   IoCheckmarkCircleOutline,
   IoPaperPlaneOutline,
   IoCloseOutline,
+  IoMenuOutline,
 } from "react-icons/io5";
 
 /* =========================================================================
@@ -1609,6 +1610,7 @@ export default function Landing() {
   const [faqOpenIndex, setFaqOpenIndex] = useState(0);
   const [activeSection, setActiveSection] = useState("overview");
   const [isHelicopterLaunching, setIsHelicopterLaunching] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleStartTrial = (e) => {
     e?.preventDefault();
@@ -1617,7 +1619,7 @@ export default function Landing() {
   };
 
   const handleHelicopterComplete = () => {
-    navigate("/register");
+    navigate("/pilot");
   };
 
   useEffect(() => {
@@ -1664,26 +1666,38 @@ export default function Landing() {
     }
   };
 
+  const NAV_ITEMS = [
+    { id: "#overview", label: "Overview", key: "overview" },
+    { id: "#problem-solution", label: "Problem/Solution", key: "problem-solution" },
+    { id: "#how-it-works", label: "How It Works", key: "how-it-works" },
+    { id: "#sensors", label: "Sensors", key: "sensors" },
+    { id: "#mesh", label: "LoRa Mesh", key: "mesh" },
+    { id: "#sar-extraction", label: "SAR Unit", key: "sar-extraction" },
+    { id: "#simulator", label: "Simulator", key: "simulator" },
+    { id: "#privacy", label: "Privacy", key: "privacy" },
+    { id: "#faq", label: "FAQ", key: "faq" },
+  ];
+
   const faqs = [
     {
       q: "Does TrailGuard require a monthly cellular subscription?",
-      a: "No. TrailGuard operates over free-to-use LoRa radio (433/868/915 MHz) and satellite GNSS directly to basecamp hubs with zero recurring carrier fees.",
+      a: "No. TrailGuard is designed to operate over LoRa radio (433/868/915 MHz) and satellite GNSS to a basecamp hub, without a monthly cell plan. You still need whatever backhaul the basecamp hub uses if rescuers are off site.",
     },
     {
       q: "How does the on-device Edge Risk Engine eliminate false fall alarms?",
-      a: "The firmware evaluates micro-freefall, impact shock (>3.0g), and repose posture, backed by a 30-second haptic cancel countdown to dismiss false trips.",
+      a: "The firmware evaluates micro-freefall, impact shock above 3.0 g, and repose posture, with a 30-second haptic cancel countdown.",
     },
     {
       q: "What happens if a hiker's companion phone battery dies?",
-      a: "The wrist wearable is fully autonomous. It continues acquiring satellite coordinates, monitoring vitals, and broadcasting LoRa distress packets independently.",
+      a: "The wrist wearable is designed to keep taking a satellite fix, monitoring vitals, and sending LoRa distress packets without the phone. Range and battery still limit that.",
     },
     {
-      q: "What is TrailGuard's strict privacy invariant?",
-      a: "Continuous telemetry remains strictly in an encrypted 7-day local buffer. Only an active, authenticated emergency transmits a 6-hour dossier to rescue teams.",
+      q: "What is TrailGuard's privacy rule?",
+      a: "The target rule is a local rolling store, with cloud upload only for an active emergency plus at most the previous 6 hours. This build can still read cloud history, and the encrypted 7-day buffer is not finished. See the privacy policy.",
     },
     {
       q: "Can the basecamp dashboard function during internet blackouts?",
-      a: "Yes. Built as an offline-first Progressive Web App (PWA), basecamp hubs cache maps and telemetry protocols locally to operate without connectivity.",
+      a: "The site caches an app shell for a reload. Live sessions, maps, and the API pause without a network.",
     },
   ];
 
@@ -1696,15 +1710,17 @@ export default function Landing() {
       {/* Floating Navigation Bar */}
       <header className="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto max-w-5xl rounded-full border px-5 py-2.5 transition-all duration-300 ${
+          className={`mx-auto max-w-5xl border px-5 py-2.5 transition-all duration-300 ${
+            menuOpen ? "rounded-3xl" : "rounded-full"
+          } ${
             isDark
               ? "border-slate-800 bg-[#0c0d16] text-slate-200 shadow-2xl"
               : "border-slate-200 bg-white text-slate-800 shadow-md"
           }`}
         >
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-600 text-xs font-bold text-white shadow-sm transition-transform group-hover:scale-105">
+          <div className="flex items-center justify-between gap-2">
+            <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setMenuOpen(false)}>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-600 text-xs font-bold text-white shadow-sm">
                 🛡
               </span>
               <div className="flex flex-col">
@@ -1717,19 +1733,13 @@ export default function Landing() {
               </div>
             </Link>
 
-            <nav className={`hidden items-center gap-1 font-mono text-xs font-medium md:flex ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}>
-              {[
-                { id: "#overview", label: "Overview", key: "overview" },
-                { id: "#problem-solution", label: "Problem/Solution", key: "problem-solution" },
-                { id: "#how-it-works", label: "How It Works", key: "how-it-works" },
-                { id: "#sensors", label: "Sensors", key: "sensors" },
-                { id: "#mesh", label: "LoRa Mesh", key: "mesh" },
-                { id: "#sar-extraction", label: "SAR Unit", key: "sar-extraction" },
-                { id: "#simulator", label: "Simulator", key: "simulator" },
-                { id: "#privacy", label: "Privacy", key: "privacy" },
-              ].map((item) => {
+            <nav
+              className={`hidden items-center gap-1 font-mono text-xs font-medium xl:flex ${
+                isDark ? "text-slate-400" : "text-slate-600"
+              }`}
+              aria-label="Page sections"
+            >
+              {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.key;
                 return (
                   <a
@@ -1739,7 +1749,7 @@ export default function Landing() {
                     className={`rounded-full px-3 py-1 transition-all duration-300 cursor-pointer ${
                       isActive
                         ? isDark
-                          ? "bg-[#00D4FF]/15 text-[#00D4FF] font-semibold shadow-[0_0_12px_rgba(0,212,255,0.25)]"
+                          ? "bg-[#00D4FF]/15 text-[#00D4FF] font-semibold"
                           : "bg-cyan-100 text-cyan-900 font-semibold"
                         : isDark
                         ? "hover:text-white hover:bg-white/5"
@@ -1752,51 +1762,74 @@ export default function Landing() {
               })}
             </nav>
 
-            <div className="flex items-center gap-2.5">
-              {/* Theme Toggle Button */}
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label="Toggle Theme"
-                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition cursor-pointer ${
+                aria-label="Toggle theme"
+                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium ${
                   isDark
-                    ? "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-xs"
+                    ? "border-slate-800 bg-slate-900/70 text-slate-300"
+                    : "border-slate-200 bg-white text-slate-700"
                 }`}
               >
-                {isDark ? (
-                  <>
-                    <IoSunnyOutline className="h-3.5 w-3.5 text-amber-400" />
-                    <span className="hidden sm:inline">LIGHT MODE</span>
-                  </>
-                ) : (
-                  <>
-                    <IoMoonOutline className="h-3.5 w-3.5 text-slate-700" />
-                    <span className="hidden sm:inline">DARK MODE</span>
-                  </>
-                )}
+                {isDark ? <IoSunnyOutline className="h-3.5 w-3.5 text-amber-400" /> : <IoMoonOutline className="h-3.5 w-3.5" />}
+                <span className="hidden sm:inline">{isDark ? "LIGHT MODE" : "DARK MODE"}</span>
               </button>
 
               <Link
                 to="/login"
-                className={`hidden rounded-full border px-3.5 py-1 font-mono text-xs font-medium transition sm:inline-block ${
-                  isDark
-                    ? "border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-xs"
+                className={`hidden rounded-full border px-3.5 py-1 font-mono text-xs font-medium sm:inline-block ${
+                  isDark ? "border-slate-800 text-slate-300" : "border-slate-200 text-slate-700"
                 }`}
               >
-                Operator Login
+                Login
               </Link>
 
               <Link
                 to="/dashboard"
-                className="flex items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] shadow-sm transition-all duration-200 hover:bg-[#38BDF8] hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] active:translate-y-0 active:scale-[0.97]"
+                className="hidden items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] sm:flex"
               >
-                <span>ACCESS WEB DASHBOARD</span>
-                <IoArrowForwardOutline className="h-3.5 w-3.5" />
+                <span className="lg:hidden">Dashboard</span>
+                <span className="hidden lg:inline">Access Web Dashboard</span>
               </Link>
+
+              <button
+                type="button"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700 xl:hidden"
+                aria-expanded={menuOpen}
+                aria-controls="landing-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? <IoCloseOutline className="h-4 w-4" /> : <IoMenuOutline className="h-4 w-4" />}
+              </button>
             </div>
           </div>
+
+          {menuOpen && (
+            <nav id="landing-menu" className="mt-3 flex flex-col gap-1 border-t border-white/10 pt-3 xl:hidden" aria-label="Page sections">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.id}
+                  onClick={(e) => {
+                    smoothScrollTo(e, item.id);
+                    setMenuOpen(false);
+                  }}
+                  className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-white/5"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Link to="/login" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-2 text-sm sm:hidden">
+                Operator login
+              </Link>
+              <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-2 text-sm sm:hidden">
+                Access dashboard
+              </Link>
+            </nav>
+          )}
         </div>
       </header>
 
@@ -1808,10 +1841,15 @@ export default function Landing() {
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              {/* Field Reliability Category Header */}
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                <IoShieldCheckmarkOutline className="h-4 w-4" />
-                <span>Autonomous Fall Rescue · 99.999% LoRa Uptime</span>
+              {/* Enterprise Reliability Eyebrow */}
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-xs font-medium backdrop-blur-md ${
+                  isDark
+                    ? "border-[#00D4FF]/30 bg-[#00D4FF]/10 text-[#00D4FF]"
+                    : "border-cyan-200 bg-white/80 text-cyan-800"
+                }`}
+              >
+                <span>Autonomous fall rescue · LoRa mesh, no cell plan</span>
               </div>
 
               {/* Bold Headline Communicating Core Benefit */}
@@ -1837,7 +1875,7 @@ export default function Landing() {
                   onClick={handleStartTrial}
                   className="group relative inline-flex items-center gap-3 rounded-xl bg-[#00D4FF] px-7 py-3.5 text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(0,212,255,0.35)] transition-all duration-300 hover:bg-[#38BDF8] hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(0,212,255,0.5),0_10px_25px_rgba(0,0,0,0.3)] active:translate-y-0 active:scale-[0.97] cursor-pointer"
                 >
-                  <span>Start 14-Day Pilot</span>
+                  <span>Create an operator account</span>
                   <IoArrowForwardOutline className="text-xl transition-transform duration-300 group-hover:translate-x-1.5" />
                 </button>
 
@@ -1859,16 +1897,15 @@ export default function Landing() {
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                  14-day hardware pilot kit
+                  Account signup, no card
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                  No credit card required
+                  Hardware kit is not a checkout yet
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                  CE, FCC & RoHS Compliant
-                </span>
+                <Link to="/compliance" className="underline decoration-slate-600 underline-offset-2 hover:text-cyan-400">
+                  Certification status
+                </Link>
               </div>
 
               {/* Floating Indicators */}
@@ -2041,6 +2078,11 @@ export default function Landing() {
                 <p className={`mt-2 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
                   {pillar.desc}
                 </p>
+                {pillar.tag === "Invariant 01" && (
+                  <Link to="/privacy" className="mt-3 inline-block text-xs font-medium text-cyan-400 hover:underline">
+                    Read the privacy policy →
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -2054,6 +2096,57 @@ export default function Landing() {
           isDark ? "border-white/[0.06]" : "border-slate-200/80"
         }`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Does TrailGuard require a monthly cellular subscription?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "No. TrailGuard is designed to operate over LoRa radio (433/868/915 MHz) and satellite GNSS to a basecamp hub, without a monthly cell plan. You still need whatever backhaul the basecamp hub uses if rescuers are off site.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How does the on-device Edge Risk Engine eliminate false fall alarms?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "The firmware evaluates micro-freefall, impact shock above 3.0 g, and repose posture, with a 30-second haptic cancel countdown.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "What happens if a hiker's companion phone battery dies?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "The wrist wearable is designed to keep taking a satellite fix, monitoring vitals, and sending LoRa distress packets without the phone. Range and battery still limit that.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "What is TrailGuard's privacy rule?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "The target rule is that continuous vitals and GPS stay on the device, and the cloud receives at most the active emergency plus the previous 6 hours. The current app build can still read cloud history, and the encrypted 7-day on-device buffer is not finished. Read the privacy policy for the exact wording.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Can the basecamp dashboard function during internet blackouts?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "The dashboard registers a service worker and can open a cached shell. Live API and map tiles still need a network. A blackout does not mean a full rescue workflow keeps running.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium mb-1.5">
@@ -2117,12 +2210,27 @@ export default function Landing() {
             </span>
           </div>
 
-          <div className="flex items-center gap-5 text-[11px]">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-[11px]">
             <Link to="/dashboard" className="hover:text-cyan-400 transition">
               Dashboard
             </Link>
             <Link to="/login" className="hover:text-cyan-400 transition">
               Login
+            </Link>
+            <Link to="/privacy" className="hover:text-cyan-400 transition">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-cyan-400 transition">
+              Terms
+            </Link>
+            <Link to="/contact" className="hover:text-cyan-400 transition">
+              Contact
+            </Link>
+            <Link to="/pricing" className="hover:text-cyan-400 transition">
+              Pricing
+            </Link>
+            <Link to="/docs" className="hover:text-cyan-400 transition">
+              Docs
             </Link>
             <a href="#overview" className="hover:text-cyan-400 transition">
               Back to Top
