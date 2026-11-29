@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
+	"log/slog"
 
 	"github.com/SWAGAT10241/Smart-Wearable/services/gateway-go/internal/telemetry"
 	"github.com/redis/go-redis/v9"
@@ -31,11 +31,11 @@ func NewEventBus(addr, password string) (*EventBus, error) {
 
 	ctx := context.Background()
 	if err := client.Ping(ctx).Err(); err != nil {
-		log.Printf("[EventBus] Warning: Redis connection failed at %s (%v). Running in local mode.", addr, err)
+		slog.Warn("redis_connection_failed", "error_type", fmt.Sprintf("%T", err))
 		return &EventBus{client: nil}, nil
 	}
 
-	log.Printf("[EventBus] Connected successfully to Redis at %s", addr)
+	slog.Info("redis_connected")
 	return &EventBus{client: client}, nil
 }
 

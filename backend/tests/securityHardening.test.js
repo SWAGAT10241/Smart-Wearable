@@ -1,6 +1,7 @@
 process.env.NODE_ENV = "test";
 
 const logger = require("../utils/logger");
+const errorHandler = require("../middleware/errorHandler");
 const emergencySessionService = require("../services/emergencySessionService");
 const EmergencySession = require("../models/EmergencySession");
 const AuditLog = require("../models/AuditLog");
@@ -28,7 +29,7 @@ describe("Security Hardening & Privacy Controls", () => {
 
   describe("Structured Logger Redaction", () => {
     test("redacts sensitive fields and tokens", () => {
-      const consoleSpy = jest.spyOn(console, "log").mockImplementation(() => {});
+      const stdoutSpy = jest.spyOn(process.stdout, "write").mockImplementation(() => true);
       const originalEnv = process.env.NODE_ENV;
       process.env.NODE_ENV = "development";
 
@@ -43,8 +44,8 @@ describe("Security Hardening & Privacy Controls", () => {
         safeMeta: "public_action",
       });
 
-      expect(consoleSpy).toHaveBeenCalledTimes(1);
-      const loggedString = consoleSpy.mock.calls[0][0];
+      expect(stdoutSpy).toHaveBeenCalledTimes(1);
+      const loggedString = stdoutSpy.mock.calls[0][0];
 
       expect(loggedString).not.toContain("SuperSecretPassword123!");
       expect(loggedString).not.toContain("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
@@ -56,7 +57,7 @@ describe("Security Hardening & Privacy Controls", () => {
       expect(loggedString).toContain('"heartRate":"[REDACTED]"');
       expect(loggedString).toContain('"safeMeta":"public_action"');
 
-      consoleSpy.mockRestore();
+      stdoutSpy.mockRestore();
       process.env.NODE_ENV = originalEnv;
     });
   });
@@ -64,28 +65,112 @@ describe("Security Hardening & Privacy Controls", () => {
   describe("Logger message redaction", () => {
     test.each(["production", "development"])("sanitizes all message forms in %s", (mode) => {
       const originalEnv = process.env.NODE_ENV;
-      const log = jest.spyOn(console, "log").mockImplementation(() => {});
+      const log = jest.spyOn(process.stdout, "write").mockImplementation(() => true);
       process.env.NODE_ENV = mode;
       try {
         const message = "GET /live?token=query-secret&ticket=ticket-secret&%70assword=password-secret&latitude=coordinate-secret&safe=public Bearer bearer-secret";
         logger.info(message);
+        logger.info('payload={"location":[45.123,6.789],"vitals":{"heartRate":180,"spo2":80}} safe=public');
         logger.info({ password: "object-secret", url: message });
         logger.info(new Error(message), { nested: [message] });
 
         for (const [output] of log.mock.calls) {
-          for (const secret of ["query-secret", "ticket-secret", "password-secret", "coordinate-secret", "bearer-secret", "object-secret"]) {
+          for (const secret of [
+            "query-secret",
+            "ticket-secret",
+            "password-secret",
+            "coordinate-secret",
+            "bearer-secret",
+            "object-secret",
+            "45.123",
+            "6.789",
+            "180",
+            "80",
+          ]) {
             expect(output).not.toContain(secret);
           }
           expect(output).toContain("[REDACTED]");
           expect(output).toContain("safe=public");
           if (mode === "production") expect(() => JSON.parse(output)).not.toThrow();
         }
-        expect(log).toHaveBeenCalledTimes(3);
+        expect(log).toHaveBeenCalledTimes(4);
       } finally {
         process.env.NODE_ENV = originalEnv;
         log.mockRestore();
       }
     });
+  });
+
+  test("redacts direct production console output and emits structured logs", () => {
+    const originalEnv = process.env.NODE_ENV;
+    const stderr = jest.spyOn(process.stderr, "write").mockImplementation(() => true);
+    const restoreConsole = logger.installRedactedConsole();
+    process.env.NODE_ENV = "production";
+
+    try {
+      console.error("request failed", {
+        token: "console-token",
+        userId: "private-user",
+        device_id: "private-device",
+        location: [45.123, 6.789],
+        connection: "mongodb://admin:database-secret@mongo/db?access_token=url-secret",
+      });
+      console.assert(false, "assertion failed", { apiKey: "assertion-secret" });
+
+      const output = String(stderr.mock.calls[0][0]);
+      expect(() => JSON.parse(output)).not.toThrow();
+      for (const secret of [
+        "console-token",
+        "private-user",
+        "private-device",
+        "45.123",
+        "6.789",
+        "database-secret",
+        "url-secret",
+      ]) {
+        expect(output).not.toContain(secret);
+      }
+      const assertionOutput = String(stderr.mock.calls[1][0]);
+      expect(() => JSON.parse(assertionOutput)).not.toThrow();
+      expect(assertionOutput).not.toContain("assertion-secret");
+    } finally {
+      restoreConsole();
+      stderr.mockRestore();
+      process.env.NODE_ENV = originalEnv;
+    }
+  });
+
+  test("logs server errors without request identifiers or raw error details", () => {
+    const originalEnv = process.env.NODE_ENV;
+    const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+    process.env.NODE_ENV = "development";
+
+    try {
+      errorHandler(
+        Object.assign(new Error("failed for private-device"), { statusCode: 500 }),
+        {
+          method: "GET",
+          originalUrl: "/api/device/private-device/readings?token=private-token",
+          route: { path: "/api/device/:deviceId/readings" },
+        },
+        { status: jest.fn().mockReturnThis(), json: jest.fn() },
+        jest.fn(),
+      );
+
+      expect(consoleError).toHaveBeenCalledWith("request_failed", {
+        method: "GET",
+        route: "/api/device/:deviceId/readings",
+        statusCode: 500,
+        errorType: "Error",
+      });
+      const logged = JSON.stringify(consoleError.mock.calls);
+      expect(logged).not.toContain("private-device");
+      expect(logged).not.toContain("private-token");
+      expect(logged).not.toContain("failed for");
+    } finally {
+      process.env.NODE_ENV = originalEnv;
+      consoleError.mockRestore();
+    }
   });
 
   describe("Responder Assignment Role Enforcement", () => {

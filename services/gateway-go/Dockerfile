@@ -1,22 +1,26 @@
 FROM golang:1.23-alpine AS builder
 
-WORKDIR /app
+WORKDIR /src
 
-COPY go.mod go.sum* ./
-RUN go mod download || true
+COPY go.mod go.sum ./
+RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o /app/bin/server ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
 
-FROM alpine:latest
+FROM alpine:3.22
 
-RUN apk --no-cache add ca-certificates
+RUN apk add --no-cache ca-certificates \
+    && addgroup -S app \
+    && adduser -S -G app app
 
-WORKDIR /root/
+WORKDIR /app
 
-COPY --from=builder /app/bin/server .
+COPY --from=builder /out/server /usr/local/bin/server
 
-EXPOSE 8080 9090/udp
+USER app
 
-CMD ["./server"]
+EXPOSE 8080/tcp 9090/udp
+
+ENTRYPOINT ["/usr/local/bin/server"]

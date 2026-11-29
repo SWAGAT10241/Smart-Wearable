@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
-	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -18,12 +18,13 @@ import (
 )
 
 func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
 	cfg := config.Load()
-	log.Printf("[Gateway-Go] Starting on port %d, UDP port %d", cfg.Port, cfg.UDPPort)
+	slog.Info("gateway_starting", "http_port", cfg.Port, "udp_port", cfg.UDPPort)
 
 	eventBus, err := bus.NewEventBus(cfg.RedisAddr, cfg.RedisPassword)
 	if err != nil {
-		log.Printf("[Gateway-Go] Redis warning: %v (continuing in standalone mode)", err)
+		slog.Error("redis_connection_failed", "error_type", fmt.Sprintf("%T", err))
 	}
 
 	validator := auth.NewValidator(nil, cfg.NodeAPIURL)
@@ -47,7 +48,8 @@ func main() {
 
 	go func() {
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("HTTP server error: %v", err)
+			slog.Error("http_server_failed", "error_type", fmt.Sprintf("%T", err))
+			os.Exit(1)
 		}
 	}()
 
@@ -58,5 +60,5 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 	server.Shutdown(ctx)
-	log.Println("[Gateway-Go] Stopped cleanly")
+	slog.Info("gateway_stopped")
 }

@@ -1,6 +1,6 @@
 FROM node:22-alpine AS base
 WORKDIR /app
-RUN npm install -g pnpm@11.20.0
+RUN corepack enable && corepack prepare pnpm@12.21.0 --activate
 
 FROM base AS dependencies
 WORKDIR /app
@@ -15,9 +15,6 @@ ENV PORT=3000
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 
-# Run as non-root user
 USER node
-
-EXPOSE 3000
 
 CMD ["node", "server.js"]

@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
+	"log/slog"
 	"net"
 
 	"github.com/SWAGAT10241/Smart-Wearable/services/gateway-go/internal/telemetry"
@@ -34,7 +34,7 @@ func (l *LoRaListener) Start(ctx context.Context) error {
 	}
 	defer conn.Close()
 
-	log.Printf("[LoRa UDP] Basecamp burst listener active on %s", addr)
+	slog.Info("udp_listener_started", "port", l.port)
 
 	go func() {
 		<-ctx.Done()
@@ -43,13 +43,13 @@ func (l *LoRaListener) Start(ctx context.Context) error {
 
 	buf := make([]byte, 2048)
 	for {
-		n, remoteAddr, err := conn.ReadFrom(buf)
+		n, _, err := conn.ReadFrom(buf)
 		if err != nil {
 			select {
 			case <-ctx.Done():
 				return nil
 			default:
-				log.Printf("[LoRa UDP] Read error from %v: %v", remoteAddr, err)
+				slog.Warn("udp_read_failed", "error_type", fmt.Sprintf("%T", err))
 				continue
 			}
 		}
@@ -57,17 +57,16 @@ func (l *LoRaListener) Start(ctx context.Context) error {
 		// Parse incoming LoRa telemetry packet
 		var frame telemetry.TelemetryFrame
 		if err := json.Unmarshal(buf[:n], &frame); err != nil {
-			log.Printf("[LoRa UDP] Malformed packet from %v (size: %d bytes)", remoteAddr, n)
+			slog.Warn("udp_packet_rejected", "packet_size", n, "error_type", fmt.Sprintf("%T", err))
 			continue
 		}
 
 		if err := frame.Validate(); err != nil {
-			log.Printf("[LoRa UDP] Rejected invalid frame from %s: %v", frame.DeviceID, err)
+			slog.Warn("udp_frame_rejected", "error_type", fmt.Sprintf("%T", err))
 			continue
 		}
 
-		log.Printf("[LoRa UDP] Accepted valid burst: %s from basecamp %v",
-			frame.RedactedSummary(), remoteAddr)
+		slog.Info("udp_telemetry_accepted", "packet_size", n)
 
 		// Inject directly into WebSocket Hub & Redis bus
 		l.hub.Incoming <- &frame
