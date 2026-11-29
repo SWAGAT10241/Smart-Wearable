@@ -174,7 +174,7 @@ describe("TrailGuard Backend API", () => {
    * Therefore we sign the exact JSON string that is sent to
    * Supertest.
    */
-  function createDeviceAuthHeaders(body) {
+  function createDeviceAuthHeaders(body, originalUrl = "/api/device/readings") {
     const rawBody = Buffer.from(JSON.stringify(body), "utf8");
     const timestamp = Date.now().toString();
     const nonce = crypto.randomBytes(32).toString("base64url");
@@ -183,7 +183,7 @@ describe("TrailGuard Backend API", () => {
     const canonicalMessage = [
       "v1",
       "POST",
-      "/api/device/readings",
+      originalUrl,
       telemetryDeviceId.toUpperCase(),
       timestamp,
       nonce,
@@ -209,12 +209,12 @@ describe("TrailGuard Backend API", () => {
    * .send(body), because the signature is calculated over
    * the exact raw request body.
    */
-  function authenticatedTelemetryRequest(body) {
+  function authenticatedTelemetryRequest(body, originalUrl = "/api/device/readings") {
     const rawBody = JSON.stringify(body);
-    const headers = createDeviceAuthHeaders(body);
+    const headers = createDeviceAuthHeaders(body, originalUrl);
 
     return request(app)
-      .post("/api/device/readings")
+      .post(originalUrl)
       .set(headers)
       .set("Content-Type", "application/json")
       .send(rawBody);
@@ -812,6 +812,31 @@ describe("TrailGuard Backend API", () => {
       expect(response.body.device.deviceId).toBe(telemetryDeviceId.toUpperCase(),);
       expect(response.body.device.userId).toBe(telemetryUserId);
       expect(mockDeviceAuthNonceCreate).toHaveBeenCalledTimes(1);
+    });
+
+    test.each([
+      "/api/device/readings/",
+      "/API/DEVICE/READINGS",
+      "/API/DEVICE/READINGS/?source=device",
+    ])("captures signed raw body for Express-compatible path %s", async (path) => {
+      mockAuthenticatedTelemetryDevice();
+      mockVitalsCreate.mockResolvedValue({
+        _id: "reading-route-variant",
+        deviceId: telemetryDeviceId.toUpperCase(),
+        userId: telemetryUserId,
+        heartRate: 78,
+        spo2: 98,
+        irSamples: [],
+      });
+
+      const response = await authenticatedTelemetryRequest({
+        deviceId: telemetryDeviceId.toUpperCase(),
+        heartRate: 78,
+        spo2: 98,
+      }, path);
+
+      expect(response.statusCode).toBe(201);
+      expect(mockVitalsCreate).toHaveBeenCalledTimes(1);
     });
 
     test("creates environment reading", async () => {

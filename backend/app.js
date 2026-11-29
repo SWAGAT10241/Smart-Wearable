@@ -53,7 +53,8 @@ app.use(
   express.json({
     limit: "100kb",
     verify: (req, res, buffer) => {
-      if (req.originalUrl.split("?")[0] === "/api/device/readings") {
+      const requestPath = req.path.toLowerCase();
+      if (/^\/api\/device\/readings\/?$/.test(requestPath)) {
         req.rawBody = Buffer.from(buffer);
       }
     },
