@@ -11,6 +11,9 @@ This runbook applies to the `SWAAS` staging branch and the subsequent production
 ## Required configuration
 
 Copy `.env.example` to `.env` for local Compose use. Set every value marked as required; production values must be injected through the hosting provider's encrypted secret store, never committed.
+Use URI-safe ASCII characters for `MONGO_ROOT_USER` and a lowercase
+hexadecimal `MONGO_ROOT_PASSWORD`, because Compose inserts them into a
+MongoDB URI.
 
 Required backend values:
 
@@ -20,6 +23,42 @@ Required backend values:
 - `DEVICE_AUTHORITY_PRIVATE_KEY` for secure device receipts
 
 For the Docker frontend, use `VITE_API_URL=/api` and a public `VITE_WS_URL` such as `wss://app.example.com/live`. The Nginx container proxies `/api` and `/live` to the backend.
+
+## Local Compose stack
+
+The root `docker-compose.yml` runs MongoDB, Redis, the Node.js API, Go gateway,
+Python analytics worker, and frontend. Copy the root `.env.example` to `.env`,
+replace its placeholders, then start with `docker compose up --build`.
+
+Redis is private to the Compose backend network, requires a password, limits
+Pub/Sub client buffers, caps its memory, and persists its keyspace with RDB
+snapshots and AOF. Redis Pub/Sub messages themselves are ephemeral and are not
+replayed from snapshots. MongoDB, Redis, Python analytics, and the Node API have
+no published host ports. The frontend and Go gateway are the only published
+services; development defaults bind them to loopback. Set
+`FRONTEND_BIND_ADDRESS` and `GATEWAY_BIND_ADDRESS` deliberately for deployment,
+and protect public ingress with the deployment's firewall and TLS termination.
+The backend and gateway join the private network; the frontend is ingress-only.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fe6f412bfbb120f6f11f524449fc4b0b590ccd95a484911fee0253cadee56e09 -->
+
+The Python worker analyzes emergency messages from `telemetry:raw`. For
+other messages it first verifies the device and session against MongoDB,
+including the session status (`active` or `escalated`) and expiry. Configure
+`ANALYTICS_MONGODB_URI` with the session database in the URI path and a
+dedicated MongoDB user granted only the `find` action on the
+`emergencysessions` collection in that database. Without that URI or when
+verification fails, the worker skips non-emergency messages. Raw Redis
+publication continues unchanged.
+
+The worker publishes analysis to `telemetry:verified` and high-risk results to
+`emergency:alerts`. The Node API intentionally does not consume those alerts or
+trigger emergency actions until the event schema and authorization contract are
+defined.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Staging release
 

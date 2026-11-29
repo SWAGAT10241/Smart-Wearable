@@ -1,6 +1,7 @@
 package telemetry
 
 import (
+	"strings"
 	"testing"
 	"time"
 )
@@ -85,8 +86,12 @@ func TestTelemetryRedactedSummary(t *testing.T) {
 	}
 
 	summary := frame.RedactedSummary()
-	// Must NOT contain sensitive coordinate decimals
-	if summary != "[Telemetry device=ESP32-S3-TEST-001 ts=1700000000000 emergency=true seq=0]" {
+	if summary != "[Telemetry ts=1700000000000 emergency=true seq=0]" {
 		t.Fatalf("unexpected redacted summary format: %s", summary)
+	}
+	for _, sensitive := range []string{"ESP32-S3-TEST-001", "45.1234", "7.9876", "140", "88"} {
+		if strings.Contains(summary, sensitive) {
+			t.Fatalf("redacted summary contains sensitive value %q: %s", sensitive, summary)
+		}
 	}
 }

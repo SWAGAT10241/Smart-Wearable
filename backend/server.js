@@ -1,3 +1,8 @@
+const logger = require("./utils/logger");
+if (process.env.NODE_ENV === "production") {
+  logger.installRedactedConsole();
+}
+
 const http = require("http");
 const mongoose = require("mongoose");
 const config = require("./config/env");
