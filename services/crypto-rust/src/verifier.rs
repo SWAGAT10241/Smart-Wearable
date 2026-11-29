@@ -20,9 +20,9 @@ pub fn parse_public_key(input: &[u8]) -> Result<VerifyingKey, CryptoError> {
 
     // SPKI DER format check (44 bytes total: 12 bytes prefix + 32 bytes key)
     if input.len() == 44 && input.starts_with(&ED25519_SPKI_PREFIX) {
-        let key_bytes: [u8; 32] = input[12..44].try_into().map_err(|_| {
-            CryptoError::InvalidPublicKey("Invalid SPKI key slice".to_string())
-        })?;
+        let key_bytes: [u8; 32] = input[12..44]
+            .try_into()
+            .map_err(|_| CryptoError::InvalidPublicKey("Invalid SPKI key slice".to_string()))?;
         return VerifyingKey::from_bytes(&key_bytes)
             .map_err(|e| CryptoError::InvalidPublicKey(e.to_string()));
     }
@@ -71,8 +71,9 @@ pub fn parse_signature(input: &[u8]) -> Result<Signature, CryptoError> {
 
     if let Ok(sig_str) = std::str::from_utf8(input) {
         let cleaned = sig_str.trim();
-        let decoded = decode_base64_or_hex(cleaned)
-            .map_err(|_| CryptoError::InvalidSignature("Malformed signature encoding".to_string()))?;
+        let decoded = decode_base64_or_hex(cleaned).map_err(|_| {
+            CryptoError::InvalidSignature("Malformed signature encoding".to_string())
+        })?;
 
         if decoded.len() == 64 {
             let sig_bytes: [u8; 64] = decoded.as_slice().try_into().map_err(|_| {
@@ -130,14 +131,8 @@ pub fn verify_canonical_request(
     let verifying_key = parse_public_key(public_key_raw)?;
     let signature = parse_signature(signature_raw)?;
 
-    let canonical_message = build_canonical_message(
-        method,
-        path,
-        device_id,
-        timestamp,
-        nonce,
-        body_hash,
-    );
+    let canonical_message =
+        build_canonical_message(method, path, device_id, timestamp, nonce, body_hash);
 
     verifying_key
         .verify(canonical_message.as_bytes(), &signature)

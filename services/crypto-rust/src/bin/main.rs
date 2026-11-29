@@ -58,7 +58,10 @@ fn run_benchmark() {
 
     println!("      Completed in {:?}", verify_elapsed);
     println!("      Mean latency: {:.2} µs / verification", verify_micros);
-    println!("      Throughput:   {:.0} verifications / sec", verify_throughput);
+    println!(
+        "      Throughput:   {:.0} verifications / sec",
+        verify_throughput
+    );
 
     println!("\n[2/2] Benchmarking 56-byte Telemetry Packet unpacking (100,000 iterations)...");
     let frame = TelemetryFrame {

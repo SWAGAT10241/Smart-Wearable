@@ -25,14 +25,8 @@ fn test_ed25519_canonical_verification_success_and_tamper() {
     let raw_body = br#"{"heartRate":78,"spo2":99,"temperature":24.5}"#;
     let body_hash = compute_body_sha256(raw_body);
 
-    let canonical_message = build_canonical_message(
-        method,
-        path,
-        device_id,
-        timestamp,
-        nonce,
-        &body_hash,
-    );
+    let canonical_message =
+        build_canonical_message(method, path, device_id, timestamp, nonce, &body_hash);
 
     // Sign with device private key
     let signature = signing_key.sign(canonical_message.as_bytes());
