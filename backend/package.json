@@ -31,6 +31,7 @@
     "mongoose": "^9.12.1",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
+    "qrcode": "1.5.4",
     "twilio": "^6.3.0",
     "ws": "^8.23.0"
   },
