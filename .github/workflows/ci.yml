@@ -26,6 +26,18 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.20.0
+          run_install: false
+
+      - name: Install module dependencies
+        run: |
+          pnpm install --dir backend --frozen-lockfile
+          pnpm install --dir frontend --frozen-lockfile
+          pnpm install --dir mobile --frozen-lockfile
+
       - name: Check Module & Architectural Boundaries
         run: npx --yes dependency-cruiser@18.8.0 --config .dependency-cruiser.cjs backend/server.js frontend/src mobile/src
 
