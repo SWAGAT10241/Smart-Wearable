@@ -1,3 +1,4 @@
+import time
 import unittest
 from analytics.kinematics import KinematicFallDetector
 from analytics.biometrics import BiometricAnalyzer
@@ -87,6 +88,83 @@ class TestAnalytics(unittest.TestCase):
         )
 
         self.assertIsNone(result)
+
+    def test_worker_rejects_unverified_non_emergency_session_telemetry(self):
+        # Even with sessionId present, non-emergency frame must fail closed if unverified
+        result = analyze_emergency_payload(
+            {
+                "deviceId": "TRAILGUARD-TEST-001",
+                "sessionId": "expired-session-999",
+                "vitals": {"heartRate": 75, "spo2": 98},
+                "location": {"latitude": 45.0, "longitude": 6.0},
+                "emergency": False,
+            },
+            self.engine,
+        )
+        self.assertIsNone(result)
+
+    def test_worker_accepts_verified_active_session_non_emergency_telemetry(self):
+        # If trusted validator confirms session is active and owned by device, process it
+        validator = lambda sid, did: sid == "active-session-123" and did == "TRAILGUARD-TEST-001"
+        result = analyze_emergency_payload(
+            {
+                "deviceId": "TRAILGUARD-TEST-001",
+                "sessionId": "active-session-123",
+                "vitals": {"heartRate": 80, "spo2": 97},
+                "location": {"latitude": 45.0, "longitude": 6.0},
+                "emergency": False,
+            },
+            self.engine,
+            session_validator=validator,
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(result["session_id"], "active-session-123")
+
+    def test_gps_kalman_filter_session_isolation(self):
+        # Session A: GPS around (45.0, 10.0)
+        res_a = self.engine.process_telemetry({
+            "device_id": "DEVICE-01",
+            "session_id": "session-A",
+            "latitude": 45.0,
+            "longitude": 10.0,
+            "altitude_m": 500,
+        })
+        self.assertEqual(res_a["smoothed_location"]["latitude"], 45.0)
+
+        # Session B: Same device, new incident at completely different coordinates (10.0, 20.0)
+        # Without session isolation, Kalman filter would blend 45.0 and 10.0.
+        # With session isolation, it starts fresh at 10.0!
+        res_b = self.engine.process_telemetry({
+            "device_id": "DEVICE-01",
+            "session_id": "session-B",
+            "latitude": 10.0,
+            "longitude": 20.0,
+            "altitude_m": 100,
+        })
+        self.assertEqual(res_b["device_id"], "DEVICE-01")
+        self.assertEqual(res_b["smoothed_location"]["latitude"], 10.0)
+        self.assertEqual(res_b["smoothed_location"]["longitude"], 20.0)
+
+    def test_gps_filter_memory_expiry_cleanup(self):
+        engine = AnomalyEngine(filter_ttl_seconds=10.0)
+        engine.process_telemetry({
+            "device_id": "DEVICE-EXPIRE",
+            "session_id": "session-old",
+            "latitude": 30.0,
+            "longitude": 30.0,
+            "altitude_m": 0,
+        })
+        self.assertIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
+
+        # Cleanup before TTL expires -> 0 removed
+        removed = engine.cleanup_expired_filters(now=time.time())
+        self.assertEqual(removed, 0)
+        self.assertIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
+
+        # Cleanup after TTL expires (e.g. 15 seconds later) -> 1 removed
+        removed_after = engine.cleanup_expired_filters(now=time.time() + 15.0)
+        self.assertEqual(removed_after, 1)
+        self.assertNotIn("DEVICE-EXPIRE:session-old", engine.gps_filters)
 
     def test_worker_publishes_analysis_only_for_emergency_scoped_telemetry(self):
         result = analyze_emergency_payload(
