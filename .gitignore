@@ -30,6 +30,10 @@ __pycache__/
 !.agents/hooks.json
 !.agents/rules/
 !.agents/scripts/
+!.agents/config/
+!.agents/rules/**
+!.agents/scripts/**
+!.agents/config/**
 .agents/logs/
 skills-lock.json
 graphify-out/cache/
