@@ -140,6 +140,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+      ANALYTICS_MONGODB_URI: ${ANALYTICS_MONGODB_URI:-}
       APP_ENV: production
     depends_on:
       redis:

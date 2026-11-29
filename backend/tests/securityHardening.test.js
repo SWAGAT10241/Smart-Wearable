@@ -105,6 +105,28 @@ describe("Security Hardening & Privacy Controls", () => {
         log.mockRestore();
       }
     });
+
+    test.each([
+      [String.raw`password='alpha \'bravo\', charlie' safe=public`, "password='[REDACTED]' safe=public"],
+      [String.raw`{"password":"Bearer alpha\"bravo\", charlie","safe":"public"}`, '{"password":"[REDACTED]","safe":"public"}'],
+      [String.raw`{"password":"alpha\\","safe":"public"}`, '{"password":"[REDACTED]","safe":"public"}'],
+      ['password=single-word unrelated-password="keep me"', 'password=[REDACTED] unrelated-password="keep me"'],
+      ['Authorization: Digest username="private user", response="private, response" safe=public', "Authorization: [REDACTED] safe=public"],
+      ["Authorization: Custom custom-credential safe=public", "Authorization: [REDACTED] safe=public"],
+      ["Authorization: Basic header-credential== safe=public", "Authorization: [REDACTED] safe=public"],
+      [String.raw`{"authorization":"Example first 'part', \"second part\"","safe":"public"}`, '{"authorization":"[REDACTED]","safe":"public"}'],
+    ])("redacts the entire sensitive value: %s", (input, expected) => {
+      const originalEnv = process.env.NODE_ENV;
+      const log = jest.spyOn(process.stdout, "write").mockImplementation(() => true);
+      process.env.NODE_ENV = "production";
+      try {
+        logger.info(input);
+        expect(JSON.parse(log.mock.calls[0][0]).message).toBe(expected);
+      } finally {
+        process.env.NODE_ENV = originalEnv;
+        log.mockRestore();
+      }
+    });
   });
 
   test("redacts direct production console output and emits structured logs", () => {

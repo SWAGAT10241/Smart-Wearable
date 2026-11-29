@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import time
+from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Optional
 
 from .engine import AnomalyEngine
@@ -36,18 +37,16 @@ def analyze_emergency_payload(
 ) -> Optional[Dict[str, Any]]:
     is_emergency = bool(payload.get("emergency") or payload.get("sos_active"))
     session_id = payload.get("sessionId") or payload.get("session_id")
-    device_id = payload.get("deviceId") or payload.get("device_id", "UNKNOWN")
+    device_id = payload.get("deviceId") or payload.get("device_id")
 
     # Invariant 2: Non-emergency telemetry is only processed during a verified active emergency session
-    if not is_emergency:
-        if not session_id:
-            return None
-        # Verify active status and device association with trusted authority
-        if session_validator is not None:
-            if not session_validator(session_id, device_id):
-                return None
-        else:
-            return None
+    if not is_emergency and (
+        not session_id
+        or not device_id
+        or session_validator is None
+        or not session_validator(session_id, device_id)
+    ):
+        return None
 
     analysis = (engine or AnomalyEngine()).process_telemetry(_normalize_telemetry(payload))
     return {
@@ -57,19 +56,28 @@ def analyze_emergency_payload(
     }
 
 
-def make_redis_session_validator(client: Any) -> Callable[[str, str], bool]:
+def make_mongo_session_validator(sessions: Any) -> Callable[[str, str], bool]:
+    from pymongo.errors import PyMongoError
+
     def validator(session_id: str, device_id: str) -> bool:
-        if not session_id or not device_id:
+        if not isinstance(session_id, str) or not session_id:
+            return False
+        if not isinstance(device_id, str) or not device_id:
             return False
         try:
-            val = client.get(f"session:{session_id}:active")
-            if val is not None:
-                return str(val).lower() in ("true", "1", "active")
-            stored_device = client.get(f"session:{session_id}:device")
-            if stored_device is not None:
-                return stored_device == device_id
-            return False
-        except Exception:
+            # Match the backend's active statuses and reject expired records
+            # even before MongoDB's TTL sweep deletes them.
+            return sessions.find_one(
+                {
+                    "sessionId": session_id,
+                    "deviceId": device_id,
+                    "status": {"$in": ["active", "escalated"]},
+                    "expiresAt": {"$gt": datetime.now(timezone.utc)},
+                },
+                {"_id": 1},
+            ) is not None
+        except PyMongoError as error:
+            _log_event(logging.WARNING, "session_verification_failed", error_type=type(error).__name__)
             return False
 
     return validator
@@ -88,6 +96,8 @@ def _log_event(level: int, event: str, **safe_fields: str) -> None:
 
 def main() -> None:
     import redis
+    from pymongo import MongoClient, ReadPreference
+    from pymongo.errors import PyMongoError
 
     client = redis.Redis(
         host=os.getenv("REDIS_HOST", "redis"),
@@ -100,11 +110,29 @@ def main() -> None:
     pubsub = client.pubsub(ignore_subscribe_messages=True)
     engine = AnomalyEngine()
 
+    mongo = None
+    session_validator = None
     try:
+        mongo_uri = os.getenv("ANALYTICS_MONGODB_URI")
+        if mongo_uri:
+            try:
+                mongo = MongoClient(mongo_uri, timeoutMS=2000, connect=False)
+                sessions = mongo.get_default_database().get_collection(
+                    "emergencysessions", read_preference=ReadPreference.PRIMARY
+                )
+                session_validator = make_mongo_session_validator(sessions)
+            except (PyMongoError, ValueError) as error:
+                _log_event(
+                    logging.WARNING,
+                    "session_verification_configuration_failed",
+                    error_type=type(error).__name__,
+                )
+        else:
+            _log_event(logging.WARNING, "session_verification_unconfigured")
+
         client.ping()
         pubsub.subscribe(RAW_CHANNEL)
         _log_event(logging.INFO, "analytics_worker_started", channel=RAW_CHANNEL)
-        session_validator = make_redis_session_validator(client)
 
         last_cleanup = time.time()
         CLEANUP_INTERVAL_SECONDS = 30.0
@@ -152,6 +180,8 @@ def main() -> None:
     finally:
         pubsub.close()
         client.close()
+        if mongo is not None:
+            mongo.close()
 
 
 if __name__ == "__main__":

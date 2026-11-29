@@ -1,8 +1,11 @@
 import time
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 from .kinematics import KinematicFallDetector
 from .biometrics import BiometricAnalyzer
 from .kalman import GPSKalmanFilter
+
+FilterKey = Tuple[str, Optional[str]]
+
 
 class AnomalyEngine:
     """
@@ -13,8 +16,8 @@ class AnomalyEngine:
     def __init__(self, filter_ttl_seconds: float = 3600.0):
         self.fall_detector = KinematicFallDetector()
         self.biometrics = BiometricAnalyzer()
-        self.gps_filters: Dict[str, GPSKalmanFilter] = {}
-        self.gps_filter_timestamps: Dict[str, float] = {}
+        self.gps_filters: Dict[FilterKey, GPSKalmanFilter] = {}
+        self.gps_filter_timestamps: Dict[FilterKey, float] = {}
         self.filter_ttl_seconds = filter_ttl_seconds
 
     def cleanup_expired_filters(self, now: Optional[float] = None) -> int:
@@ -33,6 +36,10 @@ class AnomalyEngine:
     def process_telemetry(self, data: Dict[str, Any]) -> Dict[str, Any]:
         device_id = data.get("device_id", "UNKNOWN")
         session_id = data.get("session_id")
+        if not isinstance(device_id, str) or (
+            session_id is not None and not isinstance(session_id, str)
+        ):
+            raise ValueError("telemetry identifiers must be strings")
         vitals = self.biometrics.analyze_vitals(
             heart_rate=int(data.get("heart_rate", 0)),
             spo2=int(data.get("spo2", 0)),
@@ -44,7 +51,7 @@ class AnomalyEngine:
         lon = float(data.get("longitude", 0.0))
         alt = float(data.get("altitude_m", 0.0))
 
-        filter_key = f"{device_id}:{session_id}" if session_id else device_id
+        filter_key = (device_id, session_id or None)
         if filter_key not in self.gps_filters:
             self.gps_filters[filter_key] = GPSKalmanFilter()
         self.gps_filter_timestamps[filter_key] = time.time()
