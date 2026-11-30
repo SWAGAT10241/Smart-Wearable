@@ -65,3 +65,6 @@ Cargo.lock.bak
 logs/
 *.log
 
+# Local working docs (not pushed to GitHub)
+WEBSITE-GAPS.md
+
