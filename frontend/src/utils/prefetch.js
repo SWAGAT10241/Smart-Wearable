@@ -1,28 +1,37 @@
 /**
  * Predictive Route Prefetcher for TrailGuard
  * Preloads dynamic route bundles on hover, touch, or focus to ensure 0ms navigation latency.
+ * Designed as a leaf module with an inversion-of-control registry to guarantee zero circular dependencies.
  */
 
-const routeLoaders = {
-  "/dashboard": () => import("../pages/Dashboard"),
-  "/history": () => import("../pages/History"),
-  "/settings": () => import("../pages/Settings"),
-  "/about": () => import("../pages/About"),
-  "/pricing": () => import("../pages/Pricing"),
-  "/docs": () => import("../pages/Docs"),
-  "/login": () => import("../pages/Login"),
-  "/register": () => import("../pages/Register"),
-  "/contact": () => import("../pages/Contact"),
-  "/privacy": () => import("../pages/Privacy"),
-  "/terms": () => import("../pages/Terms"),
-  "/pilot": () => import("../pages/Pilot"),
-  "/compliance": () => import("../pages/Compliance"),
-};
-
+const routeLoaders = new Map();
 const prefetchedRoutes = new Set();
 
 /**
- * Prefetch a route bundle if not already loaded or in progress.
+ * Register a loader function for a route path (called from App root).
+ * @param {string} path - Target route path, e.g. "/dashboard"
+ * @param {() => Promise<any>} loader - Dynamic import factory
+ */
+export function registerRouteLoader(path, loader) {
+  if (path && typeof loader === "function") {
+    routeLoaders.set(path, loader);
+  }
+}
+
+/**
+ * Register multiple route loaders at once.
+ * @param {Record<string, () => Promise<any>>} loadersMap
+ */
+export function registerRouteLoaders(loadersMap) {
+  if (loadersMap && typeof loadersMap === "object") {
+    for (const [path, loader] of Object.entries(loadersMap)) {
+      registerRouteLoader(path, loader);
+    }
+  }
+}
+
+/**
+ * Prefetch a route bundle if registered and not already loaded or in progress.
  * @param {string} path - Target route path, e.g. "/dashboard"
  */
 export function prefetchRoute(path) {
@@ -31,7 +40,7 @@ export function prefetchRoute(path) {
 
   if (prefetchedRoutes.has(cleanPath)) return;
 
-  const loader = routeLoaders[cleanPath];
+  const loader = routeLoaders.get(cleanPath);
   if (loader) {
     prefetchedRoutes.add(cleanPath);
 
