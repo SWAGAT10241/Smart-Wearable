@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Modal,
   StyleSheet,
   Text,
@@ -7,8 +8,8 @@ import {
   Vibration,
   View,
 } from "react-native";
-import { useLiveData } from "../context/LiveDataContext";
-import { fallsApi } from "../lib/apiClient";
+import * as Speech from "expo-speech";
+import { useEdgeRisk } from "../context/EdgeRiskContext";
 import { useAppTheme } from "../theme/theme";
 import { WarningIcon } from "./Icons";
 
@@ -16,60 +17,99 @@ const COUNTDOWN_SECONDS = 30;
 
 export default function FallAlertModal() {
   const theme = useAppTheme();
-  const { activeFall, dismissFall } = useLiveData();
+  const { activeFall, dismissFall, dispatchEmergency } = useEdgeRisk();
   const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_SECONDS);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const submittingRef = useRef(false);
+
+  const sendEmergency = useCallback(async () => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setError(null);
+    try {
+      const result = await dispatchEmergency();
+      if (result?.dossierError) {
+        Alert.alert(
+          "Emergency alert sent",
+          `The emergency session was created, but its encrypted telemetry dossier was not attached: ${result.dossierError}`,
+        );
+      }
+    } catch (sendError) {
+      setError(sendError.message);
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
+  }, [dispatchEmergency]);
 
   useEffect(() => {
     if (!activeFall) {
       setSecondsLeft(COUNTDOWN_SECONDS);
+      setError(null);
+      submittingRef.current = false;
       return undefined;
     }
 
-    // Trigger alert vibration pattern
+    setSecondsLeft(COUNTDOWN_SECONDS);
+    setError(null);
     try {
-      Vibration.vibrate([0, 500, 200, 500]);
-    } catch {
-      // Ignore vibration error on unsupported platforms
+      Vibration.vibrate([0, 500, 700], true);
+      Speech.speak(
+        "Fall detected. Emergency services will be alerted in thirty seconds. Tap I'm okay if this is a false alarm.",
+      );
+    } catch (alertError) {
+      console.error("Could not start fall alert haptics or speech:", alertError);
     }
 
+    const startedAt = Date.now();
+    let lastSpokenSecond = COUNTDOWN_SECONDS;
     const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleAutoEscalation();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+      const remaining = Math.max(
+        0,
+        COUNTDOWN_SECONDS - Math.floor((Date.now() - startedAt) / 1000),
+      );
+      setSecondsLeft(remaining);
 
-    return () => clearInterval(interval);
-  }, [activeFall]);
+      if (
+        remaining > 0 &&
+        remaining <= 10 &&
+        remaining !== lastSpokenSecond &&
+        (remaining === 10 || remaining === 5 || remaining === 1)
+      ) {
+        lastSpokenSecond = remaining;
+        Speech.speak(`Emergency alert in ${remaining} seconds.`);
+      }
+
+      if (remaining === 0) {
+        clearInterval(interval);
+        sendEmergency();
+      }
+    }, 250);
+
+    return () => {
+      clearInterval(interval);
+      Vibration.cancel();
+      Speech.stop();
+    };
+  }, [activeFall, sendEmergency]);
 
   if (!activeFall) return null;
 
-  const handle = async (status) => {
-    try {
-      await fallsApi.updateStatus(activeFall._id, status);
-    } catch {
-      // ignore network errors, still dismiss locally
-    }
+  const dismissFalseAlarm = () => {
+    Vibration.cancel();
+    Speech.stop();
     dismissFall();
   };
-
-  const handleAutoEscalation = async () => {
-    try {
-      await fallsApi.updateStatus(activeFall._id, "escalated_sos");
-    } catch {
-      // ignore network errors
-    }
-    dismissFall();
-  };
-
-  const severity = (activeFall.severity || "moderate").toUpperCase();
 
   return (
-    <Modal transparent visible animationType="fade">
+    <Modal
+      transparent
+      visible
+      animationType="fade"
+      onRequestClose={() => {}}
+    >
       <View style={styles.backdrop}>
         <View
           style={[
@@ -80,7 +120,6 @@ export default function FallAlertModal() {
             },
           ]}
         >
-          {/* Pulsing Emergency Header Badge */}
           <View
             style={[
               styles.badge,
@@ -94,7 +133,7 @@ export default function FallAlertModal() {
           >
             <WarningIcon size={14} color={theme.danger} />
             <Text style={[styles.badgeText, { color: theme.danger }]}>
-              {severity} SEVERITY FALL DETECTED
+              FALL DETECTED
             </Text>
           </View>
 
@@ -103,17 +142,10 @@ export default function FallAlertModal() {
           </Text>
 
           <Text style={[styles.body, { color: theme.secondaryText }]}>
-            {activeFall.latitude && activeFall.longitude
-              ? `Coordinates: ${Number(activeFall.latitude).toFixed(4)}, ${Number(
-                  activeFall.longitude,
-                ).toFixed(4)}.\n`
-              : ""}
-            {activeFall.tiltAngle
-              ? `Impact tilt angle: ${activeFall.tiltAngle}°.`
-              : "Sudden impact detected."}
+            Impact: {activeFall.impactMagnitude.toFixed(1)}g. Posture changed by{" "}
+            {activeFall.postureAngle}°.
           </Text>
 
-          {/* Countdown Indicator */}
           <View
             style={[
               styles.countdownBox,
@@ -124,7 +156,7 @@ export default function FallAlertModal() {
             ]}
           >
             <Text style={[styles.countdownLabel, { color: theme.secondaryText }]}>
-              Auto-escalating to Emergency Contacts in:
+              Emergency SOS will send automatically in:
             </Text>
             <Text
               style={[
@@ -148,20 +180,37 @@ export default function FallAlertModal() {
             />
           </View>
 
-          {/* Action Buttons */}
+          {error ? (
+            <Text accessibilityRole="alert" style={styles.error}>
+              {error} You can retry SOS or dismiss this alert if you are safe.
+            </Text>
+          ) : null}
+
           <View style={styles.actions}>
             <TouchableOpacity
-              style={[styles.okButton, { backgroundColor: theme.primary }]}
-              onPress={() => handle("confirmed_false_alarm")}
+              accessibilityRole="button"
+              disabled={isSubmitting}
+              style={[
+                styles.okButton,
+                { backgroundColor: theme.primary, opacity: isSubmitting ? 0.6 : 1 },
+              ]}
+              onPress={dismissFalseAlarm}
             >
-              <Text style={styles.okText}>I'm OK (False Alarm)</Text>
+              <Text style={styles.okText}>I'm OK</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.alertButton, { backgroundColor: theme.danger }]}
-              onPress={() => handle("escalated_sos")}
+              accessibilityRole="button"
+              disabled={isSubmitting}
+              style={[
+                styles.alertButton,
+                { backgroundColor: theme.danger, opacity: isSubmitting ? 0.6 : 1 },
+              ]}
+              onPress={sendEmergency}
             >
-              <Text style={styles.alertText}>SOS Now</Text>
+              <Text style={styles.alertText}>
+                {isSubmitting ? "Sending..." : "SOS Now"}
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -238,6 +287,13 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     height: 3,
+  },
+  error: {
+    color: "#b91c1c",
+    fontSize: 13,
+    lineHeight: 18,
+    textAlign: "center",
+    marginBottom: 14,
   },
   actions: {
     flexDirection: "row",

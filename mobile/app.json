@@ -18,7 +18,8 @@
         "NSLocationWhenInUseUsageDescription": "TrailGuard uses your location to track hike routes and broadcast GPS coordinates during emergencies.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "TrailGuard monitors your GPS location in the background during active hikes to record emergency coordinates if a fall occurs.",
         "NSBluetoothAlwaysUsageDescription": "TrailGuard maintains a Bluetooth Low Energy link with your wearable in the background to monitor vitals and detect sudden fall impacts.",
-        "NSBluetoothPeripheralUsageDescription": "TrailGuard pairs with smart wearable sensors via BLE."
+        "NSBluetoothPeripheralUsageDescription": "TrailGuard pairs with smart wearable sensors via BLE.",
+        "NSMotionUsageDescription": "TrailGuard uses the phone accelerometer to detect falls locally and create an emergency alert."
       }
     },
     "android": {
@@ -42,7 +43,19 @@
       ]
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "TrailGuard uses phone motion to detect falls locally."
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ]
     ]
   }
 }
