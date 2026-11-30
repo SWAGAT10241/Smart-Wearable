@@ -1721,18 +1721,27 @@ export default function Landing() {
         >
           <div className="flex items-center justify-between gap-2">
             <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setMenuOpen(false)}>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-600 text-xs font-bold text-white shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold text-white shadow-sm">
                 🛡
               </span>
               <div className="flex flex-col">
                 <span className="text-sm font-bold tracking-tight font-sans">
-                  TRAIL<span className="text-cyan-500">GUARD</span>
+                  TRAIL<span className="text-teal-400">GUARD</span>
                 </span>
                 <span className={`text-[8px] font-mono tracking-wider ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                   SWAAS · Autonomous Safety
                 </span>
               </div>
             </Link>
+
+            {/* Tactical Brand Telemetry Indicator (Navigation as Brand Identity) */}
+            <div className="hidden lg:flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[10px] text-teal-400 font-bold tracking-wider uppercase">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-400"></span>
+              </span>
+              <span>LoRa 868MHz Mesh Online</span>
+            </div>
 
             <nav
               className={`hidden items-center gap-1 font-mono text-xs font-medium xl:flex ${
@@ -1838,79 +1847,83 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section (Photo-Driven & Focused Hero Framework) */}
       <section
         id="overview"
-        className="relative z-10 border-b px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:px-8 overflow-hidden min-h-[580px] flex items-center"
+        className="relative z-10 border-b px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32 lg:px-8 overflow-hidden min-h-[620px] flex items-center"
       >
+        {/* Subtle Physical Material Texture (Tactical Dot Grid Background) */}
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(#2dd4bf15_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_20%,#000_70%,transparent_100%)] opacity-40 pointer-events-none" />
+
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              {/* Enterprise Reliability Eyebrow */}
+              {/* Tactical Eyebrow */}
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-xs font-medium backdrop-blur-md ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-xs font-semibold backdrop-blur-md ${
                   isDark
-                    ? "border-[#00D4FF]/30 bg-[#00D4FF]/10 text-[#00D4FF]"
-                    : "border-cyan-200 bg-white/80 text-cyan-800"
+                    ? "border-teal-500/30 bg-teal-500/10 text-teal-300"
+                    : "border-teal-200 bg-teal-50/80 text-teal-800"
                 }`}
               >
-                <span>Autonomous fall rescue · LoRa mesh, no cell plan</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                <span>Autonomous Fall Rescue · 15 km LoRa Mesh · Zero Cellular</span>
               </div>
 
-              {/* Bold Headline Communicating Core Benefit */}
+              {/* Bold Headline in High-Contrast Negative Space */}
               <h1
-                className={`mt-4 max-w-[640px] text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight ${
+                className={`mt-4 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] [text-wrap:balance] ${
                   isDark ? "text-white" : "text-slate-900"
                 }`}
               >
                 Off-Grid Telemetry and Fall Rescue for Wilderness Operations
               </h1>
 
-              {/* Supporting Subheading Clarifying What the Product Does */}
-              <p className={`mt-3 max-w-[520px] text-base leading-relaxed sm:text-lg ${
+              {/* Supporting Subheading Clarifying Purpose & Privacy */}
+              <p className={`mt-4 max-w-[540px] text-base leading-relaxed sm:text-lg [text-wrap:pretty] ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                Autonomous fall detection and 15 km LoRa mesh telemetry for wilderness operators and hikers. Zero cellular needed. 100% private.
+                Autonomous on-body kinematic fall detection and 15 km LoRa mesh telemetry for backcountry operators and lone hikers. 100% private on-device processing.
               </p>
 
-              {/* Primary Call-to-Action with Animated SAR Helicopter Launch + Secondary Live Simulator */}
+              {/* Primary Call-to-Action + Secondary Live Simulator */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={handleStartTrial}
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
-                  className="group relative inline-flex items-center gap-3 rounded-xl bg-[#00D4FF] px-7 py-3.5 text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(0,212,255,0.35)] transition-all duration-300 hover:bg-[#38BDF8] hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(0,212,255,0.5),0_10px_25px_rgba(0,0,0,0.3)] active:translate-y-0 active:scale-[0.97] cursor-pointer"
+                  className="group relative inline-flex items-center gap-3 rounded-xl bg-teal-400 px-7 py-3.5 text-sm sm:text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(45,212,191,0.3)] transition-all duration-300 hover:bg-teal-300 hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(45,212,191,0.45)] active:translate-y-0 active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Create an operator account</span>
-                  <IoArrowForwardOutline className="text-xl transition-transform duration-300 group-hover:translate-x-1.5" />
+                  <span>Create Operator Account</span>
+                  <IoArrowForwardOutline className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
 
                 <a
                   href="#simulator"
                   onClick={(e) => smoothScrollTo(e, "#simulator")}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:shadow-lg active:translate-y-0 active:scale-[0.97] cursor-pointer ${
+                  className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] cursor-pointer ${
                     isDark
                       ? "border-slate-800 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-slate-700"
                       : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
-                  <IoRadioOutline className="h-4 w-4 text-cyan-500" />
+                  <IoRadioOutline className="h-4 w-4 text-teal-400" />
                   <span>Launch Live Simulator</span>
                 </a>
               </div>
 
-              {/* Risk Reversals & Enterprise Guarantees */}
+              {/* Risk Reversals & Operational Guarantees */}
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                  Account signup, no card
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                  Free account signup, no card
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-                  Hardware kit is not a checkout yet
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                  Hardware pairing via Web Bluetooth
                 </span>
-                <Link to="/compliance" className="underline decoration-slate-600 underline-offset-2 hover:text-cyan-400">
+                <Link to="/compliance" className="underline decoration-slate-600 underline-offset-2 hover:text-teal-400">
                   Certification status
                 </Link>
               </div>

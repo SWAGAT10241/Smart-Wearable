@@ -10,6 +10,7 @@ import { useLiveData } from "../context/LiveDataContext";
 import { authApi } from "../lib/apiClient";
 import PhoneField from "../components/auth/PhoneField";
 import DeviceCard from "../components/devices/DeviceCard";
+import { DeviceCardSkeleton } from "../components/common/Skeleton";
 import Row from "../components/common/InfoRow";
 import {
   IoSunnyOutline,
@@ -572,8 +573,9 @@ export default function Settings() {
               </div>
 
               {devicesLoading ? (
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center text-xs text-[var(--color-text-secondary)]">
-                  Loading devices…
+                <div className="space-y-3" role="status" aria-label="Loading paired devices">
+                  <DeviceCardSkeleton />
+                  <DeviceCardSkeleton />
                 </div>
               ) : devices.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">

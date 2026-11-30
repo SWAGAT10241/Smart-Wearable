@@ -78,4 +78,20 @@ describe("About Page", () => {
       screen.getByText("Hardware Device Authentication")
     ).toBeInTheDocument();
   });
+
+  it("switches to the Credits & Sources tab", () => {
+    render(
+      <BrowserRouter>
+        <About />
+      </BrowserRouter>
+    );
+
+    const tab = screen.getByRole("button", { name: /Credits & Sources/i });
+    fireEvent.click(tab);
+
+    expect(
+      screen.getByText("Open-Source Acknowledgments & Design Credits")
+    ).toBeInTheDocument();
+    expect(screen.getByText(/RadioLib/i)).toBeInTheDocument();
+  });
 });
