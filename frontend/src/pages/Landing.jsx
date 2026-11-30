@@ -2232,6 +2232,9 @@ export default function Landing() {
             <Link to="/docs" className="hover:text-cyan-400 transition">
               Docs
             </Link>
+            <Link to="/compliance" className="hover:text-cyan-400 transition">
+              Compliance
+            </Link>
             <a href="#overview" className="hover:text-cyan-400 transition">
               Back to Top
             </a>
