@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
+import { prefetchRoute } from "../utils/prefetch";
 import Motion3DCard from "../components/ui/Motion3DCard";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
@@ -1779,6 +1780,8 @@ export default function Landing() {
 
               <Link
                 to="/login"
+                onMouseEnter={() => prefetchRoute("/login")}
+                onFocus={() => prefetchRoute("/login")}
                 className={`hidden rounded-full border px-3.5 py-1 font-mono text-xs font-medium sm:inline-block ${
                   isDark ? "border-slate-800 text-slate-300" : "border-slate-200 text-slate-700"
                 }`}
@@ -1788,6 +1791,8 @@ export default function Landing() {
 
               <Link
                 to="/dashboard"
+                onMouseEnter={() => prefetchRoute("/dashboard")}
+                onFocus={() => prefetchRoute("/dashboard")}
                 className="hidden items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] sm:flex"
               >
                 <span className="lg:hidden">Dashboard</span>
@@ -1873,6 +1878,8 @@ export default function Landing() {
                 <button
                   type="button"
                   onClick={handleStartTrial}
+                  onMouseEnter={() => prefetchRoute("/register")}
+                  onFocus={() => prefetchRoute("/register")}
                   className="group relative inline-flex items-center gap-3 rounded-xl bg-[#00D4FF] px-7 py-3.5 text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(0,212,255,0.35)] transition-all duration-300 hover:bg-[#38BDF8] hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(0,212,255,0.5),0_10px_25px_rgba(0,0,0,0.3)] active:translate-y-0 active:scale-[0.97] cursor-pointer"
                 >
                   <span>Create an operator account</span>
