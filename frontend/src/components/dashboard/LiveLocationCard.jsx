@@ -1,6 +1,19 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { IoCopyOutline, IoCheckmarkOutline, IoNavigateOutline } from "react-icons/io5";
-import LiveMap from "../LiveMap";
+
+// Island Architecture: Lazy load heavy MapLibre GL bundle only when component is rendered
+const LiveMap = lazy(() => import("../LiveMap"));
+
+function MapLoadingFallback() {
+  return (
+    <div className="flex h-full min-h-[220px] w-full flex-col items-center justify-center gap-2 bg-[var(--color-surface-alt)]">
+      <div className="h-6 w-6 animate-spin rounded-full border-2 border-teal-500 border-t-transparent" />
+      <span className="font-mono text-[10px] tracking-wider text-[var(--color-text-muted)] uppercase font-semibold">
+        INITIALIZING TACTICAL MAP…
+      </span>
+    </div>
+  );
+}
 
 export default function LiveLocationCard({ loc, trail, hasLocation, locationUpdatedText }) {
   const [copied, setCopied] = useState(false);
@@ -65,11 +78,13 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
         data-lenis-prevent="true"
         className="min-h-0 flex-1 overflow-hidden rounded-[var(--radius-card-inner)] border border-[var(--color-border)] bg-[var(--color-surface-alt)]"
       >
-        <LiveMap
-          latitude={loc?.latitude}
-          longitude={loc?.longitude}
-          trail={trail}
-        />
+        <Suspense fallback={<MapLoadingFallback />}>
+          <LiveMap
+            latitude={loc?.latitude}
+            longitude={loc?.longitude}
+            trail={trail}
+          />
+        </Suspense>
       </div>
 
       {/* Coordinate Telemetry Strip */}
