@@ -44,7 +44,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
       >
         {recentFalls.length === 0 ? (
           <div
-            className="flex h-full flex-col items-center justify-center gap-2.5 rounded-[var(--radius-xl)] border p-[var(--space-6)] text-center transition-all"
+            className="flex h-full flex-col items-center justify-center gap-2.5 rounded-[var(--radius-card-inner)] border p-[var(--space-6)] text-center transition-all"
             style={{
               borderColor: "oklch(0.60 0.18 155 / 0.25)",
               background: "oklch(0.24 0.10 155 / 0.08)",
@@ -97,7 +97,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                   tabIndex={0}
                   title="Click to view Kinematic Risk Breakdown and Dispatch Triage"
                   onKeyDown={(e) => e.key === "Enter" && openTriage(fall)}
-                  className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-[var(--space-3)] transition hover:border-teal-400/40 hover:bg-white/[0.04] cursor-pointer relative overflow-hidden"
+                  className="rounded-[var(--radius-card-inner)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-[var(--space-3)] transition hover:border-teal-400/40 hover:bg-white/[0.04] cursor-pointer relative overflow-hidden"
                   style={{
                     borderLeftWidth: "3px",
                     borderLeftColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",

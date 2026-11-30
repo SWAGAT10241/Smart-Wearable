@@ -24,9 +24,16 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
 - **Rule:** Never use rotating conic gradient border beams (`BorderBeamCard`, `animate-border-beam`, `bg-[conic-gradient(...)]`).
 - **Enforcement:** Surfaces must use single-layer cards with clean, subtle 1px borders (`border-slate-800` in dark mode, `border-slate-200` in light mode).
 
-### 6. No Nested Card "Squircles"
-- **Rule:** Prohibit nesting 3 to 4 layers of rounded cards inside each other (`rounded-3xl` > `rounded-[23px]` > `rounded-xl` > `rounded-lg`).
-- **Enforcement:** Maintain clean, flat single-layer card surfaces with uniform corner radiuses (`rounded-xl` or `rounded-2xl`).
+### 6. Concentric Corner Radius Scale (No Nested "Squircles")
+- **Rule:** When nesting rounded elements inside rounded containers, always follow the mathematical concentric formula:
+  $$R_{\text{inner}} = R_{\text{outer}} - \text{Padding} - \text{BorderWidth}$$
+  - **Share the Center:** Inner and outer curves must share the exact same focal center of curvature to eliminate pinched, bulging, or awkward corner gaps.
+  - **Count the Border:** Always subtract the 1px/2px container border width along with internal padding from the inner radius.
+  - **The Exception:** When $\text{Padding} \ge R_{\text{outer}}$, the inner element is sufficiently far from the corner that it no longer shares the curve center; use clean micro radii ($4\text{px}$–$6\text{px}$) or floating pill badges (`rounded-full`). Never blindly set $R_{\text{inner}} = R_{\text{outer}}$.
+- **Enforcement:**
+  - Primary Card $24\text{px}$ with $16\text{px}$ padding $\to$ Inner container $R_{\text{inner}} = 24 - 16 - 1 = 7\text{px} \approx 8\text{px}$ (`rounded-md` / `rounded-lg`).
+  - Secondary Card $16\text{px}$ with $10\text{px}$ padding $\to$ Inner icon box $R_{\text{inner}} = 16 - 10 - 1 = 5\text{px} \approx 6\text{px}$ (`rounded-sm` / `rounded-md`).
+  - Prohibit nesting arbitrary mismatched corner radii (`rounded-3xl` > `rounded-2xl` inside small padding). Maintain calibrated concentric continuity across all surfaces.
 
 ### 7. Authentic Telemetry (No Mock Sci-Fi Arcade Jargon)
 - **Rule:** Never invent arcade sci-fi HUD strings (e.g., `REC [●] LIVE LiDAR SCAN`, `GPS LOCK // 12-SATELLITE FIX`).

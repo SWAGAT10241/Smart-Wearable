@@ -275,14 +275,14 @@ export default function Sidebar() {
                   title={`Paired Wearable: ${rawDeviceName} | Status: ${connectionLabel} | Battery: ${
                     batteryPercent != null ? `${batteryPercent}%` : "100%"
                   }`}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15 border border-teal-500/30 text-[var(--brand-teal)] hover:scale-105 transition"
+                  className="flex h-8 w-8 items-center justify-center rounded-md bg-teal-500/15 border border-teal-500/30 text-[var(--brand-teal)] hover:scale-105 transition"
                 >
                   <IoWatchOutline className="h-4 w-4" />
                 </Link>
               ) : (
                 <>
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-[var(--brand-teal)]">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-teal-500/30 bg-teal-500/15 text-[var(--brand-teal)]">
                       <IoWatchOutline className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">

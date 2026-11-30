@@ -323,7 +323,7 @@ export default function SearchModal({ isOpen, onClose }) {
                     type="button"
                     onClick={item.action}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-xs transition cursor-pointer ${
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-xs transition cursor-pointer ${
                       isSelected
                         ? isDark
                           ? "bg-teal-500/15 border border-teal-500/35 text-white shadow-[0_0_12px_oklch(0.85_0.16_175/0.12)]"

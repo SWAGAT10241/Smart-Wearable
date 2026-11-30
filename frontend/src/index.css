@@ -187,18 +187,23 @@
   --space-24: 96px;
 
   /* =========================================================================
-     CORE RADIUS TOKENS (Fatigue-Free 5-Tier Apple Continuous Curvature System)
-     Single source of truth: 5 core tiers replacing 17 scattered variables.
-     Modify these 5 to effortlessly control every curve across the app!
+     CORE RADIUS TOKENS (Concentric Curvature System)
+     Formula: R_inner = max(0px, R_outer - Padding - BorderWidth)
+     1. Share the Center: R_inner shares focal center with R_outer
+     2. Count the Border: Subtract border width along with padding
+     3. The Exception: When Padding >= R_outer, use micro radius (4-6px) or pill
      ========================================================================= */
-  --radius-sm: 6px;                          /* 1. Micro: Badges, tags, kbd shortcuts */
-  --radius-md: 12px;                         /* 2. Interactive: Buttons, inputs, search fields */
-  --radius-lg: 16px;                         /* 3. Concentric Inner: Secondary containers, inner cards, popovers */
-  --radius-card: 24px;                       /* 4. Primary Surfaces: Dashboard cards, modals, sheets */
-  --radius-full: 9999px;                     /* 5. Pill: Round badges, circular avatars, status dots */
+  --radius-xs: 4px;                          /* Micro: kbd shortcuts, tiny chips */
+  --radius-sm: 6px;                          /* 1. Micro: Badges, tags, inner sub-elements */
+  --radius-md: 8px;                          /* 2. Concentric Inner: Elements inside 20-24px cards with 12-16px padding */
+  --radius-lg: 12px;                         /* 3. Interactive: Buttons, inputs, search fields, secondary containers */
+  --radius-xl: 16px;                         /* 4. Medium Surfaces: Floating popovers, dropdowns, nested cards */
+  --radius-card: 24px;                       /* 5. Primary Surfaces: Dashboard cards, modals, sheets */
+  --radius-full: 9999px;                     /* 6. Pill: Round badges, circular avatars, status dots */
 
-  /* Mathematical Concentric Curve (R_inner = R_card - padding) */
-  --radius-inner: calc(var(--radius-card) - 10px);
+  /* Mathematical Concentric Curve (R_inner = R_card - padding - border) */
+  --radius-card-inner: calc(var(--radius-card) - var(--card-padding, 16px) - 1px); /* 24 - 16 - 1 = 7px -> matches --radius-md (8px) */
+  --radius-inner: var(--radius-card-inner);
 
   /* Unified Semantic Aliases (Zero Broken References Across Codebase) */
   --radius-none: 0px;
