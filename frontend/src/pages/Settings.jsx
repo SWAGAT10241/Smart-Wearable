@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import AppLayout from "../components/app/AppLayout";
 import Field from "../components/auth/Field";
@@ -8,10 +9,22 @@ import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
 import { authApi } from "../lib/apiClient";
 import PhoneField from "../components/auth/PhoneField";
-import PairDevicePanel from "../components/PairDevicePanel";
-
 import DeviceCard from "../components/devices/DeviceCard";
 import Row from "../components/common/InfoRow";
+import {
+  IoSunnyOutline,
+  IoMoonOutline,
+  IoShieldCheckmarkOutline,
+  IoPersonOutline,
+  IoWatchOutline,
+  IoColorPaletteOutline,
+  IoLogOutOutline,
+  IoCheckmarkCircleOutline,
+  IoAlertCircleOutline,
+} from "react-icons/io5";
+
+// Lazy-load heavy pairing panel (@zxing/browser) to accelerate initial settings render
+const PairDevicePanel = lazy(() => import("../components/PairDevicePanel"));
 
 export default function Settings() {
   const { user, logout, refreshUser } = useAuth();
@@ -37,9 +50,19 @@ export default function Settings() {
     loading: devicesLoading,
   } = useDevices();
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
+  const activeTab = ["account", "wearables", "preferences"].includes(tabParam)
+    ? tabParam
+    : "account";
+
+  const handleTabChange = (newTab) => {
+    setSearchParams({ tab: newTab }, { replace: true });
+  };
 
   const [editingSafety, setEditingSafety] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState(null);
 
   const [form, setForm] = useState({
     phoneNumber: "",
@@ -61,11 +84,19 @@ export default function Settings() {
     });
   }, [user]);
 
+  // Auto-dismiss feedback message after 5 seconds
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), 5000);
+    return () => clearTimeout(timer);
+  }, [feedback]);
+
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const saveSafety = async () => {
     setBusy(true);
+    setFeedback(null);
 
     try {
       await authApi.completeProfile({
@@ -76,8 +107,18 @@ export default function Settings() {
 
       await refreshUser();
       setEditingSafety(false);
+      setFeedback({
+        type: "success",
+        message: "Safety parameters and emergency contacts updated successfully.",
+      });
     } catch (e) {
       console.error("Failed to update safety information:", e);
+      setFeedback({
+        type: "error",
+        message:
+          e?.response?.data?.message ||
+          "Failed to update safety information. Please check your connection.",
+      });
     } finally {
       setBusy(false);
     }
@@ -92,6 +133,7 @@ export default function Settings() {
       weight: user?.weight ?? "",
     });
     setEditingSafety(false);
+    setFeedback(null);
   };
 
   const toggleStatus = async (deviceId, status) => {
@@ -113,8 +155,20 @@ export default function Settings() {
     await removeDevice(deviceId);
   };
 
-  const phone = user?.phoneNumber || "Not provided";
+  // Readiness Checklist Calculation
+  const readinessChecks = [
+    Boolean(user?.username),
+    Boolean(user?.email),
+    Boolean(user?.phoneNumber),
+    Boolean(user?.emergencyContactName && user?.emergencyContactPhone),
+    user?.height != null && user?.height !== "",
+    user?.weight != null && user?.weight !== "",
+  ];
+  const readinessPercent = Math.round(
+    (readinessChecks.filter(Boolean).length / readinessChecks.length) * 100
+  );
 
+  const phone = user?.phoneNumber || "Not provided";
   const emergency =
     user?.emergencyContactName && user?.emergencyContactPhone
       ? `${user.emergencyContactName} · ${user.emergencyContactPhone}`
@@ -123,326 +177,531 @@ export default function Settings() {
   const height = user?.height != null ? `${user.height} cm` : "Not provided";
   const weight = user?.weight != null ? `${user.weight} kg` : "Not provided";
 
-  const card =
-    "rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]";
+  const cardStyle =
+    "rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-[var(--shadow-card)]";
 
-  const option = (active) =>
-    `rounded-xl border p-4 text-left transition ${
+  const themeOption = (active) =>
+    `flex-1 rounded-xl border p-4 text-left transition-all cursor-pointer ${
       active
-        ? "border-teal-400 bg-teal-400/10 ring-2 ring-teal-400/20"
-        : "border-[var(--color-border)] bg-[var(--color-surface-alt)] hover:border-teal-400/40"
+        ? "border-teal-400/80 bg-teal-500/15 ring-2 ring-teal-400/20 shadow-xs"
+        : "border-[var(--color-border)] bg-[var(--color-surface-alt)] hover:border-teal-400/40 hover:bg-[var(--color-surface)]"
     }`;
+
+  const tabs = [
+    { id: "account", label: "Account & Safety", icon: IoShieldCheckmarkOutline },
+    {
+      id: "wearables",
+      label: "Wearables & Hardware",
+      icon: IoWatchOutline,
+      badge: devices.length,
+    },
+    { id: "preferences", label: "System & Theme", icon: IoColorPaletteOutline },
+  ];
+
+  const onTabKeyDown = (e, index) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const nextIndex = (index + 1) % tabs.length;
+      handleTabChange(tabs[nextIndex].id);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const prevIndex = (index - 1 + tabs.length) % tabs.length;
+      handleTabChange(tabs[prevIndex].id);
+    }
+  };
 
   return (
     <AppLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)]">
-            Settings
-          </h1>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            Manage your account, safety information, and TrailGuard devices.
-          </p>
-        </header>
-
-        {/* Appearance */}
-        <section className={card}>
-          <h3 className="text-lg font-semibold text-[var(--color-text)]">Appearance</h3>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            Choose how TrailGuard looks on your device.
-          </p>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <button type="button" onClick={setLightTheme} className={option(theme === "light")}>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">☀️</span>
-                <div>
-                  <p className="font-semibold text-[var(--color-text)]">Light</p>
-                  <p className="text-xs text-[var(--color-text-secondary)]">
-                    Use the bright theme
-                  </p>
-                </div>
-              </div>
-            </button>
-
-            <button type="button" onClick={setDarkTheme} className={option(theme === "dark")}>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">🌙</span>
-                <div>
-                  <p className="font-semibold text-[var(--color-text)]">Dark</p>
-                  <p className="text-xs text-[var(--color-text-secondary)]">
-                    Use the dark theme
-                  </p>
-                </div>
-              </div>
-            </button>
+      <div className="mx-auto w-full max-w-3xl space-y-6">
+        {/* Page Header with Readiness Badge */}
+        <header className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-2xl font-black tracking-tight text-[var(--color-text)] font-sans">
+                Settings
+              </h1>
+              <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-teal-400 uppercase">
+                Operator Station
+              </span>
+            </div>
+            <p className="mt-1 text-xs sm:text-sm text-[var(--color-text-secondary)] font-medium">
+              Manage your personal credentials, emergency dispatch parameters, and paired wearables.
+            </p>
           </div>
-        </section>
 
-        {/* Account */}
-        <section className={card}>
-          <h3 className="mb-4 text-lg font-semibold text-[var(--color-text)]">
-            Account
-          </h3>
-
-          <div className="space-y-3">
-            <Row label="Username" value={user?.username || "Not provided"} />
-            <Row label="Email" value={user?.email || "Not provided"} />
-            <Row
-              label="Sign-in method"
-              value={user?.authProvider === "google" ? "Google" : "Email & password"}
-              badge={user?.authProvider === "google" ? "CONNECTED" : undefined}
+          {/* Safety Readiness Progress Pill */}
+          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                readinessPercent === 100 ? "bg-teal-400 animate-pulse" : "bg-amber-400"
+              }`}
             />
-          </div>
-        </section>
-
-        {/* Safety */}
-        <section className={card}>
-          <h3 className="mb-4 text-lg font-semibold text-[var(--color-text)]">
-            Safety Info
-          </h3>
-
-          {!editingSafety ? (
-            <div className="space-y-3">
-              <Row label="Phone number" value={phone} />
-              <Row label="Emergency contact" value={emergency} />
-              <Row label="Height" value={height} />
-              <Row label="Weight" value={weight} />
-
-              <Button variant="secondary" onClick={() => setEditingSafety(true)}>
-                Edit safety info
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="grid gap-3 md:grid-cols-2">
-                <PhoneField label="Phone number" name="phoneNumber" value={form.phoneNumber} onChange={onChange} defaultCountry="IN"/>
-                <Field label="Height (cm)" name="height" type="number" value={form.height} onChange={onChange} />
-                <Field label="Emergency contact name" name="emergencyContactName" value={form.emergencyContactName} onChange={onChange} />
-                <Field label="Weight (kg)" name="weight" type="number" value={form.weight} onChange={onChange} />
-              </div>
-              <PhoneField label="Emergency contact phone" name="emergencyContactPhone" value={form.emergencyContactPhone} onChange={onChange} defaultCountry="IN"/>
-              <div className="grid gap-3 md:grid-cols-2">
-                <Button onClick={saveSafety} disabled={busy}>
-                  {busy ? "Saving…" : "Save changes"}
-                </Button>
-                <Button variant="secondary" onClick={cancelSafety} disabled={busy}>
-                  Cancel
-                </Button>
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Devices */}
-        <section className={card}>
-          <div className="mb-4 flex items-start justify-between gap-4">
-            <div>
-              <h3 className="text-lg font-semibold text-[var(--color-text)]">Devices</h3>
-              <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                Connect and manage your TrailGuard wearables.
-              </p>
-            </div>
-
-            <span className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)]">
-              {devices.length} {devices.length === 1 ? "device" : "devices"}
+            <span>
+              Safety Profile:{" "}
+              <strong className={readinessPercent === 100 ? "text-teal-400" : "text-amber-400"}>
+                {readinessPercent}%
+              </strong>
             </span>
           </div>
+        </header>
 
-          <PairDevicePanel
-            onPaired={refreshDevices}
-            onTelemetry={ingestTelemetryFrame}
-            onTelemetrySession={attachBleTelemetrySession}
-            onConnectionState={setBleConnectionState}
-          />
-          <p
-            className="mb-4 text-xs text-[var(--color-text-secondary)]"
-            role="status"
-            aria-live="polite"
+        {/* Dynamic Toast / Feedback Alert */}
+        {feedback && (
+          <div
+            role="alert"
+            className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
+              feedback.type === "success"
+                ? "border-teal-500/30 bg-teal-500/10 text-teal-300"
+                : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+            }`}
           >
-            BLE connection: {bleConnectionState.toLowerCase().replaceAll("_", " ")}
-            {bleConnectionState === "STALE" &&
-              " — no valid telemetry has arrived for 60 seconds; displayed readings may be outdated."}
-            {bleConnectionState === "UNAUTHORIZED" &&
-              " — device authorization was rejected. Re-pair or verify device access."}
-          </p>
-          {deviceStatus && (
-            <div
-              className="mb-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4"
-              aria-label="Device status"
+            <div className="flex items-center gap-2">
+              {feedback.type === "success" ? (
+                <IoCheckmarkCircleOutline className="h-4 w-4 shrink-0 text-teal-400" />
+              ) : (
+                <IoAlertCircleOutline className="h-4 w-4 shrink-0 text-rose-400" />
+              )}
+              <span>{feedback.message}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFeedback(null)}
+              className="text-[var(--color-text-secondary)] hover:text-[var(--color-text)] cursor-pointer text-sm font-bold"
+              aria-label="Dismiss message"
             >
-              <div className="mb-3 flex items-baseline justify-between gap-3">
-                <h4 className="text-sm font-semibold text-[var(--color-text)]">
-                  Device status
-                </h4>
-                {deviceStatusUpdatedAt && (
-                  <span className="text-xs text-[var(--color-text-muted)]">
-                    Updated {new Date(deviceStatusUpdatedAt).toLocaleTimeString()}
+              ×
+            </button>
+          </div>
+        )}
+
+        {/* Tab Navigation with WAI-ARIA and Keyboard Arrow support */}
+        <nav
+          className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2 overflow-x-auto"
+          role="tablist"
+          aria-label="Settings sections"
+        >
+          {tabs.map((tab, idx) => {
+            const active = activeTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-selected={active}
+                aria-controls={`panel-${tab.id}`}
+                tabIndex={active ? 0 : -1}
+                type="button"
+                onClick={() => handleTabChange(tab.id)}
+                onKeyDown={(e) => onTabKeyDown(e, idx)}
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  active
+                    ? "bg-teal-500/15 text-teal-400 border border-teal-500/30 shadow-xs"
+                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-alt)]"
+                }`}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{tab.label}</span>
+                {tab.badge != null && (
+                  <span
+                    className={`ml-0.5 rounded-full px-2 py-0.5 text-[10px] font-mono font-bold ${
+                      active
+                        ? "bg-teal-500/30 text-teal-300"
+                        : "bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
+                    }`}
+                  >
+                    {tab.badge}
                   </span>
                 )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* TAB 1: Account & Safety Information */}
+        {activeTab === "account" && (
+          <div
+            id="panel-account"
+            role="tabpanel"
+            aria-labelledby="tab-account"
+            className="space-y-6 animate-in fade-in duration-200"
+          >
+            {/* Account Profile Card */}
+            <section className={cardStyle}>
+              <div className="mb-4 flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
+                  <IoPersonOutline className="h-4 w-4" />
+                </div>
+                <div>
+                  <h2 className="text-base font-bold text-[var(--color-text)]">
+                    Operator Account
+                  </h2>
+                  <p className="text-xs text-[var(--color-text-secondary)]">
+                    Identity and authentication credentials
+                  </p>
+                </div>
               </div>
-              <dl className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Device state</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.deviceState}
-                  </dd>
+
+              <div className="space-y-3">
+                <Row label="Username" value={user?.username || "Not provided"} />
+                <Row label="Email address" value={user?.email || "Not provided"} />
+                <Row
+                  label="Sign-in method"
+                  value={user?.authProvider === "google" ? "Google OAuth" : "Email & Password"}
+                  badge={user?.authProvider === "google" ? "SECURE OAUTH" : undefined}
+                />
+              </div>
+            </section>
+
+            {/* Safety Parameters & Emergency Contact Card */}
+            <section className={cardStyle}>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
+                    <IoShieldCheckmarkOutline className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-[var(--color-text)]">
+                      Safety & Incident Dispatch
+                    </h2>
+                    <p className="text-xs text-[var(--color-text-secondary)]">
+                      Autonomous notification parameters during fall triage
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Device connection</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.connectionStatus.toLowerCase()}
-                  </dd>
+
+                {!editingSafety && (
+                  <Button variant="secondary" onClick={() => setEditingSafety(true)}>
+                    Edit Info
+                  </Button>
+                )}
+              </div>
+
+              {!editingSafety ? (
+                <div className="space-y-3">
+                  <Row label="Phone number" value={phone} />
+                  <Row label="Emergency contact" value={emergency} />
+                  <Row label="Height" value={height} />
+                  <Row label="Weight" value={weight} />
                 </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Firmware</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.firmwareVersion}
-                  </dd>
+              ) : (
+                <div className="space-y-4 pt-1">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <PhoneField
+                      label="Operator phone number"
+                      name="phoneNumber"
+                      value={form.phoneNumber}
+                      onChange={onChange}
+                      defaultCountry="IN"
+                    />
+                    <Field
+                      label="Emergency contact name"
+                      name="emergencyContactName"
+                      value={form.emergencyContactName}
+                      onChange={onChange}
+                    />
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <PhoneField
+                      label="Emergency contact phone"
+                      name="emergencyContactPhone"
+                      value={form.emergencyContactPhone}
+                      onChange={onChange}
+                      defaultCountry="IN"
+                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <Field
+                        label="Height (cm)"
+                        name="height"
+                        type="number"
+                        value={form.height}
+                        onChange={onChange}
+                      />
+                      <Field
+                        label="Weight (kg)"
+                        name="weight"
+                        type="number"
+                        value={form.weight}
+                        onChange={onChange}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 pt-2">
+                    <Button onClick={saveSafety} disabled={busy}>
+                      {busy ? "Saving…" : "Save changes"}
+                    </Button>
+                    <Button variant="secondary" onClick={cancelSafety} disabled={busy}>
+                      Cancel
+                    </Button>
+                  </div>
                 </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Uptime</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {Math.floor(deviceStatus.uptimeSeconds / 3600)}h{" "}
-                    {Math.floor((deviceStatus.uptimeSeconds % 3600) / 60)}m
-                  </dd>
+              )}
+            </section>
+          </div>
+        )}
+
+        {/* TAB 2: Wearables & Hardware Devices */}
+        {activeTab === "wearables" && (
+          <div
+            id="panel-wearables"
+            role="tabpanel"
+            aria-labelledby="tab-wearables"
+            className="space-y-6 animate-in fade-in duration-200"
+          >
+            {/* Pair New Device Card (Lazy loaded with skeleton fallback) */}
+            <section className={cardStyle}>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
+                    <IoWatchOutline className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-[var(--color-text)]">
+                      Pair New Wearable
+                    </h2>
+                    <p className="text-xs text-[var(--color-text-secondary)]">
+                      Connect ESP32-S3 sensor band via Web Bluetooth or QR code
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Battery</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.batteryHealth === "not_integrated"
-                      ? "Not integrated"
-                      : deviceStatus.batteryPercent === null
-                        ? "Unavailable"
-                        : `${deviceStatus.batteryPercent}%`}
-                  </dd>
+              </div>
+
+              <Suspense
+                fallback={
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-8 text-center text-xs text-[var(--color-text-secondary)]">
+                    Loading hardware pairing scanner…
+                  </div>
+                }
+              >
+                <PairDevicePanel
+                  onPaired={refreshDevices}
+                  onTelemetry={ingestTelemetryFrame}
+                  onTelemetrySession={attachBleTelemetrySession}
+                  onConnectionState={setBleConnectionState}
+                />
+              </Suspense>
+
+              <div className="mt-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-[var(--color-text-secondary)]">
+                    Bluetooth link status:
+                  </span>
+                  <span className="font-mono font-bold uppercase text-teal-400">
+                    {bleConnectionState.toLowerCase().replaceAll("_", " ")}
+                  </span>
                 </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Charging</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.charging === null
-                      ? "Unavailable"
-                      : deviceStatus.charging
-                        ? "Charging"
-                        : "Not charging"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Signal strength</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.rssiDbm === null
-                      ? "Unavailable in this browser"
-                      : `${deviceStatus.rssiDbm} dBm`}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--color-text-secondary)]">Risk engine</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-text)]">
-                    {deviceStatus.riskEngineStatus}
-                  </dd>
-                </div>
-              </dl>
-              <div className="mt-3 border-t border-[var(--color-border)] pt-3 text-xs">
-                <div className="font-medium text-[var(--color-text-secondary)]">
-                  Sensor health
-                </div>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[var(--color-text)]">
-                  {Object.entries(deviceStatus.sensorHealth).map(([sensor, health]) => (
-                    <span key={sensor}>
-                      {sensor}: {health.replaceAll("_", " ")}
+                {bleConnectionState === "STALE" && (
+                  <p className="mt-1 text-[11px] text-amber-400 font-medium">
+                    Warning: Telemetry stale for more than 60 seconds.
+                  </p>
+                )}
+                {bleConnectionState === "UNAUTHORIZED" && (
+                  <p className="mt-1 text-[11px] text-rose-400 font-medium">
+                    Error: Device cryptographic authorization failed.
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {/* Hardware Telemetry Snapshot (if available) */}
+            {deviceStatus && (
+              <section className={cardStyle}>
+                <div className="mb-3 flex items-baseline justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-[var(--color-text)]">
+                      Live Hardware Telemetry
+                    </h3>
+                    <p className="text-xs text-[var(--color-text-secondary)]">
+                      Diagnostic report from active on-body sensor
+                    </p>
+                  </div>
+                  {deviceStatusUpdatedAt && (
+                    <span className="font-mono text-[10px] text-[var(--color-text-muted)]">
+                      Sync {new Date(deviceStatusUpdatedAt).toLocaleTimeString()}
                     </span>
+                  )}
+                </div>
+
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs pt-1">
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Device State</dt>
+                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                      {deviceStatus.deviceState}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Firmware</dt>
+                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                      {deviceStatus.firmwareVersion}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Battery Health</dt>
+                    <dd className="mt-1 font-bold text-sm text-teal-400">
+                      {deviceStatus.batteryHealth === "not_integrated"
+                        ? "N/A"
+                        : deviceStatus.batteryPercent === null
+                          ? "Unavailable"
+                          : `${deviceStatus.batteryPercent}%`}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Edge Risk Engine</dt>
+                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                      {deviceStatus.riskEngineStatus}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            )}
+
+            {/* Paired Devices Management */}
+            <section className={cardStyle}>
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-[var(--color-text)]">
+                    Paired Wearables
+                  </h3>
+                  <p className="text-xs text-[var(--color-text-secondary)]">
+                    Authorized sensor bands linked to this account
+                  </p>
+                </div>
+                <span className="rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-bold text-teal-400 border border-[var(--color-border)]">
+                  {devices.length} {devices.length === 1 ? "device" : "devices"}
+                </span>
+              </div>
+
+              {devicesLoading ? (
+                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center text-xs text-[var(--color-text-secondary)]">
+                  Loading devices…
+                </div>
+              ) : devices.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">
+                  <div className="text-xs font-semibold text-[var(--color-text)]">
+                    No wearables paired yet
+                  </div>
+                  <p className="mt-1 text-[11px] text-[var(--color-text-secondary)]">
+                    Scan a device above using Web Bluetooth or the QR pairing code to link your first wearable.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {devices.map((device) => (
+                    <DeviceCard
+                      key={device.deviceId}
+                      device={device}
+                      selected={device.deviceId === selectedDeviceId}
+                      onSelect={selectDevice}
+                      onRename={renameDevice}
+                      onStatusChange={toggleStatus}
+                      onRemove={remove}
+                    />
                   ))}
                 </div>
-              </div>
-            </div>
-          )}
+              )}
 
-          {/* Device list */}
-          {devicesLoading ? (
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center text-sm text-[var(--color-text-secondary)]">
-              Loading devices…
-            </div>
-          ) : devices.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">
-              <div className="text-sm font-semibold text-[var(--color-text)]">
-                No devices connected
-              </div>
-              <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
-                Use the QR scanner above to pair a wearable over Bluetooth.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {devices.map((device) => (
-                <DeviceCard
-                  key={device.deviceId}
-                  device={device}
-                  selected={device.deviceId === selectedDeviceId}
-                  onSelect={selectDevice}
-                  onRename={renameDevice}
-                  onStatusChange={toggleStatus}
-                  onRemove={remove}
-                />
-              ))}
-            </div>
-          )}
+              {/* Active Selected Device Pill */}
+              {selectedDevice && (
+                <div className="mt-4 rounded-xl border border-teal-400/30 bg-teal-400/5 px-4 py-3">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400">
+                    Active Primary Sensor
+                  </div>
+                  <div className="mt-0.5 text-xs font-bold text-[var(--color-text)] truncate">
+                    {selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-[var(--color-text-muted)] truncate">
+                    {selectedDevice.deviceId}
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        )}
 
-          {/* Selected device */}
-          {selectedDevice && (
-            <div className="mt-4 rounded-xl border border-teal-400/30 bg-teal-400/5 px-4 py-3">
-              <div className="text-xs font-semibold uppercase tracking-wide text-teal-400">
-                Selected device
-              </div>
-
-              <div className="mt-1 text-sm font-semibold text-[var(--color-text)]">
-                {selectedDevice.deviceName ||
-                  selectedDevice.name ||
-                  "TrailGuard Wearable"}
-              </div>
-
-              <div className="mt-0.5 font-mono text-xs text-[var(--color-text-muted)]">
-                {selectedDevice.deviceId}
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Preferences + Danger */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className={card}>
-            <h3 className="mb-4 text-lg font-semibold text-[var(--color-text)]">
-              Preferences
-            </h3>
-
-            <div className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-3 text-sm">
-              <div>
-                <p className="font-medium text-[var(--color-text)]">Current theme</p>
-                <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
-                  Your theme preference is saved automatically.
+        {/* TAB 3: Preferences & System */}
+        {activeTab === "preferences" && (
+          <div
+            id="panel-preferences"
+            role="tabpanel"
+            aria-labelledby="tab-preferences"
+            className="space-y-6 animate-in fade-in duration-200"
+          >
+            {/* Appearance Theme Selector Card */}
+            <section className={cardStyle}>
+              <div className="mb-4">
+                <h2 className="text-base font-bold text-[var(--color-text)]">
+                  Console Theme
+                </h2>
+                <p className="text-xs text-[var(--color-text-secondary)]">
+                  Tactical OKLCH contrast modes for field and night operations
                 </p>
               </div>
 
-              <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-3 py-1 text-xs font-semibold text-teal-400">
-                {theme === "dark" ? "Dark" : "Light"}
-              </span>
-            </div>
-          </section>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={setLightTheme}
+                  className={themeOption(theme === "light")}
+                  aria-pressed={theme === "light"}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-500">
+                      <IoSunnyOutline className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Light Mode</p>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">High contrast daylight</p>
+                    </div>
+                  </div>
+                </button>
 
-          <section className={card}>
-            <h3 className="mb-4 text-lg font-semibold text-[var(--color-text)]">
-              Danger Zone
-            </h3>
+                <button
+                  type="button"
+                  onClick={setDarkTheme}
+                  className={themeOption(theme === "dark")}
+                  aria-pressed={theme === "dark"}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/30 bg-teal-400/10 text-teal-300">
+                      <IoMoonOutline className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Dark Mode</p>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">Low light tactical night</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </section>
 
-            <p className="mb-4 text-sm text-[var(--color-text-secondary)]">
-              Signing out ends your session on this device.
-            </p>
+            {/* Session & Station Security Card */}
+            <section className={cardStyle}>
+              <div className="mb-3 flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/15 text-rose-400">
+                  <IoLogOutOutline className="h-4 w-4" />
+                </div>
+                <div>
+                  <h2 className="text-base font-bold text-[var(--color-text)]">
+                    Operator Session
+                  </h2>
+                  <p className="text-xs text-[var(--color-text-secondary)]">
+                    Workstation session security and token cache control
+                  </p>
+                </div>
+              </div>
 
-            <Button variant="ghost" onClick={logout}>
-              Log out
-            </Button>
-          </section>
-        </div>
+              <p className="mb-4 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                Ending your session immediately terminates local cryptographic tokens, revokes the single-use ticket buffer, and locks this workstation.
+              </p>
+
+              <div className="pt-1">
+                <Button variant="danger" onClick={logout} className="w-full sm:w-auto">
+                  Log Out of Station
+                </Button>
+              </div>
+            </section>
+          </div>
+        )}
       </div>
     </AppLayout>
   );

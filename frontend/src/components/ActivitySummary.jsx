@@ -260,9 +260,9 @@ export default function ActivitySummary({
 
       {/* 4-Column Metric Grid with 1px Tactical Dividers */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
-        {items.map((item) => (
-          <div key={item.key} className="min-w-0">
-            <SummaryItem {...item} />
+        {items.map(({ key, ...itemProps }) => (
+          <div key={key} className="min-w-0">
+            <SummaryItem {...itemProps} />
           </div>
         ))}
       </div>
