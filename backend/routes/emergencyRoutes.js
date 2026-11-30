@@ -37,6 +37,11 @@ function emergencyRoutes() {
   });
 
   router.post("/sessions", protect, emergencySessionController.createSession);
+  router.get(
+    "/sessions/dossier-key",
+    protect,
+    emergencySessionController.getDossierPublicKey,
+  );
   router.get("/sessions/active", protect, emergencySessionController.getActiveSessions);
   router.get(
     "/sessions/:sessionId/audit",

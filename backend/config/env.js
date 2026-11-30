@@ -17,6 +17,9 @@ const config = {
   mongoUri: process.env.MONGODB_URI || "mongodb://localhost:27017/trailguard",
   jwtSecret: process.env.JWT_SECRET || (isTest ? "test-secret" : "default-dev-secret-change-in-production"),
   sessionSecret: process.env.SESSION_SECRET || (isTest ? "test-session" : "default-session-secret"),
+  emergencyDossierPrivateKey: (process.env.EMERGENCY_DOSSIER_RSA_PRIVATE_KEY || "")
+    .replace(/\\n/g, "\n")
+    .trim(),
   google: {
     clientId: process.env.GOOGLE_CLIENT_ID || "",
     clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
