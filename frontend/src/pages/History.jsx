@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import AppLayout from "../components/app/AppLayout";
 import { useDevices } from "../context/DeviceContext";
 import ChartCard from "../components/charts/ChartCard";
+import { ChartCardSkeleton } from "../components/common/Skeleton";
 import LiveMap from "../components/LiveMap";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import { useTelemetryHistory, HISTORY_RANGES } from "../hooks/useTelemetryHistory";
@@ -252,53 +253,63 @@ export default function History() {
 
         {/* COMPACT TREND CHARTS GRID WITH EXPLICIT SCALE INDICATORS */}
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {(metricFilter === "all" || metricFilter === "vitals") && (
+          {loading ? (
             <>
-              <ChartCard
-                title="Heart Rate"
-                points={hrPoints}
-                color="var(--action-destructive)"
-                unit="bpm"
-                sensorType="heart"
-                normalRange="Norm: 60-100"
-              />
-              <ChartCard
-                title="Blood Oxygen"
-                points={spo2Points}
-                color="var(--status-optimal)"
-                unit="% SpO₂"
-                sensorType="oxygen"
-                normalRange="Norm: 95-100%"
-              />
+              <ChartCardSkeleton />
+              <ChartCardSkeleton />
+              <ChartCardSkeleton />
             </>
-          )}
-
-          {(metricFilter === "all" || metricFilter === "env") && (
+          ) : (
             <>
-              <ChartCard
-                title="Temperature"
-                points={tempPoints}
-                color="var(--status-warning)"
-                unit="°C"
-                sensorType="temperature"
-                normalRange="Mild: 18-26°C"
-              />
-              <ChartCard
-                title="Humidity"
-                points={humidityPoints}
-                color="var(--status-info)"
-                unit="%"
-                sensorType="humidity"
-                normalRange="Comfort: 30-60%"
-              />
-              <ChartCard
-                title="Pressure"
-                points={pressurePoints}
-                color="var(--status-info)"
-                unit="hPa"
-                sensorType="pressure"
-                normalRange="Std: 1000-1025"
-              />
+              {(metricFilter === "all" || metricFilter === "vitals") && (
+                <>
+                  <ChartCard
+                    title="Heart Rate"
+                    points={hrPoints}
+                    color="var(--action-destructive)"
+                    unit="bpm"
+                    sensorType="heart"
+                    normalRange="Norm: 60-100"
+                  />
+                  <ChartCard
+                    title="Blood Oxygen"
+                    points={spo2Points}
+                    color="var(--status-optimal)"
+                    unit="% SpO₂"
+                    sensorType="oxygen"
+                    normalRange="Norm: 95-100%"
+                  />
+                </>
+              )}
+
+              {(metricFilter === "all" || metricFilter === "env") && (
+                <>
+                  <ChartCard
+                    title="Temperature"
+                    points={tempPoints}
+                    color="var(--status-warning)"
+                    unit="°C"
+                    sensorType="temperature"
+                    normalRange="Mild: 18-26°C"
+                  />
+                  <ChartCard
+                    title="Humidity"
+                    points={humidityPoints}
+                    color="var(--status-info)"
+                    unit="%"
+                    sensorType="humidity"
+                    normalRange="Comfort: 30-60%"
+                  />
+                  <ChartCard
+                    title="Pressure"
+                    points={pressurePoints}
+                    color="var(--status-info)"
+                    unit="hPa"
+                    sensorType="pressure"
+                    normalRange="Std: 1000-1025"
+                  />
+                </>
+              )}
             </>
           )}
         </div>
