@@ -529,7 +529,7 @@ export default function StatCard({
         </div>
 
         {/* Recessed Tactical Display Screen (86px height across all 5 cards) */}
-        <div className="mb-3 flex h-[86px] w-full flex-col justify-center overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-inner">
+        <div className="mb-3 flex h-[86px] w-full flex-col justify-center overflow-hidden rounded-[var(--radius-card-inner)] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-inner">
           {variant === "ppg" && (
             <LineTrace
               color={isDark ? style.darkColor : style.color}

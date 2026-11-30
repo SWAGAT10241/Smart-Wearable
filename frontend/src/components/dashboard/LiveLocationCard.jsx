@@ -63,7 +63,7 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
       {/* Map Canvas with Lenis scroll prevention */}
       <div
         data-lenis-prevent="true"
-        className="min-h-0 flex-1 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-alt)]"
+        className="min-h-0 flex-1 overflow-hidden rounded-[var(--radius-card-inner)] border border-[var(--color-border)] bg-[var(--color-surface-alt)]"
       >
         <LiveMap
           latitude={loc?.latitude}
@@ -73,7 +73,7 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
       </div>
 
       {/* Coordinate Telemetry Strip */}
-      <div className="mt-[var(--space-3)] flex shrink-0 items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--space-4)] py-[var(--space-2)]">
+      <div className="mt-[var(--space-3)] flex shrink-0 items-center justify-between gap-3 rounded-[var(--radius-card-inner)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--space-4)] py-[var(--space-2)]">
         <div className="flex items-center gap-2 min-w-0">
           <span className="font-mono text-xs font-bold text-teal-400 tracking-wider">
             WGS84:

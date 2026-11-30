@@ -46,7 +46,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
   const badge = getRiskBadge(score);
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-4 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_6px_20px_oklch(0_0_0/0.3)] backdrop-blur-md">
+    <div className="rounded-2xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-3.5 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_6px_20px_oklch(0_0_0/0.3)] backdrop-blur-md">
       {/* Top Header & Composite Risk Score */}
       <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
       {/* 3 Kinematic Factor Cards Grid */}
       <div className="mt-3 grid grid-cols-3 gap-2">
         {/* Peak Impact Force */}
-        <div className="rounded-lg border border-white/[0.08] bg-black/25 p-2 text-center">
+        <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
             <IoWarningOutline className="h-3 w-3 text-amber-400" />
             <span>Peak Impact</span>
@@ -102,7 +102,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         </div>
 
         {/* Post-Impact Immobility */}
-        <div className="rounded-lg border border-white/[0.08] bg-black/25 p-2 text-center">
+        <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
             <IoTimeOutline className="h-3 w-3 text-rose-400" />
             <span>Immobility</span>
@@ -116,7 +116,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         </div>
 
         {/* Heart Rate Shock Delta */}
-        <div className="rounded-lg border border-white/[0.08] bg-black/25 p-2 text-center">
+        <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
             <IoPulseOutline className="h-3 w-3 text-[var(--brand-teal)]" />
             <span>HR Delta</span>
@@ -131,7 +131,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
       </div>
 
       {/* AI Recommendation Banner */}
-      <div className="mt-3 flex items-start gap-2 rounded-lg border border-teal-500/25 bg-teal-500/10 p-2 text-[11px] text-teal-200">
+      <div className="mt-3 flex items-start gap-2 rounded-md border border-teal-500/25 bg-teal-500/10 p-2 text-[11px] text-teal-200">
         <IoShieldCheckmarkOutline className="h-4 w-4 shrink-0 text-teal-400 mt-0.5" />
         <div className="leading-snug">
           <span className="font-semibold text-white">Action Protocol ({confidence}% Confidence): </span>
