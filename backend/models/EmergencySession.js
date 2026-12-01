@@ -46,6 +46,19 @@ const emergencySessionSchema = new mongoose.Schema(
       temperature: Number,
       batteryLevel: Number,
     },
+    encryptedDossier: {
+      type: new mongoose.Schema(
+        {
+          version: { type: Number, required: true, enum: [1] },
+          algorithm: { type: String, required: true },
+          keyId: { type: String, required: true },
+          wrappedKey: { type: String, required: true },
+          ciphertext: { type: String, required: true },
+        },
+        { _id: false },
+      ),
+      select: false,
+    },
     historicalWindowStart: {
       type: Date,
       description: "Anchor date 6 hours prior to trigger for authorized telemetry replay",

@@ -143,6 +143,20 @@ export const fallsApi = {
     }),
 };
 
+export const emergencyApi = {
+  dossierKey: () =>
+    request("/emergency/sessions/dossier-key", {
+      auth: true,
+    }),
+
+  createSession: (payload) =>
+    request("/emergency/sessions", {
+      method: "POST",
+      body: payload,
+      auth: true,
+    }),
+};
+
 export const devicesApi = {
   all: () =>
     request("/devices", {
