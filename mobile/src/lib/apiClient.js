@@ -189,4 +189,12 @@ export const historyRequestsApi = {
     }),
 };
 
+export const emergencyApi = {
+  getWsTicket: () =>
+    request("/emergency/ws-ticket", {
+      method: "POST",
+      auth: true,
+    }),
+};
+
 export { API_URL };
