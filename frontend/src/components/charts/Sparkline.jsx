@@ -15,7 +15,7 @@ export default function Sparkline({
 
   if (values.length < 2) {
     return (
-      <div className="flex h-[130px] items-center justify-center font-mono text-xs text-[var(--color-text-muted)]">
+      <div className="flex h-[180px] sm:h-[200px] items-center justify-center font-mono text-xs sm:text-sm text-[var(--color-text-muted)]">
         Waiting for telemetry samples...
       </div>
     );
@@ -64,10 +64,10 @@ export default function Sparkline({
   const scaleMid = Number(((scaleMax + scaleMin) / 2).toFixed(config.decimals));
   const range = scaleMax - scaleMin;
 
-  const width = 500;
-  const height = 126;
+  const width = 640;
+  const height = 180;
   const chartPadLeft = 4;
-  const chartPadRight = 6;
+  const chartPadRight = 8;
   const chartWidth = width - chartPadLeft - chartPadRight;
 
   const formatScaleLabel = (num) =>
@@ -83,7 +83,7 @@ export default function Sparkline({
   const pointsCoords = values.map((val, idx) => {
     const x = chartPadLeft + (idx / (values.length - 1)) * chartWidth;
     const safeVal = Math.min(Math.max(val, scaleMin), scaleMax);
-    const y = 8 + ((scaleMax - safeVal) / range) * (height - 16);
+    const y = 10 + ((scaleMax - safeVal) / range) * (height - 20);
     return { x, y, val };
   });
 
@@ -97,12 +97,12 @@ export default function Sparkline({
   const lastPoint = pointsCoords[pointsCoords.length - 1];
 
   return (
-    <div className="grid h-[130px] grid-cols-[46px_minmax(0,1fr)] gap-2">
+    <div className="grid h-[180px] sm:h-[200px] grid-cols-[54px_minmax(0,1fr)] gap-3">
       {/* Y-AXIS SCALE LABELS */}
       <div className="flex h-full select-none flex-col justify-between py-1 text-right font-mono">
         {scaleLabels.map(({ label, yPct }) => (
           <div key={yPct} className="flex items-center justify-end gap-1">
-            <span className="text-[10px] font-semibold tabular-nums text-[var(--color-text-secondary)]">
+            <span className="text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)]">
               {label}
             </span>
           </div>
@@ -120,14 +120,14 @@ export default function Sparkline({
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+              <stop offset="0%" stopColor={color} stopOpacity="0.24" />
               <stop offset="100%" stopColor={color} stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
           {/* DOTTED HORIZONTAL GRID GUIDE LINES */}
           {[0, 0.5, 1].map((pct, idx) => {
-            const y = 8 + pct * (height - 16);
+            const y = 10 + pct * (height - 20);
             return (
               <line
                 key={idx}
@@ -151,7 +151,7 @@ export default function Sparkline({
             d={pathD}
             fill="none"
             stroke={color}
-            strokeWidth="2.5"
+            strokeWidth="2.75"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -162,14 +162,14 @@ export default function Sparkline({
               <circle
                 cx={lastPoint.x}
                 cy={lastPoint.y}
-                r="4.5"
+                r="5.5"
                 fill={color}
                 opacity="0.3"
               />
               <circle
                 cx={lastPoint.x}
                 cy={lastPoint.y}
-                r="2.5"
+                r="3"
                 fill={color}
               />
             </>
