@@ -5,6 +5,7 @@ import {
   environmentApi,
   locationApi,
   fallsApi,
+  emergencyApi,
   WS_URL,
 } from "../lib/apiClient";
 
@@ -70,56 +71,79 @@ export function LiveDataProvider({ children }) {
     }
 
     let socket;
+    let cancelled = false;
 
-    try {
-      socket = new WebSocket(WS_URL);
+    async function connectSocket() {
+      try {
+        const { ticket } = await emergencyApi.getWsTicket();
+        if (!ticket || cancelled) {
+          setConnected(false);
+          return;
+        }
 
-      socket.onopen = () => {
-        setConnected(true);
+        socket = new WebSocket(WS_URL, ["trailguard", `ticket.${ticket}`]);
 
-        try {
-          socket.send(
-            JSON.stringify({
-              deviceId: selectedDeviceId,
-            }),
-          );
-        } catch {}
-      };
-
-      socket.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-
-          if (data.vitals) {
-            setVitals(data.vitals);
+        socket.onopen = () => {
+          if (cancelled) {
+            socket.close();
+            return;
           }
+          setConnected(true);
+        };
 
-          if (data.environment) {
-            setEnvironment(data.environment);
-          }
+        socket.onmessage = (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            if (msg.deviceId && msg.deviceId !== selectedDeviceId) {
+              return;
+            }
 
-          if (data.location) {
-            setLocation(data.location);
-          }
+            if (msg.type === "vitals" && msg.data) {
+              setVitals(msg.data);
+            } else if (msg.vitals) {
+              setVitals(msg.vitals);
+            }
 
-          if (data.fall) {
-            setFalls((current) => [data.fall, ...current]);
-          }
-        } catch {}
-      };
+            if (msg.type === "environment" && msg.data) {
+              setEnvironment(msg.data);
+            } else if (msg.environment) {
+              setEnvironment(msg.environment);
+            }
 
-      socket.onerror = () => {
+            if (msg.type === "location" && msg.data) {
+              setLocation(msg.data);
+            } else if (msg.location) {
+              setLocation(msg.location);
+            }
+
+            if (msg.type === "fall_detected" && msg.data) {
+              setFalls((current) => [msg.data, ...current]);
+            } else if (msg.type === "fall_status_update" && msg.data) {
+              setFalls((current) =>
+                current.map((f) => (f._id === msg.data._id ? msg.data : f)),
+              );
+            } else if (msg.fall) {
+              setFalls((current) => [msg.fall, ...current]);
+            }
+          } catch {}
+        };
+
+        socket.onerror = () => {
+          setConnected(false);
+        };
+
+        socket.onclose = () => {
+          setConnected(false);
+        };
+      } catch {
         setConnected(false);
-      };
-
-      socket.onclose = () => {
-        setConnected(false);
-      };
-    } catch {
-      setConnected(false);
+      }
     }
 
+    connectSocket();
+
     return () => {
+      cancelled = true;
       if (socket) {
         socket.close();
       }
