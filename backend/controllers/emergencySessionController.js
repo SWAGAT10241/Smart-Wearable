@@ -18,6 +18,13 @@ const generateWsTicket = asyncHandler(async (req, res) => {
 });
 
 /**
+ * Return the active server key used to encrypt pre-incident dossiers.
+ */
+const getDossierPublicKey = asyncHandler(async (req, res) => {
+  res.json(emergencySessionService.getDossierPublicKey());
+});
+
+/**
  * Trigger/create a new emergency session.
  */
 const createSession = asyncHandler(async (req, res) => {
@@ -141,6 +148,7 @@ const getHistoricalData = asyncHandler(async (req, res) => {
 
 module.exports = {
   generateWsTicket,
+  getDossierPublicKey,
   createSession,
   getActiveSessions,
   getSessionById,
