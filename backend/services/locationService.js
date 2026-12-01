@@ -1,5 +1,6 @@
 const LocationReading = require("../models/LocationReading");
 const AppError = require("../utils/appError");
+const { parseHistoryWindow } = require("../utils/historyWindow");
 
 /**
  * Get latest recorded location for user.
@@ -26,16 +27,15 @@ async function getLatestLocation(userId, deviceId) {
  * @param {number} hours
  * @returns {Promise<Array>}
  */
-async function getLocationHistory(userId, deviceId, hours = 24) {
-  const hoursNum = Number(hours);
-  if (!Number.isFinite(hoursNum) || hoursNum <= 0) {
-    throw new AppError("hours must be a positive number", 400, "VALIDATION_ERROR");
-  }
-
-  const since = new Date(Date.now() - hoursNum * 60 * 60 * 1000);
+async function getLocationHistory(userId, deviceId, windowOrHours = 24) {
+  const windowParams =
+    windowOrHours && typeof windowOrHours === "object"
+      ? windowOrHours
+      : { hours: windowOrHours };
+  const { since, until } = parseHistoryWindow(windowParams, 24);
   const query = {
     userId,
-    timestamp: { $gte: since },
+    timestamp: { $gte: since, $lte: until },
   };
 
   if (deviceId) {

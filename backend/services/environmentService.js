@@ -1,5 +1,6 @@
 const EnvironmentReading = require("../models/EnvironmentReading");
 const AppError = require("../utils/appError");
+const { parseHistoryWindow } = require("../utils/historyWindow");
 
 /**
  * Get latest recorded environment reading for a user's device.
@@ -29,22 +30,21 @@ async function getLatestEnvironment(userId, deviceId) {
  * @param {number} hours
  * @returns {Promise<Array>}
  */
-async function getEnvironmentHistory(userId, deviceId, hours = 1) {
+async function getEnvironmentHistory(userId, deviceId, windowOrHours = 1) {
   if (!deviceId) {
     throw new AppError("deviceId is required", 400, "VALIDATION_ERROR");
   }
 
-  const hoursNum = Number(hours);
-  if (!Number.isFinite(hoursNum) || hoursNum <= 0) {
-    throw new AppError("hours must be a positive number", 400, "VALIDATION_ERROR");
-  }
-
-  const since = new Date(Date.now() - hoursNum * 60 * 60 * 1000);
+  const windowParams =
+    windowOrHours && typeof windowOrHours === "object"
+      ? windowOrHours
+      : { hours: windowOrHours };
+  const { since, until } = parseHistoryWindow(windowParams, 1);
 
   return EnvironmentReading.find({
     userId,
     deviceId: deviceId.toUpperCase(),
-    timestamp: { $gte: since },
+    timestamp: { $gte: since, $lte: until },
   }).sort({ timestamp: 1 });
 }
 
@@ -53,27 +53,26 @@ async function getEnvironmentHistory(userId, deviceId, hours = 1) {
  *
  * @param {string} userId
  * @param {string} deviceId
- * @param {number} hours
+ * @param {number|object} windowOrHours
  * @returns {Promise<object>}
  */
-async function getEnvironmentStats(userId, deviceId, hours = 1) {
+async function getEnvironmentStats(userId, deviceId, windowOrHours = 1) {
   if (!deviceId) {
     throw new AppError("deviceId is required", 400, "VALIDATION_ERROR");
   }
 
-  const hoursNum = Number(hours);
-  if (!Number.isFinite(hoursNum) || hoursNum <= 0) {
-    throw new AppError("hours must be a positive number", 400, "VALIDATION_ERROR");
-  }
-
-  const since = new Date(Date.now() - hoursNum * 60 * 60 * 1000);
+  const windowParams =
+    windowOrHours && typeof windowOrHours === "object"
+      ? windowOrHours
+      : { hours: windowOrHours };
+  const { since, until } = parseHistoryWindow(windowParams, 1);
 
   const result = await EnvironmentReading.aggregate([
     {
       $match: {
         userId,
         deviceId: deviceId.toUpperCase(),
-        timestamp: { $gte: since },
+        timestamp: { $gte: since, $lte: until },
       },
     },
     {

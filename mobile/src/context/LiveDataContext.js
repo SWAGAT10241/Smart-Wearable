@@ -5,10 +5,12 @@ import {
   environmentApi,
   locationApi,
   fallsApi,
+  emergencyApi,
   WS_URL,
 } from "../lib/apiClient";
 
 import { useDevices } from "./DeviceContext";
+import { recordTelemetrySample } from "../lib/localTelemetryBuffer";
 
 const LiveDataContext = createContext(null);
 
@@ -21,6 +23,7 @@ export function LiveDataProvider({ children }) {
   const [falls, setFalls] = useState([]);
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [historyShareRequestVersion, setHistoryShareRequestVersion] = useState(0);
 
   async function loadData() {
     if (!selectedDeviceId) {
@@ -70,56 +73,84 @@ export function LiveDataProvider({ children }) {
     }
 
     let socket;
+    let cancelled = false;
 
-    try {
-      socket = new WebSocket(WS_URL);
+    async function connectSocket() {
+      try {
+        const { ticket } = await emergencyApi.getWsTicket();
+        if (!ticket || cancelled) {
+          setConnected(false);
+          return;
+        }
 
-      socket.onopen = () => {
-        setConnected(true);
+        socket = new WebSocket(WS_URL, ["trailguard", `ticket.${ticket}`]);
 
-        try {
-          socket.send(
-            JSON.stringify({
-              deviceId: selectedDeviceId,
-            }),
-          );
-        } catch {}
-      };
-
-      socket.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-
-          if (data.vitals) {
-            setVitals(data.vitals);
+        socket.onopen = () => {
+          if (cancelled) {
+            socket.close();
+            return;
           }
+          setConnected(true);
+        };
 
-          if (data.environment) {
-            setEnvironment(data.environment);
-          }
+        socket.onmessage = (event) => {
+          try {
+            const message = JSON.parse(event.data);
+            if (
+              message?.deviceId &&
+              String(message.deviceId).toUpperCase() !==
+                String(selectedDeviceId).toUpperCase()
+            ) {
+              return;
+            }
 
-          if (data.location) {
-            setLocation(data.location);
-          }
+            if (message?.type === "vitals" && message.data) {
+              setVitals(message.data);
+              recordTelemetrySample(selectedDeviceId, "vitals", message.data);
+            } else if (message?.type === "environment" && message.data) {
+              setEnvironment(message.data);
+              recordTelemetrySample(
+                selectedDeviceId,
+                "environment",
+                message.data,
+              );
+            } else if (message?.type === "location" && message.data) {
+              setLocation(message.data);
+              recordTelemetrySample(
+                selectedDeviceId,
+                "locations",
+                message.data,
+              );
+            } else if (message?.type === "fall_detected" && message.data) {
+              setFalls((current) => [message.data, ...current]);
+            } else if (message?.type === "fall_status_update" && message.data) {
+              setFalls((current) =>
+                current.map((item) =>
+                  item._id === message.data._id ? message.data : item,
+                ),
+              );
+            } else if (message?.type === "history_share_requested") {
+              setHistoryShareRequestVersion((v) => v + 1);
+            }
+          } catch {}
+        };
 
-          if (data.fall) {
-            setFalls((current) => [data.fall, ...current]);
-          }
-        } catch {}
-      };
+        socket.onerror = () => {
+          setConnected(false);
+        };
 
-      socket.onerror = () => {
+        socket.onclose = () => {
+          setConnected(false);
+        };
+      } catch {
         setConnected(false);
-      };
-
-      socket.onclose = () => {
-        setConnected(false);
-      };
-    } catch {
-      setConnected(false);
+      }
     }
 
+    connectSocket();
+
     return () => {
+      cancelled = true;
       if (socket) {
         socket.close();
       }
@@ -135,6 +166,7 @@ export function LiveDataProvider({ children }) {
         falls,
         connected,
         loading,
+        historyShareRequestVersion,
         refresh: loadData,
       }}
     >
