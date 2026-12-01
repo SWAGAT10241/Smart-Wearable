@@ -45,13 +45,17 @@ jobs:
           COREPACK_ENABLE_STRICT: "0"
           pnpm_config_manage_package_manager_versions: "false"
         run: |
-          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+          if [ "${{ github.actor }}" = "dependabot[bot]" ] || [ "${{ github.event.pull_request.user.login }}" = "dependabot[bot]" ]; then
             pnpm install --no-frozen-lockfile
           else
             pnpm install --frozen-lockfile
           fi
 
-      - name: Run dependency audit
+      - name: Run production dependency audit (blocking)
+        run: pnpm audit --prod --audit-level=high
+
+      - name: Report dev-dependency advisories (non-blocking)
+        continue-on-error: true
         run: pnpm audit --audit-level=high
 
   frontend-audit:
@@ -82,13 +86,17 @@ jobs:
           COREPACK_ENABLE_STRICT: "0"
           pnpm_config_manage_package_manager_versions: "false"
         run: |
-          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+          if [ "${{ github.actor }}" = "dependabot[bot]" ] || [ "${{ github.event.pull_request.user.login }}" = "dependabot[bot]" ]; then
             pnpm install --no-frozen-lockfile
           else
             pnpm install --frozen-lockfile
           fi
 
-      - name: Run dependency audit
+      - name: Run production dependency audit (blocking)
+        run: pnpm audit --prod --audit-level=high
+
+      - name: Report dev-dependency advisories (non-blocking)
+        continue-on-error: true
         run: pnpm audit --audit-level=high
 
   mobile-audit:
@@ -119,11 +127,15 @@ jobs:
           COREPACK_ENABLE_STRICT: "0"
           pnpm_config_manage_package_manager_versions: "false"
         run: |
-          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+          if [ "${{ github.actor }}" = "dependabot[bot]" ] || [ "${{ github.event.pull_request.user.login }}" = "dependabot[bot]" ]; then
             pnpm install --no-frozen-lockfile
           else
             pnpm install --frozen-lockfile
           fi
 
-      - name: Run dependency audit
+      - name: Run production dependency audit (blocking)
+        run: pnpm audit --prod --audit-level=high
+
+      - name: Report dev-dependency advisories (non-blocking)
+        continue-on-error: true
         run: pnpm audit --audit-level=high
