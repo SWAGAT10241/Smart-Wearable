@@ -66,10 +66,13 @@ async function updateFallStatus(userId, fallId, status, broadcast = () => {}) {
     throw new AppError("Fall event not found", 404, "FALL_NOT_FOUND");
   }
 
-  broadcast({
-    type: "fall_status_update",
-    data: event,
-  });
+  broadcast(
+    {
+      type: "fall_status_update",
+      data: event,
+    },
+    { userId: String(event.userId) },
+  );
 
   return event;
 }
