@@ -38,7 +38,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check server syntax
         run: node --check server.js
@@ -70,7 +78,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Run frontend tests
         run: pnpm run test:run
@@ -131,7 +147,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check JavaScript syntax
         run: node scripts/check-syntax.js
