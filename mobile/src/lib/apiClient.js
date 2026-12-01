@@ -67,23 +67,33 @@ export const authApi = {
     }),
 };
 
+function buildHistoryQuery(deviceId, windowOrHours = 24) {
+  const params = new URLSearchParams({ deviceId: String(deviceId || "") });
+  if (windowOrHours && typeof windowOrHours === "object") {
+    if (windowOrHours.from) params.set("from", windowOrHours.from);
+    if (windowOrHours.to) params.set("to", windowOrHours.to);
+    if (windowOrHours.hours != null) params.set("hours", String(windowOrHours.hours));
+  } else {
+    params.set("hours", String(windowOrHours));
+  }
+  return params.toString();
+}
+
 export const vitalsApi = {
   latest: (deviceId) =>
     request(`/vitals/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
     }),
 
-  history: (deviceId, hours = 24) =>
-    request(
-      `/vitals/history?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      { auth: true },
-    ),
+  history: (deviceId, windowOrHours = 24) =>
+    request(`/vitals/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 
-  stats: (deviceId, hours = 24) =>
-    request(
-      `/vitals/stats?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      { auth: true },
-    ),
+  stats: (deviceId, windowOrHours = 24) =>
+    request(`/vitals/stats?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 };
 
 export const environmentApi = {
@@ -92,17 +102,16 @@ export const environmentApi = {
       auth: true,
     }),
 
-  history: (deviceId, hours = 24) =>
+  history: (deviceId, windowOrHours = 24) =>
     request(
-      `/environment/history?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
+      `/environment/history?${buildHistoryQuery(deviceId, windowOrHours)}`,
       { auth: true },
     ),
 
-  stats: (deviceId, hours = 24) =>
-    request(
-      `/environment/stats?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      { auth: true },
-    ),
+  stats: (deviceId, windowOrHours = 24) =>
+    request(`/environment/stats?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 };
 
 export const locationApi = {
@@ -111,11 +120,10 @@ export const locationApi = {
       auth: true,
     }),
 
-  history: (deviceId, hours = 24) =>
-    request(
-      `/location/history?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      { auth: true },
-    ),
+  history: (deviceId, windowOrHours = 24) =>
+    request(`/location/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 };
 
 export const fallsApi = {
@@ -163,6 +171,20 @@ export const devicesApi = {
   remove: (deviceId) =>
     request(`/devices/${encodeURIComponent(deviceId)}`, {
       method: "DELETE",
+      auth: true,
+    }),
+};
+
+export const historyRequestsApi = {
+  pending: () =>
+    request("/history-requests/pending", {
+      auth: true,
+    }),
+
+  respond: (requestId, decision, payload = null) =>
+    request(`/history-requests/${encodeURIComponent(requestId)}/respond`, {
+      method: "POST",
+      body: { decision, payload },
       auth: true,
     }),
 };

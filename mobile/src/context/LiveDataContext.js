@@ -9,6 +9,7 @@ import {
 } from "../lib/apiClient";
 
 import { useDevices } from "./DeviceContext";
+import { recordTelemetrySample } from "../lib/localTelemetryBuffer";
 
 const LiveDataContext = createContext(null);
 
@@ -92,14 +93,17 @@ export function LiveDataProvider({ children }) {
 
           if (data.vitals) {
             setVitals(data.vitals);
+            recordTelemetrySample(selectedDeviceId, "vitals", data.vitals);
           }
 
           if (data.environment) {
             setEnvironment(data.environment);
+            recordTelemetrySample(selectedDeviceId, "environment", data.environment);
           }
 
           if (data.location) {
             setLocation(data.location);
+            recordTelemetrySample(selectedDeviceId, "locations", data.location);
           }
 
           if (data.fall) {
