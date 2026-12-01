@@ -36,7 +36,8 @@
   "overrides": {
     "qs": ">=6.16.1",
     "ip-address": ">=10.7.4",
-    "minimatch": ">=11.0.1"
+    "minimatch": ">=11.0.1",
+    "cross-spawn": ">=7.1.0"
   },
   "packageManager": "pnpm@11.20.0"
 }
