@@ -105,6 +105,14 @@ function splitTelemetrySeries(rawSamples = [], sinceMs = 0, untilMs = Date.now()
   return { vitals, environment, locations, sampleCount };
 }
 
+function toValidTimestampMs(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+  const ms = new Date(value).getTime();
+  return Number.isFinite(ms) ? ms : null;
+}
+
 /**
  * Merge local-first encrypted samples with cloud history without duplicates.
  * Preserves cloud items verbatim when no local samples exist.
@@ -128,16 +136,17 @@ function mergeLocalAndCloudSeries(localList = [], cloudList = []) {
   const merged = [];
 
   for (const item of safeLocal) {
-    if (item?.timestamp) {
-      const tsKey = new Date(item.timestamp).toISOString();
-      seenTimestamps.add(tsKey);
+    const ms = toValidTimestampMs(item?.timestamp);
+    if (ms !== null) {
+      seenTimestamps.add(new Date(ms).toISOString());
     }
     merged.push(item);
   }
 
   for (const item of safeCloud) {
-    if (item?.timestamp) {
-      const tsKey = new Date(item.timestamp).toISOString();
+    const ms = toValidTimestampMs(item?.timestamp);
+    if (ms !== null) {
+      const tsKey = new Date(ms).toISOString();
       if (seenTimestamps.has(tsKey)) continue;
       seenTimestamps.add(tsKey);
     }
@@ -145,8 +154,8 @@ function mergeLocalAndCloudSeries(localList = [], cloudList = []) {
   }
 
   return merged.sort((a, b) => {
-    const aMs = a?.timestamp ? new Date(a.timestamp).getTime() : 0;
-    const bMs = b?.timestamp ? new Date(b.timestamp).getTime() : 0;
+    const aMs = toValidTimestampMs(a?.timestamp) ?? 0;
+    const bMs = toValidTimestampMs(b?.timestamp) ?? 0;
     return aMs - bMs;
   });
 }

@@ -163,6 +163,9 @@ jobs:
       - name: Check JavaScript syntax
         run: node scripts/check-syntax.js
 
+      - name: Run mobile unit tests
+        run: pnpm test
+
       - name: Validate Expo project health
         continue-on-error: true
         run: npx --yes expo-doctor

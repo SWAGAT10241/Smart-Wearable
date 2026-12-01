@@ -129,3 +129,22 @@ test("mergeLocalAndCloudSeries deduplicates matching timestamps preferring local
     ["local-1", "cloud-2", "local-3"],
   );
 });
+
+test("mergeLocalAndCloudSeries ignores invalid timestamps without throwing", () => {
+  const tsValid = "2026-12-01T10:00:00.000Z";
+  const local = [
+    { id: "local-invalid", source: "local", timestamp: "not-a-date" },
+    { id: "local-valid", source: "local", timestamp: tsValid },
+  ];
+  const cloud = [
+    { id: "cloud-invalid", source: "cloud", timestamp: "bad-iso" },
+    { id: "cloud-null", source: "cloud", timestamp: null },
+    { id: "cloud-dup", source: "cloud", timestamp: tsValid },
+  ];
+
+  const merged = mergeLocalAndCloudSeries(local, cloud);
+  assert.deepEqual(
+    merged.map((entry) => entry.id),
+    ["local-invalid", "cloud-invalid", "cloud-null", "local-valid"],
+  );
+});
