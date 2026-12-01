@@ -10,6 +10,7 @@ import {
 } from "../lib/apiClient";
 
 import { useDevices } from "./DeviceContext";
+import { recordTelemetrySample } from "../lib/localTelemetryBuffer";
 
 const LiveDataContext = createContext(null);
 
@@ -22,6 +23,7 @@ export function LiveDataProvider({ children }) {
   const [falls, setFalls] = useState([]);
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [historyShareRequestVersion, setHistoryShareRequestVersion] = useState(0);
 
   async function loadData() {
     if (!selectedDeviceId) {
@@ -151,6 +153,7 @@ export function LiveDataProvider({ children }) {
         falls,
         connected,
         loading,
+        historyShareRequestVersion,
         refresh: loadData,
       }}
     >

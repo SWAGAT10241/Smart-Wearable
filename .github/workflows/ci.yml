@@ -33,10 +33,18 @@ jobs:
           run_install: false
 
       - name: Install module dependencies
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
         run: |
-          pnpm install --dir backend --frozen-lockfile
-          pnpm install --dir frontend --frozen-lockfile
-          pnpm install --dir mobile --frozen-lockfile
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            LOCK_FLAG="--no-frozen-lockfile"
+          else
+            LOCK_FLAG="--frozen-lockfile"
+          fi
+          pnpm install --dir backend "$LOCK_FLAG"
+          pnpm install --dir frontend "$LOCK_FLAG"
+          pnpm install --dir mobile "$LOCK_FLAG"
 
       - name: Check Module & Architectural Boundaries
         run: npx --yes dependency-cruiser@18.8.0 --config .dependency-cruiser.cjs backend/server.js frontend/src mobile/src
@@ -65,7 +73,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check server syntax
         run: node --check server.js
@@ -97,7 +113,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Run frontend tests
         run: pnpm run test:run
@@ -158,7 +182,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check JavaScript syntax
         run: node scripts/check-syntax.js
