@@ -12,3 +12,4 @@ overrides:
   "proxy-addr": "2.0.8"
   body-parser: ">=2.4.0"
   follow-redirects: ">=1.16.1"
+  cross-spawn: ">=7.1.0"
