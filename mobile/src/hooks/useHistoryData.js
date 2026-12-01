@@ -1,21 +1,28 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { vitalsApi, environmentApi } from "../lib/apiClient";
 import { useDevices } from "../context/DeviceContext";
+import { mergeLocalAndCloudSeries } from "../lib/telemetrySampleCodec";
 
 /**
  * Custom hook managing historical telemetry data fetching and caching for Mobile.
+ * Prioritizes local encrypted SQLite history when `options.loadLocal` is supplied.
  *
- * @param {number} [hours=24] - Historical window in hours
+ * @param {number} [hours=24] - Historical window in hours (up to 168 / 7 days)
+ * @param {object} [options]
+ * @param {Function} [options.loadLocal] - Optional async (deviceId, hours) => { vitals, environment }
  * @returns {object} { vitals, environment, loading, error, refresh }
  */
-export function useHistoryData(hours = 24) {
+export function useHistoryData(hours = 24, options = {}) {
   const { selectedDeviceId } = useDevices();
+  const { loadLocal } = options;
   const [vitals, setVitals] = useState([]);
   const [environment, setEnvironment] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const requestSequence = useRef(0);
+  const loadLocalRef = useRef(loadLocal);
+  loadLocalRef.current = loadLocal;
 
   const load = useCallback(async () => {
     const requestId = ++requestSequence.current;
@@ -31,6 +38,25 @@ export function useHistoryData(hours = 24) {
       setLoading(true);
       setError(null);
 
+      let localData = { vitals: [], environment: [] };
+      if (typeof loadLocalRef.current === "function") {
+        try {
+          const loaded = await loadLocalRef.current(selectedDeviceId, hours);
+          if (loaded && typeof loaded === "object") {
+            localData = {
+              vitals: Array.isArray(loaded.vitals) ? loaded.vitals : [],
+              environment: Array.isArray(loaded.environment)
+                ? loaded.environment
+                : [],
+            };
+          }
+        } catch {
+          // Local encrypted store may be uninitialized on unsupported builds
+        }
+      }
+
+      if (requestId !== requestSequence.current) return;
+
       const [vitalsResponse, environmentResponse] = await Promise.all([
         vitalsApi.history(selectedDeviceId, hours),
         environmentApi.history(selectedDeviceId, hours),
@@ -38,16 +64,16 @@ export function useHistoryData(hours = 24) {
 
       if (requestId !== requestSequence.current) return;
 
-      setVitals(
-        Array.isArray(vitalsResponse)
-          ? vitalsResponse
-          : vitalsResponse?.vitals || vitalsResponse?.data || [],
-      );
+      const cloudVitals = Array.isArray(vitalsResponse)
+        ? vitalsResponse
+        : vitalsResponse?.vitals || vitalsResponse?.data || [];
+      const cloudEnvironment = Array.isArray(environmentResponse)
+        ? environmentResponse
+        : environmentResponse?.environment || environmentResponse?.data || [];
 
+      setVitals(mergeLocalAndCloudSeries(localData.vitals, cloudVitals));
       setEnvironment(
-        Array.isArray(environmentResponse)
-          ? environmentResponse
-          : environmentResponse?.environment || environmentResponse?.data || [],
+        mergeLocalAndCloudSeries(localData.environment, cloudEnvironment),
       );
     } catch (err) {
       if (requestId !== requestSequence.current) return;
@@ -75,4 +101,3 @@ export function useHistoryData(hours = 24) {
 }
 
 export default useHistoryData;
-
