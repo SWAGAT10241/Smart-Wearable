@@ -16,6 +16,7 @@ import SectionCard from "../components/SectionCard";
 
 import { useAuth } from "../context/AuthContext";
 import { useDevices } from "../context/DeviceContext";
+import { useBle } from "../context/BleContext";
 import { useAppTheme } from "../theme/theme";
 import { isProfileComplete } from "../lib/profileCompletion";
 import { CheckIcon, WarningIcon, UserIcon } from "../components/Icons";
@@ -32,6 +33,16 @@ export default function SettingsScreen({ navigation }) {
     renameDevice,
     removeDevice,
   } = useDevices();
+  const {
+    connectionState,
+    bluetoothState,
+    rssi,
+    signalQuality,
+    mtuLabel,
+    lastError: bleError,
+    connect: connectBle,
+    disconnect: disconnectBle,
+  } = useBle();
 
   const [deviceId, setDeviceId] = useState("");
   const [deviceName, setDeviceName] = useState("");
@@ -80,6 +91,22 @@ export default function SettingsScreen({ navigation }) {
     if (!deviceId.trim()) {
       Alert.alert("Device ID required", "Enter your TrailGuard device ID.");
       return;
+    }
+
+    async function connectWearable() {
+      try {
+        await connectBle();
+      } catch (error) {
+        Alert.alert("Bluetooth connection failed", error.message);
+      }
+    }
+
+    async function disconnectWearable() {
+      try {
+        await disconnectBle();
+      } catch (error) {
+        Alert.alert("Bluetooth disconnect failed", error.message);
+      }
     }
 
     try {
@@ -149,6 +176,10 @@ export default function SettingsScreen({ navigation }) {
   const verified = isProfileComplete(user);
   const heightM = user?.height ? user.height / 100 : null;
   const bmi = heightM && user?.weight ? (user.weight / (heightM * heightM)).toFixed(1) : "--";
+  const isBleActive = ["connected", "reconnecting", "restoring"].includes(
+    connectionState,
+  );
+  const isBleBusy = ["scanning", "connecting"].includes(connectionState);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
@@ -238,6 +269,66 @@ export default function SettingsScreen({ navigation }) {
             </Text>
             <Text style={[styles.infoValue, { color: theme.text }]}>
               {user?.phoneNumber || "Not configured"}
+            </Text>
+          </View>
+
+          <View
+            style={[
+              styles.blePanel,
+              {
+                backgroundColor: theme.background,
+                borderColor: theme.border,
+              },
+            ]}
+          >
+            <Text style={[styles.bleStatus, { color: theme.text }]}>
+              BLE {connectionState.toUpperCase()}
+            </Text>
+            <Text style={[styles.bleDetail, { color: theme.secondaryText }]}>
+              Bluetooth: {bluetoothState} | Signal: {signalQuality}
+              {rssi === null ? "" : ` (${rssi} dBm)`}
+            </Text>
+            <Text style={[styles.bleDetail, { color: theme.secondaryText }]}>
+              ATT MTU: {mtuLabel}
+            </Text>
+            {bleError ? (
+              <Text style={[styles.bleError, { color: theme.warning }]}>
+                {bleError}
+              </Text>
+            ) : null}
+            {isBleActive ? (
+              <TouchableOpacity
+                style={[
+                  styles.secondaryButton,
+                  { borderColor: theme.border },
+                ]}
+                onPress={disconnectWearable}
+              >
+                <Text style={{ color: theme.text, fontWeight: "700" }}>
+                  Disconnect Wearable
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={[
+                  styles.primaryButton,
+                  { backgroundColor: theme.primary },
+                ]}
+                onPress={connectWearable}
+                disabled={isBleBusy}
+              >
+                <Text style={styles.primaryText}>
+                  {connectionState === "scanning"
+                    ? "Searching for Wearable…"
+                    : connectionState === "connecting"
+                      ? "Connecting…"
+                      : "Connect Wearable"}
+                </Text>
+              </TouchableOpacity>
+            )}
+            <Text style={[styles.bleHint, { color: theme.secondaryText }]}>
+              For first connection, press the wearable pairing button and
+              confirm any system pairing prompt.
             </Text>
           </View>
 
@@ -896,6 +987,35 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+  },
+
+  blePanel: {
+    borderWidth: 1,
+    borderRadius: 13,
+    padding: 12,
+    marginTop: 16,
+  },
+
+  bleStatus: {
+    fontSize: 13,
+    fontWeight: "800",
+  },
+
+  bleDetail: {
+    fontSize: 12,
+    marginTop: 5,
+  },
+
+  bleError: {
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 8,
+  },
+
+  bleHint: {
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 10,
   },
 
   deviceListRow: {

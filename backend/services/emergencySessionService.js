@@ -11,9 +11,164 @@ const LocationReading = require("../models/LocationReading");
 const FallEvent = require("../models/FallEvent");
 const socketManager = require("../realtime/socketManager");
 const AppError = require("../utils/appError");
+const config = require("../config/env");
 
 const EMERGENCY_HISTORY_HOURS = 6;
 const MAX_READINGS_PER_KIND = 100;
+const MAX_ENCRYPTED_DOSSIER_BYTES = 75 * 1024;
+const DOSSIER_ALGORITHM = "RSA-OAEP-256+A256GCM";
+
+function getDossierPublicKey() {
+  if (!config.emergencyDossierPrivateKey) {
+    throw new AppError(
+      "Emergency dossier encryption is not configured",
+      503,
+      "DOSSIER_KEY_UNAVAILABLE",
+    );
+  }
+
+  try {
+    const privateKey = crypto.createPrivateKey(config.emergencyDossierPrivateKey);
+    if (
+      privateKey.asymmetricKeyType !== "rsa" ||
+      privateKey.asymmetricKeyDetails?.modulusLength < 2048
+    ) {
+      throw new Error("RSA key must be at least 2048 bits");
+    }
+
+    const publicKey = crypto
+      .createPublicKey(privateKey)
+      .export({ format: "pem", type: "spki" })
+      .toString();
+    const keyId = crypto
+      .createHash("sha256")
+      .update(publicKey)
+      .digest("hex")
+      .slice(0, 16);
+
+    return { keyId, publicKey, algorithm: DOSSIER_ALGORITHM };
+  } catch {
+    throw new AppError(
+      "Emergency dossier encryption key is invalid",
+      503,
+      "DOSSIER_KEY_UNAVAILABLE",
+    );
+  }
+}
+
+function validateEncryptedDossier(dossier) {
+  if (dossier == null) return undefined;
+
+  const expectedKeys = ["version", "algorithm", "keyId", "wrappedKey", "ciphertext"];
+  if (
+    typeof dossier !== "object" ||
+    Array.isArray(dossier) ||
+    Object.keys(dossier).sort().join(",") !== expectedKeys.sort().join(",") ||
+    dossier.version !== 1 ||
+    dossier.algorithm !== DOSSIER_ALGORITHM ||
+    typeof dossier.keyId !== "string" ||
+    !/^[a-f0-9]{16}$/.test(dossier.keyId)
+  ) {
+    throw new AppError("Invalid encrypted dossier envelope", 400, "VALIDATION_ERROR");
+  }
+
+  let encodedSize;
+  try {
+    encodedSize = Buffer.byteLength(JSON.stringify(dossier), "utf8");
+  } catch {
+    throw new AppError("Invalid encrypted dossier envelope", 400, "VALIDATION_ERROR");
+  }
+  if (encodedSize > MAX_ENCRYPTED_DOSSIER_BYTES) {
+    throw new AppError("Encrypted dossier exceeds the upload limit", 413, "PAYLOAD_TOO_LARGE");
+  }
+
+  const isCanonicalBase64 = (value) => {
+    if (
+      typeof value !== "string" ||
+      !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)
+    ) {
+      return false;
+    }
+    return Buffer.from(value, "base64").toString("base64") === value;
+  };
+  if (
+    !isCanonicalBase64(dossier.wrappedKey) ||
+    Buffer.from(dossier.wrappedKey, "base64").length < 256 ||
+    Buffer.from(dossier.wrappedKey, "base64").length > 1024 ||
+    !isCanonicalBase64(dossier.ciphertext) ||
+    Buffer.from(dossier.ciphertext, "base64").length < 28
+  ) {
+    throw new AppError("Invalid encrypted dossier envelope", 400, "VALIDATION_ERROR");
+  }
+
+  return {
+    version: dossier.version,
+    algorithm: dossier.algorithm,
+    keyId: dossier.keyId,
+    wrappedKey: dossier.wrappedKey,
+    ciphertext: dossier.ciphertext,
+  };
+}
+
+function decryptEncryptedDossier(dossier) {
+  const activeKey = getDossierPublicKey();
+  if (dossier.keyId !== activeKey.keyId) {
+    throw new AppError(
+      "The server key required for this emergency dossier is unavailable",
+      503,
+      "DOSSIER_KEY_UNAVAILABLE",
+    );
+  }
+
+  try {
+    const aesKey = crypto.privateDecrypt(
+      {
+        key: config.emergencyDossierPrivateKey,
+        padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
+        oaepHash: "sha256",
+      },
+      Buffer.from(dossier.wrappedKey, "base64"),
+    );
+    if (aesKey.length !== 32) {
+      throw new Error("Invalid dossier encryption key");
+    }
+
+    const combined = Buffer.from(dossier.ciphertext, "base64");
+    const iv = combined.subarray(0, 12);
+    const tag = combined.subarray(-16);
+    const ciphertext = combined.subarray(12, -16);
+    const decipher = crypto.createDecipheriv("aes-256-gcm", aesKey, iv);
+    decipher.setAuthTag(tag);
+    const plaintext = Buffer.concat([
+      decipher.update(ciphertext),
+      decipher.final(),
+    ]).toString("utf8");
+    const payload = JSON.parse(plaintext);
+    const validSamples =
+      payload?.version === 1 &&
+      Array.isArray(payload.samples) &&
+      payload.samples.length <= 360 &&
+      payload.samples.every(
+        (sample) =>
+          Array.isArray(sample) &&
+          sample.length === 12 &&
+          Number.isSafeInteger(sample[0]) &&
+          sample.slice(1).every((value) => value == null || Number.isFinite(value)),
+      );
+
+    if (!validSamples) {
+      throw new Error("Invalid dossier payload");
+    }
+
+    return payload;
+  } catch {
+    throw new AppError(
+      "Emergency dossier could not be decrypted",
+      500,
+      "DOSSIER_DECRYPTION_FAILED",
+    );
+  }
+}
 
 /**
  * Helper to record security audit logs.
@@ -46,7 +201,14 @@ async function recordAudit(
  * Create a new EmergencySession.
  */
 async function createSession(data, user, requestMeta = {}) {
-  const { deviceId, triggerType, location, vitalsSummary, initialRisk } = data;
+  const {
+    deviceId,
+    triggerType,
+    location,
+    vitalsSummary,
+    initialRisk,
+    encryptedDossier: submittedDossier,
+  } = data;
 
   if (!deviceId || typeof deviceId !== "string") {
     throw new AppError("deviceId is required", 400, "VALIDATION_ERROR");
@@ -59,6 +221,18 @@ async function createSession(data, user, requestMeta = {}) {
 
   if (!location || location.latitude == null || location.longitude == null) {
     throw new AppError("location with latitude and longitude is required", 400, "VALIDATION_ERROR");
+  }
+
+  const encryptedDossier = validateEncryptedDossier(submittedDossier);
+  if (encryptedDossier) {
+    const activeKey = getDossierPublicKey();
+    if (encryptedDossier.keyId !== activeKey.keyId) {
+      throw new AppError(
+        "Encrypted dossier does not use the active server key",
+        400,
+        "DOSSIER_KEY_MISMATCH",
+      );
+    }
   }
 
   const normalizedDeviceId = deviceId.trim().toUpperCase();
@@ -92,6 +266,7 @@ async function createSession(data, user, requestMeta = {}) {
       recordedAt: new Date(),
     },
     vitalsSummary: vitalsSummary || {},
+    encryptedDossier,
     historicalWindowStart,
     activeResponders: [],
     expiresAt,
@@ -128,9 +303,16 @@ async function createSession(data, user, requestMeta = {}) {
   });
 
   // Broadcast to rescue feed listeners
-  socketManager.broadcastEmergencyEvent(sessionId, "emergency_session_created", session);
+  const publicSession =
+    typeof session.toObject === "function" ? session.toObject() : { ...session };
+  delete publicSession.encryptedDossier;
+  socketManager.broadcastEmergencyEvent(
+    sessionId,
+    "emergency_session_created",
+    publicSession,
+  );
 
-  return session;
+  return publicSession;
 }
 
 /**
@@ -468,10 +650,11 @@ async function getSessionAudit(sessionId, user) {
  * Controlled 6-hour historical telemetry access for authorized responders.
  */
 async function getHistoricalData(sessionId, user, requestMeta = {}) {
-  const session = await EmergencySession.findOne({
+  const activeSessionQuery = {
     sessionId: sessionId.trim(),
     status: { $in: ["active", "escalated"] },
-  });
+  };
+  const session = await EmergencySession.findOne(activeSessionQuery);
 
   if (!session) {
     throw new AppError("Active emergency session not found", 404, "SESSION_NOT_FOUND");
@@ -504,6 +687,15 @@ async function getHistoricalData(sessionId, user, requestMeta = {}) {
     },
     true,
   );
+
+  const dossierQuery = EmergencySession.findOne(activeSessionQuery);
+  const dossierSession =
+    dossierQuery && typeof dossierQuery.select === "function"
+      ? await dossierQuery.select("+encryptedDossier")
+      : await dossierQuery;
+  const edgeDossier = dossierSession?.encryptedDossier
+    ? decryptEncryptedDossier(dossierSession.encryptedDossier)
+    : null;
 
   const query = {
     userId: session.userId,
@@ -545,11 +737,13 @@ async function getHistoricalData(sessionId, user, requestMeta = {}) {
       environment,
       locations,
       falls,
+      edgeDossier,
     },
   };
 }
 
 module.exports = {
+  getDossierPublicKey,
   createSession,
   getActiveSessions,
   getSessionById,
