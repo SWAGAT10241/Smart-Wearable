@@ -6,9 +6,10 @@ import { AuthProvider, useAuth } from "./src/context/AuthContext";
 import { DeviceProvider } from "./src/context/DeviceContext";
 import { BleProvider } from "./src/context/BleContext";
 import { LiveDataProvider } from "./src/context/LiveDataContext";
-import { registerBleForegroundService } from "./src/lib/ble/foregroundService";
+import { EdgeRiskProvider } from "./src/context/EdgeRiskContext";
 
 import AppNavigator from "./src/navigation/AppNavigator";
+import FallAlertModal from "./src/components/FallAlertModal";
 
 registerBleForegroundService();
 
@@ -20,12 +21,13 @@ function AppContent() {
       authReady={tokenReady}
       isAuthenticated={isAuthenticated}
     >
-      <BleProvider>
-        <LiveDataProvider>
+      <LiveDataProvider>
+        <EdgeRiskProvider>
           <StatusBar style="auto" />
           <AppNavigator />
-        </LiveDataProvider>
-      </BleProvider>
+          <FallAlertModal />
+        </EdgeRiskProvider>
+      </LiveDataProvider>
     </DeviceProvider>
   );
 }
