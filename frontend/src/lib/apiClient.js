@@ -104,6 +104,18 @@ export const authApi = {
   googleLoginUrl: () => `${API_URL}/auth/google`,
 };
 
+function buildHistoryQuery(deviceId, windowOrHours = 24) {
+  const params = new URLSearchParams({ deviceId: String(deviceId || "") });
+  if (windowOrHours && typeof windowOrHours === "object") {
+    if (windowOrHours.from) params.set("from", windowOrHours.from);
+    if (windowOrHours.to) params.set("to", windowOrHours.to);
+    if (windowOrHours.hours != null) params.set("hours", String(windowOrHours.hours));
+  } else {
+    params.set("hours", String(windowOrHours));
+  }
+  return params.toString();
+}
+
 // ------------------------------------------------------------
 // VITALS
 // ------------------------------------------------------------
@@ -113,20 +125,14 @@ export const vitalsApi = {
     request(`/vitals/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
     }),
-  history: (deviceId, hours = 1) =>
-    request(
-      `/vitals/history?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      {
-        auth: true,
-      },
-    ),
-  stats: (deviceId, hours = 1) =>
-    request(
-      `/vitals/stats?deviceId=${encodeURIComponent(deviceId)}&hours=${hours}`,
-      {
-        auth: true,
-      },
-    ),
+  history: (deviceId, windowOrHours = 1) =>
+    request(`/vitals/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
+  stats: (deviceId, windowOrHours = 1) =>
+    request(`/vitals/stats?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 };
 
 // ------------------------------------------------------------
@@ -138,20 +144,16 @@ export const environmentApi = {
     request(`/environment/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
     }),
-  history: (deviceId, hours = 1) =>
+  history: (deviceId, windowOrHours = 1) =>
     request(
-      `/environment/history?deviceId=${encodeURIComponent(
-        deviceId,
-      )}&hours=${hours}`,
+      `/environment/history?${buildHistoryQuery(deviceId, windowOrHours)}`,
       {
         auth: true,
       },
     ),
-  stats: (deviceId, hours = 1) =>
+  stats: (deviceId, windowOrHours = 1) =>
     request(
-      `/environment/stats?deviceId=${encodeURIComponent(
-        deviceId,
-      )}&hours=${hours}`,
+      `/environment/stats?${buildHistoryQuery(deviceId, windowOrHours)}`,
       {
         auth: true,
       },
@@ -168,15 +170,10 @@ export const locationApi = {
       auth: true,
     }),
 
-  history: (deviceId, hours = 24) =>
-    request(
-      `/location/history?deviceId=${encodeURIComponent(
-        deviceId,
-      )}&hours=${hours}`,
-      {
-        auth: true,
-      },
-    ),
+  history: (deviceId, windowOrHours = 24) =>
+    request(`/location/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
+      auth: true,
+    }),
 };
 
 // ------------------------------------------------------------
@@ -328,6 +325,39 @@ export const emergencyApi = {
     }),
 };
 
+// ------------------------------------------------------------
+// CONSENT-BASED USER HISTORY PULL REQUESTS
+// ------------------------------------------------------------
+
+export const historyRequestsApi = {
+  create: (payload) =>
+    request("/history-requests", {
+      method: "POST",
+      body: payload,
+      auth: true,
+    }),
+  pending: () =>
+    request("/history-requests/pending", {
+      auth: true,
+    }),
+  outgoing: (deviceId) => {
+    const query = deviceId ? `?deviceId=${encodeURIComponent(deviceId)}` : "";
+    return request(`/history-requests/outgoing${query}`, {
+      auth: true,
+    });
+  },
+  respond: (requestId, decision, payload = null) =>
+    request(`/history-requests/${encodeURIComponent(requestId)}/respond`, {
+      method: "POST",
+      body: { decision, payload },
+      auth: true,
+    }),
+  snapshot: (requestId) =>
+    request(`/history-requests/${encodeURIComponent(requestId)}`, {
+      auth: true,
+    }),
+};
+
 export default {
   authApi,
   vitalsApi,
@@ -337,6 +367,7 @@ export default {
   devicesApi,
   devicePairingApi,
   emergencyApi,
+  historyRequestsApi,
   getToken,
   saveToken,
   clearToken,

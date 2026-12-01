@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import {
   vitalsApi,
   environmentApi,
@@ -10,7 +10,21 @@ export const HISTORY_RANGES = [
   { label: "1h", hours: 1 },
   { label: "6h", hours: 6 },
   { label: "24h", hours: 24 },
+  { label: "3d", hours: 72 },
+  { label: "7d", hours: 168 },
 ];
+
+function isValidCoord(value) {
+  return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+}
+
+function extractNumericSeries(items, key) {
+  return items
+    .map((item) => item?.[key])
+    .filter((value) => value !== null && value !== undefined && value !== "")
+    .map(Number)
+    .filter(Number.isFinite);
+}
 
 /**
  * Custom hook to manage historical telemetry loading, range selection,
@@ -21,34 +35,54 @@ export const HISTORY_RANGES = [
  */
 export function useTelemetryHistory(deviceId, initialRange = 24) {
   const [range, setRange] = useState(initialRange);
+  const [customWindow, setCustomWindow] = useState(null); // { from, to } ISO strings
+  const [activeSnapshotMeta, setActiveSnapshotMeta] = useState(null);
   const [vitals, setVitals] = useState([]);
   const [env, setEnv] = useState([]);
   const [trail, setTrail] = useState([]);
   const [falls, setFalls] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const requestIdRef = useRef(0);
+
+  const queryWindow = useMemo(() => {
+    if (customWindow?.from) {
+      return { from: customWindow.from, to: customWindow.to || undefined };
+    }
+    return range;
+  }, [customWindow, range]);
 
   const fetchHistory = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
+
     if (!deviceId) {
       setVitals([]);
       setEnv([]);
       setTrail([]);
       setFalls([]);
+      setError(null);
       setLoading(false);
       return;
     }
 
     setLoading(true);
     setError(null);
+    setActiveSnapshotMeta(null);
 
     try {
       const [vitalsResult, envResult, trailResult, fallsResult] =
         await Promise.allSettled([
-          vitalsApi.history(deviceId, range),
-          environmentApi.history(deviceId, range),
-          locationApi.history(deviceId, range),
+          vitalsApi.history(deviceId, queryWindow),
+          environmentApi.history(deviceId, queryWindow),
+          locationApi.history(deviceId, queryWindow),
           fallsApi.all(deviceId),
         ]);
+
+      // Ignore stale responses if deviceId or range changed mid-flight
+      if (requestId !== requestIdRef.current) return;
+
+      const results = [vitalsResult, envResult, trailResult, fallsResult];
+      const rejected = results.filter((r) => r.status === "rejected");
 
       setVitals(
         vitalsResult.status === "fulfilled" && Array.isArray(vitalsResult.value)
@@ -73,53 +107,72 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
           ? fallsResult.value
           : [],
       );
+
+      if (rejected.length > 0) {
+        const firstReason = rejected[0].reason?.message || "Failed to load some telemetry history";
+        setError(
+          rejected.length === results.length
+            ? firstReason
+            : `Partial data loaded (${rejected.length} endpoint${rejected.length > 1 ? "s" : ""} failed): ${firstReason}`,
+        );
+      }
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
       setError(err.message || "Failed to load history data");
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
-  }, [deviceId, range]);
+  }, [deviceId, queryWindow]);
+
+  const applyCustomRange = useCallback((fromIso, toIso) => {
+    setCustomWindow({ from: fromIso, to: toIso || "" });
+  }, []);
+
+  const selectPresetHours = useCallback((hours) => {
+    setCustomWindow(null);
+    setRange(hours);
+  }, []);
+
+  const loadFulfilledSnapshot = useCallback((snapshot) => {
+    if (!snapshot?.payload) return;
+    requestIdRef.current += 1;
+    setVitals(Array.isArray(snapshot.payload.vitals) ? snapshot.payload.vitals : []);
+    setEnv(Array.isArray(snapshot.payload.environment) ? snapshot.payload.environment : []);
+    setTrail(Array.isArray(snapshot.payload.locations) ? snapshot.payload.locations : []);
+    setActiveSnapshotMeta({
+      requestId: snapshot.requestId,
+      windowStart: snapshot.windowStart,
+      windowEnd: snapshot.windowEnd,
+    });
+    setError(null);
+    setLoading(false);
+  }, []);
+
+  const updateFallLocally = useCallback((fallId, updatedFields) => {
+    setFalls((prev) =>
+      prev.map((item) => (item._id === fallId ? { ...item, ...updatedFields } : item)),
+    );
+  }, []);
 
   useEffect(() => {
     fetchHistory();
   }, [fetchHistory]);
 
   // Chart point arrays
-  const hrPoints = useMemo(
-    () => vitals.map((item) => Number(item.heartRate)).filter(Number.isFinite),
-    [vitals],
-  );
-
-  const spo2Points = useMemo(
-    () => vitals.map((item) => Number(item.spo2)).filter(Number.isFinite),
-    [vitals],
-  );
-
-  const tempPoints = useMemo(
-    () => env.map((item) => Number(item.temperature)).filter(Number.isFinite),
-    [env],
-  );
-
-  const humidityPoints = useMemo(
-    () => env.map((item) => Number(item.humidity)).filter(Number.isFinite),
-    [env],
-  );
-
-  const pressurePoints = useMemo(
-    () => env.map((item) => Number(item.pressure)).filter(Number.isFinite),
-    [env],
-  );
+  const hrPoints = useMemo(() => extractNumericSeries(vitals, "heartRate"), [vitals]);
+  const spo2Points = useMemo(() => extractNumericSeries(vitals, "spo2"), [vitals]);
+  const tempPoints = useMemo(() => extractNumericSeries(env, "temperature"), [env]);
+  const humidityPoints = useMemo(() => extractNumericSeries(env, "humidity"), [env]);
+  const pressurePoints = useMemo(() => extractNumericSeries(env, "pressure"), [env]);
 
   // SVG trail path string
   const trailPath = useMemo(() => {
     if (trail.length < 2) return null;
 
     const points = trail
-      .filter(
-        (point) =>
-          Number.isFinite(Number(point.latitude)) &&
-          Number.isFinite(Number(point.longitude)),
-      )
+      .filter((point) => isValidCoord(point.latitude) && isValidCoord(point.longitude))
       .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
 
     if (points.length < 2) return null;
@@ -151,7 +204,11 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
 
   return {
     range,
-    setRange,
+    setRange: selectPresetHours,
+    customWindow,
+    applyCustomRange,
+    activeSnapshotMeta,
+    loadFulfilledSnapshot,
     vitals,
     env,
     trail,
@@ -159,6 +216,7 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
     loading,
     error,
     refreshHistory: fetchHistory,
+    updateFallLocally,
     hrPoints,
     spo2Points,
     tempPoints,
