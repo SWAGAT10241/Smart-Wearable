@@ -23,6 +23,7 @@ export function LiveDataProvider({ children }) {
   const [falls, setFalls] = useState([]);
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [historyShareRequestVersion, setHistoryShareRequestVersion] = useState(0);
 
   async function loadData() {
     if (!selectedDeviceId) {
@@ -128,6 +129,8 @@ export function LiveDataProvider({ children }) {
                   item._id === message.data._id ? message.data : item,
                 ),
               );
+            } else if (message?.type === "history_share_requested") {
+              setHistoryShareRequestVersion((v) => v + 1);
             }
           } catch {}
         };
@@ -163,6 +166,7 @@ export function LiveDataProvider({ children }) {
         falls,
         connected,
         loading,
+        historyShareRequestVersion,
         refresh: loadData,
       }}
     >

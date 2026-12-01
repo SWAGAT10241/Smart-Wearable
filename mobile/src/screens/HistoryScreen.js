@@ -16,6 +16,7 @@ import { useAuth } from "../context/AuthContext";
 import { useDevices } from "../context/DeviceContext";
 import { useAppTheme } from "../theme/theme";
 import { useHistoryData } from "../hooks/useHistoryData";
+import { getBufferStats } from "../lib/localTelemetryBuffer";
 import { formatReadingValue } from "../utils/formatters";
 import {
   HeartIcon,
@@ -29,6 +30,8 @@ const TIME_RANGES = [
   { label: "1h", hours: 1 },
   { label: "6h", hours: 6 },
   { label: "24h", hours: 24 },
+  { label: "3d", hours: 72 },
+  { label: "7d", hours: 168 },
 ];
 
 /**
@@ -40,6 +43,9 @@ export default function HistoryScreen({ navigation }) {
   const { selectedDeviceId } = useDevices();
   const [selectedHours, setSelectedHours] = useState(24);
   const { vitals, environment, loading, error, refresh } = useHistoryData(selectedHours);
+  const localBuffer = getBufferStats(selectedDeviceId);
+  const totalLocalSamples =
+    localBuffer.vitals + localBuffer.environment + localBuffer.locations;
 
   // Compute summary averages
   const summary = useMemo(() => {
@@ -69,7 +75,7 @@ export default function HistoryScreen({ navigation }) {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <AppHeader
         title="History"
-        subtitle={`Past ${selectedHours}h telemetry logs`}
+        subtitle={`Past ${selectedHours >= 24 && selectedHours % 24 === 0 ? `${selectedHours / 24}d` : `${selectedHours}h`} · ${totalLocalSamples} local`}
         onNotification={() => navigation.navigate("Alerts")}
         onProfile={() => navigation.navigate("Profile")}
         user={user}
