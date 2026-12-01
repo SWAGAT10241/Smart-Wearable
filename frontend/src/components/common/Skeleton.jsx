@@ -137,31 +137,34 @@ export function DeviceCardSkeleton() {
    6. CHART CARD SKELETON (History Page)
    Zero Layout Shift mirror of ChartCard.jsx
    ========================================================================= */
-export function ChartCardSkeleton() {
+export function ChartCardSkeleton({ className = "" }) {
   return (
-    <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] space-y-4">
+    <div
+      className={`rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3.5 ${className}`}
+    >
       {/* Chart Title and Metric Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <Skeleton className="h-8 w-8" rounded="rounded-lg" />
-          <div className="space-y-1">
-            <Skeleton className="h-4 w-28" rounded="rounded-md" />
-            <Skeleton className="h-3 w-16" rounded="rounded-md" />
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-4 w-24" rounded="rounded-md" />
+            <Skeleton className="h-4 w-20" rounded="rounded-full" />
           </div>
+          <Skeleton className="h-3 w-20" rounded="rounded-md" />
         </div>
-        <Skeleton className="h-6 w-20" rounded="rounded-full" />
+        <div className="space-y-1 text-right">
+          <Skeleton className="h-6 w-12 ml-auto" rounded="rounded-md" />
+          <Skeleton className="h-3 w-8 ml-auto" rounded="rounded-md" />
+        </div>
       </div>
 
       {/* Chart Waveform Trace Box */}
-      <div className="relative h-44 w-full rounded-xl bg-[var(--color-surface-alt)] overflow-hidden">
-        <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/[0.05] to-transparent pointer-events-none" />
-      </div>
+      <Skeleton className="h-[204px] sm:h-[224px] w-full" rounded="rounded-xl" />
 
       {/* Bottom Summary Stats */}
-      <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--color-border)]">
-        <Skeleton className="h-4 w-full" rounded="rounded-md" />
-        <Skeleton className="h-4 w-full" rounded="rounded-md" />
-        <Skeleton className="h-4 w-full" rounded="rounded-md" />
+      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--color-border)]">
+        <Skeleton className="h-6 w-full" rounded="rounded-md" />
+        <Skeleton className="h-6 w-full" rounded="rounded-md" />
+        <Skeleton className="h-6 w-full" rounded="rounded-md" />
       </div>
     </div>
   );
@@ -246,6 +249,39 @@ export function ActivitySummarySkeleton() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   9. INCIDENT TIMELINE SKELETON (History Page Fall Log)
+   ========================================================================= */
+export function IncidentTimelineSkeleton({ rows = 3 }) {
+  return (
+    <div className="space-y-2.5" role="status" aria-label="Loading fall incident timeline">
+      <div className="flex items-center gap-2 py-1">
+        <Skeleton className="h-3 w-28" rounded="rounded-md" />
+        <Skeleton className="h-4 w-16" rounded="rounded-full" />
+      </div>
+      {Array.from({ length: rows }).map((_, idx) => (
+        <div
+          key={idx}
+          className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-4 w-20" rounded="rounded-md" />
+              <Skeleton className="h-4 w-14" rounded="rounded-md" />
+            </div>
+            <Skeleton className="h-3 w-40" rounded="rounded-md" />
+          </div>
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-5 w-20" rounded="rounded-md" />
+            <Skeleton className="h-5 w-16" rounded="rounded-md" />
+            <Skeleton className="h-6 w-20" rounded="rounded-lg" />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
