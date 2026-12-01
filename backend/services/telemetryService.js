@@ -88,11 +88,14 @@ async function processReadings(payload, broadcast = () => {}) {
 
     saved.vitals = reading;
 
-    broadcast({
-      type: "vitals",
-      deviceId: normalizedDeviceId,
-      data: reading,
-    });
+    broadcast(
+      {
+        type: "vitals",
+        deviceId: normalizedDeviceId,
+        data: reading,
+      },
+      { userId: String(device.userId) },
+    );
   }
 
   // 2. Process Environment
@@ -116,11 +119,14 @@ async function processReadings(payload, broadcast = () => {}) {
 
     saved.environment = reading;
 
-    broadcast({
-      type: "environment",
-      deviceId: normalizedDeviceId,
-      data: reading,
-    });
+    broadcast(
+      {
+        type: "environment",
+        deviceId: normalizedDeviceId,
+        data: reading,
+      },
+      { userId: String(device.userId) },
+    );
   }
 
   // 3. Process Location
@@ -147,11 +153,14 @@ async function processReadings(payload, broadcast = () => {}) {
 
     saved.location = reading;
 
-    broadcast({
-      type: "location",
-      deviceId: normalizedDeviceId,
-      data: reading,
-    });
+    broadcast(
+      {
+        type: "location",
+        deviceId: normalizedDeviceId,
+        data: reading,
+      },
+      { userId: String(device.userId) },
+    );
   }
 
   // 4. Process Fall Event
@@ -191,11 +200,14 @@ async function processReadings(payload, broadcast = () => {}) {
 
     saved.fall = fallEvent;
 
-    broadcast({
-      type: "fall_detected",
-      deviceId: normalizedDeviceId,
-      data: fallEvent,
-    });
+    broadcast(
+      {
+        type: "fall_detected",
+        deviceId: normalizedDeviceId,
+        data: fallEvent,
+      },
+      { userId: String(device.userId) },
+    );
   }
 
   // 5. Update device heartbeat
