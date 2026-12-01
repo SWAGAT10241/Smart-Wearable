@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
+import { prefetchRoute } from "../utils/prefetch";
 import {
   HiOutlineSquares2X2,
   HiOutlineClock,
@@ -397,6 +398,8 @@ export default function Sidebar() {
               key={to}
               to={to}
               viewTransition
+              onMouseEnter={() => prefetchRoute(to)}
+              onFocus={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
                 `relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${
@@ -444,6 +447,8 @@ export default function Sidebar() {
               key={to}
               to={to}
               viewTransition
+              onMouseEnter={() => prefetchRoute(to)}
+              onFocus={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${

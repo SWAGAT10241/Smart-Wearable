@@ -8,11 +8,13 @@
     "ios": "expo start --ios",
     "test": "node --test",
     "check:syntax": "node scripts/check-syntax.js",
+    "test": "node --test tests/*.test.js",
     "doctor": "npx expo-doctor",
     "export:check": "npx expo export -p android --no-bytecode",
     "check": "node scripts/check-syntax.js && npx expo-doctor"
   },
   "dependencies": {
+    "@notifee/react-native": "^9.1.8",
     "@react-navigation/bottom-tabs": "^7.22.0",
     "@react-navigation/native": "^7.5.2",
     "@react-navigation/native-stack": "^7.21.1",
@@ -30,6 +32,7 @@
     "node-forge": "^1.4.4",
     "react": "19.3.1",
     "react-native": "0.88.1",
+    "react-native-ble-manager": "^13.0.2",
     "react-native-maps": "1.29.11",
     "react-native-safe-area-context": "5.11.1",
     "react-native-screens": "~4.30.1"

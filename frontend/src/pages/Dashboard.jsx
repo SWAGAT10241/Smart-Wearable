@@ -3,6 +3,12 @@ import AppLayout from "../components/app/AppLayout";
 import ActivitySummary from "../components/ActivitySummary";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
+import {
+  QuickStatsGridSkeleton,
+  LiveMapSkeleton,
+  RecentEventsSkeleton,
+  ActivitySummarySkeleton,
+} from "../components/common/Skeleton";
 import LiveLocationCard from "../components/dashboard/LiveLocationCard";
 import RecentEventsCard from "../components/dashboard/RecentEventsCard";
 
@@ -45,6 +51,7 @@ export default function Dashboard() {
     locationUpdatedText,
     notifications,
     lastSeen,
+    loading,
   } = useDashboardData(selectedDeviceId);
 
   // Dynamic physiological & environmental status evaluators
@@ -285,32 +292,47 @@ export default function Dashboard() {
         />
 
         {/* Quick Vitals & Environment Statistics */}
-        <QuickStatsGrid stats={stats} />
+        {loading ? (
+          <QuickStatsGridSkeleton count={5} />
+        ) : (
+          <QuickStatsGrid stats={stats} />
+        )}
 
         {/* Live Location and Recent Events */}
-        <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
-          <LiveLocationCard
-            loc={loc}
-            trail={trail}
-            hasLocation={hasLocation}
-            locationUpdatedText={locationUpdatedText}
-          />
+        {loading ? (
+          <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
+            <LiveMapSkeleton />
+            <RecentEventsSkeleton />
+          </section>
+        ) : (
+          <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
+            <LiveLocationCard
+              loc={loc}
+              trail={trail}
+              hasLocation={hasLocation}
+              locationUpdatedText={locationUpdatedText}
+            />
 
-          <RecentEventsCard recentFalls={recentFalls} />
-        </section>
+            <RecentEventsCard recentFalls={recentFalls} />
+          </section>
+        )}
 
         {/* Activity Summary */}
         <section className="shrink-0">
-          <ActivitySummary
-            distance={activity.distance}
-            duration={activity.duration}
-            elevationGain={activity.elevationGain}
-            calories={calories}
-            distancePoints={activity.distancePoints}
-            durationPoints={activity.durationPoints}
-            elevationPoints={activity.elevationPoints}
-            caloriePoints={activity.caloriePoints}
-          />
+          {loading ? (
+            <ActivitySummarySkeleton />
+          ) : (
+            <ActivitySummary
+              distance={activity.distance}
+              duration={activity.duration}
+              elevationGain={activity.elevationGain}
+              calories={calories}
+              distancePoints={activity.distancePoints}
+              durationPoints={activity.durationPoints}
+              elevationPoints={activity.elevationPoints}
+              caloriePoints={activity.caloriePoints}
+            />
+          )}
         </section>
       </div>
     </AppLayout>

@@ -10,6 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import FallAlertModal from "./components/FallAlertModal";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
+import { registerRouteLoaders } from "./utils/prefetch";
 
 // Dynamic route-based code splitting for minimal initial bundle size
 const Login = lazy(() => import("./pages/Login"));
@@ -30,6 +31,23 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Pilot = lazy(() => import("./pages/Pilot"));
 const Compliance = lazy(() => import("./pages/Compliance"));
+
+// Register route prefetch loaders at application root to avoid circular dependencies
+registerRouteLoaders({
+  "/dashboard": () => import("./pages/Dashboard"),
+  "/history": () => import("./pages/History"),
+  "/settings": () => import("./pages/Settings"),
+  "/about": () => import("./pages/About"),
+  "/pricing": () => import("./pages/Pricing"),
+  "/docs": () => import("./pages/Docs"),
+  "/login": () => import("./pages/Login"),
+  "/register": () => import("./pages/Register"),
+  "/contact": () => import("./pages/Contact"),
+  "/privacy": () => import("./pages/Privacy"),
+  "/terms": () => import("./pages/Terms"),
+  "/pilot": () => import("./pages/Pilot"),
+  "/compliance": () => import("./pages/Compliance"),
+});
 
 function RouteLoadingFallback() {
   return (

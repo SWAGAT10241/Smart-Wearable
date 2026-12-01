@@ -19,7 +19,7 @@
 ```text
 mobile/
 ├── App.js                     # Root entry component
-├── app.json                   # Expo 57 project configuration
+├── app.json                   # Expo 58 project configuration
 ├── src/
 │   ├── components/            # Reusable mobile UI cards, modals, and tab bars
 │   ├── context/               # AuthContext, DeviceContext, LiveDataContext
@@ -29,6 +29,8 @@ mobile/
 │   ├── screens/               # Declarative UI screens (Dashboard, LiveMap, Alerts, etc.)
 │   ├── theme/                 # Design tokens, palette, and typography
 │   └── utils/                 # Standardized ApiError and data formatters
+├── tests/                     # BLE packet and reconnection policy tests
+├── plugins/                   # Expo native configuration plugins
 ├── scripts/                   # check-syntax.js and CI validation helpers
 └── package.json
 ```
@@ -65,9 +67,14 @@ corepack enable
 pnpm install --frozen-lockfile
 ```
 
-### 2. Start Expo Development Server
+### 2. Build the Native Development App
+
+BLE and the Android foreground service require native code, so Expo Go is not
+supported. Generate the native projects and install a development build:
+
 ```bash
-pnpm exec expo start -c
+pnpm exec expo prebuild
+pnpm exec expo run:android
 ```
 For local native testing, use a development build (`pnpm exec expo run:android` or `pnpm exec expo run:ios`) or an EAS development build. Expo Go can run the rest of the app but cannot validate the encrypted telemetry store.
 
