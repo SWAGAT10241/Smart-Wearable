@@ -1,0 +1,9 @@
+[mcp_servers.designmd]
+command = "npx"
+args = [
+    "-y",
+    "designmd-mcp",
+]
+
+[mcp_servers.designmd.env]
+DESIGNMD_API_KEY = "dk_0e03dbdd64c566703e9f941d0125d2736e171afc"

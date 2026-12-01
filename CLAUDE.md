@@ -1,6 +1,6 @@
 # TrailGuard / SWAAS — Claude Assistant Directives
 
-> **Single Source of Truth:** All work in this repository must strictly adhere to the policies, 7 zero-tolerance architectural invariants, persona assignments, and verification gates defined in [`AGENTS.md`](file:///Users/swagatsouravdhar/WEB%20DEVELOPMENT/TrailGuard/AGENTS.md).
+> **Single Source of Truth:** All work in this repository must strictly adhere to the policies, 7 zero-tolerance architectural invariants, persona assignments, and verification gates defined in [`AGENTS.md`](AGENTS.md).
 
 ---
 
@@ -9,21 +9,25 @@
 Always run the tier verification command before completing any feature, fix, or refactor:
 
 - **Backend (Cloud & Realtime):**
+
   ```bash
   cd backend && pnpm test
   ```
 
 - **Frontend (Rescue Dashboard):**
+
   ```bash
   cd frontend && pnpm run test:run && pnpm run build
   ```
 
 - **Mobile (Companion App):**
+
   ```bash
   cd mobile && node scripts/check-syntax.js && pnpm exec expo-doctor
   ```
 
 - **Hardware (Firmware & Drivers):**
+
   ```bash
   python3 -m compileall -q hardware
   ```

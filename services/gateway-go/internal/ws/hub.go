@@ -3,7 +3,7 @@ package ws
 import (
 	"context"
 	"encoding/json"
-	"log"
+	"log/slog"
 	"net/http"
 	"sync"
 
@@ -64,9 +64,9 @@ func (h *Hub) Run(ctx context.Context) {
 				}
 				h.sessionSubscriptions[client.SessionID][client] = true
 			}
+			clientCount := len(h.clients)
 			h.mu.Unlock()
-			log.Printf("[Hub] Registered client (User: %s, Role: %s, Total: %d)",
-				client.Session.UserID, client.Session.Role, len(h.clients))
+			slog.Info("websocket_client_registered", "active_clients", clientCount)
 
 		case client := <-h.Unregister:
 			h.mu.Lock()
@@ -82,9 +82,9 @@ func (h *Hub) Run(ctx context.Context) {
 					}
 				}
 			}
+			clientCount := len(h.clients)
 			h.mu.Unlock()
-			log.Printf("[Hub] Unregistered client (User: %s, Remaining: %d)",
-				client.Session.UserID, len(h.clients))
+			slog.Info("websocket_client_unregistered", "active_clients", clientCount)
 
 		case frame := <-h.Incoming:
 			// 1. Publish to Redis Event Bus for other microservices (Python ML, Node.js)
@@ -144,7 +144,7 @@ func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {
 	// 2. Atomically verify and consume the single-use ticket
 	session, err := h.ticketValidator.VerifyAndConsume(r.Context(), ticket)
 	if err != nil {
-		log.Printf("[Hub] Unauthorized WebSocket attempt: %v", err)
+		slog.Warn("websocket_authentication_failed")
 		http.Error(w, "Invalid or expired ticket", http.StatusUnauthorized)
 		return
 	}
@@ -154,7 +154,7 @@ func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {
 		"Sec-WebSocket-Protocol": []string{"trailguard"},
 	})
 	if err != nil {
-		log.Printf("[Hub] Upgrade failed: %v", err)
+		slog.Warn("websocket_upgrade_failed")
 		return
 	}
 

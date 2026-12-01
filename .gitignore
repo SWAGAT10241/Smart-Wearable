@@ -30,6 +30,10 @@ __pycache__/
 !.agents/hooks.json
 !.agents/rules/
 !.agents/scripts/
+!.agents/config/
+!.agents/rules/**
+!.agents/scripts/**
+!.agents/config/**
 .agents/logs/
 skills-lock.json
 graphify-out/cache/
@@ -51,3 +55,16 @@ demo.html
 backend/device-authority-private.pem
 backend/device-authority-public.txt
 backend/sim-private-key.pem
+
+# Rust
+target/
+Cargo.lock.bak
+**/*.rs.bk
+
+# PM2 and runtime logs
+logs/
+*.log
+
+# Local working docs (not pushed to GitHub)
+WEBSITE-GAPS.md
+

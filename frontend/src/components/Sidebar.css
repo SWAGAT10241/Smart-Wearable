@@ -1,0 +1,603 @@
+/* =========================================================================
+   Sidebar Component Stylesheet
+   Unified Tactical Theme: Brand Navy Deep, Brand Teal accents, calibrated typography
+   hierarchy, buttery-smooth transition, and atmospheric wilderness background.
+   Persistently dark in both light & dark application modes for strong visual anchoring.
+   ========================================================================= */
+
+.tg-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  background-color: var(--brand-navy-deep, #031827);
+  border-right: 1px solid oklch(1 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  z-index: 30;
+  width: 276px;
+  overflow: hidden;
+  will-change: width;
+  transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tg-sidebar.is-collapsed {
+  width: 72px;
+}
+
+/* -------------------------------------------------------------------------
+   Wilderness Background Image & Atmosphere Gradient
+   ------------------------------------------------------------------------- */
+.tg-sidebar-bg-image {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.38;
+  z-index: 1;
+  transition: opacity 250ms ease;
+}
+
+.tg-sidebar-bg-gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68%;
+  background: linear-gradient(
+    to bottom,
+    var(--brand-navy-deep, #031827) 0%,
+    oklch(0.18 0.04 235 / 0.96) 22%,
+    oklch(0.20 0.04 235 / 0.85) 48%,
+    oklch(0.20 0.04 235 / 0.50) 75%,
+    oklch(0.18 0.04 235 / 0.80) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* -------------------------------------------------------------------------
+   Brand & Logo Header
+   ------------------------------------------------------------------------- */
+.tg-sidebar-header {
+  position: relative;
+  z-index: 10;
+  height: 62px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid oklch(1 0 0 / 0.07);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tg-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+  transition: opacity 200ms ease, transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+.tg-sidebar-brand:hover {
+  transform: translateY(-0.5px);
+}
+
+.tg-sidebar-brand:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.tg-sidebar.is-collapsed .tg-sidebar-brand {
+  display: none;
+}
+
+.tg-sidebar-brand-icon-box {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid #14b8a6;
+  background: #0f766e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px oklch(0.65 0.19 155 / 0.30);
+}
+
+.tg-sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.tg-sidebar-brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tg-sidebar-brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.tg-sidebar-brand-title .accent {
+  color: var(--brand-teal, #2dd4bf);
+}
+
+.tg-sidebar-brand-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid oklch(1 0 0 / 0.10);
+  background: oklch(1 0 0 / 0.05);
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.tg-sidebar-brand-subtitle {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tg-sidebar-collapse-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1px solid #1e3a5f;
+  background: #0b2236;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+.tg-sidebar.is-collapsed .tg-sidebar-collapse-btn {
+  margin: 0 auto;
+}
+
+.tg-sidebar-collapse-btn:hover {
+  background: #0f2e48;
+  color: #ffffff;
+  border-color: #14b8a6;
+  transform: translateY(-0.5px) scale(1.06);
+}
+
+.tg-sidebar-collapse-btn:active {
+  transform: scale(0.92) translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   Wearable Hardware Status Card
+   ------------------------------------------------------------------------- */
+.tg-sidebar-device-container {
+  position: relative;
+  z-index: 10;
+  padding: 10px 12px;
+  border-bottom: 1px solid oklch(1 0 0 / 0.06);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tg-sidebar-device-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #1e3a5f;
+  background: #0b2236;
+  text-decoration: none;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  will-change: transform, box-shadow;
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.25);
+}
+
+.tg-sidebar-device-card:hover {
+  background: #0f2e48;
+  border-color: #14b8a6;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 6px 18px oklch(0 0 0 / 0.35);
+}
+
+.tg-sidebar-device-card:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.tg-sidebar-device-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tg-sidebar-device-icon-box {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  border: 1px solid oklch(0.75 0.19 165 / 0.25);
+  background: oklch(0.75 0.19 165 / 0.08);
+  color: var(--brand-teal, #2dd4bf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-sidebar-device-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.tg-sidebar-device-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-sidebar-device-status-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.tg-sidebar-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tg-sidebar-status-dot.active {
+  background-color: #34d399;
+  box-shadow: 0 0 6px oklch(0.75 0.18 150 / 0.50);
+}
+
+.tg-sidebar-status-dot.idle {
+  background-color: #fbbf24;
+}
+
+.tg-sidebar-device-status-text {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-sidebar-device-battery {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #061826;
+  border: 1px solid #1e3a5f;
+  padding: 3px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Collapsed Mini Device Tile */
+.tg-sidebar-device-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #1e3a5f;
+  background: #0b2236;
+  text-decoration: none;
+  padding: 4px;
+  transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.tg-sidebar-device-mini:hover {
+  background: #0f2e48;
+  border-color: #14b8a6;
+  transform: translateY(-0.5px) scale(1.05);
+}
+
+.tg-sidebar-device-mini:active {
+  transform: scale(0.94) translateY(0);
+}
+
+.tg-sidebar-mini-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-sidebar-mini-battery {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Navigation List & Hierarchy
+   ------------------------------------------------------------------------- */
+.tg-sidebar-nav-container {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tg-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tg-sidebar-section-title {
+  padding: 4px 10px 2px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tg-sidebar-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #cbd5e1;
+  border: 1px solid transparent;
+  transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.tg-sidebar-nav-item:hover {
+  background: #0b253a;
+  border-color: #1e3a5f;
+  color: #ffffff;
+  transform: translateX(2px) scale(1.01);
+}
+
+.tg-sidebar.is-collapsed .tg-sidebar-nav-item:hover {
+  transform: scale(1.05);
+}
+
+.tg-sidebar-nav-item:active {
+  transform: scale(0.97) translateX(0);
+}
+
+.tg-sidebar.is-collapsed .tg-sidebar-nav-item:active {
+  transform: scale(0.93);
+}
+
+.tg-sidebar-nav-item.active {
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid #14b8a6;
+  box-shadow: 0 2px 10px oklch(0.45 0.15 155 / 0.35);
+}
+
+.tg-sidebar-nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #64748b;
+  transition: color 180ms ease, transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+.tg-sidebar-nav-item:hover .tg-sidebar-nav-icon {
+  color: #cbd5e1;
+  transform: scale(1.08);
+}
+
+.tg-sidebar-nav-item.active .tg-sidebar-nav-icon {
+  color: #ffffff;
+}
+
+.tg-sidebar-nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.tg-sidebar-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #34d399;
+  background: oklch(0.75 0.18 150 / 0.12);
+  border: 1px solid oklch(0.75 0.18 150 / 0.25);
+  padding: 1px 6px;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.tg-sidebar-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #34d399;
+  animation: tg-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes tg-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Collapsed nav item */
+.tg-sidebar.is-collapsed .tg-sidebar-nav-item {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------------------
+   Pinned User Footer (Clean, Uncluttered, No Distracting Role Badges)
+   ------------------------------------------------------------------------- */
+.tg-sidebar-footer {
+  position: relative;
+  z-index: 10;
+  padding: 10px 12px;
+  border-top: 1px solid #1e3a5f;
+  background: #02121e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tg-sidebar-user-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tg-sidebar.is-collapsed .tg-sidebar-user-block {
+  margin: 0 auto;
+}
+
+.tg-sidebar-user-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #0f766e;
+  border: 1px solid #14b8a6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-sidebar-user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.tg-sidebar-user-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-sidebar-user-email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.tg-sidebar-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tg-sidebar-action-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid #1e3a5f;
+  background: #0b2236;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+.tg-sidebar-action-btn:hover {
+  background: #0f2e48;
+  color: #ffffff;
+  border-color: #14b8a6;
+  transform: translateY(-0.5px) scale(1.08);
+}
+
+.tg-sidebar-action-btn:active {
+  transform: scale(0.90) translateY(0);
+}
+
+.tg-sidebar-action-btn.logout:hover {
+  background: #881337;
+  color: #ffffff;
+  border-color: #f43f5e;
+  transform: translateY(-0.5px) scale(1.08);
+}

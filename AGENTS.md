@@ -187,6 +187,11 @@ Every agent MUST uphold the following 7 invariants. **A client-side check is nev
 5. **NEVER remove or bypass rate limiters on public endpoints:** Ensure `authLimiter`, `deviceLimiter`, and `telemetryLimiter` remain intact.
 6. **NEVER commit plain-text credentials or API secrets:** All secrets must be loaded from validated environment configurations via `config/env.js`.
 7. **NEVER invent new database schemas or remove TTL indexes:** All emergency data must expire automatically.
+8. **NEVER introduce AI-generated visual slop:** Follow [.agents/rules/anti-slop-ui.md](.agents/rules/anti-slop-ui.md) for all frontend tasks (no clipped gradient headlines, no pinging pill eyebrows, no 60 FPS full-page background canvas orbs, no spinning conic border beams, no nested squircles, and no fake sci-fi HUD jargon).
+9. **NEVER mix legacy color models (Strict OKLCH & Hex Exclusivity):** Follow [.agents/rules/color-standards.md](.agents/rules/color-standards.md). All theme tokens, semantic scales, and dynamic palettes must strictly use `oklch(L C H)` or `oklch(L C H / alpha)` for perceptual uniformity across Dark and Light modes. Solid root canvases may use 6-digit Hex (`#FFFFFF`, `#0F172A`). `hsl()`, `hsla()`, and raw legacy RGB formats are strictly prohibited and omitted.
+10. **Mandatory Pre-Deployment 20-Point Security Checklist:** Follow [.agents/rules/pre-deployment-security.md](.agents/rules/pre-deployment-security.md). Prior to staging or deploying, all changes across Injection, Auth/BOLA, Secrets/Tokens, and Transport/Audit Logging must be rigorously validated against this checklist.
+11. **NEVER introduce circular dependencies (Zero-Tolerance Acyclic Graph):** Follow [.agents/rules/no-circular-dependencies.md](.agents/rules/no-circular-dependencies.md). All frontend and backend modules must strictly adhere to single-direction downward dependency flow. Utilities (`utils/*`) are strict leaf nodes and must NEVER import from `pages/*`, `components/*`, or `context/*`. Any cross-layer lookup must use the Inversion-of-Control registry pattern. Always verify via `dependency-cruiser` before merge.
+12. **Photo-Driven & Focused Hero Design System:** Follow [.agents/rules/photo-driven-hero-design.md](.agents/rules/photo-driven-hero-design.md). Enforce Negative Space as the text zone, extract palettes organically from physical hardware, embed domain telemetry into top navigation, and maintain a single clear focal point with low cognitive load.
 
 ---
 
@@ -219,4 +224,5 @@ Regardless of execution mode (interactive, auto, or background subagents), all A
 7. **Zero File Deletions:** Never delete any file or directory (`rm`, `rmdir`, `unlink`).
 8. **Strict Workspace Boundary:** Confine all actions strictly within the project folder. Never access or modify files outside the repository.
 9. **Programmatic Enforcement & Audit Logging:** All write, edit, and execution actions are actively gated by `.agents/scripts/critical-section-guard.js`. Any violation is automatically aborted and logged to `.agents/logs/guardrail-audit.log`.
+10. **Atomic Small PR Workflow (No Mega-PRs):** Follow [.agents/rules/pr-workflow.md](.agents/rules/pr-workflow.md). Every task or feature must be broken down into small, isolated, atomic PRs (under 300 lines of functional diff) rather than bulk-merging massive changes at once.
 

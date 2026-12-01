@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "ralph-loop-config",
+  "version": "1.0.0",
+  "description": "Ralph Loop autonomous problem resolution protocol with strict rate limits, timeouts, and circuit breakers.",
+  "enabled": true,
+  "rateLimits": {
+    "maxRetriesPerIssue": 3,
+    "maxExecutionMinutes": 10,
+    "backoffCooldownSeconds": [5, 15, 30],
+    "maxCommandsPerMinute": 6
+  },
+  "circuitBreaker": {
+    "triggerCondition": "3 consecutive failed resolution attempts OR 10 minutes cumulative timeout",
+    "action": "HALT_AND_ALERT_USER",
+    "haltTag": "[RALPH-HALT]",
+    "logPath": ".agents/logs/ralph-circuit-breaker.log"
+  },
+  "stateTracking": {
+    "progressLog": ".agents/logs/ralph-progress.log",
+    "persistence": "filesystem_only",
+    "maxDiffLines": 300
+  },
+  "verificationGates": {
+    "frontend": "cd frontend && ./node_modules/.bin/vitest run && ./node_modules/.bin/vite build",
+    "backend": "cd backend && ./node_modules/.bin/jest tests/securityHardening.test.js tests/deviceAuth.test.js",
+    "mobile": "cd mobile && node scripts/check-syntax.js"
+  },
+  "subagents": {
+    "parallelExecution": true,
+    "defaultModel": "flash",
+    "roles": {
+      "frontend-verifier": {
+        "command": "cd frontend && ./node_modules/.bin/vitest run && ./node_modules/.bin/vite build",
+        "timeoutSeconds": 60,
+        "mode": "read_only"
+      },
+      "backend-verifier": {
+        "command": "cd backend && ./node_modules/.bin/jest tests/securityHardening.test.js tests/deviceAuth.test.js",
+        "timeoutSeconds": 45,
+        "mode": "read_only"
+      },
+      "mobile-verifier": {
+        "command": "cd mobile && node scripts/check-syntax.js",
+        "timeoutSeconds": 20,
+        "mode": "read_only"
+      }
+    }
+  }
+}
