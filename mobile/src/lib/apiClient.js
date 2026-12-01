@@ -181,4 +181,13 @@ export const devicesApi = {
     }),
 };
 
+export const devicePairingApi = {
+    telemetryReceipt: (deviceId, challengeId, nonce) =>
+      request("/devices/telemetry-receipts", {
+        method: "POST",
+        body: { deviceId, challengeId, nonce },
+        auth: true,
+      }),
+};
+
 export { API_URL };

@@ -1,5 +1,6 @@
 import { IoPulseOutline, IoTimeOutline, IoSettingsOutline } from "react-icons/io5";
 import { NavLink } from "react-router-dom";
+import { prefetchRoute } from "../../utils/prefetch";
 
 const items = [
   { to: "/dashboard", label: "Dashboard", Icon: IoPulseOutline },
@@ -18,11 +19,14 @@ export default function MobileNav() {
           key={to}
           to={to}
           viewTransition
+          onMouseEnter={() => prefetchRoute(to)}
+          onTouchStart={() => prefetchRoute(to)}
+          onFocus={() => prefetchRoute(to)}
           className={({ isActive }) =>
-            `relative flex min-w-[64px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 text-[10px] font-bold transition-all active:scale-95 ${
+            `relative flex min-h-[48px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 text-[10px] font-bold transition-all duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-500/70 ${
               isActive
                 ? "text-teal-600 dark:text-teal-300 bg-teal-500/10 shadow-xs"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
+                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-slate-500/5"
             }`
           }
         >
