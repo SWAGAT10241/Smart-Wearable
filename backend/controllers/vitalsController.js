@@ -10,7 +10,7 @@ const getHistory = asyncHandler(async (req, res) => {
   const result = await vitalsService.getVitalsHistory(
     req.userId,
     req.query.deviceId,
-    req.query.hours,
+    { hours: req.query.hours, from: req.query.from, to: req.query.to },
   );
   res.json(result);
 });
@@ -19,7 +19,7 @@ const getStats = asyncHandler(async (req, res) => {
   const result = await vitalsService.getVitalsStats(
     req.userId,
     req.query.deviceId,
-    req.query.hours,
+    { hours: req.query.hours, from: req.query.from, to: req.query.to },
   );
   res.json(result);
 });
