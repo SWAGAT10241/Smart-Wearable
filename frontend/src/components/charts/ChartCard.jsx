@@ -7,6 +7,7 @@ export default function ChartCard({
   unit,
   sensorType = "generic",
   normalRange,
+  className = "",
 }) {
   const values = Array.isArray(points)
     ? points.map(Number).filter(Number.isFinite)
@@ -29,30 +30,40 @@ export default function ChartCard({
   };
 
   return (
-    <div className="rounded-[18px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md">
+    <div
+      className={`rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
+    >
       {/* Header */}
-      <div className="mb-2.5 flex items-start justify-between gap-2">
+      <div className="mb-3.5 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <h3 className="truncate text-xs font-bold text-[var(--color-text)]">{title}</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-[var(--color-text)]">
+              {title}
+            </h3>
             {normalRange && (
-              <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-emerald-400">
+              <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-emerald-400">
                 {normalRange}
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">Scale & History</p>
+          <p className="mt-1 font-mono text-[11px] text-[var(--color-text-muted)]">
+            {values.length > 0 ? `${values.length} readings` : "No readings"}
+          </p>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-base font-bold tabular-nums text-[var(--color-text)] leading-tight">
+          <div className="text-xl sm:text-2xl font-extrabold tabular-nums text-[var(--color-text)] leading-tight">
             {latest != null ? formatValue(latest) : "--"}
           </div>
-          {unit && <div className="text-[9px] font-mono text-[var(--color-text-muted)]">{unit}</div>}
+          {unit && (
+            <div className="mt-0.5 font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+              {unit}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Chart with scale */}
-      <div className="rounded-xl bg-[var(--color-surface-alt)] p-2">
+      <div className="rounded-xl bg-[var(--color-surface-alt)] p-3">
         <Sparkline
           points={values}
           color={color}
@@ -62,24 +73,30 @@ export default function ChartCard({
       </div>
 
       {/* Statistics */}
-      <div className="mt-2.5 grid grid-cols-3 border-t border-[var(--color-border)] pt-2 text-center">
-        <div className="pr-1.5">
-          <div className="text-[11px] font-semibold tabular-nums text-[var(--color-text)]">
+      <div className="mt-3.5 grid grid-cols-3 border-t border-[var(--color-border)] pt-3 text-center">
+        <div className="pr-2">
+          <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {minimum != null ? formatValue(minimum) : "--"}
           </div>
-          <div className="mt-0.5 text-[8px] font-medium uppercase text-[var(--color-text-muted)]">MIN</div>
+          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+            MIN
+          </div>
         </div>
-        <div className="border-l border-[var(--color-border)] px-1.5">
-          <div className="text-[11px] font-semibold tabular-nums text-[var(--color-text)]">
+        <div className="border-l border-[var(--color-border)] px-2">
+          <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {average != null ? formatValue(average) : "--"}
           </div>
-          <div className="mt-0.5 text-[8px] font-medium uppercase text-[var(--color-text-muted)]">AVG</div>
+          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+            AVG
+          </div>
         </div>
-        <div className="border-l border-[var(--color-border)] pl-1.5">
-          <div className="text-[11px] font-semibold tabular-nums text-[var(--color-text)]">
+        <div className="border-l border-[var(--color-border)] pl-2">
+          <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {maximum != null ? formatValue(maximum) : "--"}
           </div>
-          <div className="mt-0.5 text-[8px] font-medium uppercase text-[var(--color-text-muted)]">MAX</div>
+          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+            MAX
+          </div>
         </div>
       </div>
     </div>
