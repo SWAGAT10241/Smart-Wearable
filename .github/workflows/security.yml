@@ -41,7 +41,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Run dependency audit
         run: pnpm audit --audit-level=high
@@ -70,7 +78,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Run dependency audit
         run: pnpm audit --audit-level=high
@@ -99,7 +115,15 @@ jobs:
           run_install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: |
+          if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Run dependency audit
         run: pnpm audit --audit-level=high
