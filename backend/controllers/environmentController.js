@@ -13,7 +13,7 @@ const getHistory = asyncHandler(async (req, res) => {
   const result = await environmentService.getEnvironmentHistory(
     req.userId,
     req.query.deviceId,
-    req.query.hours,
+    { hours: req.query.hours, from: req.query.from, to: req.query.to },
   );
   res.json(result);
 });
@@ -22,7 +22,7 @@ const getStats = asyncHandler(async (req, res) => {
   const result = await environmentService.getEnvironmentStats(
     req.userId,
     req.query.deviceId,
-    req.query.hours,
+    { hours: req.query.hours, from: req.query.from, to: req.query.to },
   );
   res.json(result);
 });

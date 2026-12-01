@@ -8,6 +8,7 @@ const fallRoutes = require("./fallRoutes");
 const environmentRoutes = require("./environmentRoutes");
 const locationRoutes = require("./locationRoutes");
 const emergencyRoutes = require("./emergencyRoutes");
+const historyRequestRoutes = require("./historyRequestRoutes");
 
 /**
  * Configure and return the unified API routes.
@@ -38,6 +39,9 @@ function createApiRouter(broadcast) {
 
   // Emergency & WebSocket tickets (/api/emergency/*)
   router.use("/emergency", emergencyRoutes());
+
+  // Consent-based multi-day history pull requests (/api/history-requests/*)
+  router.use("/history-requests", historyRequestRoutes());
 
   return router;
 }
