@@ -266,23 +266,43 @@ async function respondToHistoryRequest(requestId, body, user, requestMeta = {}) 
     requestMeta,
   });
 
-  doc.respondedAt = new Date();
+  const now = new Date();
+  const nextStatus = decision === "reject" ? "rejected" : "fulfilled";
+  const nextPayload =
+    decision === "reject"
+      ? { vitals: [], environment: [], locations: [] }
+      : sanitizeTelemetrySlice(payload || {}, doc.windowStart, doc.windowEnd);
 
-  if (decision === "reject") {
-    doc.status = "rejected";
-    doc.payload = { vitals: [], environment: [], locations: [] };
-  } else {
-    doc.payload = sanitizeTelemetrySlice(payload || {}, doc.windowStart, doc.windowEnd);
-    doc.status = "fulfilled";
+  const updated = await HistoryShareRequest.findOneAndUpdate(
+    {
+      requestId: doc.requestId,
+      targetUserId: user._id,
+      status: "pending",
+      expiresAt: { $gt: now },
+    },
+    {
+      $set: {
+        status: nextStatus,
+        payload: nextPayload,
+        respondedAt: now,
+      },
+    },
+    { new: true },
+  );
+
+  if (!updated) {
+    throw new AppError(
+      "History request has already been handled or expired",
+      409,
+      "REQUEST_ALREADY_HANDLED",
+    );
   }
 
-  await doc.save();
-
-  const summary = summarizeRequest(doc);
+  const summary = summarizeRequest(updated);
   socketManager.broadcastTelemetry({
     type: "history_share_updated",
-    userId: String(doc.requestedByUserId),
-    deviceId: doc.deviceId,
+    userId: String(updated.requestedByUserId),
+    deviceId: updated.deviceId,
     data: summary,
   });
 

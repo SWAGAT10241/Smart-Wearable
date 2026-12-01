@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { historyRequestsApi } from "../lib/apiClient";
 import { getWindowSlice } from "../lib/localTelemetryBuffer";
 
@@ -11,17 +11,36 @@ export function useHistoryShareRequests() {
   const [loading, setLoading] = useState(false);
   const [respondingId, setRespondingId] = useState(null);
   const [error, setError] = useState(null);
+  const loadSeqRef = useRef(0);
+  const mutationSeqRef = useRef(0);
 
   const loadPending = useCallback(async () => {
+    const requestSeq = ++loadSeqRef.current;
+    const mutationAtStart = mutationSeqRef.current;
+
     setLoading(true);
     setError(null);
     try {
       const list = await historyRequestsApi.pending();
+      // Discard stale load responses if a newer load started or a respond succeeded mid-flight
+      if (
+        requestSeq !== loadSeqRef.current ||
+        mutationAtStart !== mutationSeqRef.current
+      ) {
+        return;
+      }
       setPendingRequests(Array.isArray(list) ? list : []);
     } catch (err) {
-      setError(err?.message || "Failed to load history requests");
+      if (
+        requestSeq === loadSeqRef.current &&
+        mutationAtStart === mutationSeqRef.current
+      ) {
+        setError(err?.message || "Failed to load history requests");
+      }
     } finally {
-      setLoading(false);
+      if (requestSeq === loadSeqRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
@@ -46,6 +65,7 @@ export function useHistoryShareRequests() {
         payload,
       );
 
+      mutationSeqRef.current += 1;
       setPendingRequests((prev) =>
         prev.filter((item) => item.requestId !== request.requestId),
       );

@@ -48,6 +48,38 @@ describe("Custom Date-Range & Consent-Based History Pull Architecture", () => {
         /'from' is required/,
       );
     });
+
+    it("rejects non-strings and impossible calendar dates while preserving valid leap dates and offsets", () => {
+      // Impossible calendar dates (e.g. Feb 30 or non-leap Feb 29)
+      expect(() =>
+        parseHistoryWindow({
+          from: "2026-02-30T00:00:00Z",
+          to: "2026-03-04T00:00:00Z",
+        }),
+      ).toThrow(/calendar date/);
+
+      expect(() =>
+        parseHistoryWindow({
+          from: "2025-02-29T00:00:00Z",
+          to: "2025-03-01T00:00:00Z",
+        }),
+      ).toThrow(/calendar date/);
+
+      expect(() =>
+        parseHistoryWindow({
+          from: 1700000000000,
+          to: "2026-03-04T00:00:00Z",
+        }),
+      ).toThrow(/Invalid 'from'/);
+
+      // Valid leap day + explicit timezone offset preserved
+      const leap = parseHistoryWindow({
+        from: "2024-02-29T10:00:00+05:30",
+        to: "2024-03-01T10:00:00+05:30",
+      });
+      expect(leap.rangeHours).toBe(24);
+      expect(leap.since.toISOString()).toBe("2024-02-29T04:30:00.000Z");
+    });
   });
 
   describe("HistoryShareRequest Model", () => {
@@ -173,6 +205,69 @@ describe("Custom Date-Range & Consent-Based History Pull Architecture", () => {
       ).rejects.toMatchObject({ statusCode: 500, code: "AUDIT_FAILURE" });
 
       findOneSpy.mockRestore();
+    });
+
+    it("prevents concurrent respondToHistoryRequest calls from overwriting an already-recorded decision", async () => {
+      const pendingDoc = {
+        requestId: "req-race-1",
+        deviceId: "TG-001",
+        targetUserId: ownerId,
+        requestedByUserId: responderId,
+        windowStart: new Date("2026-11-28T00:00:00.000Z"),
+        windowEnd: new Date("2026-11-30T00:00:00.000Z"),
+        status: "pending",
+      };
+
+      const findOneSpy = jest
+        .spyOn(HistoryShareRequest, "findOne")
+        .mockResolvedValue(pendingDoc);
+      AuditLog.create.mockResolvedValue({});
+
+      let transitioned = false;
+      const findOneAndUpdateSpy = jest
+        .spyOn(HistoryShareRequest, "findOneAndUpdate")
+        .mockImplementation(async (filter, update) => {
+          if (filter.status === "pending" && !transitioned) {
+            transitioned = true;
+            return {
+              ...pendingDoc,
+              status: update.$set.status,
+              payload: update.$set.payload,
+              respondedAt: update.$set.respondedAt,
+            };
+          }
+          return null;
+        });
+
+      const [resReject, resApprove] = await Promise.allSettled([
+        historyRequestService.respondToHistoryRequest(
+          "req-race-1",
+          { decision: "reject" },
+          { _id: ownerId, role: "citizen" },
+        ),
+        historyRequestService.respondToHistoryRequest(
+          "req-race-1",
+          {
+            decision: "approve",
+            payload: {
+              vitals: [{ heartRate: 80, spo2: 98, timestamp: "2026-11-29T10:00:00.000Z" }],
+            },
+          },
+          { _id: ownerId, role: "citizen" },
+        ),
+      ]);
+
+      expect(resReject.status).toBe("fulfilled");
+      expect(resReject.value.status).toBe("rejected");
+      expect(resApprove.status).toBe("rejected");
+      expect(resApprove.reason).toMatchObject({
+        statusCode: 409,
+        code: "REQUEST_ALREADY_HANDLED",
+      });
+      expect(socketManager.broadcastTelemetry).toHaveBeenCalledTimes(1);
+
+      findOneSpy.mockRestore();
+      findOneAndUpdateSpy.mockRestore();
     });
   });
 });
