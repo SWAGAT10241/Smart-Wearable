@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { prefetchRoute } from "../utils/prefetch";
 import Motion3DCard from "../components/ui/Motion3DCard";
+import EngineeringRfcSection from "../components/EngineeringRfcSection";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
 import {
@@ -1634,6 +1635,7 @@ export default function Landing() {
         "sar-extraction",
         "simulator",
         "privacy",
+        "engineering",
         "faq",
       ];
       const scrollPos = window.scrollY + 140;
@@ -1676,6 +1678,7 @@ export default function Landing() {
     { id: "#sar-extraction", label: "SAR Unit", key: "sar-extraction" },
     { id: "#simulator", label: "Simulator", key: "simulator" },
     { id: "#privacy", label: "Privacy", key: "privacy" },
+    { id: "#engineering", label: "RFCs", key: "engineering" },
     { id: "#faq", label: "FAQ", key: "faq" },
   ];
 
@@ -2108,6 +2111,9 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Engineering RFCs & Architecture Decision Records */}
+      <EngineeringRfcSection isDark={isDark} />
 
       {/* FAQ */}
       <section
