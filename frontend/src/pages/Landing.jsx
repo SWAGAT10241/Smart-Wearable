@@ -1229,6 +1229,8 @@ function SarAirborneExtractionSection({ isDark = true }) {
                   alt="Mountain Search and Rescue Helicopter"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060810] via-transparent to-transparent opacity-80" />
 
@@ -1253,14 +1255,14 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
-              <div className="flex items-center justify-between font-mono text-xs text-cyan-400 font-semibold">
+              <div className="flex items-center justify-between font-mono text-xs text-cyan-700 dark:text-cyan-400 font-semibold">
                 <span>01 · AUTONOMOUS DISPATCH</span>
-                <span>&lt; 60 SECONDS</span>
+                <span className="tabular-nums">&lt; 60 SECONDS</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
                 Zero Cellular Latency
               </h3>
-              <p className="mt-1 text-xs text-slate-400 leading-relaxed">
+              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
                 Emergency beacon routes over 868MHz LoRa mesh hops, bypassing downed mobile cell towers to notify SAR coordinators instantly.
               </p>
             </div>
@@ -1270,14 +1272,14 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
-              <div className="flex items-center justify-between font-mono text-xs text-emerald-400 font-semibold">
+              <div className="flex items-center justify-between font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span>02 · BIOMETRIC TRIAGE</span>
                 <span>FAIL-CLOSED AUDIT</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
                 Pre-Arrival Vital Trends
               </h3>
-              <p className="mt-1 text-xs text-slate-400 leading-relaxed">
+              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
                 Flight medics receive preceding 6-hour SpO2 and cardiac trends so triage preparation begins before the aircraft touches down.
               </p>
             </div>
@@ -1287,15 +1289,15 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
               }`}
             >
-              <div className="flex items-center justify-between font-mono text-xs text-amber-400 font-semibold">
+              <div className="flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold">
                 <span>03 · MULTI-CONSTELLATION GNSS</span>
-                <span>2.5M RADIAL ACCURACY</span>
+                <span className="tabular-nums">2.5M RADIAL ACCURACY</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
                 Granite Ravine Fix
               </h3>
-              <p className="mt-1 text-xs text-slate-400 leading-relaxed">
-                NEO-6M satellite lock locks pin-point rescue coordinates even under heavy alpine tree cover and steep rock walls.
+              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+                NEO-6M satellite lock pinpoints rescue coordinates even under alpine tree canopy and steep granite walls.
               </p>
             </div>
           </div>
@@ -1414,27 +1416,18 @@ export default function Landing() {
         >
           <div className="flex items-center justify-between gap-2">
             <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setMenuOpen(false)}>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold text-white shadow-sm">
-                🛡
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm">
+                <IoShieldCheckmarkOutline className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="flex flex-col">
                 <span className="text-sm font-bold tracking-tight font-sans">
-                  TRAIL<span className="text-teal-400">GUARD</span>
+                  TRAIL<span className="text-teal-500 dark:text-teal-400">GUARD</span>
                 </span>
-                <span className={`text-[8px] font-mono tracking-wider ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                <span className={`text-[9px] font-mono tracking-wider ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                   SWAAS · Autonomous Safety
                 </span>
               </div>
             </Link>
-
-            {/* Tactical Brand Telemetry Indicator (Navigation as Brand Identity) */}
-            <div className="hidden lg:flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[10px] text-teal-400 font-bold tracking-wider uppercase">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-400"></span>
-              </span>
-              <span>LoRa 868MHz Mesh Online</span>
-            </div>
 
             <nav
               className={`hidden items-center gap-1 font-mono text-xs font-medium xl:flex ${
@@ -1551,21 +1544,13 @@ export default function Landing() {
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              {/* Tactical Eyebrow */}
-              <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-xs font-semibold backdrop-blur-md ${
-                  isDark
-                    ? "border-teal-500/30 bg-teal-500/10 text-teal-300"
-                    : "border-teal-200 bg-teal-50/80 text-teal-800"
-                }`}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>Autonomous Fall Rescue · 15 km LoRa Mesh · Zero Cellular</span>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                Autonomous Fall Rescue · 15 km LoRa Mesh · Zero Cellular
+              </p>
 
               {/* Bold Headline in High-Contrast Negative Space */}
               <h1
-                className={`mt-4 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] [text-wrap:balance] ${
+                className={`mt-3 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] [text-wrap:balance] ${
                   isDark ? "text-white" : "text-slate-900"
                 }`}
               >
@@ -1576,7 +1561,7 @@ export default function Landing() {
               <p className={`mt-4 max-w-[540px] text-base leading-relaxed sm:text-lg [text-wrap:pretty] ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                Autonomous on-body kinematic fall detection and 15 km LoRa mesh telemetry for backcountry operators and lone hikers. 100% private on-device processing.
+                Autonomous on-body kinematic fall detection and 15 km LoRa mesh telemetry for backcountry operators and lone hikers. Local-first SQLite buffering with emergency-bounded rescue dispatch.
               </p>
 
               {/* Primary Call-to-Action + Secondary Live Simulator */}
@@ -1600,45 +1585,49 @@ export default function Landing() {
                       : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
-                  <IoRadioOutline className="h-4 w-4 text-teal-400" />
+                  <IoRadioOutline className="h-4 w-4 text-teal-600 dark:text-teal-400" />
                   <span>Launch Live Simulator</span>
                 </a>
               </div>
 
               {/* Risk Reversals & Operational Guarantees */}
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+              <div
+                className={`mt-4 flex flex-wrap items-center gap-4 text-xs font-mono ${
+                  isDark ? "text-slate-400" : "text-slate-600"
+                }`}
+              >
                 <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
                   Free account signup, no card
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
                   Hardware pairing via Web Bluetooth
                 </span>
-                <Link to="/compliance" className="underline decoration-slate-600 underline-offset-2 hover:text-teal-400">
+                <Link to="/compliance" className="underline decoration-slate-500 underline-offset-2 hover:text-teal-500 dark:hover:text-teal-400">
                   Certification status
                 </Link>
               </div>
 
               {/* Floating Indicators */}
-              <div className={`mt-10 grid grid-cols-2 gap-4 border-t pt-7 sm:grid-cols-4 font-mono ${
+              <div className={`mt-10 grid grid-cols-2 gap-4 border-t pt-7 sm:grid-cols-4 font-mono tabular-nums ${
                 isDark ? "border-white/10" : "border-slate-200/80"
               }`}>
                 <div>
-                  <div className="text-xl font-bold text-[#00D4FF]">15 km</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>LoRa Mesh</div>
+                  <div className="text-xl font-bold text-cyan-600 dark:text-[#00D4FF]">15 km</div>
+                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>LoRa Mesh</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-emerald-400">&lt; 3.0g</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Kinematic Threshold</div>
+                  <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">&gt; 3.0g</div>
+                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Kinematic Threshold</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-blue-400">100%</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Local Privacy</div>
+                  <div className="text-xl font-bold text-blue-600 dark:text-blue-400">7-Day</div>
+                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Local Buffer</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-amber-400">Zero</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Cellular Dependent</div>
+                  <div className="text-xl font-bold text-amber-600 dark:text-amber-400">Zero</div>
+                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Cellular Dependent</div>
                 </div>
               </div>
             </div>

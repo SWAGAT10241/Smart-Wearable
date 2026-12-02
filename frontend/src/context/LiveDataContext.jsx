@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { useDevices } from "./DeviceContext";
+import { useAuth } from "./AuthContext";
 import { WS_URL } from "../config/env";
 import {
   AUTHORIZATION_CHARACTERISTIC_UUID,
@@ -344,9 +345,17 @@ export function LiveDataProvider({ children }) {
     };
   }, [onMessage]);
 
+  let authUserKey = null;
+  try {
+    const auth = useAuth();
+    authUserKey = auth?.user?.id || auth?.user?._id || null;
+  } catch {
+    // Allow isolated test rendering without AuthProvider
+  }
+
   /*
    * ----------------------------------------------------------
-   * WebSocket lifecycle
+   * WebSocket lifecycle (re-syncs on login / register / logout)
    * ----------------------------------------------------------
    */
 
@@ -375,7 +384,7 @@ export function LiveDataProvider({ children }) {
       }
       setConnected(false);
     };
-  }, [connect]);
+  }, [connect, authUserKey]);
 
   /*
    * ----------------------------------------------------------

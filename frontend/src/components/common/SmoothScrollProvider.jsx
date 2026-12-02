@@ -62,10 +62,18 @@ export default function SmoothScrollProvider({ children }) {
       }
     }
 
-    initLenis();
+    let idleTimer = null;
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(() => initLenis(), { timeout: 600 });
+      idleTimer = () => window.cancelIdleCallback(idleId);
+    } else {
+      const timeoutId = setTimeout(initLenis, 250);
+      idleTimer = () => clearTimeout(timeoutId);
+    }
 
     return () => {
       isMounted = false;
+      if (idleTimer) idleTimer();
       if (rafId) cancelAnimationFrame(rafId);
       if (lenisRef.current) {
         lenisRef.current.destroy();
