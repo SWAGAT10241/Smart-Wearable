@@ -1,61 +1,61 @@
 version: 2
 
 updates:
-  # Backend: Group all npm updates into 1 monthly PR
+  # Backend: Group all npm updates into 1 weekly PR
   - package-ecosystem: "npm"
     directory: "/backend"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 2
     groups:
       backend-dependencies:
         patterns: ["*"]
 
-  # Frontend: Group all npm updates into 1 monthly PR
+  # Frontend: Group all npm updates into 1 weekly PR
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 2
     groups:
       frontend-dependencies:
         patterns: ["*"]
 
-  # Mobile: Group all updates into 1 monthly PR
+  # Mobile: Group all updates into 1 weekly PR
   - package-ecosystem: "npm"
     directory: "/mobile"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 1
     groups:
       mobile-dependencies:
         patterns: ["*"]
 
-  # Hardware Python: 1 monthly check
+  # Hardware Python: 1 weekly check
   - package-ecosystem: "pip"
     directory: "/hardware"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 1
     groups:
       hardware-dependencies:
         patterns: ["*"]
 
-  # Go Ingestion Gateway: 1 monthly check
+  # Go Ingestion Gateway: 1 weekly check
   - package-ecosystem: "gomod"
     directory: "/services/gateway-go"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 1
     groups:
       gateway-dependencies:
         patterns: ["*"]
 
-  # GitHub Actions: 1 monthly check
+  # GitHub Actions: 1 weekly check
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 1
     groups:
       actions-dependencies:
