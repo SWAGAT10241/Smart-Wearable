@@ -196,7 +196,11 @@ export function EdgeRiskProvider({ children }) {
         round(engine.getSnapshot().postureAngle, 0),
         round(numberOrNull(vitalsSnapshot.heartRate), 0),
         round(numberOrNull(vitalsSnapshot.spo2), 0),
-        round(numberOrNull(vitalsSnapshot.temperature)),
+        round(
+          numberOrNull(
+            vitalsSnapshot.temperature ?? environmentSnapshot.temperature,
+          ),
+        ),
         round(numberOrNull(vitalsSnapshot.batteryLevel), 0),
         round(numberOrNull(locationSnapshot.latitude), 6),
         round(numberOrNull(locationSnapshot.longitude), 6),

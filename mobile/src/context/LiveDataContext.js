@@ -10,7 +10,6 @@ import {
 } from "../lib/apiClient";
 
 import { useDevices } from "./DeviceContext";
-import { recordTelemetrySample } from "../lib/localTelemetryBuffer";
 
 const LiveDataContext = createContext(null);
 
@@ -106,21 +105,10 @@ export function LiveDataProvider({ children }) {
 
             if (message?.type === "vitals" && message.data) {
               setVitals(message.data);
-              recordTelemetrySample(selectedDeviceId, "vitals", message.data);
             } else if (message?.type === "environment" && message.data) {
               setEnvironment(message.data);
-              recordTelemetrySample(
-                selectedDeviceId,
-                "environment",
-                message.data,
-              );
             } else if (message?.type === "location" && message.data) {
               setLocation(message.data);
-              recordTelemetrySample(
-                selectedDeviceId,
-                "locations",
-                message.data,
-              );
             } else if (message?.type === "fall_detected" && message.data) {
               setFalls((current) => [message.data, ...current]);
             } else if (message?.type === "fall_status_update" && message.data) {

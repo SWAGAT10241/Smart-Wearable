@@ -1,10 +1,16 @@
 import * as Crypto from "expo-crypto";
 import * as SecureStore from "expo-secure-store";
 import * as SQLite from "expo-sqlite";
+import {
+  LOCAL_RETENTION_MS,
+  EMERGENCY_RETENTION_MS,
+  MAX_EMERGENCY_SAMPLES,
+  MAX_LOCAL_HISTORY_SAMPLES,
+  splitTelemetrySeries,
+} from "./telemetrySampleCodec";
 
 const DATABASE_PREFIX = "fall-dossier-";
 const KEY_PREFIX = "trailguard_fall_dossier_key_";
-const RETENTION_MS = 6 * 60 * 60 * 1000;
 const databases = new Map();
 
 async function openEncryptedDatabase(identity) {
@@ -44,7 +50,7 @@ async function openEncryptedDatabase(identity) {
     `);
     await database.runAsync(
       "DELETE FROM telemetry_minute WHERE timestamp_ms < ?",
-      Date.now() - RETENTION_MS,
+      Date.now() - LOCAL_RETENTION_MS,
     );
 
     return database;
@@ -56,7 +62,9 @@ async function openEncryptedDatabase(identity) {
 
 function getDatabase(identity) {
   if (!identity) {
-    throw new Error("An authenticated user and selected device are required for local telemetry storage.");
+    throw new Error(
+      "An authenticated user and selected device are required for local telemetry storage.",
+    );
   }
 
   if (!databases.has(identity)) {
@@ -91,17 +99,48 @@ export async function appendTelemetryMinute(identity, sample) {
   );
   await database.runAsync(
     "DELETE FROM telemetry_minute WHERE timestamp_ms < ?",
-    Date.now() - RETENTION_MS,
+    Date.now() - LOCAL_RETENTION_MS,
   );
 }
 
+/**
+ * Retrieve encrypted telemetry strictly bounded to the 6-hour emergency dossier window
+ * (Invariant 2: max 6 hours / 360 samples).
+ */
 export async function getRecentTelemetry(identity, now = Date.now()) {
   const database = await getDatabase(identity);
   const rows = await database.getAllAsync(
-    "SELECT payload FROM telemetry_minute WHERE timestamp_ms >= ? AND timestamp_ms <= ? ORDER BY timestamp_ms DESC LIMIT 360",
-    now - RETENTION_MS,
+    "SELECT payload FROM telemetry_minute WHERE timestamp_ms >= ? AND timestamp_ms <= ? ORDER BY timestamp_ms DESC LIMIT ?",
+    now - EMERGENCY_RETENTION_MS,
     now,
+    MAX_EMERGENCY_SAMPLES,
   );
 
   return rows.reverse().map((row) => JSON.parse(row.payload));
+}
+
+/**
+ * Retrieve local-first encrypted telemetry for on-device History display (up to 7 days).
+ */
+export async function getLocalHistoryRange(
+  identity,
+  hours = 24,
+  now = Date.now(),
+) {
+  if (!identity) {
+    return { vitals: [], environment: [], locations: [], sampleCount: 0 };
+  }
+
+  const boundedHours = Math.min(Math.max(Number(hours) || 24, 1), 168);
+  const sinceMs = now - boundedHours * 60 * 60 * 1000;
+  const database = await getDatabase(identity);
+  const rows = await database.getAllAsync(
+    "SELECT payload FROM telemetry_minute WHERE timestamp_ms >= ? AND timestamp_ms <= ? ORDER BY timestamp_ms ASC LIMIT ?",
+    sinceMs,
+    now,
+    MAX_LOCAL_HISTORY_SAMPLES,
+  );
+
+  const parsed = rows.map((row) => JSON.parse(row.payload));
+  return splitTelemetrySeries(parsed, sinceMs, now);
 }
