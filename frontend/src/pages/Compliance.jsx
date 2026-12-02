@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import PublicPageLayout from "../components/common/PublicPageLayout";
 import usePageMeta from "../hooks/usePageMeta";
 
 const ROWS = [
   ["CE marking", "Not published", "No declaration of conformity is in this project."],
   ["FCC", "Not published", "No equipment authorization is linked from this site."],
   ["RoHS", "Not published", "No materials declaration is linked from this site."],
-  ["LoRa uptime", "Not published", "The site previously showed 99.999%. There is no public measurement behind that figure."],
+  ["LoRa uptime", "Not published", "There is no public measured uptime certificate published here yet."],
 ];
 
 export default function Compliance() {
@@ -16,36 +17,44 @@ export default function Compliance() {
   });
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16 text-slate-100">
-      <p className="font-mono text-xs text-cyan-400">Status</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Radio and safety marks</h1>
-      <p className="mt-4 text-sm leading-relaxed text-slate-300">
-        This page lists what TrailGuard can show today. A row stays “Not published” until a real document is linked.
-        LoRa radios still have to use the band allowed in the country where the device is operated.
-      </p>
-      <div className="mt-8 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="text-slate-400">
-            <tr>
-              <th className="py-2 pr-4 font-medium">Item</th>
-              <th className="py-2 pr-4 font-medium">Status</th>
-              <th className="py-2 font-medium">Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([item, status, note]) => (
-              <tr key={item} className="border-t border-white/10">
-                <td className="py-3 pr-4">{item}</td>
-                <td className="py-3 pr-4">{status}</td>
-                <td className="py-3 text-slate-300">{note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-8 text-sm">
-        <Link to="/" className="text-cyan-400">Back to the homepage</Link>
-      </p>
-    </main>
+    <PublicPageLayout>
+      {({ isDark }) => (
+        <>
+          <h1 className="text-3xl font-semibold tracking-tight">Radio and safety marks</h1>
+          <p className={`mt-4 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+            This page lists what TrailGuard can verify today. Each item stays &ldquo;Not published&rdquo; until a formal document is linked.
+            LoRa radios must still operate within the frequency band permitted in your country.
+          </p>
+          <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table className="w-full text-left text-sm">
+              <thead className={isDark ? "bg-[#0c1017] text-slate-300" : "bg-slate-100 text-slate-700"}>
+                <tr>
+                  <th className="px-4 py-3 font-medium">Item</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map(([item, status, note]) => (
+                  <tr
+                    key={item}
+                    className={`border-t ${isDark ? "border-slate-800" : "border-slate-200"}`}
+                  >
+                    <td className="px-4 py-3 font-medium">{item}</td>
+                    <td className="px-4 py-3">{status}</td>
+                    <td className={`px-4 py-3 ${isDark ? "text-slate-300" : "text-slate-600"}`}>{note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-8 text-sm">
+            <Link to="/" className={isDark ? "text-cyan-400 hover:underline" : "text-cyan-700 hover:underline"}>
+              Back to the homepage
+            </Link>
+          </p>
+        </>
+      )}
+    </PublicPageLayout>
   );
 }

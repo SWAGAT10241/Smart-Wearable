@@ -104,8 +104,13 @@ export default function Sidebar() {
         toggleCollapse();
       }
     };
+    const handleOpenSearch = () => setIsSearchOpen(true);
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("trailguard:open-search", handleOpenSearch);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("trailguard:open-search", handleOpenSearch);
+    };
   }, [toggleCollapse]);
 
   // Safe Context Access (Zero throw when rendered in test environments without all providers)
@@ -160,11 +165,12 @@ export default function Sidebar() {
   const deviceName =
     rawDeviceName.length > 15 ? `${rawDeviceName.slice(0, 15)}...` : rawDeviceName;
 
-  // Derive user initials & info
-  const userName = user?.name || user?.fullName || user?.username || "rahul_hikes";
-  const userEmail = user?.email || "rahul@example.com";
+  // Derive user initials & info without fake demo fallbacks
+  const userName = user?.name || user?.fullName || user?.username || "Operator";
+  const userEmail = user?.email || "";
   const userInitials = userName
     .split(/[\s_]+/)
+    .filter(Boolean)
     .map((n) => n[0])
     .join("")
     .substring(0, 2)
@@ -274,7 +280,7 @@ export default function Sidebar() {
                 <Link
                   to="/settings"
                   title={`Paired Wearable: ${rawDeviceName} | Status: ${connectionLabel} | Battery: ${
-                    batteryPercent != null ? `${batteryPercent}%` : "100%"
+                    batteryPercent != null ? `${batteryPercent}%` : "N/A"
                   }`}
                   className="flex h-8 w-8 items-center justify-center rounded-md bg-teal-500/15 border border-teal-500/30 text-[var(--brand-teal)] hover:scale-105 transition"
                 >
@@ -312,7 +318,7 @@ export default function Sidebar() {
                     title={
                       batteryPercent != null
                         ? `Battery Level: ${batteryPercent}%${isCharging ? " (Charging)" : ""}`
-                        : "Battery: Optimal"
+                        : "Battery telemetry pending"
                     }
                   >
                     {isCharging ? (
@@ -320,7 +326,7 @@ export default function Sidebar() {
                     ) : (
                       <IoBatteryFullOutline className="h-3 w-3 text-teal-300" />
                     )}
-                    <span>{batteryPercent != null ? `${batteryPercent}%` : "94%"}</span>
+                    <span>{batteryPercent != null ? `${batteryPercent}%` : "--"}</span>
                   </div>
                 </>
               )}
@@ -480,7 +486,7 @@ export default function Sidebar() {
                 title={`${userName}`}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/20 font-mono text-xs font-bold text-teal-300 shadow-sm cursor-default"
               >
-                {userInitials || "BH"}
+                {userInitials || "OP"}
               </div>
 
               {!isCollapsed && (
