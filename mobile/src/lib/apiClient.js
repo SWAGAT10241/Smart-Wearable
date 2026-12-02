@@ -144,6 +144,12 @@ export const fallsApi = {
 };
 
 export const emergencyApi = {
+  getWsTicket: () =>
+    request("/emergency/ws-ticket", {
+      method: "POST",
+      auth: true,
+    }),
+
   dossierKey: () =>
     request("/emergency/sessions/dossier-key", {
       auth: true,

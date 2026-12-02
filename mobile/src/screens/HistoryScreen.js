@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   RefreshControl,
@@ -16,7 +16,7 @@ import { useAuth } from "../context/AuthContext";
 import { useDevices } from "../context/DeviceContext";
 import { useAppTheme } from "../theme/theme";
 import { useHistoryData } from "../hooks/useHistoryData";
-import { getBufferStats } from "../lib/localTelemetryBuffer";
+import { getLocalHistoryRange } from "../lib/telemetryDossierStore";
 import { formatReadingValue } from "../utils/formatters";
 import {
   HeartIcon,
@@ -42,10 +42,22 @@ export default function HistoryScreen({ navigation }) {
   const { user } = useAuth();
   const { selectedDeviceId } = useDevices();
   const [selectedHours, setSelectedHours] = useState(24);
-  const { vitals, environment, loading, error, refresh } = useHistoryData(selectedHours);
-  const localBuffer = getBufferStats(selectedDeviceId);
-  const totalLocalSamples =
-    localBuffer.vitals + localBuffer.environment + localBuffer.locations;
+  const userId = user?._id || user?.id || user?.userId;
+
+  const loadLocal = useCallback(
+    async (deviceId, hours) => {
+      if (!userId || !deviceId) {
+        return { vitals: [], environment: [] };
+      }
+      return getLocalHistoryRange(`${userId}:${deviceId}`, hours);
+    },
+    [userId],
+  );
+
+  const { vitals, environment, loading, error, refresh } = useHistoryData(
+    selectedHours,
+    { loadLocal },
+  );
 
   // Compute summary averages
   const summary = useMemo(() => {
@@ -75,7 +87,7 @@ export default function HistoryScreen({ navigation }) {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <AppHeader
         title="History"
-        subtitle={`Past ${selectedHours >= 24 && selectedHours % 24 === 0 ? `${selectedHours / 24}d` : `${selectedHours}h`} · ${totalLocalSamples} local`}
+        subtitle={`Past ${selectedHours >= 24 && selectedHours % 24 === 0 ? `${selectedHours / 24}d` : `${selectedHours}h`} · Encrypted local-first`}
         onNotification={() => navigation.navigate("Alerts")}
         onProfile={() => navigation.navigate("Profile")}
         user={user}
