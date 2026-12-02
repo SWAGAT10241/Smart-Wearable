@@ -10,7 +10,6 @@ import {
 } from "../lib/apiClient";
 
 import { useDevices } from "./DeviceContext";
-import { recordTelemetrySample } from "../lib/localTelemetryBuffer";
 
 const LiveDataContext = createContext(null);
 
@@ -118,6 +117,8 @@ export function LiveDataProvider({ children }) {
                   item._id === message.data._id ? message.data : item,
                 ),
               );
+            } else if (message?.type === "history_share_requested") {
+              setHistoryShareRequestVersion((v) => v + 1);
             }
           } catch {}
         };
