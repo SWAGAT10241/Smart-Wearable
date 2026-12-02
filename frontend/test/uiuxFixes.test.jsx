@@ -6,6 +6,7 @@ import DashboardHeader from "../src/components/dashboard/DashboardHeader";
 import Landing from "../src/pages/Landing";
 import Compliance from "../src/pages/Compliance";
 import ProtectedRoute from "../src/components/ProtectedRoute";
+import Register from "../src/pages/Register";
 import { ThemeProvider } from "../src/context/ThemeContext";
 
 vi.mock("../src/context/AuthContext", () => ({
@@ -65,6 +66,23 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
     const ctaLink = screen.getByRole("link", { name: /Create Operator Account/i });
     expect(ctaLink.getAttribute("href")).toBe("/register");
     expect(screen.queryByText(/TRANSFERRING TO SECURE ACCOUNT REGISTRATION/i)).toBeNull();
+    expect(screen.getByText("> 3.0g")).toBeTruthy();
+    expect(screen.getByText("7-Day")).toBeTruthy();
+  });
+
+  it("enforces required emergencyContactPhone and minLength=6 password on Register", () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <Register />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    const emergencyPhoneInput = screen.getByPlaceholderText(/Emergency contact number/i);
+    expect(emergencyPhoneInput.hasAttribute("required")).toBe(true);
+    const passwordInput = screen.getByPlaceholderText("••••••••");
+    expect(passwordInput.getAttribute("minLength")).toBe("6");
   });
 
   it("renders public info pages cleanly in light mode with home navigation", () => {

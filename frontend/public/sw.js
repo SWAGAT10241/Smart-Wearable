@@ -1,8 +1,8 @@
 /* =========================================================================
- * TrailGuard — Service Worker (Offline Basecamp & Tactical Caching)
+ * TrailGuard — Service Worker (Offline Basecamp & Fast App-Shell Caching)
  * ========================================================================= */
 
-const CACHE_NAME = "trailguard-pwa-v2";
+const CACHE_NAME = "trailguard-pwa-v3";
 
 const PRECACHE_ASSETS = [
   "/",
@@ -12,45 +12,49 @@ const PRECACHE_ASSETS = [
   "/icons/icon-512.svg",
 ];
 
-// Install Event: Pre-cache app shell assets
+// Install Event: Pre-cache core shell assets
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(PRECACHE_ASSETS);
-      })
+      .then((cache) => cache.addAll(PRECACHE_ASSETS))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate Event: Purge outdated caches & claim clients
+// Activate Event: Purge outdated caches & claim clients immediately
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((cacheNames) => {
-        return Promise.all(
+      .then((cacheNames) =>
+        Promise.all(
           cacheNames
             .filter((name) => name !== CACHE_NAME)
             .map((name) => caches.delete(name))
-        );
-      })
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
 
-// Fetch Event: Tactical Caching Strategy
+// Fetch Event: Optimized Caching Strategy
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // 1. Never cache non-GET requests or browser extensions
-  if (request.method !== "GET" || !url.protocol.startsWith("http")) {
+  // 1. Only handle same-origin/HTTP GET requests; bypass Vite dev/HMR endpoints
+  if (
+    request.method !== "GET" ||
+    !url.protocol.startsWith("http") ||
+    url.pathname.startsWith("/@") ||
+    url.pathname.startsWith("/src/") ||
+    url.pathname.startsWith("/node_modules/")
+  ) {
     return;
   }
 
-  // 2. Dynamic API endpoints & WebSockets: Network-first with offline JSON fallback
+  // 2. Dynamic API endpoints & WebSockets: Network-only with offline JSON fallback
   if (url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(request).catch(() => {
@@ -70,27 +74,46 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 3. Navigation requests (HTML SPA routing): Network-first with cached index.html fallback
-  if (request.mode === "navigate") {
+  // 3. Immutable content-hashed production bundles (/assets/*): Cache-First for instant loads
+  if (url.origin === self.location.origin && url.pathname.startsWith("/assets/")) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
+      caches.match(request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          return caches.match("/index.html");
-        })
+          return networkResponse;
+        });
+      })
     );
     return;
   }
 
-  // 4. Static assets (JS, CSS, Images, Fonts): Stale-While-Revalidate
+  // 4. Navigation requests (HTML SPA shell): Stale-While-Revalidate for sub-15ms cached shell
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.match(request).then(async (cached) => {
+        const networkPromise = fetch(request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) return cached;
+        const networkResponse = await networkPromise;
+        return networkResponse || (await caches.match("/index.html"));
+      })
+    );
+    return;
+  }
+
+  // 5. Remaining static assets (Icons, Manifest): Stale-While-Revalidate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)
@@ -100,10 +123,8 @@ self.addEventListener("fetch", (event) => {
             networkResponse.status === 200 &&
             (networkResponse.type === "basic" || networkResponse.type === "cors")
           ) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseToCache);
-            });
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return networkResponse;
         })

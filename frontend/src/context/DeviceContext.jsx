@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { devicesApi, getToken } from "../lib/apiClient";
+import { useAuth } from "./AuthContext";
 
 const DeviceContext = createContext(null);
 const STORAGE_KEY = "trailguard_selected_device";
@@ -94,15 +95,23 @@ export function DeviceProvider({ children }) {
     }
   }, []);
 
+  let authUserKey = null;
+  try {
+    const auth = useAuth();
+    authUserKey = auth?.user?.id || auth?.user?._id || null;
+  } catch {
+    // Allow isolated test rendering without AuthProvider
+  }
+
   /*
    * ----------------------------------------------------------
-   * Load devices when provider starts
+   * Load devices when provider starts or auth user changes
    * ----------------------------------------------------------
    */
 
   useEffect(() => {
     loadDevices();
-  }, [loadDevices]);
+  }, [loadDevices, authUserKey]);
 
   /*
    * ----------------------------------------------------------
