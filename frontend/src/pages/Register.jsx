@@ -168,6 +168,7 @@ export default function Register() {
               label="Password"
               name="password"
               type="password"
+              minLength={6}
               placeholder="••••••••"
               value={form.password}
               onChange={onChange}
@@ -230,6 +231,7 @@ export default function Register() {
               onChange={onChange}
               placeholder="Emergency contact number"
               defaultCountry="IN"
+              required
             />
 
             {/* HARDWARE STATUS REASSURANCE */}

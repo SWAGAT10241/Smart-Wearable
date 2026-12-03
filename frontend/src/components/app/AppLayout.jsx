@@ -1,5 +1,6 @@
 import Sidebar from "../Sidebar";
 import MobileNav from "./MobileNav";
+import OfflineBanner from "../common/OfflineBanner";
 
 export default function AppLayout({ children }) {
   return (
@@ -13,6 +14,7 @@ export default function AppLayout({ children }) {
       <Sidebar />
 
       <main className="relative z-10 flex min-w-0 flex-1 flex-col gap-[var(--page-section-gap)] p-[var(--page-padding-mobile)] sm:p-[var(--page-padding-tablet)] lg:p-[var(--page-padding-desktop)]">
+        <OfflineBanner />
         {children}
       </main>
       <MobileNav />

@@ -1,0 +1,113 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import Sidebar from "../src/components/Sidebar";
+import DashboardHeader from "../src/components/dashboard/DashboardHeader";
+import Landing from "../src/pages/Landing";
+import Compliance from "../src/pages/Compliance";
+import ProtectedRoute from "../src/components/ProtectedRoute";
+import Register from "../src/pages/Register";
+import { ThemeProvider } from "../src/context/ThemeContext";
+
+vi.mock("../src/context/AuthContext", () => ({
+  useAuth: () => ({
+    user: null,
+    loading: true,
+    logout: () => {},
+  }),
+}));
+
+vi.mock("../src/context/DeviceContext", () => ({
+  useDevices: () => ({
+    selectedDevice: { deviceId: "TRAILGUARD-DEMO-001", deviceName: "TrailGuard Alpha" },
+    selectedDeviceId: "TRAILGUARD-DEMO-001",
+  }),
+}));
+
+describe("UI/UX bug fixes & dead-feature cleanup", () => {
+  it("opens only a single global SearchModal when Cmd+K or header button is pressed", () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={["/dashboard"]}>
+          <Sidebar />
+          <DashboardHeader selectedDevice={null} lastSeen={null} notifications={[]} />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    // No hardcoded fake persona or fake 94% battery fallback in Sidebar
+    expect(screen.queryByText("rahul_hikes")).toBeNull();
+    expect(screen.queryByText("rahul@example.com")).toBeNull();
+    expect(screen.queryByText("94%")).toBeNull();
+    expect(screen.getByText("Operator")).toBeTruthy();
+    expect(screen.getByText("--")).toBeTruthy();
+
+    // Pressing Ctrl/Cmd+K mounts exactly 1 dialog (never 2)
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    expect(screen.getAllByRole("dialog").length).toBe(1);
+
+    // Close via Escape, then click DashboardHeader search button
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    fireEvent.click(screen.getByTitle(/Search incidents, actions, navigation/i));
+    expect(screen.getAllByRole("dialog").length).toBe(1);
+  });
+
+  it("navigates directly to /register from Landing CTA without blocking overlay", () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <Landing />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    const ctaLink = screen.getByRole("link", { name: /Create Operator Account/i });
+    expect(ctaLink.getAttribute("href")).toBe("/register");
+    expect(screen.queryByText(/TRANSFERRING TO SECURE ACCOUNT REGISTRATION/i)).toBeNull();
+    expect(screen.getByText("> 3.0g")).toBeTruthy();
+    expect(screen.getByText("7-Day")).toBeTruthy();
+  });
+
+  it("enforces required emergencyContactPhone and minLength=6 password on Register", () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <Register />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    const emergencyPhoneInput = screen.getByPlaceholderText(/Emergency contact number/i);
+    expect(emergencyPhoneInput.hasAttribute("required")).toBe(true);
+    const passwordInput = screen.getByPlaceholderText("••••••••");
+    expect(passwordInput.getAttribute("minLength")).toBe("6");
+  });
+
+  it("renders public info pages cleanly in light mode with home navigation", () => {
+    localStorage.setItem("theme", "light");
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <Compliance />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("heading", { name: /Radio and safety marks/i })).toBeTruthy();
+    localStorage.removeItem("theme");
+  });
+
+  it("renders LoadingSpinner inside ProtectedRoute while auth session is loading", () => {
+    render(
+      <MemoryRouter>
+        <ProtectedRoute />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("status")).toBeTruthy();
+    expect(screen.getByText("Loading…")).toBeTruthy();
+  });
+});
