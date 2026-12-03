@@ -292,17 +292,23 @@ export default function Dashboard() {
         />
 
         {/* Quick Vitals & Environment Statistics */}
-        {loading ? (
-          <QuickStatsGridSkeleton count={5} />
-        ) : (
-          <QuickStatsGrid stats={stats} />
-        )}
+        <div data-tour="vitals-grid">
+          {loading ? (
+            <QuickStatsGridSkeleton count={5} />
+          ) : (
+            <QuickStatsGrid stats={stats} />
+          )}
+        </div>
 
         {/* Live Location and Recent Events */}
         {loading ? (
           <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
-            <LiveMapSkeleton />
-            <RecentEventsSkeleton />
+            <div data-tour="live-map">
+              <LiveMapSkeleton />
+            </div>
+            <div data-tour="recent-events">
+              <RecentEventsSkeleton />
+            </div>
           </section>
         ) : (
           <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
