@@ -23,7 +23,8 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   build: {
-    target: "esnext",
+    target: ["chrome109", "edge109", "firefox115", "safari16"],
+    cssTarget: ["chrome109", "edge109", "firefox115", "safari16"],
     cssCodeSplit: true,
     modulePreload: {
       polyfill: false,

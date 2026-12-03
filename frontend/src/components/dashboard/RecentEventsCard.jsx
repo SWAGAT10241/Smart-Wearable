@@ -13,7 +13,10 @@ export default function RecentEventsCard({ recentFalls = [] }) {
 
   return (
     <>
-      <section className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all">
+      <section
+        data-tour="recent-events"
+        className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all"
+      >
         <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">
             <IoShieldCheckmarkOutline className="h-5 w-5 text-teal-400 shrink-0" />
