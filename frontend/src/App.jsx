@@ -7,10 +7,11 @@ import { DeviceProvider } from "./context/DeviceContext";
 import { LiveDataProvider } from "./context/LiveDataContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
-import FallAlertModal from "./components/FallAlertModal";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
 import { registerRouteLoaders } from "./utils/prefetch";
+
+const FallAlertModal = lazy(() => import("./components/FallAlertModal"));
 
 // Dynamic route-based code splitting for minimal initial bundle size
 const Login = lazy(() => import("./pages/Login"));
@@ -71,7 +72,9 @@ export default function App() {
             <LiveDataProvider>
               <BrowserRouter>
                 <SmoothScrollProvider>
-                  <FallAlertModal />
+                  <Suspense fallback={null}>
+                    <FallAlertModal />
+                  </Suspense>
 
                   <Suspense fallback={<RouteLoadingFallback />}>
                     <Routes>

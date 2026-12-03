@@ -16,11 +16,15 @@ function createLimiter(options = {}) {
 
 /**
  * General API Limiter (applied to all /api routes).
- * Allows 300 requests per 15 minutes per IP.
+ * Allows 300 requests per 15 minutes per IP; device telemetry uses telemetryLimiter instead
+ * so continuous wearable/simulator ingestion does not starve user auth/dashboard API calls.
  */
 const apiLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 300,
+  skip: (req) =>
+    config.isTest ||
+    (req.method === "POST" && /^\/device\/readings\/?$/i.test(req.path)),
   message: {
     success: false,
     error: "Too many API requests. Please try again later.",
