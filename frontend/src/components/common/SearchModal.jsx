@@ -13,7 +13,12 @@ import {
 } from "react-icons/fi";
 import { HiOutlineSquares2X2 } from "react-icons/hi2";
 import { MdHistory } from "react-icons/md";
-import { IoAlertCircleOutline, IoShieldCheckmarkOutline } from "react-icons/io5";
+import {
+  IoAlertCircleOutline,
+  IoShieldCheckmarkOutline,
+  IoCompassOutline,
+} from "react-icons/io5";
+import { triggerOnboardingTour } from "../../lib/onboardingTour";
 import { useLiveData } from "../../context/LiveDataContext";
 import { useDevices } from "../../context/DeviceContext";
 import { useTheme } from "../../context/ThemeContext";
@@ -177,6 +182,17 @@ export default function SearchModal({ isOpen, onClose }) {
         action: () => {
           toggleTheme?.();
           onClose();
+        },
+      },
+      {
+        id: "action-tour",
+        category: "Tactical Actions",
+        label: "Start Guided Control Tour",
+        description: "Step-by-step interactive walkthrough of dashboard controls",
+        icon: IoCompassOutline,
+        action: () => {
+          onClose();
+          triggerOnboardingTour("manual");
         },
       },
       {

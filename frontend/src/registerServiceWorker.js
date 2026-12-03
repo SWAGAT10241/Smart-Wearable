@@ -1,8 +1,16 @@
 /**
- * Service Worker Registration for TrailGuard PWA
+ * Service Worker Registration for TrailGuard PWA.
+ * Only registers in production builds; clears stale service workers during Vite dev.
  */
 export function registerServiceWorker() {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
+    return;
+  }
+
+  if (!import.meta.env.PROD) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((registration) => registration.unregister());
+    }).catch(() => {});
     return;
   }
 
@@ -10,7 +18,6 @@ export function registerServiceWorker() {
     navigator.serviceWorker
       .register("/sw.js")
       .then((registration) => {
-        // Check for updates
         registration.addEventListener("updatefound", () => {
           const installingWorker = registration.installing;
           if (installingWorker) {

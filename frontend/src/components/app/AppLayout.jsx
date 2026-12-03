@@ -1,6 +1,7 @@
 import Sidebar from "../Sidebar";
 import MobileNav from "./MobileNav";
 import OfflineBanner from "../common/OfflineBanner";
+import OnboardingTour from "../common/OnboardingTour";
 
 export default function AppLayout({ children }) {
   return (
@@ -18,6 +19,7 @@ export default function AppLayout({ children }) {
         {children}
       </main>
       <MobileNav />
+      <OnboardingTour />
     </div>
   );
 }
