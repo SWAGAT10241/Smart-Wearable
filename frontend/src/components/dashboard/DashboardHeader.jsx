@@ -1,6 +1,8 @@
 import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
+import { IoCompassOutline } from "react-icons/io5";
 import NotificationBell from "../app/NotificationBell";
 import useUpdatedTime from "../../hooks/useUpdatedTime";
+import { triggerOnboardingTour } from "../../lib/onboardingTour";
 
 export default function DashboardHeader({
   selectedDevice,
@@ -48,7 +50,10 @@ export default function DashboardHeader({
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-[var(--space-3)]">
+      <div
+        data-tour="command-search"
+        className="flex shrink-0 items-center gap-[var(--space-2)]"
+      >
         {/* Top Header Command Search Trigger (routed to single global SearchModal in Sidebar) */}
         <button
           type="button"
@@ -61,6 +66,17 @@ export default function DashboardHeader({
           <kbd className="ml-2 rounded border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] font-semibold">
             ⌘K
           </kbd>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => triggerOnboardingTour("manual")}
+          title="Interactive Dashboard Control Guide"
+          aria-label="Start Guided Control Tour"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-text-secondary)] shadow-xs transition hover:border-teal-500/40 hover:text-teal-400 cursor-pointer"
+        >
+          <IoCompassOutline className="h-4 w-4 text-teal-400 shrink-0" />
+          <span className="hidden sm:inline">Guide</span>
         </button>
 
         <NotificationBell notifications={notifications} />

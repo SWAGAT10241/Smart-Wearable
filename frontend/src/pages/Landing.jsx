@@ -1362,16 +1362,11 @@ export default function Landing() {
   };
 
   const NAV_ITEMS = [
-    { id: "#overview", label: "Overview", key: "overview" },
-    { id: "#problem-solution", label: "Problem/Solution", key: "problem-solution" },
     { id: "#how-it-works", label: "How It Works", key: "how-it-works" },
     { id: "#sensors", label: "Sensors", key: "sensors" },
-    { id: "#mesh", label: "LoRa Mesh", key: "mesh" },
-    { id: "#sar-extraction", label: "SAR Unit", key: "sar-extraction" },
     { id: "#simulator", label: "Simulator", key: "simulator" },
     { id: "#privacy", label: "Privacy", key: "privacy" },
     { id: "#engineering", label: "RFCs", key: "engineering" },
-    { id: "#faq", label: "FAQ", key: "faq" },
   ];
 
   const faqs = [
@@ -1403,35 +1398,41 @@ export default function Landing() {
         isDark ? "bg-[#070D1B] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
       }`}
     >
-      {/* Floating Navigation Bar */}
-      <header className="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
-        <div
-          className={`mx-auto max-w-5xl border px-5 py-2.5 transition-all duration-300 ${
-            menuOpen ? "rounded-3xl" : "rounded-full"
-          } ${
-            isDark
-              ? "border-slate-800 bg-[#0c0d16] text-slate-200 shadow-2xl"
-              : "border-slate-200 bg-white text-slate-800 shadow-md"
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setMenuOpen(false)}>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm">
+      {/* Full-Width Sticky Navigation Bar */}
+      <header
+        className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
+          isDark
+            ? "border-slate-800/80 bg-[#070D1B]/90 text-slate-200"
+            : "border-slate-200 bg-white/90 text-slate-800"
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between gap-4">
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg"
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white shadow-xs">
                 <IoShieldCheckmarkOutline className="h-4 w-4" aria-hidden="true" />
               </span>
-              <div className="flex flex-col">
-                <span className="text-sm font-bold tracking-tight font-sans">
-                  TRAIL<span className="text-teal-500 dark:text-teal-400">GUARD</span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base font-bold tracking-tight font-sans">
+                  Trail<span className="text-teal-500 dark:text-teal-400">Guard</span>
                 </span>
-                <span className={`text-[9px] font-mono tracking-wider ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-                  SWAAS · Autonomous Safety
+                <span
+                  className={`hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider ${
+                    isDark ? "text-slate-400" : "text-slate-500"
+                  }`}
+                >
+                  SWAAS
                 </span>
               </div>
             </Link>
 
             <nav
-              className={`hidden items-center gap-1 font-mono text-xs font-medium xl:flex ${
-                isDark ? "text-slate-400" : "text-slate-600"
+              className={`hidden items-center gap-1 text-xs font-medium lg:flex ${
+                isDark ? "text-slate-300" : "text-slate-600"
               }`}
               aria-label="Page sections"
             >
@@ -1442,13 +1443,13 @@ export default function Landing() {
                     key={item.id}
                     href={item.id}
                     onClick={(e) => smoothScrollTo(e, item.id)}
-                    className={`rounded-full px-3 py-1 transition-all duration-300 cursor-pointer ${
+                    className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                       isActive
                         ? isDark
-                          ? "bg-[#00D4FF]/15 text-[#00D4FF] font-semibold"
-                          : "bg-cyan-100 text-cyan-900 font-semibold"
+                          ? "bg-cyan-500/15 text-cyan-300 font-semibold"
+                          : "bg-cyan-50 text-cyan-800 font-semibold"
                         : isDark
-                        ? "hover:text-white hover:bg-white/5"
+                        ? "hover:text-white hover:bg-slate-800/70"
                         : "hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
@@ -1456,29 +1457,48 @@ export default function Landing() {
                   </a>
                 );
               })}
+              <Link
+                to="/docs"
+                onMouseEnter={() => prefetchRoute("/docs")}
+                className={`rounded-lg px-3 py-1.5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  isDark
+                    ? "hover:text-white hover:bg-slate-800/70"
+                    : "hover:text-slate-900 hover:bg-slate-100"
+                }`}
+              >
+                Docs
+              </Link>
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isDark
-                    ? "border-slate-800 bg-slate-900/70 text-slate-300"
-                    : "border-slate-200 bg-white text-slate-700"
+                    ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-slate-500"
+                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                {isDark ? <IoSunnyOutline className="h-3.5 w-3.5 text-amber-400" /> : <IoMoonOutline className="h-3.5 w-3.5" />}
-                <span className="hidden sm:inline">{isDark ? "LIGHT MODE" : "DARK MODE"}</span>
+                {isDark ? (
+                  <IoSunnyOutline className="h-3.5 w-3.5 text-amber-400" />
+                ) : (
+                  <IoMoonOutline className="h-3.5 w-3.5 text-slate-700" />
+                )}
+                <span className="hidden sm:inline font-mono text-[11px]">
+                  {isDark ? "LIGHT MODE" : "DARK MODE"}
+                </span>
               </button>
 
               <Link
                 to="/login"
                 onMouseEnter={() => prefetchRoute("/login")}
                 onFocus={() => prefetchRoute("/login")}
-                className={`hidden rounded-full border px-3.5 py-1 font-mono text-xs font-medium sm:inline-block ${
-                  isDark ? "border-slate-800 text-slate-300" : "border-slate-200 text-slate-700"
+                className={`hidden rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  isDark
+                    ? "border-slate-700 text-slate-200 hover:border-slate-500 hover:bg-slate-800/60"
+                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 Login
@@ -1488,15 +1508,19 @@ export default function Landing() {
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
                 onFocus={() => prefetchRoute("/dashboard")}
-                className="hidden items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-1.5 font-mono text-xs font-bold text-[#070D1B] sm:flex"
+                className="hidden items-center gap-1.5 rounded-lg bg-teal-400 px-3.5 py-1.5 text-xs font-semibold text-[#070D1B] transition-colors hover:bg-teal-300 sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
               >
-                <span className="lg:hidden">Dashboard</span>
-                <span className="hidden lg:inline">Access Web Dashboard</span>
+                <span className="xl:hidden">Dashboard</span>
+                <span className="hidden xl:inline">Access Web Dashboard</span>
               </Link>
 
               <button
                 type="button"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700 xl:hidden"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  isDark
+                    ? "border-slate-700 text-slate-200 hover:bg-slate-800"
+                    : "border-slate-300 text-slate-700 hover:bg-slate-100"
+                }`}
                 aria-expanded={menuOpen}
                 aria-controls="landing-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -1508,7 +1532,13 @@ export default function Landing() {
           </div>
 
           {menuOpen && (
-            <nav id="landing-menu" className="mt-3 flex flex-col gap-1 border-t border-white/10 pt-3 xl:hidden" aria-label="Page sections">
+            <nav
+              id="landing-menu"
+              className={`flex flex-col gap-1 border-t py-3 lg:hidden ${
+                isDark ? "border-slate-800" : "border-slate-200"
+              }`}
+              aria-label="Page sections"
+            >
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
@@ -1517,16 +1547,39 @@ export default function Landing() {
                     smoothScrollTo(e, item.id);
                     setMenuOpen(false);
                   }}
-                  className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-white/5"
+                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                    isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
+                  }`}
                 >
                   {item.label}
                 </a>
               ))}
-              <Link to="/login" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-2 text-sm sm:hidden">
+              <Link
+                to="/docs"
+                onClick={() => setMenuOpen(false)}
+                className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                  isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                Engineering Docs
+              </Link>
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className={`rounded-lg px-3 py-2 text-sm font-medium sm:hidden ${
+                  isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
+                }`}
+              >
                 Operator login
               </Link>
-              <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-2 text-sm sm:hidden">
-                Access dashboard
+              <Link
+                to="/dashboard"
+                onClick={() => setMenuOpen(false)}
+                className={`rounded-lg px-3 py-2 text-sm font-semibold sm:hidden ${
+                  isDark ? "text-teal-300 hover:bg-slate-800/70" : "text-teal-700 hover:bg-slate-100"
+                }`}
+              >
+                Open Dashboard
               </Link>
             </nav>
           )}
@@ -1536,10 +1589,27 @@ export default function Landing() {
       {/* Hero Section (Photo-Driven & Focused Hero Framework) */}
       <section
         id="overview"
-        className="relative z-10 border-b px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32 lg:px-8 overflow-hidden min-h-[620px] flex items-center"
+        className="relative z-10 border-b px-4 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8 overflow-hidden min-h-[620px] flex items-center"
       >
-        {/* Subtle Physical Material Texture (Tactical Dot Grid Background) */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(#2dd4bf15_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_20%,#000_70%,transparent_100%)] opacity-40 pointer-events-none" />
+        {/* Alpine Mountain Backdrop with Contrast-Preserving Scrim */}
+        <img
+          src={loginBg}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-500 ${
+            isDark ? "opacity-30" : "opacity-[0.20]"
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 ${
+            isDark
+              ? "bg-gradient-to-b from-[#070D1B]/80 via-[#070D1B]/65 to-[#070D1B]"
+              : "bg-gradient-to-b from-[#F8FAFC]/82 via-[#F8FAFC]/70 to-[#F8FAFC]"
+          }`}
+        />
 
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">

@@ -2,17 +2,15 @@
  * TrailGuard — Service Worker (Offline Basecamp & Fast App-Shell Caching)
  * ========================================================================= */
 
-const CACHE_NAME = "trailguard-pwa-v3";
+const CACHE_NAME = "trailguard-pwa-v4";
 
 const PRECACHE_ASSETS = [
-  "/",
-  "/index.html",
   "/manifest.webmanifest",
   "/icons/icon-192.svg",
   "/icons/icon-512.svg",
 ];
 
-// Install Event: Pre-cache core shell assets
+// Install Event: Pre-cache core manifest & icon assets
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
@@ -38,7 +36,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Fetch Event: Optimized Caching Strategy
+// Fetch Event: Safe Production Caching Strategy
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
@@ -75,12 +73,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   // 3. Immutable content-hashed production bundles (/assets/*): Cache-First for instant loads
+  // Guard against caching HTML error/SPA fallbacks under a JS/CSS asset key.
   if (url.origin === self.location.origin && url.pathname.startsWith("/assets/")) {
     event.respondWith(
       caches.match(request).then((cachedResponse) => {
         if (cachedResponse) return cachedResponse;
         return fetch(request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          const contentType = networkResponse.headers.get("content-type") || "";
+          if (networkResponse && networkResponse.status === 200 && !contentType.includes("text/html")) {
             const copy = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
@@ -91,24 +91,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 4. Navigation requests (HTML SPA shell): Stale-While-Revalidate for sub-15ms cached shell
+  // 4. Navigation requests (HTML SPA shell): Network-First so new builds never reference stale chunks
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request).then(async (cached) => {
-        const networkPromise = fetch(request)
-          .then((response) => {
-            if (response && response.status === 200) {
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => null);
-
-        if (cached) return cached;
-        const networkResponse = await networkPromise;
-        return networkResponse || (await caches.match("/index.html"));
-      })
+      fetch(request, { cache: "no-store" })
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          return (await caches.match(request)) || (await caches.match("/index.html"));
+        })
     );
     return;
   }

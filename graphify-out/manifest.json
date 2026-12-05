@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "backend/middleware/rateLimiter.js": {
-    "mtime": 1791708704.7307355,
-    "seen": 1794108653.639026,
-    "ast_hash": "c758a564be80c23a16496487c34c3850",
+    "mtime": 1796241470.2483249,
+    "seen": 1796241707.798325,
+    "ast_hash": "96d817bd7af363ff7813907ba48a6a75",
     "semantic_hash": ""
   },
   "backend/models/Device.js": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
-    "mtime": 1796147292.521797,
-    "seen": 1796239309.742641,
-    "ast_hash": "1e0c31f8c1929cdfc09161e6335588b8",
+    "mtime": 1796240944.0830216,
+    "seen": 1796241707.798468,
+    "ast_hash": "a7a0430b02123ed8e4320cc2c5c77925",
     "semantic_hash": ""
   },
   "frontend/src/components/ActivitySummary.jsx": {
@@ -534,15 +534,15 @@
     "semantic_hash": ""
   },
   "frontend/src/context/DeviceContext.jsx": {
-    "mtime": 1796147292.5407784,
-    "seen": 1796239309.742699,
-    "ast_hash": "551ddba17ce138d4d694dfcb9ae620ef",
+    "mtime": 1796241461.1283703,
+    "seen": 1796241707.798531,
+    "ast_hash": "97fc8b12bdb83dfb64101bb0635a9c66",
     "semantic_hash": ""
   },
   "frontend/src/context/LiveDataContext.jsx": {
-    "mtime": 1796147292.540945,
-    "seen": 1796239309.7427,
-    "ast_hash": "e4e46def803b72391c12a88a053c4bb0",
+    "mtime": 1796241464.3970678,
+    "seen": 1796241707.798532,
+    "ast_hash": "6f9c07f8e3841de35a782486498647ce",
     "semantic_hash": ""
   },
   "frontend/src/context/ThemeContext.jsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
-    "mtime": 1796147292.548537,
-    "seen": 1796239309.742733,
-    "ast_hash": "93acf8e12c54782a97eae8375a084f2c",
+    "mtime": 1796241468.4805386,
+    "seen": 1796241707.79857,
+    "ast_hash": "c57f5bdce69da1b2313857cc681842df",
     "semantic_hash": ""
   },
   "frontend/src/pages/Settings.jsx": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "frontend/vite.config.js": {
-    "mtime": 1796147292.5513244,
-    "seen": 1796239309.742765,
-    "ast_hash": "3120d0c885e47948b24a73a1af5fc152",
+    "mtime": 1796240939.2889595,
+    "seen": 1796241707.798605,
+    "ast_hash": "aca5afdc01d541d403842fee120235ef",
     "semantic_hash": ""
   },
   "hardware/Drivers/Unispace12x24.c": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   "frontend/index.html": {
-    "mtime": 1796147292.5181947,
-    "seen": 1796239309.7429419,
-    "ast_hash": "3fbd6e3cd762951d9b9e6f7ba40bb23a",
+    "mtime": 1796240923.2495692,
+    "seen": 1796241707.798796,
+    "ast_hash": "a242d20dab61e7b14ca9e4e60defba8b",
     "semantic_hash": ""
   },
   "mobile/README.md": {
@@ -1668,9 +1668,9 @@
     "semantic_hash": ""
   },
   "frontend/public/sw.js": {
-    "mtime": 1796147292.5215197,
-    "seen": 1796239309.74264,
-    "ast_hash": "3c28aa5c74f3c409b864deb75fa9f28d",
+    "mtime": 1796240965.0570893,
+    "seen": 1796241707.7984672,
+    "ast_hash": "79729877ef664d7ab892086cadf102e3",
     "semantic_hash": ""
   },
   "frontend/src/components/common/OfflineBanner.jsx": {
@@ -1686,9 +1686,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Landing.jsx": {
-    "mtime": 1796239946.9155612,
-    "seen": 1796240490.285751,
-    "ast_hash": "f4538fee524ca5d5c1f28b35d4745120",
+    "mtime": 1796241518.7247174,
+    "seen": 1796241707.798561,
+    "ast_hash": "50d90c84af9fb34801b92d6aa8cdc2b1",
     "semantic_hash": ""
   },
   "frontend/src/registerServiceWorker.js": {
@@ -2076,9 +2076,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/SmoothScrollProvider.jsx": {
-    "mtime": 1796147292.5364876,
-    "seen": 1796239309.74268,
-    "ast_hash": "d66621fa518a8143bcdcfacd9bbcdb98",
+    "mtime": 1796240946.5496683,
+    "seen": 1796241707.79851,
+    "ast_hash": "86fbdaaeaa385d56e3a1478408725a00",
     "semantic_hash": ""
   },
   "frontend/src/components/rescue/ActiveRescueQueueModal.jsx": {
@@ -2430,9 +2430,9 @@
     "semantic_hash": ""
   },
   "frontend/test/uiuxFixes.test.jsx": {
-    "mtime": 1796240424.803576,
-    "seen": 1796240490.28579,
-    "ast_hash": "da2463eee5b87200dc24f2e5a8347498",
+    "mtime": 1796241587.2853212,
+    "seen": 1796241707.7986019,
+    "ast_hash": "8dbd638d99abf118770b062ff72b97a6",
     "semantic_hash": ""
   },
   "backend/pnpm-lock.yaml": {

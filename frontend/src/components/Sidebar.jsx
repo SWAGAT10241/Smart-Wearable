@@ -17,7 +17,9 @@ import {
   IoWatchOutline,
   IoBatteryFullOutline,
   IoBatteryChargingOutline,
+  IoCompassOutline,
 } from "react-icons/io5";
+import { triggerOnboardingTour } from "../lib/onboardingTour";
 
 import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
@@ -269,7 +271,7 @@ export default function Sidebar() {
         {/* =========================================================
             HARDWARE WEARABLE STATUS CARD (Directly Under Header)
             ======================================================= */}
-        <div className="mb-3">
+        <div className="mb-3" data-tour="wearable-status">
           {selectedDevice ? (
             <div
               className={`rounded-xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-2.5 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition-all ${
@@ -398,7 +400,7 @@ export default function Sidebar() {
             OPERATIONS
           </div>
         )}
-        <nav className="flex flex-col gap-1">
+        <nav data-tour="navigation-controls" className="flex flex-col gap-1">
           {OPERATIONS_NAV_ITEMS.map(({ to, label, icon: Icon, badge, hasAlertBadge }) => (
             <NavLink
               key={to}
@@ -503,6 +505,17 @@ export default function Sidebar() {
 
             {!isCollapsed && (
               <div className="flex items-center gap-1 shrink-0">
+                {/* Replay Interactive Control Guide */}
+                <button
+                  type="button"
+                  onClick={() => triggerOnboardingTour("manual")}
+                  title="Replay Interactive Control Guide"
+                  aria-label="Replay Guided Tour"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-teal-300 transition hover:border-teal-400/40 hover:bg-teal-500/15 hover:text-teal-200 cursor-pointer"
+                >
+                  <IoCompassOutline className="h-3.5 w-3.5" />
+                </button>
+
                 {/* 1-Click Theme Switcher */}
                 <button
                   type="button"
