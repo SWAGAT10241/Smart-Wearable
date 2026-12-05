@@ -34,7 +34,10 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
   };
 
   return (
-    <section className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all">
+    <section
+      data-tour="live-map"
+      className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all"
+    >
       {/* Header with Tactical GNSS Status */}
       <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-2">
