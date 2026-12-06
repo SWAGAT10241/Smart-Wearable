@@ -1,12 +1,12 @@
 import { useState } from "react";
 import {
-  IoEyeOutline,
-  IoEyeOffOutline,
-  IoLockClosedOutline,
-  IoMailOutline,
-  IoWarningOutline,
-  IoCheckmarkCircle,
-} from "react-icons/io5";
+  PiCheckCircle,
+  PiEnvelope,
+  PiEye,
+  PiEyeSlash,
+  PiLockKey,
+  PiWarning,
+} from "react-icons/pi";
 
 export default function Field({
   label,
@@ -55,7 +55,7 @@ export default function Field({
       <div className="relative">
         {(isEmail || isPassword) && (
           <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-[20px] text-[var(--color-text-muted)]">
-            {isEmail ? <IoMailOutline /> : <IoLockClosedOutline />}
+            {isEmail ? <PiEnvelope /> : <PiLockKey />}
           </span>
         )}
 
@@ -85,7 +85,7 @@ export default function Field({
             title={showPassword ? "Hide password" : "Show password"}
             tabIndex={-1}
           >
-            {showPassword ? <IoEyeOffOutline /> : <IoEyeOutline />}
+            {showPassword ? <PiEyeSlash /> : <PiEye />}
           </button>
         )}
 
@@ -95,14 +95,14 @@ export default function Field({
             title="Valid email format"
             aria-label="Valid email format"
           >
-            <IoCheckmarkCircle />
+            <PiCheckCircle />
           </span>
         )}
       </div>
 
       {isPassword && capsLockActive && (
         <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-500 dark:text-amber-400">
-          <IoWarningOutline className="text-sm shrink-0" />
+          <PiWarning className="text-sm shrink-0" />
           <span>Caps Lock is ON</span>
         </div>
       )}

@@ -1,15 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import {
-  IoCloseOutline,
-  IoAlertCircleOutline,
-  IoShieldCheckmarkOutline,
-  IoAirplaneOutline,
-  IoCheckmarkDoneOutline,
-  IoPersonAddOutline,
-  IoLocationOutline,
-  IoCallOutline,
-  IoRefreshOutline,
-} from "react-icons/io5";
+  PiAirplaneTilt,
+  PiArrowsClockwise,
+  PiChecks,
+  PiMapPin,
+  PiPhone,
+  PiShieldCheck,
+  PiUserPlus,
+  PiWarningCircle,
+  PiX,
+} from "react-icons/pi";
 import { emergencyApi } from "../../lib/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import KinematicRiskBreakdown from "./KinematicRiskBreakdown";
@@ -134,8 +134,8 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
         {/* Header Strip */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3 bg-[var(--brand-navy)]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-[var(--brand-teal)]">
-              <IoAlertCircleOutline className="h-5 w-5" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-teal-500/40 bg-teal-500/15 text-[var(--brand-teal)]">
+              <PiWarningCircle className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -158,17 +158,17 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
               onClick={fetchActiveSessions}
               disabled={loading}
               title="Refresh queue"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white transition"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B] transition-colors"
             >
-              <IoRefreshOutline className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              <PiArrowsClockwise className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
               onClick={onClose}
               title="Close modal"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B] transition-colors"
             >
-              <IoCloseOutline className="h-5 w-5" />
+              <PiX className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                     </div>
 
                     <div className="mt-1 flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
-                      <IoLocationOutline className="h-3 w-3 text-teal-400 shrink-0" />
+                      <PiMapPin className="h-3 w-3 text-teal-400 shrink-0" />
                       <span className="truncate">
                         {s?.location?.latitude?.toFixed(4)}, {s?.location?.longitude?.toFixed(4)}
                       </span>
@@ -256,14 +256,14 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                         <span>Device: {currentSession.deviceId}</span>
                         <span>·</span>
                         <span className="flex items-center gap-1 text-teal-300">
-                          <IoCallOutline className="h-3 w-3" />
+                          <PiPhone className="h-3 w-3" />
                           {currentSession.userId?.phoneNumber || "+91-9876543210"}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 font-mono text-xs text-teal-300">
-                      <IoLocationOutline className="h-4 w-4 text-teal-400" />
+                      <PiMapPin className="h-4 w-4 text-teal-400" />
                       <span>
                         WGS84: {currentSession.location?.latitude?.toFixed(5)},{" "}
                         {currentSession.location?.longitude?.toFixed(5)}
@@ -277,9 +277,9 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleJoin}
-                      className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/20 px-3 py-1.5 font-mono text-xs font-bold text-teal-200 hover:bg-teal-500/30 transition cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-teal-300 hover:bg-teal-400 hover:text-[#070D1B] transition-colors cursor-pointer"
                     >
-                      <IoPersonAddOutline className="h-3.5 w-3.5" />
+                      <PiUserPlus className="h-3.5 w-3.5" />
                       <span>Join as Responder</span>
                     </button>
 
@@ -287,9 +287,9 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleEscalate}
-                      className="flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/20 px-3 py-1.5 font-mono text-xs font-bold text-rose-200 hover:bg-rose-500/30 transition cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 px-3 py-1.5 font-mono text-xs font-bold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
                     >
-                      <IoAirplaneOutline className="h-3.5 w-3.5" />
+                      <PiAirplaneTilt className="h-3.5 w-3.5" />
                       <span>Dispatch Air SAR</span>
                     </button>
 
@@ -297,9 +297,9 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleResolve}
-                      className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/20 px-3 py-1.5 font-mono text-xs font-bold text-emerald-200 hover:bg-emerald-500/30 transition cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-emerald-300 hover:bg-emerald-400 hover:text-[#070D1B] transition-colors cursor-pointer"
                     >
-                      <IoCheckmarkDoneOutline className="h-3.5 w-3.5" />
+                      <PiChecks className="h-3.5 w-3.5" />
                       <span>Mark Resolved</span>
                     </button>
                   </div>

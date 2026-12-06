@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IoShieldCheckmarkOutline, IoAlertOutline, IoSpeedometerOutline } from "react-icons/io5";
+import { TbGauge, TbShieldCheck } from "react-icons/tb";
 import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
 
 export default function RecentEventsCard({ recentFalls = [] }) {
@@ -19,7 +19,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
       >
         <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">
-            <IoShieldCheckmarkOutline className="h-5 w-5 text-teal-400 shrink-0" />
+            <TbShieldCheck className="h-5 w-5 text-teal-400 shrink-0" strokeWidth={1.85} />
             <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
               Incident Monitor
             </h2>
@@ -29,9 +29,9 @@ export default function RecentEventsCard({ recentFalls = [] }) {
             <button
               type="button"
               onClick={() => openTriage(recentFalls[0] || null)}
-              className="flex items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-300 hover:bg-teal-500/20 transition cursor-pointer"
+              className="flex items-center gap-1 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-2.5 py-1 font-mono text-[10px] font-bold text-teal-400 hover:bg-teal-400 hover:text-[#070D1B] transition-colors cursor-pointer"
             >
-              <IoSpeedometerOutline className="h-3 w-3" />
+              <TbGauge className="h-3 w-3" strokeWidth={1.85} />
               <span>Triage & Risk</span>
             </button>
 
@@ -53,22 +53,16 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               background: "oklch(0.24 0.10 155 / 0.08)",
             }}
           >
-            {/* Live Monitoring Heartbeat Radar Ring */}
-            <div className="relative flex h-12 w-12 items-center justify-center">
-              <span
-                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-                style={{ background: "oklch(0.60 0.18 155 / 0.35)" }}
-              />
-              <div
-                className="relative flex h-10 w-10 items-center justify-center rounded-full border"
-                style={{
-                  background: "oklch(0.24 0.10 155 / 0.35)",
-                  borderColor: "oklch(0.60 0.18 155)",
-                  color: "oklch(0.96 0.16 155)",
-                }}
-              >
-                <IoShieldCheckmarkOutline className="h-5 w-5" />
-              </div>
+            {/* Live Monitoring Status Emblem */}
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded-full border"
+              style={{
+                background: "oklch(0.24 0.10 155 / 0.35)",
+                borderColor: "oklch(0.60 0.18 155)",
+                color: "oklch(0.96 0.16 155)",
+              }}
+            >
+              <TbShieldCheck className="h-5 w-5" strokeWidth={1.85} />
             </div>
 
             <div>

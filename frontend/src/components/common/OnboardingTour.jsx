@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
-  IoArrowBackOutline,
-  IoArrowForwardOutline,
-  IoCheckmarkCircleOutline,
-  IoCloseOutline,
-  IoCompassOutline,
-  IoPlayOutline,
-  IoSparklesOutline,
-} from "react-icons/io5";
+  PiArrowLeft,
+  PiArrowRight,
+  PiArrowsClockwise,
+  PiCheckCircle,
+  PiHeartbeat,
+  PiMagnifyingGlass,
+  PiNavigationArrow,
+  PiPlay,
+  PiStack,
+  PiWarningCircle,
+  PiWatch,
+  PiX,
+} from "react-icons/pi";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import {
@@ -21,6 +26,15 @@ import {
 } from "../../lib/onboardingTour";
 
 const SPOTLIGHT_PADDING = 8;
+
+const STEP_ICONS = {
+  "wearable-status": PiWatch,
+  "command-search": PiMagnifyingGlass,
+  "vitals-grid": PiHeartbeat,
+  "live-map": PiNavigationArrow,
+  "recent-events": PiWarningCircle,
+  "navigation-controls": PiStack,
+};
 
 function computeTargetRect(targetName) {
   if (typeof document === "undefined") return null;
@@ -123,6 +137,7 @@ export default function OnboardingTour() {
 
   const userId = user?.id || user?._id || null;
   const currentStep = ONBOARDING_STEPS[stepIndex] || ONBOARDING_STEPS[0];
+  const StepIcon = STEP_ICONS[currentStep.target] || PiWatch;
 
   const handleClose = useCallback((mode) => {
     setIsOpen(false);
@@ -298,12 +313,12 @@ export default function OnboardingTour() {
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-teal-400">
-              <IoCompassOutline className="h-3 w-3" />
+              <StepIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{currentStep.badge}</span>
             </span>
             {triggerReason === "returning_inactive" && (
               <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
-                <IoSparklesOutline className="h-3 w-3" />
+                <PiArrowsClockwise className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Welcome back</span>
               </span>
             )}
@@ -313,13 +328,13 @@ export default function OnboardingTour() {
             type="button"
             onClick={() => handleClose("dismiss")}
             aria-label="Skip guided tour"
-            className={`flex h-7 w-7 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+            className={`flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] transition-colors cursor-pointer ${
               isDark
-                ? "border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white"
-                : "border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                ? "border-slate-600 text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-300 text-slate-600 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
-            <IoCloseOutline className="h-4 w-4" />
+            <PiX className="h-4 w-4" />
           </button>
         </div>
 
@@ -372,13 +387,13 @@ export default function OnboardingTour() {
           <button
             type="button"
             onClick={handleInteractiveAction}
-            className={`mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`mt-3 inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               isDark
-                ? "border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20"
-                : "border-teal-600/30 bg-teal-50 text-teal-800 hover:bg-teal-100"
+                ? "border-teal-400 bg-transparent text-teal-300 hover:bg-teal-400 hover:text-[#070D1B]"
+                : "border-teal-700 bg-transparent text-teal-800 hover:bg-teal-700 hover:text-white"
             }`}
           >
-            <IoPlayOutline className="h-3.5 w-3.5" />
+            <PiPlay className="h-3.5 w-3.5" />
             <span>{currentStep.actionLabel}</span>
           </button>
         )}
@@ -392,8 +407,8 @@ export default function OnboardingTour() {
           <button
             type="button"
             onClick={() => handleClose("dismiss")}
-            className={`text-xs font-medium cursor-pointer transition-colors ${
-              isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-500 hover:text-slate-800"
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
+              isDark ? "text-slate-400 hover:bg-slate-800 hover:text-white" : "text-slate-600 hover:bg-slate-200 hover:text-slate-900"
             }`}
           >
             Skip tour
@@ -404,30 +419,34 @@ export default function OnboardingTour() {
               <button
                 type="button"
                 onClick={handlePrev}
-                className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                   isDark
-                    ? "border-slate-700 text-slate-200 hover:bg-slate-800"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-100"
+                    ? "border-slate-600 text-slate-200 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    : "border-slate-400 text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
               >
-                <IoArrowBackOutline className="h-3.5 w-3.5" />
+                <PiArrowLeft className="h-3.5 w-3.5" />
                 <span>Back</span>
               </button>
             )}
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-400 px-3.5 py-1.5 text-xs font-bold text-[#070D1B] hover:bg-teal-300 cursor-pointer transition-colors"
+              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
+                isDark
+                  ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
+                  : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
+              }`}
             >
               {isLastStep ? (
                 <>
-                  <IoCheckmarkCircleOutline className="h-4 w-4" />
+                  <PiCheckCircle className="h-4 w-4" />
                   <span>Finish Guide</span>
                 </>
               ) : (
                 <>
                   <span>Next</span>
-                  <IoArrowForwardOutline className="h-3.5 w-3.5" />
+                  <PiArrowRight className="h-3.5 w-3.5" />
                 </>
               )}
             </button>

@@ -1,11 +1,11 @@
-import { IoPulseOutline, IoTimeOutline, IoSettingsOutline } from "react-icons/io5";
+import { TbActivityHeartbeat, TbClock, TbSettings } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
 import { prefetchRoute } from "../../utils/prefetch";
 
 const items = [
-  { to: "/dashboard", label: "Dashboard", Icon: IoPulseOutline },
-  { to: "/history", label: "History", Icon: IoTimeOutline },
-  { to: "/settings", label: "Settings", Icon: IoSettingsOutline },
+  { to: "/dashboard", label: "Dashboard", Icon: TbActivityHeartbeat },
+  { to: "/history", label: "History", Icon: TbClock },
+  { to: "/settings", label: "Settings", Icon: TbSettings },
 ];
 
 export default function MobileNav() {
@@ -39,7 +39,7 @@ export default function MobileNav() {
                   style={{ background: "oklch(0.75 0.16 175)" }}
                 />
               )}
-              <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+              <Icon aria-hidden="true" className="h-5 w-5 shrink-0" strokeWidth={1.85} />
               <span className="font-mono tracking-tight">{label}</span>
             </>
           )}

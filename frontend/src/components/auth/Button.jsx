@@ -10,102 +10,99 @@ export default function Button({
     h-[var(--btn-height)]
     items-center justify-center
     rounded-[var(--btn-radius)]
+    border-[1.5px]
     px-[var(--btn-padding-x)]
-    text-[var(--font-size-md)]
-    font-semibold
-    transition-all duration-200 ease-out
-    hover:-translate-y-1
-    hover:scale-[1.02]
-    active:translate-y-0
-    active:scale-[0.97]
+    text-[var(--font-size-sm)]
+    font-semibold tracking-[0.02em]
+    shadow-none
+    transition-colors duration-120 ease-out
+    active:translate-y-px
     disabled:cursor-not-allowed
-    disabled:opacity-60
+    disabled:opacity-50
   `;
 
   const variants = {
-    // Main TrailGuard action
+    // Swiss high-contrast primary action with instant invert hover
     primary: `
       ${baseButtonLayout}
       gap-[var(--btn-gap)]
+      border-[var(--action-primary)]
       bg-[var(--action-primary)]
       text-[var(--text-on-action)]
-      shadow-[0_4px_14px_rgba(16,185,129,0.25)]
-      hover:bg-[var(--action-primary-hover)]
-      hover:-translate-y-0.5
-      hover:shadow-[0_8px_22px_rgba(16,185,129,0.32)]
-      active:translate-y-0
+      hover:border-[var(--text-primary)]
+      hover:bg-[var(--text-primary)]
+      hover:text-[var(--surface-canvas)]
     `,
 
-    // Secondary action
+    // Crisp bordered secondary action with instant invert hover
     secondary: `
       ${baseButtonLayout}
       gap-[var(--space-3)]
-      border
-      border-[var(--border-default)]
-      bg-[var(--surface-elevated)]
+      border-[var(--border-strong)]
+      bg-[var(--surface-card)]
       text-[var(--text-primary)]
-      shadow-[0_2px_8px_rgba(0,0,0,0.06)]
-      hover:bg-[var(--surface-hover)]
-      hover:border-[var(--border-focus)]
-      hover:-translate-y-0.5
-      active:translate-y-0
+      hover:border-[var(--text-primary)]
+      hover:bg-[var(--text-primary)]
+      hover:text-[var(--surface-canvas)]
     `,
 
-    // Blue / brand button
+    // Secondary brand accent
     blue: `
       ${baseButtonLayout}
       gap-[var(--btn-gap)]
+      border-[var(--color-secondary)]
       bg-[var(--color-secondary)]
       text-white
-      shadow-[0_8px_18px_rgba(30,77,107,0.22)]
-      hover:opacity-90
-      hover:shadow-[0_10px_24px_rgba(30,77,107,0.28)]
+      hover:border-[var(--text-primary)]
+      hover:bg-transparent
+      hover:text-[var(--text-primary)]
     `,
 
-    // White / Google-style button
+    // High-contrast outline (e.g. OAuth / secondary flows)
     outline: `
       ${baseButtonLayout}
       gap-[var(--space-3)]
-      border
-      border-[var(--color-border)]
-      bg-[var(--color-surface-alt)]
-      font-medium
-      text-[var(--color-text)]
-      shadow-[0_3px_10px_rgba(16,42,67,0.10)]
-      hover:bg-[var(--color-surface)]
-      hover:border-[var(--color-accent)]
+      border-[var(--border-strong)]
+      bg-transparent
+      text-[var(--text-primary)]
+      hover:border-[var(--text-primary)]
+      hover:bg-[var(--text-primary)]
+      hover:text-[var(--surface-canvas)]
     `,
 
-    // Soft button
+    // Subtle flat button
     light: `
       ${baseButtonLayout}
       gap-[var(--btn-gap)]
+      border-[var(--border-default)]
       bg-[var(--color-bg-alt)]
       text-[var(--color-text)]
-      hover:bg-[var(--color-surface-alt)]
+      hover:border-[var(--text-primary)]
+      hover:bg-[var(--text-primary)]
+      hover:text-[var(--surface-canvas)]
     `,
 
-    // Destructive action
+    // Destructive high-contrast action
     danger: `
       ${baseButtonLayout}
       gap-[var(--btn-gap)]
+      border-[var(--action-destructive)]
       bg-[var(--action-destructive)]
       text-white
-      shadow-[0_6px_16px_rgba(229,72,77,0.22)]
-      hover:bg-[var(--action-destructive-hover)]
-      hover:shadow-[0_8px_20px_rgba(229,72,77,0.28)]
+      hover:bg-transparent
+      hover:text-[var(--action-destructive)]
     `,
 
-    // Soft destructive action
+    // Bordered destructive ghost
     ghost: `
       ${baseButtonLayout}
       gap-[var(--btn-gap)]
-      bg-red-50
-      text-red-600
-      hover:bg-red-100
-      dark:bg-red-400/10
-      dark:text-red-300
-      dark:hover:bg-red-400/20
+      border-[var(--action-destructive)]/50
+      bg-transparent
+      text-[var(--text-error)]
+      hover:border-[var(--action-destructive)]
+      hover:bg-[var(--action-destructive)]
+      hover:text-white
     `,
   };
 
