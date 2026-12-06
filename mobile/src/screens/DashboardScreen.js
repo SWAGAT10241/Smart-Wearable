@@ -54,6 +54,106 @@ export default function DashboardScreen({ navigation }) {
 
   const { heartRate, spo2, temperature, humidity, pressure } = metrics;
 
+  const hasActiveFall = recentFalls.some(
+    (f) => f?.status !== "resolved" && f?.status !== "confirmed_false_alarm",
+  );
+  const safetyStatusColor = hasActiveFall
+    ? theme.danger
+    : connected
+      ? theme.success
+      : theme.warning;
+  const safetyHeroTitle = hasActiveFall
+    ? "Active Fall Alert"
+    : connected
+      ? "Incident Detection Armed"
+      : selectedDevice
+        ? "Device Disconnected"
+        : "No Wearable Paired";
+  const safetyHeroSubtitle = hasActiveFall
+    ? "Emergency response triggered · Check alerts"
+    : connected
+      ? "Live telemetry & fall monitoring active"
+      : selectedDevice
+        ? "Reconnect wearable to resume monitoring"
+        : "Pair a TrailGuard wearable in Settings";
+  const safetyBadgeText = hasActiveFall ? "ALERT" : connected ? "ARMED" : "OFFLINE";
+
+  const hrTag =
+    heartRate == null
+      ? "NO DATA"
+      : statuses.heartRate === "danger"
+        ? "ALERT"
+        : "NORMAL";
+  const hrTagColor =
+    heartRate == null
+      ? theme.secondaryText
+      : statuses.heartRate === "danger"
+        ? theme.danger
+        : theme.success;
+  const hrSubtitle =
+    heartRate == null
+      ? "Awaiting wearable reading"
+      : statuses.heartRate === "danger"
+        ? "Outside 50–120 bpm range"
+        : "Target 60–100 bpm";
+  const hrBarPercent =
+    heartRate != null ? Math.min(100, Math.round((Number(heartRate) / 180) * 100)) : undefined;
+
+  const spo2Tag =
+    spo2 == null
+      ? "NO DATA"
+      : statuses.spo2 === "danger"
+        ? "LOW"
+        : "OPTIMAL";
+  const spo2TagColor =
+    spo2 == null
+      ? theme.secondaryText
+      : statuses.spo2 === "danger"
+        ? theme.danger
+        : theme.success;
+  const spo2Subtitle =
+    spo2 == null
+      ? "Awaiting wearable reading"
+      : statuses.spo2 === "danger"
+        ? "Below 94% SpO₂ threshold"
+        : "Target 95–100% SpO₂";
+  const spo2BarPercent =
+    spo2 != null ? Math.min(100, Math.max(0, Math.round(Number(spo2)))) : undefined;
+
+  const tempSubtitle =
+    temperature == null
+      ? "Awaiting reading"
+      : Number(temperature) > 34
+        ? "Warm"
+        : Number(temperature) < 18
+          ? "Cool"
+          : "Normal";
+  const humiditySubtitle =
+    humidity == null
+      ? "Awaiting reading"
+      : Number(humidity) > 65
+        ? "Humid"
+        : Number(humidity) < 30
+          ? "Dry"
+          : "Comfortable";
+  const pressureSubtitle =
+    pressure == null
+      ? "Awaiting reading"
+      : Number(pressure) < 1000
+        ? "Low"
+        : Number(pressure) > 1025
+          ? "High"
+          : "Steady";
+
+  const hasGpsFix = location?.latitude != null && location?.longitude != null;
+  const gpsFixLabel = hasGpsFix ? "GPS Position Active" : "Awaiting GPS Fix";
+  const gpsPrecisionLabel =
+    location?.accuracy != null
+      ? `±${Math.round(Number(location.accuracy))}m Precision`
+      : hasGpsFix
+        ? "Fix acquired"
+        : "No fix";
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <AppHeader
@@ -71,15 +171,21 @@ export default function DashboardScreen({ navigation }) {
           <RefreshControl refreshing={loading} onRefresh={refresh} />
         }
       >
-        {/* Garmin-style Incident Detection & Safety Armed Hero Banner */}
+        {/* Incident Detection & Safety Status Banner */}
         <View
           style={[
             styles.safetyHero,
             {
-              backgroundColor: connected
-                ? `${theme.primary}12`
-                : `${theme.card}`,
-              borderColor: connected ? theme.primary : theme.border,
+              backgroundColor: hasActiveFall
+                ? `${theme.danger}14`
+                : connected
+                  ? `${theme.primary}12`
+                  : theme.card,
+              borderColor: hasActiveFall
+                ? theme.danger
+                : connected
+                  ? theme.primary
+                  : theme.border,
             },
           ]}
         >
@@ -88,15 +194,15 @@ export default function DashboardScreen({ navigation }) {
               <View
                 style={[
                   styles.shieldIconBox,
-                  { backgroundColor: `${theme.success}1F` },
+                  { backgroundColor: `${safetyStatusColor}1F` },
                 ]}
               >
-                <ShieldIcon size={16} color={theme.success} />
+                <ShieldIcon size={16} color={safetyStatusColor} />
               </View>
 
-              <View>
+              <View style={{ flex: 1 }}>
                 <Text style={[styles.safetyHeroTitle, { color: theme.text }]}>
-                  Incident Detection Armed
+                  {safetyHeroTitle}
                 </Text>
                 <Text
                   style={[
@@ -104,7 +210,7 @@ export default function DashboardScreen({ navigation }) {
                     { color: theme.secondaryText },
                   ]}
                 >
-                  6-Axis IMU Active · Fall Guardian Online
+                  {safetyHeroSubtitle}
                 </Text>
               </View>
             </View>
@@ -113,24 +219,24 @@ export default function DashboardScreen({ navigation }) {
               style={[
                 styles.armedBadge,
                 {
-                  backgroundColor: `${theme.success}1A`,
-                  borderColor: theme.success,
+                  backgroundColor: `${safetyStatusColor}1A`,
+                  borderColor: safetyStatusColor,
                 },
               ]}
             >
               <View
                 style={[
                   styles.pulseDot,
-                  { backgroundColor: theme.success },
+                  { backgroundColor: safetyStatusColor },
                 ]}
               />
-              <Text style={[styles.armedBadgeText, { color: theme.success }]}>
-                ARMED
+              <Text style={[styles.armedBadgeText, { color: safetyStatusColor }]}>
+                {safetyBadgeText}
               </Text>
             </View>
           </View>
 
-          {/* Whoop-style Edge Safety Score */}
+          {/* Live Telemetry & Incident Summary Row */}
           <View
             style={[
               styles.safetyMetricRow,
@@ -141,19 +247,23 @@ export default function DashboardScreen({ navigation }) {
               <Text
                 style={[styles.safetyMetricLabel, { color: theme.secondaryText }]}
               >
-                On-Device Safety Index
+                Monitoring Link
               </Text>
               <Text style={[styles.safetyMetricValue, { color: theme.text }]}>
-                98% · Optimal Baseline
+                {connected
+                  ? hasActiveFall
+                    ? "Action Required · Fall Detected"
+                    : "Telemetry Streaming"
+                  : "Awaiting Live Telemetry"}
               </Text>
             </View>
             <Text
               style={[
                 styles.safetyMetricTag,
-                { color: theme.success },
+                { color: safetyStatusColor },
               ]}
             >
-              0 Fall Hazards
+              {recentFalls.length} {recentFalls.length === 1 ? "Alert" : "Alerts"}
             </Text>
           </View>
         </View>
@@ -174,11 +284,11 @@ export default function DashboardScreen({ navigation }) {
             icon={<HeartIcon size={20} color="#F43F5E" />}
             iconBg="rgba(244, 63, 94, 0.12)"
             status={statuses.heartRate}
-            tag="NORMAL"
-            tagColor="#10B981"
-            subtitle="Resting 64 · Target 60–100"
-            barPercent={68}
-            barColor="#F43F5E"
+            tag={hrTag}
+            tagColor={hrTagColor}
+            subtitle={hrSubtitle}
+            barPercent={hrBarPercent}
+            barColor={hrTagColor}
           />
 
           <StatCard
@@ -188,11 +298,11 @@ export default function DashboardScreen({ navigation }) {
             icon={<OxygenIcon size={20} color="#06B6D4" />}
             iconBg="rgba(6, 182, 212, 0.12)"
             status={statuses.spo2}
-            tag="OPTIMAL"
-            tagColor="#10B981"
-            subtitle="Target 95–100% · Sat OK"
-            barPercent={95}
-            barColor="#06B6D4"
+            tag={spo2Tag}
+            tagColor={spo2TagColor}
+            subtitle={spo2Subtitle}
+            barPercent={spo2BarPercent}
+            barColor={spo2TagColor}
           />
         </View>
 
@@ -209,18 +319,30 @@ export default function DashboardScreen({ navigation }) {
                 Real-Time Pulse Rhythm
               </Text>
               <Text style={[styles.pulseSubtitle, { color: theme.text }]}>
-                Resting ~64 · Peak today 112 BPM
+                {heartRate != null
+                  ? `Current ${heartRate} BPM`
+                  : "Awaiting live PPG stream"}
               </Text>
             </View>
             <View style={styles.ecgLivePill}>
-              <View style={[styles.pulseDot, { backgroundColor: "#F43F5E" }]} />
-              <Text style={styles.ecgLiveText}>LIVE</Text>
+              <View
+                style={[
+                  styles.pulseDot,
+                  {
+                    backgroundColor:
+                      connected && heartRate != null ? "#F43F5E" : theme.secondaryText,
+                  },
+                ]}
+              />
+              <Text style={styles.ecgLiveText}>
+                {connected && heartRate != null ? "LIVE" : "IDLE"}
+              </Text>
             </View>
           </View>
           <PulseWave color="#F43F5E" height={22} />
         </View>
 
-        {/* Trail Climate & Weather Conditions (AllTrails style) */}
+        {/* Trail Climate & Weather Conditions */}
         <Text style={[styles.heading, { color: theme.text }]}>
           Trail Climate & Conditions
         </Text>
@@ -232,7 +354,7 @@ export default function DashboardScreen({ navigation }) {
             unit="°C"
             icon={<ThermometerIcon size={19} color="#F59E0B" />}
             iconBg="rgba(245, 158, 11, 0.12)"
-            subtitle="Mild & Clear"
+            subtitle={tempSubtitle}
             style={styles.envCard}
           />
 
@@ -242,7 +364,7 @@ export default function DashboardScreen({ navigation }) {
             unit="%"
             icon={<DropletIcon size={19} color="#3B82F6" />}
             iconBg="rgba(59, 130, 246, 0.12)"
-            subtitle="Comfortable"
+            subtitle={humiditySubtitle}
             style={styles.envCard}
           />
 
@@ -252,12 +374,12 @@ export default function DashboardScreen({ navigation }) {
             unit="hPa"
             icon={<PressureIcon size={19} color="#8B5CF6" />}
             iconBg="rgba(139, 92, 246, 0.12)"
-            subtitle="Baro Steady"
+            subtitle={pressureSubtitle}
             style={styles.envCard}
           />
         </View>
 
-        {/* Current Trail Position & Elevation Profile (Garmin & AllTrails style) */}
+        {/* Current Trail Position & Elevation Profile */}
         <Text style={[styles.heading, { color: theme.text }]}>
           Current Trail Position
         </Text>
@@ -266,6 +388,9 @@ export default function DashboardScreen({ navigation }) {
           title="Trailhead Coordinates"
           right={
             <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Open live trail map"
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               onPress={() => navigation?.navigate?.("LiveMap")}
               style={[
                 styles.mapButton,
@@ -288,13 +413,18 @@ export default function DashboardScreen({ navigation }) {
             ]}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <View style={[styles.pulseDot, { backgroundColor: theme.success }]} />
+              <View
+                style={[
+                  styles.pulseDot,
+                  { backgroundColor: hasGpsFix ? theme.success : theme.warning },
+                ]}
+              />
               <Text style={[styles.gpsFixText, { color: theme.text }]}>
-                3D GPS Fix Locked · 12 Satellites
+                {gpsFixLabel}
               </Text>
             </View>
             <Text style={[styles.accuracyText, { color: theme.secondaryText }]}>
-              ±3m Precision
+              {gpsPrecisionLabel}
             </Text>
           </View>
 
@@ -319,7 +449,6 @@ export default function DashboardScreen({ navigation }) {
             </View>
             <Text style={[styles.locationValue, { color: theme.text }]}>
               {location?.altitude != null ? `${location.altitude} m` : "--"}
-              <Text style={{ color: theme.success, fontSize: 11 }}> (+85m ascent)</Text>
             </Text>
           </View>
         </SectionCard>

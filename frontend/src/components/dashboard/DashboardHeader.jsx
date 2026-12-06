@@ -1,5 +1,4 @@
-import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
-import { IoCompassOutline } from "react-icons/io5";
+import { TbCompass, TbSearch } from "react-icons/tb";
 import NotificationBell from "../app/NotificationBell";
 import useUpdatedTime from "../../hooks/useUpdatedTime";
 import { triggerOnboardingTour } from "../../lib/onboardingTour";
@@ -27,10 +26,7 @@ export default function DashboardHeader({
 
           <div className="flex items-center gap-[var(--dash-status-group-gap)]">
             <div className="inline-flex items-center gap-[var(--space-1-5)] rounded-full border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider text-[var(--status-optimal)] shadow-sm">
-              <span className="relative flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)]">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status-optimal)] opacity-75" />
-                <span className="relative inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full bg-[var(--status-optimal)]" />
-              </span>
+              <span className="inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full bg-[var(--status-optimal)]" />
               <span>{isArmed ? "INCIDENT DETECTION ARMED" : "STANDBY"}</span>
             </div>
 
@@ -59,11 +55,11 @@ export default function DashboardHeader({
           type="button"
           onClick={openGlobalSearch}
           title="Search incidents, actions, navigation (⌘K)"
-          className="hidden md:flex items-center gap-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-xs text-[var(--color-text-secondary)] shadow-sm transition-all duration-200 hover:border-teal-500/40 hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-text)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer"
+          className="hidden md:flex items-center gap-2.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] cursor-pointer group"
         >
-          <HiOutlineMagnifyingGlass className="h-4 w-4 text-teal-400 shrink-0" />
+          <TbSearch className="h-4 w-4 text-teal-500 group-hover:text-current shrink-0" strokeWidth={1.85} />
           <span>Quick search or command…</span>
-          <kbd className="ml-2 rounded border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] font-semibold">
+          <kbd className="ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold border border-current/25 opacity-80">
             ⌘K
           </kbd>
         </button>
@@ -73,9 +69,9 @@ export default function DashboardHeader({
           onClick={() => triggerOnboardingTour("manual")}
           title="Interactive Dashboard Control Guide"
           aria-label="Start Guided Control Tour"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-text-secondary)] shadow-xs transition hover:border-teal-500/40 hover:text-teal-400 cursor-pointer"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-text)] transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] cursor-pointer group"
         >
-          <IoCompassOutline className="h-4 w-4 text-teal-400 shrink-0" />
+          <TbCompass className="h-4 w-4 text-teal-500 group-hover:text-current shrink-0" strokeWidth={1.85} />
           <span className="hidden sm:inline">Guide</span>
         </button>
 

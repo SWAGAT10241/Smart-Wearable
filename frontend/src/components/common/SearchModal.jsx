@@ -1,23 +1,21 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  FiSearch,
-  FiSettings,
-  FiActivity,
-  FiDownload,
-  FiMapPin,
-  FiX,
-  FiChevronRight,
-  FiSun,
-  FiMoon,
-} from "react-icons/fi";
-import { HiOutlineSquares2X2 } from "react-icons/hi2";
-import { MdHistory } from "react-icons/md";
-import {
-  IoAlertCircleOutline,
-  IoShieldCheckmarkOutline,
-  IoCompassOutline,
-} from "react-icons/io5";
+  PiCaretRight,
+  PiClock,
+  PiCompass,
+  PiDownloadSimple,
+  PiGear,
+  PiHeartbeat,
+  PiMagnifyingGlass,
+  PiMapPin,
+  PiMoon,
+  PiShieldCheck,
+  PiSquaresFour,
+  PiSun,
+  PiWarningCircle,
+  PiX,
+} from "react-icons/pi";
 import { triggerOnboardingTour } from "../../lib/onboardingTour";
 import { useLiveData } from "../../context/LiveDataContext";
 import { useDevices } from "../../context/DeviceContext";
@@ -89,7 +87,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Emergency Alert",
         label: "Jump to Active Emergency Fall Incident",
         description: "Kinematic shock recorded — open live triage room",
-        icon: IoAlertCircleOutline,
+        icon: PiWarningCircle,
         badge: "CRITICAL",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/40",
         action: () => {
@@ -106,7 +104,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Navigation",
         label: "Mission Command Dashboard",
         description: "Live vitals, tactical map, and real-time telemetry",
-        icon: HiOutlineSquares2X2,
+        icon: PiSquaresFour,
         action: () => {
           navigate("/dashboard");
           onClose();
@@ -117,7 +115,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Navigation",
         label: "Telemetry & Incident History",
         description: "Past hikes, sensor readings, and incident replay logs",
-        icon: MdHistory,
+        icon: PiClock,
         action: () => {
           navigate("/history");
           onClose();
@@ -128,7 +126,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Navigation",
         label: "Hardware & Account Settings",
         description: "Sensor pairing, emergency contacts, profile configuration",
-        icon: FiSettings,
+        icon: PiGear,
         action: () => {
           navigate("/settings");
           onClose();
@@ -139,7 +137,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Navigation",
         label: "Architecture & Protocols",
         description: "4-tier architecture, Ed25519 auth, and emergency guidelines",
-        icon: IoShieldCheckmarkOutline,
+        icon: PiShieldCheck,
         action: () => {
           navigate("/about");
           onClose();
@@ -154,7 +152,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Tactical Actions",
         label: "Pair New ESP32-S3 Wearable",
         description: "Provision cryptographic Ed25519 sensor device",
-        icon: FiActivity,
+        icon: PiHeartbeat,
         badge: selectedDevice ? "PAIRED" : "STANDBY",
         badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/30",
         action: () => {
@@ -167,7 +165,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Tactical Actions",
         label: "Open Fullscreen Tactical Map",
         description: "View MapLibre terrain and live GPS tracking trace",
-        icon: FiMapPin,
+        icon: PiMapPin,
         action: () => {
           navigate("/dashboard");
           onClose();
@@ -178,7 +176,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Tactical Actions",
         label: isDark ? "Switch to Light Theme" : "Switch to Dark Theme",
         description: "Toggle high-contrast tactical display theme",
-        icon: isDark ? FiSun : FiMoon,
+        icon: isDark ? PiSun : PiMoon,
         action: () => {
           toggleTheme?.();
           onClose();
@@ -189,7 +187,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Tactical Actions",
         label: "Start Guided Control Tour",
         description: "Step-by-step interactive walkthrough of dashboard controls",
-        icon: IoCompassOutline,
+        icon: PiCompass,
         action: () => {
           onClose();
           triggerOnboardingTour("manual");
@@ -200,7 +198,7 @@ export default function SearchModal({ isOpen, onClose }) {
         category: "Tactical Actions",
         label: "Download Telemetry Audit Logs",
         description: "Export encrypted session records and incident traces",
-        icon: FiDownload,
+        icon: PiDownloadSimple,
         action: () => {
           navigate("/history");
           onClose();
@@ -276,7 +274,7 @@ export default function SearchModal({ isOpen, onClose }) {
               : "border-slate-200 bg-slate-50/70"
           }`}
         >
-          <FiSearch className="h-5 w-5 shrink-0 text-teal-400 dark:text-teal-400" />
+          <PiMagnifyingGlass className="h-5 w-5 shrink-0 text-teal-400 dark:text-teal-400" />
           <input
             ref={inputRef}
             type="text"
@@ -297,9 +295,9 @@ export default function SearchModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition cursor-pointer"
+              className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white transition-colors cursor-pointer"
             >
-              <FiX className="h-4 w-4" />
+              <PiX className="h-4 w-4" />
             </button>
           )}
           <kbd
@@ -320,7 +318,7 @@ export default function SearchModal({ isOpen, onClose }) {
         >
           {filteredItems.length === 0 ? (
             <div className="py-12 text-center text-slate-400">
-              <FiSearch className="mx-auto h-8 w-8 text-slate-400 mb-2 opacity-60" />
+              <PiMagnifyingGlass className="mx-auto h-8 w-8 text-slate-400 mb-2 opacity-60" />
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 No matching incidents or actions found
               </p>
@@ -388,7 +386,7 @@ export default function SearchModal({ isOpen, onClose }) {
                         </p>
                       </div>
                     </div>
-                    <FiChevronRight
+                    <PiCaretRight
                       className={`h-4 w-4 shrink-0 transition-transform ${
                         isSelected
                           ? "text-teal-500 translate-x-0.5"

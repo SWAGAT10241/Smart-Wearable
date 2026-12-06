@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { IoArrowBackOutline, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
+import { PiArrowLeft, PiMoon, PiSun } from "react-icons/pi";
 import { useTheme } from "../../context/ThemeContext";
 import { prefetchRoute } from "../../utils/prefetch";
 
@@ -35,13 +35,13 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                 isDark
-                  ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-cyan-500/60"
-                  : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                  ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                  : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
               }`}
             >
-              <IoArrowBackOutline className="h-3.5 w-3.5" />
+              <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
             </Link>
             <nav aria-label="Public page links" className="flex flex-wrap items-center gap-3">
@@ -79,20 +79,20 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               isDark
-                ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-slate-500"
-                : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
             {isDark ? (
               <>
-                <IoSunnyOutline className="h-3.5 w-3.5 text-amber-300" />
+                <PiSun className="h-3.5 w-3.5" />
                 <span>Light Mode</span>
               </>
             ) : (
               <>
-                <IoMoonOutline className="h-3.5 w-3.5 text-slate-700" />
+                <PiMoon className="h-3.5 w-3.5" />
                 <span>Dark Mode</span>
               </>
             )}

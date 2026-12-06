@@ -1,5 +1,5 @@
 import React from "react";
-import { IoTimeOutline } from "react-icons/io5";
+import { TbClock } from "react-icons/tb";
 import useUpdatedTime from "../hooks/useUpdatedTime";
 import { useTheme } from "../context/ThemeContext";
 import MiniStats from "./common/MiniStats";
@@ -334,13 +334,10 @@ export default function StatCard({
   const statusPalette = STATUS_COLORS[statusThemeKey] || STATUS_COLORS.light;
   const statusStyle = statusPalette[statusKey] || statusPalette.normal;
 
-  const iconBoxBg = isDark ? "oklch(1 0 0 / 0.08)" : "#ffffff";
+  const iconBoxBg = isDark ? "oklch(1 0 0 / 0.06)" : "var(--surface-elevated)";
   const iconBoxBorder = isDark
-    ? "oklch(1 0 0 / 0.16)"
+    ? "oklch(1 0 0 / 0.12)"
     : style.lightBorder;
-  const iconBoxShadow = isDark
-    ? "inset 0 1px 1px rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.35)"
-    : "0 2px 8px -1px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95)";
   const iconColor = isDark ? (style.darkColor || style.color) : style.color;
 
   const currentBorder = isDark ? style.darkBorder : style.lightBorder;
@@ -348,124 +345,18 @@ export default function StatCard({
   const currentCardBg = isDark ? style.darkBg : style.lightBg;
   const currentCardShadow = isDark ? style.darkShadow : style.lightShadow;
 
-  const currentDropletGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 30%, ${style.dropletColor} 70%, ${style.dropletDeep} 100%)`
-    : `radial-gradient(circle at 35% 30%, #ffffff 0%, oklch(0.96 0.04 165) 15%, ${style.dropletColor} 65%, ${style.dropletDeep} 100%)`;
-
-  const currentDropletShadow = isDark
-    ? `inset 0 1.5px 3px rgba(255,255,255,0.90), inset 0 -3px 6px ${style.dropletDeep}, 0 6px 16px -2px rgba(0,0,0,0.70), 0 0 12px ${style.dropletDarkRim}`
-    : `inset 0 2px 4px rgba(255,255,255,0.98), inset 0 -3px 6px ${style.dropletDeep}, 0 4px 12px rgba(15,23,42,0.10)`;
-
-  const currentSatelliteGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 35%, ${style.dropletDeep} 100%)`
-    : `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.dropletColor} 65%, ${style.dropletDeep} 100%)`;
-
-  const currentMicroGradient = isDark
-    ? `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.darkColor} 45%, ${style.dropletDeep} 100%)`
-    : `radial-gradient(circle at 35% 30%, #ffffff 0%, ${style.dropletColor} 70%, ${style.dropletDeep} 100%)`;
-
-  const currentRipple1Border = isDark
-    ? `1.5px solid ${style.dropletDarkRim}`
-    : "1.5px solid rgba(15, 23, 42, 0.08)";
-  const currentRipple1Shadow = isDark
-    ? `0 0 14px ${style.dropletDarkRim}`
-    : "0 0 12px rgba(0, 0, 0, 0.03)";
-
-  const currentRipple2Border = isDark
-    ? `1px solid ${style.dropletDarkRim}`
-    : "1px solid rgba(15, 23, 42, 0.05)";
-  const currentRipple2Shadow = isDark
-    ? `0 0 8px ${style.dropletDarkRim}`
-    : "0 0 8px rgba(0, 0, 0, 0.02)";
-
   return (
     <article
-      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-400 dark:hover:border-teal-400 hover:shadow-2xl"
+      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-500/60"
       style={{
         background: currentCardBg,
         borderColor: currentBorder,
         boxShadow: currentCardShadow,
       }}
     >
-      {/* Signature Circular Dew Drop & Tactile Ripple Layer */}
+      {/* Subtle Top Accent Hairline */}
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
-        aria-hidden="true"
-      >
-        {/* Ripple Wave 1 */}
-        <div
-          className="absolute top-2 right-2 h-44 w-44 rounded-full pointer-events-none transition-opacity duration-300"
-          style={{
-            border: currentRipple1Border,
-            boxShadow: currentRipple1Shadow,
-            opacity: isDark ? 0.80 : 0.85,
-          }}
-        />
-
-        {/* Ripple Wave 2 */}
-        <div
-          className="absolute -top-4 -right-4 h-64 w-64 rounded-full pointer-events-none transition-opacity duration-300"
-          style={{
-            border: currentRipple2Border,
-            boxShadow: currentRipple2Shadow,
-            opacity: isDark ? 0.60 : 0.65,
-          }}
-        />
-
-        {/* Primary 3D Circular Dew Drop */}
-        <div
-          className="absolute top-9 right-4 h-9 w-9 rounded-full transition-transform duration-300"
-          style={{
-            borderRadius: "50%",
-            background: currentDropletGradient,
-            boxShadow: currentDropletShadow,
-          }}
-        >
-          {/* Specular White Gleam */}
-          <div
-            className="absolute top-1 left-1.5 h-2 w-3.5 rounded-full rotate-[-35deg]"
-            style={{
-              background: "#ffffff",
-              filter: "blur(0.2px)",
-            }}
-          />
-        </div>
-
-        {/* Secondary Circular Dew Drop (Satellite drop) */}
-        <div
-          className="absolute top-3 right-28 h-5 w-5 rounded-full"
-          style={{
-            borderRadius: "50%",
-            background: currentSatelliteGradient,
-            boxShadow: isDark
-              ? `inset 0 1px 2px #ffffff, inset 0 -1.5px 3px ${style.dropletDeep}, 0 3px 8px -1px rgba(0,0,0,0.50), 0 0 6px ${style.dropletDarkRim}`
-              : `inset 0 1.5px 3px #ffffff, inset 0 -2px 4px ${style.dropletDeep}, 0 3px 8px -1px rgba(15,23,42,0.15), 0 1px 4px ${style.dropletColor}`,
-          }}
-        >
-          <div
-            className="absolute top-0.5 left-1 h-1 w-1.5 rounded-full rotate-[-30deg]"
-            style={{
-              background: "#ffffff",
-            }}
-          />
-        </div>
-
-        {/* Micro Bead Dew Drop 3 */}
-        <div
-          className="absolute top-14 right-16 h-3 w-3 rounded-full"
-          style={{
-            borderRadius: "50%",
-            background: currentMicroGradient,
-            boxShadow: isDark
-              ? `inset 0 1px 1.5px #ffffff, 0 2px 4px rgba(0,0,0,0.50), 0 0 4px ${style.dropletDarkRim}`
-              : `inset 0 1px 1.5px #ffffff, 0 2px 4px rgba(15,23,42,0.12)`,
-          }}
-        />
-      </div>
-
-      {/* Signature Top Hairline Accent */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
         style={{
           background: currentHairline,
         }}
@@ -477,13 +368,10 @@ export default function StatCard({
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${
-                iconType === "heart" && value !== "--" ? "animate-cardiac-pulse" : ""
-              }`}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
               style={{
                 background: iconBoxBg,
                 borderColor: iconBoxBorder,
-                boxShadow: iconBoxShadow,
                 color: iconColor,
               }}
             >
@@ -497,7 +385,7 @@ export default function StatCard({
 
           {/* Tactical Status Flag Pill */}
           <span
-            className="shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider font-mono border shadow-xs"
+            className="shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider font-mono border"
             style={{
               background: statusStyle.bg,
               borderColor: statusStyle.border,
@@ -505,7 +393,7 @@ export default function StatCard({
             }}
           >
             <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full animate-pulse"
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={{ background: statusStyle.dot }}
             />
             <span>{displayStatus}</span>
@@ -597,7 +485,7 @@ export default function StatCard({
         {/* Relative Updated Timestamp */}
         {updatedText && (
           <div className="mt-2.5 flex items-center gap-1.5 border-t border-black/15 dark:border-white/10 pt-2 text-[11px] font-bold text-slate-700 dark:text-slate-300 font-mono">
-            <IoTimeOutline className="text-xs" />
+            <TbClock className="text-xs" strokeWidth={1.85} />
             <span>Last seen {updatedText}</span>
           </div>
         )}
