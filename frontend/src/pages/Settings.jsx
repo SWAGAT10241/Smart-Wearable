@@ -13,16 +13,16 @@ import DeviceCard from "../components/devices/DeviceCard";
 import { DeviceCardSkeleton } from "../components/common/Skeleton";
 import Row from "../components/common/InfoRow";
 import {
-  IoSunnyOutline,
-  IoMoonOutline,
-  IoShieldCheckmarkOutline,
-  IoPersonOutline,
-  IoWatchOutline,
-  IoColorPaletteOutline,
-  IoLogOutOutline,
-  IoCheckmarkCircleOutline,
-  IoAlertCircleOutline,
-} from "react-icons/io5";
+  PiCheckCircle,
+  PiMoon,
+  PiPalette,
+  PiShieldCheck,
+  PiSignOut,
+  PiSun,
+  PiUser,
+  PiWarningCircle,
+  PiWatch,
+} from "react-icons/pi";
 
 // Lazy-load heavy pairing panel (@zxing/browser) to accelerate initial settings render
 const PairDevicePanel = lazy(() => import("../components/PairDevicePanel"));
@@ -189,14 +189,14 @@ export default function Settings() {
     }`;
 
   const tabs = [
-    { id: "account", label: "Account & Safety", icon: IoShieldCheckmarkOutline },
+    { id: "account", label: "Account & Safety", icon: PiShieldCheck },
     {
       id: "wearables",
       label: "Wearables & Hardware",
-      icon: IoWatchOutline,
+      icon: PiWatch,
       badge: devices.length,
     },
-    { id: "preferences", label: "System & Theme", icon: IoColorPaletteOutline },
+    { id: "preferences", label: "System & Theme", icon: PiPalette },
   ];
 
   const onTabKeyDown = (e, index) => {
@@ -258,9 +258,9 @@ export default function Settings() {
           >
             <div className="flex items-center gap-2">
               {feedback.type === "success" ? (
-                <IoCheckmarkCircleOutline className="h-4 w-4 shrink-0 text-teal-400" />
+                <PiCheckCircle className="h-4 w-4 shrink-0 text-teal-400" />
               ) : (
-                <IoAlertCircleOutline className="h-4 w-4 shrink-0 text-rose-400" />
+                <PiWarningCircle className="h-4 w-4 shrink-0 text-rose-400" />
               )}
               <span>{feedback.message}</span>
             </div>
@@ -295,10 +295,10 @@ export default function Settings() {
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
-                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? "bg-teal-500/15 text-teal-400 border border-teal-500/30 shadow-xs"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-alt)]"
+                    ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                    : "border-transparent text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)]"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -331,7 +331,7 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                  <IoPersonOutline className="h-4 w-4" />
+                  <PiUser className="h-4 w-4" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -359,7 +359,7 @@ export default function Settings() {
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                    <IoShieldCheckmarkOutline className="h-4 w-4" />
+                    <PiShieldCheck className="h-4 w-4" />
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -454,7 +454,7 @@ export default function Settings() {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                    <IoWatchOutline className="h-4 w-4" />
+                    <PiWatch className="h-4 w-4" />
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -648,7 +648,7 @@ export default function Settings() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-500">
-                      <IoSunnyOutline className="h-5 w-5" />
+                      <PiSun className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Light Mode</p>
@@ -665,7 +665,7 @@ export default function Settings() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/30 bg-teal-400/10 text-teal-300">
-                      <IoMoonOutline className="h-5 w-5" />
+                      <PiMoon className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Dark Mode</p>
@@ -680,7 +680,7 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-3 flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/15 text-rose-400">
-                  <IoLogOutOutline className="h-4 w-4" />
+                  <PiSignOut className="h-4 w-4" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[var(--color-text)]">

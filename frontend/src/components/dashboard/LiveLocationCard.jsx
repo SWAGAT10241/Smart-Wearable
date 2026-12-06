@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { IoCopyOutline, IoCheckmarkOutline, IoNavigateOutline } from "react-icons/io5";
+import { TbCheck, TbCopy, TbNavigation } from "react-icons/tb";
 
 // Island Architecture: Lazy load heavy MapLibre GL bundle only when component is rendered
 const LiveMap = lazy(() => import("../LiveMap"));
@@ -41,7 +41,7 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
       {/* Header with Tactical GNSS Status */}
       <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <IoNavigateOutline className="h-5 w-5 text-teal-400 shrink-0" />
+          <TbNavigation className="h-5 w-5 text-teal-400 shrink-0" strokeWidth={1.85} />
           <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
             Live Field Location
           </h2>
@@ -58,7 +58,7 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
               }}
             >
               <span
-                className="h-1.5 w-1.5 rounded-full animate-pulse"
+                className="h-1.5 w-1.5 rounded-full"
                 style={{ background: "oklch(0.85 0.22 155)" }}
               />
               <span>3D FIX ACTIVE</span>
@@ -105,22 +105,22 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
           <button
             type="button"
             onClick={handleCopy}
-            className={`flex items-center gap-1.5 rounded-[var(--radius-md)] px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
               copied
-                ? "bg-teal-500/20 text-teal-300 border border-teal-500/40"
-                : "border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)]"
+                ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                : "border-[var(--border-strong)] text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]"
             }`}
             aria-label="Copy coordinates to clipboard"
             title="Copy coordinates to clipboard"
           >
             {copied ? (
               <>
-                <IoCheckmarkOutline className="text-sm text-teal-400" />
+                <TbCheck className="text-sm" strokeWidth={1.85} />
                 <span>Copied</span>
               </>
             ) : (
               <>
-                <IoCopyOutline className="text-sm" />
+                <TbCopy className="text-sm" strokeWidth={1.85} />
                 <span>Copy Lat/Lng</span>
               </>
             )}

@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  PiCaretDown,
+  PiCaretUp,
+  PiCheck,
+  PiMapTrifold,
+} from "react-icons/pi";
 import * as maplibregl from "maplibre-gl";
 import maplibreWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -358,22 +364,25 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
           onClick={() => setStyleMenuOpen((value) => !value)}
           className="
             flex items-center gap-[var(--space-2)]
-            rounded-[var(--radius-lg)]
-            border border-[var(--color-border)]
+            rounded-lg
+            border-[1.5px] border-[var(--border-strong)]
             bg-[var(--color-surface)]
             px-[var(--space-3)] py-[var(--space-2)]
             text-sm font-semibold
             text-[var(--color-text)]
-            shadow-lg
-            transition-all
-            hover:bg-[var(--color-surface-alt)]
+            transition-colors
+            hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]
           "
           aria-label="Change map style"
         >
-          <span>🗺️</span>
+          <PiMapTrifold className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{MAP_STYLES[selectedStyle].label}</span>
-          <span className="text-xs opacity-60">
-            {styleMenuOpen ? "▲" : "▼"}
+          <span className="flex items-center opacity-70" aria-hidden="true">
+            {styleMenuOpen ? (
+              <PiCaretUp className="h-3.5 w-3.5" />
+            ) : (
+              <PiCaretDown className="h-3.5 w-3.5" />
+            )}
           </span>
         </button>
 
@@ -412,7 +421,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
                 <span>{style.label}</span>
 
                 {selectedStyle === key && (
-                  <span className="text-[var(--color-accent)]">✓</span>
+                  <PiCheck className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
                 )}
               </button>
             ))}

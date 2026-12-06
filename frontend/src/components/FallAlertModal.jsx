@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import {
-  IoAlertCircleOutline,
-  IoCheckmarkCircleOutline,
-  IoWarningOutline,
-  IoLocationOutline,
-  IoSpeedometerOutline,
-  IoCallOutline,
-} from "react-icons/io5";
+  TbAlertTriangle,
+  TbCircleCheck,
+  TbGauge,
+  TbMapPin,
+  TbPhone,
+  TbUrgent,
+} from "react-icons/tb";
 import { fallsApi } from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 import { useLiveData } from "../context/LiveDataContext";
@@ -17,6 +17,15 @@ export default function FallAlertModal() {
   const { activeFall, dismissFall } = useLiveData();
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [pendingAction, setPendingAction] = useState(null);
+  const [error, setError] = useState("");
+
+  const activeFallId = activeFall?._id || activeFall?.id || null;
+
+  useEffect(() => {
+    setError("");
+    setPendingAction(null);
+  }, [activeFallId]);
 
   useEffect(() => {
     if (!activeFall) return;
@@ -39,13 +48,18 @@ export default function FallAlertModal() {
 
   async function handleStatus(status) {
     setBusy(true);
+    setPendingAction(status);
+    setError("");
     try {
       await fallsApi.updateStatus(activeFall._id, status);
       dismissFall();
     } catch (err) {
-      console.error("Failed to update fall status", err);
+      setError(
+        err?.message || "Could not update alert status. Check connection and try again.",
+      );
     } finally {
       setBusy(false);
+      setPendingAction(null);
     }
   }
 
@@ -70,26 +84,16 @@ export default function FallAlertModal() {
           borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
         }}
       >
-        {/* Top Emergency Beacon Radar Animation */}
-        <div className="relative flex h-16 w-16 items-center justify-center">
-          <span
-            className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-            style={{
-              background: isSevere
-                ? "oklch(0.65 0.22 25 / 0.4)"
-                : "oklch(0.75 0.18 70 / 0.4)",
-            }}
-          />
-          <div
-            className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg"
-            style={{
-              background: isSevere ? "oklch(0.26 0.12 25)" : "oklch(0.26 0.10 70)",
-              borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
-              color: isSevere ? "oklch(0.96 0.20 25)" : "oklch(0.96 0.16 70)",
-            }}
-          >
-            <IoWarningOutline className="h-8 w-8 animate-bounce" />
-          </div>
+        {/* Top Emergency Beacon */}
+        <div
+          className="flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg"
+          style={{
+            background: isSevere ? "oklch(0.26 0.12 25)" : "oklch(0.26 0.10 70)",
+            borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
+            color: isSevere ? "oklch(0.96 0.20 25)" : "oklch(0.96 0.16 70)",
+          }}
+        >
+          <TbAlertTriangle className="h-7 w-7" strokeWidth={2} />
         </div>
 
         {/* Severity Badge */}
@@ -125,7 +129,7 @@ export default function FallAlertModal() {
         {/* Telemetry Metric Snapshot Strip */}
         <div className="w-full grid grid-cols-2 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <IoLocationOutline className="h-4 w-4 text-teal-500 shrink-0" />
+            <TbMapPin className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
               <div className="text-[9px] font-bold text-slate-500 uppercase">GPS Location</div>
               <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
@@ -137,7 +141,7 @@ export default function FallAlertModal() {
           </div>
 
           <div className="flex items-center gap-2 min-w-0">
-            <IoSpeedometerOutline className="h-4 w-4 text-amber-500 shrink-0" />
+            <TbGauge className="h-4 w-4 text-amber-500 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
               <div className="text-[9px] font-bold text-slate-500 uppercase">Impact Vector</div>
               <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
@@ -147,42 +151,50 @@ export default function FallAlertModal() {
           </div>
         </div>
 
+        {/* Inline Error Feedback */}
+        {error ? (
+          <div
+            role="alert"
+            className="w-full rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300"
+          >
+            {error}
+          </div>
+        ) : null}
+
         {/* Action Controls */}
         <div className="mt-1 flex w-full flex-col sm:flex-row gap-3">
           <button
             type="button"
             onClick={handleUserOkay}
             disabled={busy}
-            className="flex-1 flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
-            style={{
-              background: "oklch(0.24 0.10 155)",
-              border: "1.5px solid oklch(0.60 0.18 155)",
-              color: "oklch(0.96 0.16 155)",
-            }}
+            className="flex-1 flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500/15 py-3 px-4 font-bold text-sm text-emerald-400 transition-colors hover:bg-emerald-500 hover:text-[#070D1B] cursor-pointer disabled:opacity-50"
           >
-            <IoCheckmarkCircleOutline className="text-lg" />
-            <span>I'm Safe · False Alarm</span>
+            <TbCircleCheck className="text-lg" strokeWidth={1.85} />
+            <span>
+              {busy && pendingAction === "confirmed_false_alarm"
+                ? "Confirming Safe..."
+                : "I'm Safe · False Alarm"}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleAlertReceived}
             disabled={busy}
-            className="flex-1 flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
-            style={{
-              background: "oklch(0.26 0.12 25)",
-              border: "1.5px solid oklch(0.65 0.22 25)",
-              color: "oklch(0.96 0.20 25)",
-            }}
+            className="flex-1 flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 py-3 px-4 font-bold text-sm text-white transition-colors hover:bg-transparent hover:text-rose-400 cursor-pointer disabled:opacity-50"
           >
-            <IoAlertCircleOutline className="text-lg" />
-            <span>Confirm Alert · Dispatch SOS</span>
+            <TbUrgent className="text-lg" strokeWidth={1.85} />
+            <span>
+              {busy && pendingAction === "resolved"
+                ? "Dispatching SOS..."
+                : "Confirm Alert · Dispatch SOS"}
+            </span>
           </button>
         </div>
 
         {/* Safety Protocol & Contact Information */}
         <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-          <IoCallOutline className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+          <TbPhone className="h-3.5 w-3.5 text-teal-500 shrink-0" strokeWidth={1.85} />
           <span>
             Designated contact{" "}
             <strong className="text-slate-700 dark:text-slate-300">

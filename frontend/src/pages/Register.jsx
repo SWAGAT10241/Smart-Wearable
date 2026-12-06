@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FaUserCheck } from "react-icons/fa6";
-import { IoShieldOutline, IoRadioOutline } from "react-icons/io5";
+import { PiBroadcast, PiShield, PiUserCheck } from "react-icons/pi";
 import AuthLayout from "../components/auth/AuthLayout";
 import {
   Card,
@@ -137,7 +136,7 @@ export default function Register() {
 
             {/* SECTION 01: ACCOUNT CREDENTIALS */}
             <div className="flex items-center gap-2 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 pb-1.5">
-              <FaUserCheck className="h-3.5 w-3.5 text-[var(--action-primary)]" />
+              <PiUserCheck className="h-3.5 w-3.5 text-[var(--action-primary)]" />
               <span>01 / Account & Credentials</span>
             </div>
 
@@ -177,7 +176,7 @@ export default function Register() {
 
             {/* SECTION 02: SAFETY & EMERGENCY BASELINE */}
             <div className="flex items-center gap-2 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 pb-1.5">
-              <IoShieldOutline className="h-3.5 w-3.5 text-[var(--action-primary)]" />
+              <PiShield className="h-3.5 w-3.5 text-[var(--action-primary)]" />
               <span>02 / Emergency Contact & Fall Baseline</span>
             </div>
 
@@ -236,7 +235,7 @@ export default function Register() {
 
             {/* HARDWARE STATUS REASSURANCE */}
             <div className="flex items-center gap-3 rounded-xl border border-[var(--action-primary)]/20 bg-[var(--action-primary)]/5 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-400">
-              <IoRadioOutline className="h-4 w-4 shrink-0 text-[var(--action-primary)] animate-pulse" />
+              <PiBroadcast className="h-4 w-4 shrink-0 text-[var(--action-primary)] animate-pulse" />
               <span>
                 <strong className="text-slate-900 dark:text-slate-200">Hardware Link:</strong> ESP32-S3 wearable & Ed25519 pairing activates post-setup.
               </span>

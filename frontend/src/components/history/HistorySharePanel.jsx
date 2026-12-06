@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { historyRequestsApi } from "../../lib/apiClient";
 import {
-  IoCalendarOutline,
-  IoCloudDownloadOutline,
-  IoCheckmarkCircleOutline,
-  IoCloseCircleOutline,
-  IoTimeOutline,
-} from "react-icons/io5";
+  PiCalendarBlank,
+  PiCheckCircle,
+  PiClock,
+  PiCloudArrowDown,
+  PiXCircle,
+} from "react-icons/pi";
 
 function toDateInputValue(date) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -165,7 +165,7 @@ export default function HistorySharePanel({
     <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-          <IoCalendarOutline className="h-4 w-4 text-teal-400" />
+          <PiCalendarBlank className="h-4 w-4 text-teal-400" />
           <span>Custom Date Range & Consent Pull (7-Day Max)</span>
           {customWindow?.from && (
             <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[10px] text-teal-400">
@@ -178,7 +178,7 @@ export default function HistorySharePanel({
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] cursor-pointer"
+          className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
         >
           {expanded ? "Hide Range & Requests" : "Custom Range / Request User"}
         </button>
@@ -235,7 +235,7 @@ export default function HistorySharePanel({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="submit"
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-teal-500/40 cursor-pointer"
+                className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
               >
                 Apply Range
               </button>
@@ -243,9 +243,9 @@ export default function HistorySharePanel({
                 type="button"
                 disabled={busy || !deviceId}
                 onClick={handleRequestFromUser}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/35 bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-400 transition hover:bg-teal-500/25 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-3 py-1.5 text-xs font-semibold text-[#070D1B] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
               >
-                <IoCloudDownloadOutline className="h-3.5 w-3.5" />
+                <PiCloudArrowDown className="h-3.5 w-3.5" />
                 <span>Request From User</span>
               </button>
             </div>
@@ -276,18 +276,18 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "approve")}
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/25 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-400 hover:text-[#070D1B] transition-colors cursor-pointer"
                     >
-                      <IoCheckmarkCircleOutline className="h-3.5 w-3.5" />
+                      <PiCheckCircle className="h-3.5 w-3.5" />
                       <span>Approve</span>
                     </button>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "reject")}
-                      className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/20 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-red-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors cursor-pointer"
                     >
-                      <IoCloseCircleOutline className="h-3.5 w-3.5" />
+                      <PiXCircle className="h-3.5 w-3.5" />
                       <span>Decline</span>
                     </button>
                   </div>
@@ -310,7 +310,7 @@ export default function HistorySharePanel({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                        <IoTimeOutline className="h-3.5 w-3.5 text-teal-400 shrink-0" />
+                        <PiClock className="h-3.5 w-3.5 text-teal-400 shrink-0" />
                         <span className="truncate">
                           {new Date(item.windowStart).toLocaleDateString()} –{" "}
                           {new Date(item.windowEnd).toLocaleDateString()}

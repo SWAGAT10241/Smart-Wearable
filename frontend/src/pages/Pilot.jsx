@@ -24,13 +24,22 @@ export default function Pilot() {
             <li>Free operator account signup with role-scoped emergency sessions.</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/register" className="rounded-full bg-[#00D4FF] px-5 py-2 text-sm font-bold text-[#070D1B]">
+            <Link
+              to="/register"
+              className={`rounded-lg border-[1.5px] px-5 py-2 text-sm font-bold transition-colors ${
+                isDark
+                  ? "border-cyan-400 bg-cyan-400 text-[#070D1B] hover:border-white hover:bg-white"
+                  : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
+              }`}
+            >
               Create operator account
             </Link>
             <Link
               to="/pricing"
-              className={`rounded-full border px-5 py-2 text-sm font-medium ${
-                isDark ? "border-slate-700 text-slate-200 hover:bg-slate-900" : "border-slate-300 text-slate-800 hover:bg-slate-100"
+              className={`rounded-lg border-[1.5px] px-5 py-2 text-sm font-semibold transition-colors ${
+                isDark
+                  ? "border-slate-600 text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                  : "border-slate-400 text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
               }`}
             >
               Pricing details

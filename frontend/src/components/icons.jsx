@@ -1,37 +1,38 @@
 import {
-  FaHeart,
-  FaDroplet,
-  FaTemperatureHigh,
-  FaGaugeHigh,
-  FaLocationDot,
-} from "react-icons/fa6";
-import { IoWater, IoWatch } from "react-icons/io5";
+  TbActivityHeartbeat,
+  TbDeviceWatch,
+  TbDroplet,
+  TbGauge,
+  TbLungs,
+  TbMapPin,
+  TbTemperature,
+} from "react-icons/tb";
 
 export function HeartIcon({ size = 20, color = "currentColor" }) {
-  return <FaHeart size={size} style={{ color }} />;
+  return <TbActivityHeartbeat size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
 export function DropletIcon({ size = 20, color = "currentColor" }) {
-  return <FaDroplet size={size} style={{ color }} />;
+  return <TbLungs size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
 export function ThermometerIcon({ size = 20, color = "currentColor" }) {
-  return <FaTemperatureHigh size={size} style={{ color }} />;
+  return <TbTemperature size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
 export function HumidityIcon({ size = 21, color = "currentColor" }) {
-  return <IoWater size={size} style={{ color }} />;
+  return <TbDroplet size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
 export function PressureIcon({ size = 20, color = "currentColor" }) {
-  return <FaGaugeHigh size={size} style={{ color }} />;
+  return <TbGauge size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
 export function WatchIcon({ size = 20, color = "var(--action-primary)" }) {
-  return <IoWatch size={size} style={{ color }} />;
+  return <TbDeviceWatch size={size} strokeWidth={1.85} style={{ color }} />;
 }
 
-export function LocationPulseIcon({ color = "var(--action-primary)", size = 14 }) {
+export function LocationPulseIcon({ color = "var(--action-primary)", size = 10 }) {
   return (
     <span
       className="inline-block rounded-full"
@@ -39,12 +40,11 @@ export function LocationPulseIcon({ color = "var(--action-primary)", size = 14 }
         width: size,
         height: size,
         background: color,
-        boxShadow: `0 0 0 3px rgba(16, 185, 129, 0.25)`,
       }}
     />
   );
 }
 
 export function GPSIcon({ size = 18, color = "var(--status-optimal)" }) {
-  return <FaLocationDot size={size} style={{ color }} />;
+  return <TbMapPin size={size} strokeWidth={1.85} style={{ color }} />;
 }

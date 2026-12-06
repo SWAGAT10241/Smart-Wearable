@@ -350,7 +350,7 @@ export default function PairDevicePanel({
           <button
             type="button"
             onClick={cancelScan}
-            className="rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs"
+            className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors cursor-pointer"
           >
             Cancel scan
           </button>
@@ -382,7 +382,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={scanQrCode}
           disabled={busy || cameraOpen}
-          className="rounded-xl border border-[var(--color-border)] px-4 py-2 text-xs font-semibold disabled:opacity-50"
+          className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
         >
           Scan pairing QR
         </button>
@@ -390,7 +390,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={connectAndPair}
           disabled={busy || !qrData || Boolean(bluetoothError)}
-          className="rounded-xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] px-4 py-2 text-xs font-semibold text-[var(--text-on-action)] transition disabled:opacity-50"
+          className="rounded-lg border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-on-action)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
         >
           {busy ? "Pairing…" : "Connect and pair"}
         </button>
