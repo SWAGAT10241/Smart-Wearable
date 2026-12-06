@@ -13,20 +13,20 @@ import HistorySharePanel from "../components/history/HistorySharePanel";
 import { useTelemetryHistory, HISTORY_RANGES } from "../hooks/useTelemetryHistory";
 import { fallsApi } from "../lib/apiClient";
 import {
-  IoShieldOutline,
-  IoFilterOutline,
-  IoLocationOutline,
-  IoSearchOutline,
-  IoTimeOutline,
-  IoWarningOutline,
-  IoCheckmarkCircleOutline,
-  IoCloseOutline,
-  IoChevronBackOutline,
-  IoChevronForwardOutline,
-  IoRefreshOutline,
-  IoSpeedometerOutline,
-  IoNavigateOutline,
-} from "react-icons/io5";
+  PiArrowsClockwise,
+  PiCaretLeft,
+  PiCaretRight,
+  PiCheckCircle,
+  PiClock,
+  PiFunnel,
+  PiGauge,
+  PiMagnifyingGlass,
+  PiMapPin,
+  PiNavigationArrow,
+  PiShield,
+  PiWarning,
+  PiX,
+} from "react-icons/pi";
 import { maskDeviceId } from "../utils/masking";
 import {
   isValidCoordinate,
@@ -221,9 +221,9 @@ export default function History() {
                   onClick={() =>
                     incidentsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
-                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/25 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-amber-500 bg-transparent px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-400 transition-colors hover:bg-amber-400 hover:text-[#070D1B] cursor-pointer"
                 >
-                  <IoWarningOutline className="h-3.5 w-3.5" />
+                  <PiWarning className="h-3.5 w-3.5" />
                   <span>{fallStats.unresolved} Open Incident{fallStats.unresolved > 1 ? "s" : ""}</span>
                 </button>
               )}
@@ -261,7 +261,7 @@ export default function History() {
                     key={item.label}
                     type="button"
                     onClick={() => handleRangeChange(item.hours)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       isActive
                         ? "border border-teal-500/30 bg-[var(--brand-teal-subtle)] text-[var(--brand-teal-light)] shadow-sm font-bold"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -278,9 +278,9 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh telemetry and incident history"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
-              <IoRefreshOutline className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-400" : ""}`} />
+              <PiArrowsClockwise className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-400" : ""}`} />
               <span>Refresh</span>
             </button>
           </div>
@@ -321,13 +321,13 @@ export default function History() {
             className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-400"
           >
             <div className="flex items-center gap-2 font-medium">
-              <IoWarningOutline className="h-4 w-4 shrink-0" />
+              <PiWarning className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
             <button
               type="button"
               onClick={refreshHistory}
-              className="rounded-lg border border-red-500/30 bg-red-500/15 px-3 py-1 font-semibold text-red-300 transition hover:bg-red-500/25 cursor-pointer"
+              className="rounded-lg border-[1.5px] border-red-400 bg-transparent px-3 py-1 font-semibold text-red-300 transition-colors hover:bg-red-500 hover:border-red-500 hover:text-white cursor-pointer"
             >
               Retry
             </button>
@@ -338,7 +338,7 @@ export default function History() {
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-default)] pb-2.5 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex items-center gap-1.5 font-bold text-[var(--text-secondary)]">
-              <IoFilterOutline className="h-4 w-4 text-teal-400" />
+              <PiFunnel className="h-4 w-4 text-teal-400" />
               Filter:
             </span>
             {[
@@ -444,7 +444,7 @@ export default function History() {
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/10 text-[var(--brand-teal)]">
-                    <IoLocationOutline className="h-5 w-5" />
+                    <PiMapPin className="h-5 w-5" />
                   </div>
                   <div>
                     <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
@@ -461,10 +461,10 @@ export default function History() {
                     <button
                       type="button"
                       onClick={() => setFocusedFall(null)}
-                      className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-400 transition hover:bg-amber-500/25 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-amber-500 bg-transparent px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-400 transition-colors hover:bg-amber-400 hover:text-[#070D1B] cursor-pointer"
                     >
                       <span>Focused Incident</span>
-                      <IoCloseOutline className="h-3.5 w-3.5" />
+                      <PiX className="h-3.5 w-3.5" />
                     </button>
                   )}
                   {mapCenterLocation && (
@@ -501,7 +501,7 @@ export default function History() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
-                <IoShieldOutline className="h-5 w-5" />
+                <PiShield className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
@@ -548,7 +548,7 @@ export default function History() {
                 aria-label="Dismiss notification"
                 className="opacity-70 hover:opacity-100 cursor-pointer"
               >
-                <IoCloseOutline className="h-4 w-4" />
+                <PiX className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -624,7 +624,7 @@ export default function History() {
 
               {/* Quick Search Input */}
               <div className="relative flex items-center">
-                <IoSearchOutline className="absolute left-2.5 h-3.5 w-3.5 text-[var(--text-muted)] pointer-events-none" />
+                <PiMagnifyingGlass className="absolute left-2.5 h-3.5 w-3.5 text-[var(--text-muted)] pointer-events-none" />
                 <input
                   type="text"
                   aria-label="Search fall incidents"
@@ -646,7 +646,7 @@ export default function History() {
                     }}
                     className="absolute right-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
-                    <IoCloseOutline className="h-3.5 w-3.5" />
+                    <PiX className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
@@ -660,20 +660,20 @@ export default function History() {
             ) : error && falls.length === 0 ? (
               <div className="flex h-24 flex-col items-center justify-center gap-2 text-xs text-red-400">
                 <div className="flex items-center gap-1.5 font-medium">
-                  <IoWarningOutline className="h-4 w-4" />
+                  <PiWarning className="h-4 w-4" />
                   <span>Unable to verify fall history right now.</span>
                 </div>
                 <button
                   type="button"
                   onClick={refreshHistory}
-                  className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1 font-semibold text-red-300 hover:bg-red-500/20 cursor-pointer"
+                  className="rounded-lg border-[1.5px] border-red-400 bg-transparent px-3 py-1 font-semibold text-red-300 hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors cursor-pointer"
                 >
                   Retry Load
                 </button>
               </div>
             ) : falls.length === 0 ? (
               <div className="flex h-20 flex-col items-center justify-center gap-1 text-xs text-emerald-400">
-                <IoCheckmarkCircleOutline className="h-5 w-5 text-emerald-400" />
+                <PiCheckCircle className="h-5 w-5 text-emerald-400" />
                 <span>No fall incidents recorded for this device.</span>
               </div>
             ) : filteredFalls.length === 0 ? (
@@ -685,7 +685,7 @@ export default function History() {
                 <button
                   type="button"
                   onClick={resetIncidentFilters}
-                  className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-1 font-semibold text-teal-400 hover:text-teal-300 cursor-pointer"
+                  className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1 font-semibold text-teal-400 hover:border-teal-400 hover:bg-teal-400 hover:text-[#070D1B] transition-colors cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -696,7 +696,7 @@ export default function History() {
                   <div key={groupTitle} className="space-y-2">
                     {/* Time Category Header */}
                     <div className="sticky top-0 z-10 flex items-center gap-2 bg-[var(--surface-elevated)] py-1">
-                      <IoTimeOutline className="h-3 w-3 text-teal-400" />
+                      <PiClock className="h-3 w-3 text-teal-400" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                         {groupTitle}
                       </span>
@@ -776,7 +776,7 @@ export default function History() {
 
                               <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
                                 <span className="inline-flex items-center gap-1 font-mono text-[10px]">
-                                  <IoLocationOutline className="h-3 w-3 text-teal-400" />
+                                  <PiMapPin className="h-3 w-3 text-teal-400" />
                                   {item.coordText}
                                 </span>
                                 {isValidCoordinate(fall.totalAcceleration) && (
@@ -798,10 +798,10 @@ export default function History() {
                                 <button
                                   type="button"
                                   onClick={() => handleLocateFall(fall)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition hover:border-teal-500/40 hover:text-teal-400 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
                                   title="Focus coordinates on GPS map"
                                 >
-                                  <IoNavigateOutline className="h-3 w-3" />
+                                  <PiNavigationArrow className="h-3 w-3" />
                                   <span>Locate</span>
                                 </button>
                               )}
@@ -809,10 +809,10 @@ export default function History() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenTriage(fall)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-400 transition hover:bg-teal-500/20 cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-teal-400 transition-colors hover:bg-teal-400 hover:text-[#070D1B] cursor-pointer"
                                 title="Inspect kinematic risk breakdown and rescue triage"
                               >
-                                <IoSpeedometerOutline className="h-3 w-3" />
+                                <PiGauge className="h-3 w-3" />
                                 <span>Triage</span>
                               </button>
 
@@ -822,7 +822,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "confirmed_false_alarm")}
-                                    className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                                    className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:opacity-50 cursor-pointer"
                                   >
                                     False Alarm
                                   </button>
@@ -830,7 +830,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "resolved")}
-                                    className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-400 transition hover:bg-emerald-500/20 disabled:opacity-50 cursor-pointer"
+                                    className="rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-2 py-1 text-[11px] font-semibold text-emerald-400 transition-colors hover:bg-emerald-400 hover:text-[#070D1B] disabled:opacity-50 cursor-pointer"
                                   >
                                     Resolve
                                   </button>
@@ -859,7 +859,7 @@ export default function History() {
 
                 {pageTimelineSpan && (
                   <div className="flex items-center gap-1.5 rounded-md border border-teal-500/25 bg-teal-500/10 px-2 py-0.5 text-[11px] font-medium text-[var(--brand-teal)]">
-                    <IoTimeOutline className="h-3 w-3" />
+                    <PiClock className="h-3 w-3" />
                     <span>Timeline: {pageTimelineSpan}</span>
                   </div>
                 )}
@@ -897,9 +897,9 @@ export default function History() {
                     aria-label="Previous incidents page"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage <= 1}
-                    className="flex h-7 items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
-                    <IoChevronBackOutline className="h-3.5 w-3.5" />
+                    <PiCaretLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
                   </button>
 
@@ -913,10 +913,10 @@ export default function History() {
                     aria-label="Next incidents page"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage >= totalPages}
-                    className="flex h-7 items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
                     <span>Next</span>
-                    <IoChevronForwardOutline className="h-3.5 w-3.5" />
+                    <PiCaretRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>

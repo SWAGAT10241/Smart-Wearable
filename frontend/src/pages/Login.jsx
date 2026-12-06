@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
-import { IoShieldCheckmarkOutline } from "react-icons/io5";
+import { PiShieldCheck } from "react-icons/pi";
 import AuthLayout from "../components/auth/AuthLayout";
 import Field from "../components/auth/Field";
 import Button from "../components/auth/Button";
@@ -68,7 +68,7 @@ export default function Login() {
             variant="tactical"
             className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono tracking-wider"
           >
-            <IoShieldCheckmarkOutline className="text-sm" />
+            <PiShieldCheck className="text-sm" />
             <span>SECURE</span>
           </Badge>
         </CardHeader>

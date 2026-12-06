@@ -78,7 +78,11 @@ export default function Contact() {
               </label>
               <button
                 type="submit"
-                className="rounded-full bg-[#00D4FF] px-5 py-2 text-sm font-bold text-[#070D1B] cursor-pointer hover:bg-cyan-300 transition-colors"
+                className={`rounded-lg border-[1.5px] px-5 py-2 text-sm font-bold cursor-pointer transition-colors ${
+                  isDark
+                    ? "border-cyan-400 bg-cyan-400 text-[#070D1B] hover:border-white hover:bg-white"
+                    : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
+                }`}
               >
                 Open email draft
               </button>
