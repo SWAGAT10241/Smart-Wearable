@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  IoCompassOutline,
-  IoNavigateOutline,
-  IoArrowBackOutline,
-  IoHomeOutline,
-  IoSearchOutline,
-  IoRadioOutline,
-  IoReturnDownBackOutline,
-} from "react-icons/io5";
+  PiArrowBendDownLeft,
+  PiArrowLeft,
+  PiBroadcast,
+  PiCompass,
+  PiHouse,
+  PiMagnifyingGlass,
+  PiNavigationArrow,
+} from "react-icons/pi";
 import { useAuth } from "../context/AuthContext";
 import loginBackground from "../assets/images/login-background.webp";
 
@@ -91,12 +91,12 @@ export default function NotFound() {
 
           {/* Center Glow Icon */}
           <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-400/40 bg-gradient-to-br from-teal-500/20 to-teal-900/40 text-[var(--brand-teal)] shadow-[0_0_20px_var(--brand-teal-glow)]">
-            <IoCompassOutline className="h-8 w-8 animate-[spin_10s_linear_infinite]" />
+            <PiCompass className="h-8 w-8 animate-[spin_10s_linear_infinite]" />
           </div>
 
           {/* Status Badge */}
           <span className="absolute -bottom-2 z-20 flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-950 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
-            <IoRadioOutline className="h-2.5 w-2.5 animate-pulse text-amber-400" />
+            <PiBroadcast className="h-2.5 w-2.5 animate-pulse text-amber-400" />
             NO FIX
           </span>
         </div>
@@ -128,21 +128,21 @@ export default function NotFound() {
           className="mb-6 flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 sm:flex-row sm:items-center"
         >
           <div className="relative flex-1">
-            <IoSearchOutline className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <PiMagnifyingGlass className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchTarget}
               onChange={(e) => setSearchTarget(e.target.value)}
               placeholder="Quick jump: dashboard, history, about, settings..."
-              className="w-full rounded-xl border border-white/10 bg-[var(--brand-navy)]/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-teal-400 focus:outline-none focus:ring-1 focus:ring-teal-400"
+              className="w-full rounded-lg border border-white/15 bg-[var(--brand-navy)]/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-teal-400 focus:outline-none focus:ring-1 focus:ring-teal-400"
             />
           </div>
           <button
             type="submit"
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-teal-500/30 bg-[var(--brand-teal-dark)] px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:opacity-90 active:scale-95"
+            className="flex items-center justify-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-4 py-2 text-xs font-bold text-[#070D1B] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
           >
             <span>Re-Route</span>
-            <IoReturnDownBackOutline className="h-3 w-3" />
+            <PiArrowBendDownLeft className="h-3.5 w-3.5" />
           </button>
         </form>
 
@@ -179,25 +179,25 @@ export default function NotFound() {
         <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-center">
           <Link
             to={user ? "/dashboard" : "/login"}
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand-teal-dark)] to-[var(--brand-teal)] px-5 py-2.5 text-xs font-bold text-[var(--brand-navy-text)] shadow-lg shadow-teal-500/20 transition hover:opacity-95 active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-5 py-2.5 text-xs font-bold text-[#070D1B] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
           >
-            <IoHomeOutline className="h-4 w-4" />
+            <PiHouse className="h-4 w-4" />
             <span>Return to Base Camp</span>
           </Link>
 
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-white/40 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
           >
-            <IoArrowBackOutline className="h-4 w-4" />
+            <PiArrowLeft className="h-4 w-4" />
             <span>Go Back</span>
           </button>
         </div>
 
         {/* Brand Watermark */}
         <div className="mt-8 flex items-center gap-2 text-[10px] text-slate-400">
-          <IoNavigateOutline className="h-3 w-3 text-teal-400" />
+          <PiNavigationArrow className="h-3 w-3 text-teal-400" />
           <span>TrailGuard · Smart Wearable Assistance & Alert System</span>
         </div>
       </div>

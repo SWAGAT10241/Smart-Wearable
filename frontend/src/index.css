@@ -207,7 +207,6 @@
 
   /* Unified Semantic Aliases (Zero Broken References Across Codebase) */
   --radius-none: 0px;
-  --radius-xs: var(--radius-sm);
   --radius-xl: var(--radius-lg);
   --radius-2xl: var(--radius-card);
   --radius-3xl: var(--radius-card);
@@ -232,7 +231,7 @@
   --sidebar-width: 250px;
   --mobile-nav-height: 72px;
   --input-height: 56px;
-  --button-height-lg: 64px;
+  --button-height-lg: 48px;
   --map-min-height: 320px;
   --chart-height-sm: 64px;
   --chart-height-md: 76px;
@@ -1215,31 +1214,73 @@ html.dark .tg-scrollbar::-webkit-scrollbar-track {
 }
 
 /* =========================================================================
-   UNIVERSAL TACTILE BUTTON & INTERACTIVE SPRING MICRO-INTERACTIONS
-   Provides a tangible, tactile pop-up lift on hover (-1.5px with ambient glow)
-   and spring compression on active click (scale 0.96) across all buttons.
+   SWISS / HIGH-CONTRAST GEOMETRIC BUTTON PHILOSOPHY
+   Concentric 8px corners, 1.5px solid borders, flat zero-shadow surfaces,
+   instant contrast inversion on hover, and tactile 1px click press.
    ========================================================================= */
 button:not(:disabled),
 .tg-btn,
 [role="button"]:not([aria-disabled="true"]) {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 150ms ease,
-              border-color 150ms ease,
-              color 150ms ease;
-  will-change: transform;
-}
-
-button:not(:disabled):hover,
-.tg-btn:hover,
-[role="button"]:not([aria-disabled="true"]):hover {
-  transform: translateY(-1.5px) scale(1.025);
+  transition: background-color 120ms ease,
+              border-color 120ms ease,
+              color 120ms ease,
+              opacity 120ms ease,
+              transform 90ms ease;
 }
 
 button:not(:disabled):active,
 .tg-btn:active,
 [role="button"]:not([aria-disabled="true"]):active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(1px);
+}
+
+.tg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  box-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.tg-btn-primary {
+  background-color: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--text-on-action);
+}
+
+.tg-btn-primary:hover:not(:disabled) {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface-canvas);
+}
+
+.tg-btn-secondary {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.tg-btn-secondary:hover:not(:disabled) {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface-canvas);
+}
+
+.tg-btn-danger {
+  background-color: var(--action-destructive);
+  border-color: var(--action-destructive);
+  color: #ffffff;
+}
+
+.tg-btn-danger:hover:not(:disabled) {
+  background-color: transparent;
+  border-color: var(--action-destructive);
+  color: var(--action-destructive);
 }
 
 /* =========================================================================

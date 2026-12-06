@@ -4,30 +4,30 @@ import AppLayout from "../components/app/AppLayout";
 import { useDevices } from "../context/DeviceContext";
 import { maskDeviceId } from "../utils/masking";
 import {
-  IoShieldCheckmarkOutline,
-  IoHardwareChipOutline,
-  IoPhonePortraitOutline,
-  IoRadioOutline,
-  IoPulseOutline,
-  IoCompassOutline,
-  IoThermometerOutline,
-  IoLockClosedOutline,
-  IoLayersOutline,
-  IoFlashOutline,
-  IoCheckmarkCircleOutline,
-  IoHeartOutline,
-  IoLocationOutline,
-  IoHelpBuoyOutline,
-  IoRibbonOutline,
-  IoCodeSlashOutline,
-} from "react-icons/io5";
+  PiBroadcast,
+  PiCheckCircle,
+  PiCodeSimple,
+  PiCompass,
+  PiCpu,
+  PiDeviceMobile,
+  PiHeart,
+  PiHeartbeat,
+  PiLifebuoy,
+  PiLightning,
+  PiLock,
+  PiMapPin,
+  PiMedal,
+  PiShieldCheck,
+  PiStack,
+  PiThermometer,
+} from "react-icons/pi";
 
 const SECTIONS = [
-  { id: "overview", label: "Mission & Purpose", icon: IoShieldCheckmarkOutline },
-  { id: "how-it-works", label: "How It Works", icon: IoLayersOutline },
-  { id: "hardware", label: "Wearable Hardware", icon: IoHardwareChipOutline },
-  { id: "privacy", label: "Privacy & Protection", icon: IoLockClosedOutline },
-  { id: "credits", label: "Credits & Sources", icon: IoRibbonOutline },
+  { id: "overview", label: "Mission & Purpose", icon: PiShieldCheck },
+  { id: "how-it-works", label: "How It Works", icon: PiStack },
+  { id: "hardware", label: "Wearable Hardware", icon: PiCpu },
+  { id: "privacy", label: "Privacy & Protection", icon: PiLock },
+  { id: "credits", label: "Credits & Sources", icon: PiMedal },
 ];
 
 export default function About() {
@@ -55,7 +55,7 @@ export default function About() {
             {/* Domain Telemetry Eyebrow */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-400">
-                <IoShieldCheckmarkOutline className="h-3.5 w-3.5" />
+                <PiShieldCheck className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
               </span>
               <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)]">
@@ -115,10 +115,10 @@ export default function About() {
                 key={id}
                 type="button"
                 onClick={() => handleTabChange(id)}
-                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? "bg-teal-500/15 text-teal-400 border border-teal-500/30 shadow-xs"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-alt)]"
+                    ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                    : "border-transparent text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)]"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -150,28 +150,28 @@ export default function About() {
 function OverviewTab() {
   const pillars = [
     {
-      icon: IoRadioOutline,
+      icon: PiBroadcast,
       title: "Zero-Cellular Autonomy",
       spec: "15 km Sub-GHz Mesh",
       description:
         "Standard smartwatches stop working when cell signal drops. TrailGuard features an integrated long-range radio (LoRa) capable of beaconing distress signals directly to basecamps and rangers up to 15 kilometers away.",
     },
     {
-      icon: IoPulseOutline,
+      icon: PiHeartbeat,
       title: "Autonomous Fall Detection",
       spec: "200Hz Dynamic IMU",
       description:
         "High-rate motion tracking analyzes sudden impact g-forces (>3.0g), body orientation, and post-fall stillness to distinguish real emergencies from dropped backpacks, minimizing false alarms.",
     },
     {
-      icon: IoHeartOutline,
+      icon: PiHeart,
       title: "Continuous Vitals Monitoring",
       spec: "PPG Infrared + Red",
       description:
         "Tracks your heart rate and blood oxygen levels (SpO₂) in real time. If fatigue, hypoxia, or abnormal vitals are detected at altitude, the system issues early advisory alerts.",
     },
     {
-      icon: IoHelpBuoyOutline,
+      icon: PiLifebuoy,
       title: "One-Touch Emergency SOS",
       spec: "Instant GNSS Dispatch",
       description:
@@ -269,28 +269,28 @@ function HowItWorksTab() {
       title: "On-Wrist Sensing",
       desc: "The ESP32-S3 wearable continuously samples pulse, blood oxygen, altitude, motion, and barometric pressure directly on your wrist.",
       tag: "Sensors & Sampling",
-      icon: IoHardwareChipOutline,
+      icon: PiCpu,
     },
     {
       step: "02",
       title: "Local Edge Processing",
       desc: "Data is analyzed directly on the companion device. If you're safe, telemetry stays strictly stored in your private local archive.",
       tag: "Zero-Cloud Normal",
-      icon: IoPhonePortraitOutline,
+      icon: PiDeviceMobile,
     },
     {
       step: "03",
       title: "Distress Detection",
       desc: "If a severe fall occurs or the SOS trigger is pushed, the device alerts you with a 30-second haptic countdown before calling for rescue.",
       tag: "30s Cancel Window",
-      icon: IoFlashOutline,
+      icon: PiLightning,
     },
     {
       step: "04",
       title: "Rescue Coordination",
       desc: "Emergency responders receive your exact GPS coordinates, altitude profile, and recent vitals to dispatch immediate search and medical aid.",
       tag: "SAR Dispatch",
-      icon: IoLocationOutline,
+      icon: PiMapPin,
     },
   ];
 
@@ -341,35 +341,35 @@ function HardwareTab({ selectedDevice }) {
       model: "MAX30100",
       role: "Measures blood pulse rate and oxygen saturation (SpO₂) via infrared photoplethysmography.",
       metric: "60-120 bpm · 70-100% SpO₂",
-      icon: IoHeartOutline,
+      icon: PiHeart,
     },
     {
       name: "6-Axis Motion IMU",
       model: "MPU-6050",
       role: "Tracks tri-axial acceleration and gyroscopic rotation to identify abrupt falls, impacts, and body tilt.",
       metric: "±16g · 200Hz Sample Rate",
-      icon: IoFlashOutline,
+      icon: PiLightning,
     },
     {
       name: "Satellite GPS Receiver",
       model: "NEO-6M",
       role: "Acquires high-precision geodetic latitude, longitude, and elevation from global satellite constellations.",
       metric: "50 Channels · ±2.5m Fix",
-      icon: IoCompassOutline,
+      icon: PiCompass,
     },
     {
       name: "Barometric Weather Sensor",
       model: "BME280",
       role: "Monitors ambient temperature, relative humidity, and barometric air pressure for sudden mountain weather shifts.",
       metric: "300-1100 hPa · ±1m Altitude",
-      icon: IoThermometerOutline,
+      icon: PiThermometer,
     },
     {
       name: "Long-Range Radio Module",
       model: "LoRa SX1278",
       role: "Provides emergency transmission over long distances through dense forest and mountain valleys without cell signal.",
       metric: "868 MHz · +20 dBm (100mW)",
-      icon: IoRadioOutline,
+      icon: PiBroadcast,
     },
   ];
 
@@ -470,7 +470,7 @@ function PrivacyTab() {
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <IoCheckmarkCircleOutline className="h-5 w-5 text-teal-400" />
+                  <PiCheckCircle className="h-5 w-5 text-teal-400" />
                   <h3 className="text-base font-bold text-[var(--color-text)]">
                     {title}
                   </h3>
@@ -501,7 +501,7 @@ function CreditsTab() {
   const creditCategories = [
     {
       category: "Interface Design & Visual Ergonomics",
-      icon: IoRibbonOutline,
+      icon: PiMedal,
       items: [
         {
           name: "Minimalist Field Interface System",
@@ -522,7 +522,7 @@ function CreditsTab() {
     },
     {
       category: "Firmware, Sensors & Hardware Drivers",
-      icon: IoHardwareChipOutline,
+      icon: PiCpu,
       items: [
         {
           name: "ESP-IDF v5.3+ & FreeRTOS",
@@ -543,7 +543,7 @@ function CreditsTab() {
     },
     {
       category: "Software Architecture & Cryptography",
-      icon: IoCodeSlashOutline,
+      icon: PiCodeSimple,
       items: [
         {
           name: "Ed25519 Asymmetric Cryptography",
