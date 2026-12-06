@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { BrowserRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import NotFound from "../src/pages/NotFound";
 
 vi.mock("../src/context/AuthContext", () => ({
@@ -9,46 +9,39 @@ vi.mock("../src/context/AuthContext", () => ({
   }),
 }));
 
-describe("NotFound (404) Page", () => {
-  it("renders 404 headline and off-trail messages", () => {
+describe("NotFound (Ghost 404) Page", () => {
+  it("renders ghost illustration, 404 digits, headline, and Find shelter CTA", () => {
     render(
-      <BrowserRouter>
+      <MemoryRouter initialEntries={["/missing-trail"]}>
         <NotFound />
-      </BrowserRouter>
+      </MemoryRouter>,
     );
 
-    expect(screen.getByText("404")).toBeInTheDocument();
-    expect(screen.getByText(/Off-Trail: Route Not Found/i)).toBeInTheDocument();
-    expect(screen.getByText(/NO FIX/i)).toBeInTheDocument();
-    expect(screen.getByText(/Return to Base Camp/i)).toBeInTheDocument();
+    expect(screen.getAllByText("4")).toHaveLength(2);
+    expect(screen.getByRole("img", { name: /Floating ghost illustration/i })).toBeInTheDocument();
+    expect(screen.getByText(/Boo! Page missing!/i)).toBeInTheDocument();
+    expect(screen.getByText(/Whoops! This page must be a ghost/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Find shelter/i }).getAttribute("href")).toBe(
+      "/dashboard",
+    );
   });
 
-  it("renders quick navigation waypoints and search input", () => {
+  it("toggles the 404 explanation, missing route, and recovery waypoints when clicked", () => {
     render(
-      <BrowserRouter>
+      <MemoryRouter initialEntries={["/missing-trail"]}>
         <NotFound />
-      </BrowserRouter>
+      </MemoryRouter>,
     );
 
-    expect(screen.getByPlaceholderText(/Quick jump: dashboard, history/i)).toBeInTheDocument();
+    const toggle = screen.getByRole("button", { name: /What means 404\?/i });
+    expect(screen.queryByText(/HTTP 404 means/i)).toBeNull();
+    fireEvent.click(toggle);
+    expect(screen.getByText(/HTTP 404 means/i)).toBeInTheDocument();
+    expect(screen.getByText("/missing-trail")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Go Back/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Dashboard/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /History/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /About SWAAS/i })).toBeInTheDocument();
-  });
-
-  it("allows typing into the re-route input form", () => {
-    render(
-      <BrowserRouter>
-        <NotFound />
-      </BrowserRouter>
-    );
-
-    const input = screen.getByPlaceholderText(/Quick jump: dashboard, history/i);
-    fireEvent.change(input, { target: { value: "history" } });
-    expect(input.value).toBe("history");
-
-    const submitBtn = screen.getByRole("button", { name: /Re-Route/i });
-    expect(submitBtn).toBeInTheDocument();
-    fireEvent.click(submitBtn);
+    expect(screen.getByRole("link", { name: /Settings/i })).toBeInTheDocument();
   });
 });
