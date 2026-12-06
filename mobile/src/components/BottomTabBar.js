@@ -43,6 +43,9 @@ export default function BottomTabBar({ state, navigation }) {
         return (
           <TouchableOpacity
             key={tab.name}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: focused }}
+            accessibilityLabel={`${tab.label} tab`}
             style={styles.tab}
             activeOpacity={0.7}
             onPress={() => navigation.navigate(tab.name)}

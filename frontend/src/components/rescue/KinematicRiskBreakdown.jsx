@@ -1,10 +1,10 @@
 import {
-  IoSpeedometerOutline,
-  IoPulseOutline,
-  IoTimeOutline,
-  IoWarningOutline,
-  IoShieldCheckmarkOutline,
-} from "react-icons/io5";
+  PiClock,
+  PiGauge,
+  PiPulse,
+  PiShieldCheck,
+  PiWarning,
+} from "react-icons/pi";
 
 /**
  * KinematicRiskBreakdown — Renders the on-device / backend AI Edge Risk Engine factors.
@@ -50,7 +50,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
       {/* Top Header & Composite Risk Score */}
       <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2">
-          <IoSpeedometerOutline className="h-4 w-4 text-[var(--brand-teal)]" />
+          <PiGauge className="h-4 w-4 text-[var(--brand-teal)]" />
           <h3 className="font-mono text-xs font-bold tracking-wider uppercase text-white">
             Edge AI Kinematic Risk Assessment
           </h3>
@@ -90,7 +90,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         {/* Peak Impact Force */}
         <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
-            <IoWarningOutline className="h-3 w-3 text-amber-400" />
+            <PiWarning className="h-3 w-3 text-amber-400" />
             <span>Peak Impact</span>
           </div>
           <div className="mt-1 font-mono text-sm font-extrabold text-white">
@@ -104,7 +104,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         {/* Post-Impact Immobility */}
         <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
-            <IoTimeOutline className="h-3 w-3 text-rose-400" />
+            <PiClock className="h-3 w-3 text-rose-400" />
             <span>Immobility</span>
           </div>
           <div className="mt-1 font-mono text-sm font-extrabold text-white">
@@ -118,7 +118,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         {/* Heart Rate Shock Delta */}
         <div className="rounded-md border border-white/[0.08] bg-black/25 p-2 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-slate-400">
-            <IoPulseOutline className="h-3 w-3 text-[var(--brand-teal)]" />
+            <PiPulse className="h-3 w-3 text-[var(--brand-teal)]" />
             <span>HR Delta</span>
           </div>
           <div className="mt-1 font-mono text-sm font-extrabold text-white">
@@ -132,7 +132,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
 
       {/* AI Recommendation Banner */}
       <div className="mt-3 flex items-start gap-2 rounded-md border border-teal-500/25 bg-teal-500/10 p-2 text-[11px] text-teal-200">
-        <IoShieldCheckmarkOutline className="h-4 w-4 shrink-0 text-teal-400 mt-0.5" />
+        <PiShieldCheck className="h-4 w-4 shrink-0 text-teal-400 mt-0.5" />
         <div className="leading-snug">
           <span className="font-semibold text-white">Action Protocol ({confidence}% Confidence): </span>
           {score >= 80

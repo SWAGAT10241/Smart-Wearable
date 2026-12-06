@@ -1,4 +1,5 @@
 import React from "react";
+import { PiWarning } from "react-icons/pi";
 
 export class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -30,19 +31,7 @@ export class ErrorBoundary extends React.Component {
       return (
         <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/5 p-8 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-400">
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-              />
-            </svg>
+            <PiWarning className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="mt-4 text-lg font-semibold text-[var(--color-text)]">
             Something went wrong
@@ -53,13 +42,13 @@ export class ErrorBoundary extends React.Component {
           <div className="mt-6 flex gap-3">
             <button
               onClick={this.handleReset}
-              className="rounded-xl bg-teal-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-400 transition"
+              className="rounded-lg border-[1.5px] border-teal-500 bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
             >
               Try again
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] transition"
+              className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
             >
               Reload page
             </button>

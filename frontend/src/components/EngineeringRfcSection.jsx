@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  IoArrowForwardOutline,
-  IoCheckmarkCircleOutline,
-  IoCodeSlashOutline,
-  IoGitBranchOutline,
-  IoLayersOutline,
-  IoShieldCheckmarkOutline,
-} from "react-icons/io5";
+  PiArrowRight,
+  PiCheckCircle,
+  PiCodeSimple,
+  PiGitBranch,
+  PiShieldCheck,
+  PiStack,
+} from "react-icons/pi";
 import { ENGINEERING_DOCS } from "../lib/engineeringRfcs";
 import { prefetchRoute } from "../utils/prefetch";
 
@@ -61,15 +61,15 @@ export default function EngineeringRfcSection({ isDark = true }) {
           <Link
             to={`/docs?doc=${encodeURIComponent(activeDoc.id)}`}
             onMouseEnter={() => prefetchRoute("/docs")}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-lg border-[1.5px] px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               isDark
-                ? "border-slate-700 bg-[#0c1017] text-cyan-300 hover:border-cyan-500/60 hover:text-cyan-200"
-                : "border-slate-300 bg-white text-cyan-800 hover:border-cyan-600 hover:bg-slate-50"
+                ? "border-cyan-400 bg-transparent text-cyan-300 hover:bg-cyan-400 hover:text-[#070D1B]"
+                : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
-            <IoCodeSlashOutline className="h-4 w-4" />
+            <PiCodeSimple className="h-4 w-4" />
             <span>Open Full Engineering Docs</span>
-            <IoArrowForwardOutline className="h-3.5 w-3.5" />
+            <PiArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -93,14 +93,14 @@ export default function EngineeringRfcSection({ isDark = true }) {
                     setSelectedDocId(nextList[0].id);
                   }
                 }}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   active
                     ? isDark
-                      ? "border-cyan-500/70 bg-cyan-950/60 text-cyan-200"
-                      : "border-cyan-700 bg-cyan-50 text-cyan-900"
+                      ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"
+                      : "border-slate-900 bg-slate-900 text-white"
                     : isDark
-                      ? "border-slate-800 bg-[#0c1017] text-slate-400 hover:border-slate-700 hover:text-slate-200"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                      ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                      : "border-slate-300 bg-transparent text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
               >
                 {domain}
@@ -173,7 +173,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-4 border-slate-800/40">
               <div className="flex items-center gap-2 font-mono text-xs">
-                <IoLayersOutline className={isDark ? "h-4 w-4 text-cyan-400" : "h-4 w-4 text-cyan-700"} />
+                <PiStack className={isDark ? "h-4 w-4 text-cyan-400" : "h-4 w-4 text-cyan-700"} />
                 <span className="font-semibold">{activeDoc.id}</span>
                 <span className={isDark ? "text-slate-500" : "text-slate-400"}>/</span>
                 <span className={isDark ? "text-slate-300" : "text-slate-700"}>{activeDoc.domain}</span>
@@ -243,7 +243,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
                 }`}
               >
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-500">
-                  <IoGitBranchOutline className="h-3.5 w-3.5" />
+                  <PiGitBranch className="h-3.5 w-3.5" />
                   <span>Bottleneck Mitigated</span>
                 </div>
                 <p className={`mt-1.5 text-xs font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -255,7 +255,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
                 <div className={`mt-2.5 flex items-center gap-1.5 font-mono text-[11px] ${
                   isDark ? "text-emerald-300" : "text-emerald-800"
                 }`}>
-                  <IoCheckmarkCircleOutline className="h-3.5 w-3.5 shrink-0" />
+                  <PiCheckCircle className="h-3.5 w-3.5 shrink-0" />
                   <span className="tabular-nums">{activeDoc.bottleneck.verifiedMetric}</span>
                 </div>
               </div>
@@ -264,7 +264,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
                 <h4 className={`flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${
                   isDark ? "text-slate-400" : "text-slate-500"
                 }`}>
-                  <IoShieldCheckmarkOutline className="h-3.5 w-3.5" />
+                  <PiShieldCheck className="h-3.5 w-3.5" />
                   <span>Alternatives Rejected</span>
                 </h4>
                 <ul className={`mt-1.5 list-disc space-y-1 pl-4 text-xs ${

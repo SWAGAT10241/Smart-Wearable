@@ -1,8 +1,10 @@
 import { useId } from "react";
-import { GiRunningShoe } from "react-icons/gi";
-import { LuAlarmClock } from "react-icons/lu";
-import { FaMountainSun } from "react-icons/fa6";
-import { ImFire } from "react-icons/im";
+import {
+  TbClock,
+  TbFlame,
+  TbTrendingUp,
+  TbWalk,
+} from "react-icons/tb";
 
 /* =======================================================
  * Mini Sparkline with Area Fill & Live Trend Pulse
@@ -137,12 +139,11 @@ function SummaryItem({
     <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-all hover:bg-slate-500/5 cursor-default">
       {/* Tactical Icon Box */}
       <div
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
         style={{
           background: palette.boxBg,
           borderColor: palette.boxBorder,
           color: palette.boxColor,
-          boxShadow: `0 0 16px ${palette.stroke}25`,
         }}
       >
         <span className="text-xl">{icon}</span>
@@ -201,7 +202,7 @@ export default function ActivitySummary({
       value: distance != null ? Number(distance).toFixed(1) : null,
       unit: "km",
       sub: distance != null ? "Total trail distance" : "No activity data",
-      icon: <GiRunningShoe />,
+      icon: <TbWalk strokeWidth={1.85} />,
       palette: METRIC_PALETTES.distance,
       graphPoints: distancePoints,
     },
@@ -211,7 +212,7 @@ export default function ActivitySummary({
       value: duration,
       unit: "",
       sub: duration != null ? "Active time on trail" : "No activity data",
-      icon: <LuAlarmClock />,
+      icon: <TbClock strokeWidth={1.85} />,
       palette: METRIC_PALETTES.duration,
       graphPoints: durationPoints,
     },
@@ -224,7 +225,7 @@ export default function ActivitySummary({
           : null,
       unit: "m",
       sub: elevationGain != null ? "Total vertical ascent" : "No elevation data",
-      icon: <FaMountainSun />,
+      icon: <TbTrendingUp strokeWidth={1.85} />,
       palette: METRIC_PALETTES.elevation,
       graphPoints: elevationPoints,
     },
@@ -234,7 +235,7 @@ export default function ActivitySummary({
       value: calories != null ? Math.round(calories).toLocaleString() : null,
       unit: "kcal",
       sub: calories != null ? "Estimated energy burn" : "No calorie data",
-      icon: <ImFire />,
+      icon: <TbFlame strokeWidth={1.85} />,
       palette: METRIC_PALETTES.calories,
       graphPoints: caloriePoints,
     },

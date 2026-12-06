@@ -1,30 +1,30 @@
 import loginBackground from "../../assets/images/login-background.webp";
-import { FaPersonFalling, FaRegBell } from "react-icons/fa6";
 import {
-  IoLocationOutline,
-  IoPulseOutline,
-  IoShieldCheckmarkOutline,
-} from "react-icons/io5";
+  PiHeartbeat,
+  PiMapPin,
+  PiPersonSimpleThrow,
+  PiShieldCheck,
+} from "react-icons/pi";
 import Typewriter from "typewriter-effect";
 
 const FEATURES = [
   [
-    <IoPulseOutline key="pulse" />,
+    <PiHeartbeat key="pulse" />,
     "Continuous Vitals Telemetry",
     "Medical-grade SpO₂ & cardiac EKG pulse analyzed by on-device Edge Risk Engine.",
   ],
   [
-    <FaPersonFalling key="fall" />,
+    <PiPersonSimpleThrow key="fall" />,
     "Autonomous Fall & Impact Detection",
     "Precision accelerometer telemetry with cancelable countdown to eliminate false alarms.",
   ],
   [
-    <IoLocationOutline key="loc" />,
+    <PiMapPin key="loc" />,
     "Tactical SAR Trail Tracking",
     "Sub-meter NEO-6M GPS coordinates with secure 6-hour incident replay.",
   ],
   [
-    <IoShieldCheckmarkOutline key="shield" />,
+    <PiShieldCheck key="shield" />,
     "Cryptographic Rescue Dispatch",
     "Ed25519 authenticated device pairing & automated emergency responder coordination.",
   ],
@@ -51,8 +51,8 @@ export default function AuthLayout({ headline, children }) {
         
         {/* Logo */}
         <div className="flex items-center gap-[var(--space-3)] text-[var(--font-size-2xl)] font-bold tracking-tight text-[var(--text-primary)]">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-focus)]/40 bg-[var(--action-primary)]/15 text-xl shadow-lg shadow-[var(--action-primary)]/10">
-            🛡
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-focus)]/50 bg-[var(--action-primary)]/15 text-[var(--action-primary)]">
+            <PiShieldCheck className="h-6 w-6" aria-hidden="true" />
           </span>
 
           <Typewriter

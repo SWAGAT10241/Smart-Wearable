@@ -1,20 +1,20 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
-  IoArrowBackOutline,
-  IoCheckmarkCircleOutline,
-  IoCloseCircleOutline,
-  IoDocumentTextOutline,
-  IoGitBranchOutline,
-  IoLayersOutline,
-  IoMoonOutline,
-  IoOpenOutline,
-  IoSearchOutline,
-  IoShieldCheckmarkOutline,
-  IoSpeedometerOutline,
-  IoSunnyOutline,
-  IoTerminalOutline,
-} from "react-icons/io5";
+  PiArrowLeft,
+  PiArrowSquareOut,
+  PiCheckCircle,
+  PiFileText,
+  PiGauge,
+  PiGitBranch,
+  PiMagnifyingGlass,
+  PiMoon,
+  PiShieldCheck,
+  PiStack,
+  PiSun,
+  PiTerminalWindow,
+  PiXCircle,
+} from "react-icons/pi";
 import { useTheme } from "../context/ThemeContext";
 import usePageMeta from "../hooks/usePageMeta";
 import {
@@ -117,13 +117,13 @@ export default function Docs() {
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                 isDark
-                  ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-cyan-500/60"
-                  : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                  ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                  : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
               }`}
             >
-              <IoArrowBackOutline className="h-3.5 w-3.5" />
+              <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
             </Link>
             <nav aria-label="Documentation links" className="flex flex-wrap items-center gap-3">
@@ -161,20 +161,20 @@ export default function Docs() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               isDark
-                ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-slate-500"
-                : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
             {isDark ? (
               <>
-                <IoSunnyOutline className="h-3.5 w-3.5 text-amber-300" />
+                <PiSun className="h-3.5 w-3.5" />
                 <span>Light Mode</span>
               </>
             ) : (
               <>
-                <IoMoonOutline className="h-3.5 w-3.5 text-slate-700" />
+                <PiMoon className="h-3.5 w-3.5" />
                 <span>Dark Mode</span>
               </>
             )}
@@ -268,14 +268,14 @@ export default function Docs() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDomain(domain)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  className={`rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                     active
                       ? isDark
-                        ? "border-cyan-500/70 bg-cyan-950/60 text-cyan-200"
-                        : "border-cyan-700 bg-cyan-50 text-cyan-900"
+                        ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"
+                        : "border-slate-900 bg-slate-900 text-white"
                       : isDark
-                      ? "border-slate-800 bg-[#070D1B] text-slate-300 hover:border-slate-700 hover:text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-900"
+                      ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                      : "border-slate-300 bg-transparent text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                   }`}
                 >
                   {domain}
@@ -285,7 +285,7 @@ export default function Docs() {
           </div>
 
           <div className="relative w-full sm:w-72">
-            <IoSearchOutline
+            <PiMagnifyingGlass
               className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${
                 isDark ? "text-slate-400" : "text-slate-500"
               }`}
@@ -409,7 +409,7 @@ export default function Docs() {
                       : "border-cyan-700/30 bg-cyan-50 text-cyan-900"
                   }`}
                 >
-                  <IoDocumentTextOutline className="h-3.5 w-3.5" />
+                  <PiFileText className="h-3.5 w-3.5" />
                   {activeDoc.id}
                 </span>
                 <span
@@ -461,7 +461,7 @@ export default function Docs() {
                   isDark ? "text-slate-400" : "text-slate-600"
                 }`}
               >
-                <IoLayersOutline className="h-4 w-4 text-cyan-400" />
+                <PiStack className="h-4 w-4 text-cyan-400" />
                 <span>Stack &amp; Components</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -494,7 +494,7 @@ export default function Docs() {
                     isDark ? "text-slate-200" : "text-slate-800"
                   }`}
                 >
-                  <IoGitBranchOutline className="h-4 w-4 text-cyan-400" />
+                  <PiGitBranch className="h-4 w-4 text-cyan-400" />
                   <span>Context &amp; Why This Architecture</span>
                 </h3>
                 <p
@@ -518,7 +518,7 @@ export default function Docs() {
                     isDark ? "text-slate-200" : "text-slate-800"
                   }`}
                 >
-                  <IoCheckmarkCircleOutline className="h-4 w-4 text-emerald-400" />
+                  <PiCheckCircle className="h-4 w-4 text-emerald-400" />
                   <span>Decision &amp; Protocol</span>
                 </h3>
                 <p
@@ -545,7 +545,7 @@ export default function Docs() {
                     isDark ? "text-amber-300" : "text-amber-900"
                   }`}
                 >
-                  <IoSpeedometerOutline className="h-4 w-4" />
+                  <PiGauge className="h-4 w-4" />
                   <span>Production Bottleneck Mitigated</span>
                 </h3>
                 <span
@@ -601,7 +601,7 @@ export default function Docs() {
                   isDark ? "text-slate-300" : "text-slate-700"
                 }`}
               >
-                <IoCloseCircleOutline className="h-4 w-4 text-rose-400" />
+                <PiXCircle className="h-4 w-4 text-rose-400" />
                 <span>Alternatives Considered &amp; Rejected</span>
               </h3>
               <ul className="mt-2.5 space-y-2">
@@ -625,7 +625,7 @@ export default function Docs() {
         {/* Remaining Open Roadmap */}
         <section aria-labelledby="roadmap-heading" className="mt-10">
           <div className="flex items-center gap-2">
-            <IoShieldCheckmarkOutline className="h-5 w-5 text-cyan-400" />
+            <PiShieldCheck className="h-5 w-5 text-cyan-400" />
             <h2
               id="roadmap-heading"
               className={`text-lg font-semibold tracking-tight ${
@@ -699,7 +699,7 @@ export default function Docs() {
                   isDark ? "text-white" : "text-slate-900"
                 }`}
               >
-                <IoTerminalOutline className="h-4 w-4 text-cyan-400" />
+                <PiTerminalWindow className="h-4 w-4 text-cyan-400" />
                 <span>Run It Locally</span>
               </h2>
               <ol
@@ -755,7 +755,7 @@ export default function Docs() {
                     }`}
                   >
                     <span>Project wiki</span>
-                    <IoOpenOutline className="h-3.5 w-3.5" />
+                    <PiArrowSquareOut className="h-3.5 w-3.5" />
                   </a>
                 </li>
               </ul>

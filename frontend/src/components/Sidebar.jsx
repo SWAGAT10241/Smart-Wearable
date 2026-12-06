@@ -2,23 +2,21 @@ import { useState, useEffect, useCallback } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { prefetchRoute } from "../utils/prefetch";
 import {
-  HiOutlineSquares2X2,
-  HiOutlineClock,
-  HiOutlineCog6Tooth,
-  HiOutlineDocumentText,
-  HiOutlineChevronLeft,
-  HiOutlineChevronRight,
-  HiOutlineExclamationTriangle,
-  HiOutlineSun,
-  HiOutlineMoon,
-  HiOutlineArrowRightOnRectangle,
-} from "react-icons/hi2";
-import {
-  IoWatchOutline,
-  IoBatteryFullOutline,
-  IoBatteryChargingOutline,
-  IoCompassOutline,
-} from "react-icons/io5";
+  TbAlertTriangle,
+  TbBattery4,
+  TbBatteryCharging,
+  TbChevronLeft,
+  TbChevronRight,
+  TbClock,
+  TbCompass,
+  TbDeviceWatch,
+  TbFileText,
+  TbLayoutDashboard,
+  TbLogout,
+  TbMoon,
+  TbSettings,
+  TbSun,
+} from "react-icons/tb";
 import { triggerOnboardingTour } from "../lib/onboardingTour";
 
 import { useDevices } from "../context/DeviceContext";
@@ -33,14 +31,14 @@ const OPERATIONS_NAV_ITEMS = [
   {
     to: "/dashboard",
     label: "Dashboard",
-    icon: HiOutlineSquares2X2,
+    icon: TbLayoutDashboard,
     badge: "LIVE",
     hasAlertBadge: true,
   },
   {
     to: "/history",
     label: "Incident History",
-    icon: HiOutlineClock,
+    icon: TbClock,
     hasAlertBadge: false,
   },
 ];
@@ -49,13 +47,13 @@ const CONFIGURATION_NAV_ITEMS = [
   {
     to: "/settings",
     label: "Settings",
-    icon: HiOutlineCog6Tooth,
+    icon: TbSettings,
     hasAlertBadge: false,
   },
   {
     to: "/about",
     label: "About",
-    icon: HiOutlineDocumentText,
+    icon: TbFileText,
     hasAlertBadge: false,
   },
 ];
@@ -258,12 +256,12 @@ export default function Sidebar() {
             onClick={toggleCollapse}
             title={isCollapsed ? "Expand sidebar ( [ )" : "Collapse sidebar ( [ )"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-white/10 bg-white/5 text-slate-300 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)] transition hover:border-teal-400/50 hover:bg-teal-500/10 hover:text-teal-300 cursor-pointer"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-white hover:bg-white hover:text-[#070D1B] cursor-pointer"
           >
             {isCollapsed ? (
-              <HiOutlineChevronRight className="h-4 w-4 text-[var(--brand-teal)]" />
+              <TbChevronRight className="h-4 w-4" strokeWidth={1.85} />
             ) : (
-              <HiOutlineChevronLeft className="h-4 w-4 text-slate-400" />
+              <TbChevronLeft className="h-4 w-4" strokeWidth={1.85} />
             )}
           </button>
         </div>
@@ -286,13 +284,13 @@ export default function Sidebar() {
                   }`}
                   className="flex h-8 w-8 items-center justify-center rounded-md bg-teal-500/15 border border-teal-500/30 text-[var(--brand-teal)] hover:scale-105 transition"
                 >
-                  <IoWatchOutline className="h-4 w-4" />
+                  <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
                 </Link>
               ) : (
                 <>
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-teal-500/30 bg-teal-500/15 text-[var(--brand-teal)]">
-                      <IoWatchOutline className="h-4 w-4" />
+                      <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-white leading-tight">
@@ -300,10 +298,7 @@ export default function Sidebar() {
                       </p>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400">
                         {isDeviceOnline ? (
-                          <span className="relative flex h-2 w-2 shrink-0">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_oklch(0.85_0.22_155/0.8)]" />
-                          </span>
+                          <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                         ) : (
                           <span className="h-2 w-2 shrink-0 rounded-full bg-slate-500" />
                         )}
@@ -316,7 +311,7 @@ export default function Sidebar() {
 
                   {/* Battery Pill Badge */}
                   <div
-                    className="flex shrink-0 items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-300 shadow-[0_0_6px_oklch(0.85_0.16_175/0.15)]"
+                    className="flex shrink-0 items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-300"
                     title={
                       batteryPercent != null
                         ? `Battery Level: ${batteryPercent}%${isCharging ? " (Charging)" : ""}`
@@ -324,9 +319,9 @@ export default function Sidebar() {
                     }
                   >
                     {isCharging ? (
-                      <IoBatteryChargingOutline className="h-3 w-3 text-teal-300 animate-pulse" />
+                      <TbBatteryCharging className="h-3.5 w-3.5 text-teal-300" strokeWidth={1.85} />
                     ) : (
-                      <IoBatteryFullOutline className="h-3 w-3 text-teal-300" />
+                      <TbBattery4 className="h-3.5 w-3.5 text-teal-300" strokeWidth={1.85} />
                     )}
                     <span>{batteryPercent != null ? `${batteryPercent}%` : "--"}</span>
                   </div>
@@ -345,7 +340,7 @@ export default function Sidebar() {
                   title="Pair ESP32-S3 Wearable Sensor"
                   className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-[var(--brand-teal)] transition"
                 >
-                  <IoWatchOutline className="h-4 w-4 opacity-50 hover:opacity-100" />
+                  <TbDeviceWatch className="h-4 w-4 opacity-50 hover:opacity-100" strokeWidth={1.85} />
                 </Link>
               ) : (
                 <>
@@ -359,7 +354,7 @@ export default function Sidebar() {
                   </div>
                   <Link
                     to="/settings"
-                    className="shrink-0 rounded-lg bg-[var(--brand-teal)] px-2.5 py-1 text-[10px] font-bold text-[var(--brand-navy-text)] transition hover:bg-[var(--brand-teal-hover)]"
+                    className="shrink-0 rounded-lg border-[1.5px] border-[var(--brand-teal)] bg-[var(--brand-teal)] px-2.5 py-1 text-[10px] font-bold text-[var(--brand-navy-text)] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
                   >
                     Pair
                   </Link>
@@ -381,7 +376,7 @@ export default function Sidebar() {
             }`}
           >
             <div className="flex items-center gap-2 font-mono text-xs font-bold text-rose-400">
-              <HiOutlineExclamationTriangle className="h-4 w-4 shrink-0" />
+              <TbAlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.85} />
               {!isCollapsed && <span>ACTIVE INCIDENT DETECTED</span>}
             </div>
             {!isCollapsed && (
@@ -511,9 +506,9 @@ export default function Sidebar() {
                   onClick={() => triggerOnboardingTour("manual")}
                   title="Replay Interactive Control Guide"
                   aria-label="Replay Guided Tour"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-teal-300 transition hover:border-teal-400/40 hover:bg-teal-500/15 hover:text-teal-200 cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-teal-300 transition-colors hover:border-teal-400 hover:bg-teal-400 hover:text-[#070D1B] cursor-pointer"
                 >
-                  <IoCompassOutline className="h-3.5 w-3.5" />
+                  <TbCompass className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </button>
 
                 {/* 1-Click Theme Switcher */}
@@ -522,12 +517,12 @@ export default function Sidebar() {
                   onClick={toggleTheme}
                   title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
                   aria-label="Toggle Theme"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-teal-400/40 hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-white hover:bg-white hover:text-[#070D1B] cursor-pointer"
                 >
                   {isDark ? (
-                    <HiOutlineSun className="h-3.5 w-3.5 text-amber-400" />
+                    <TbSun className="h-3.5 w-3.5" strokeWidth={1.85} />
                   ) : (
-                    <HiOutlineMoon className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
+                    <TbMoon className="h-3.5 w-3.5" strokeWidth={1.85} />
                   )}
                 </button>
 
@@ -537,9 +532,9 @@ export default function Sidebar() {
                   onClick={logout}
                   title="Sign out of console"
                   aria-label="Sign out"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-400 cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-rose-500 hover:bg-rose-500 hover:text-white cursor-pointer"
                 >
-                  <HiOutlineArrowRightOnRectangle className="h-3.5 w-3.5" />
+                  <TbLogout className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </button>
               </div>
             )}

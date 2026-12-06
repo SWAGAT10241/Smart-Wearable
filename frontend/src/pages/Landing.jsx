@@ -7,28 +7,31 @@ import EngineeringRfcSection from "../components/EngineeringRfcSection";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
 import {
-  IoShieldCheckmarkOutline,
-  IoPulseOutline,
-  IoRadioOutline,
-  IoCompassOutline,
-  IoSunnyOutline,
-  IoMoonOutline,
-  IoArrowForwardOutline,
-  IoHardwareChipOutline,
-  IoChevronDownOutline,
-  IoLockClosedOutline,
-  IoSpeedometerOutline,
-  IoLayersOutline,
-  IoThermometerOutline,
-  IoWifiOutline,
-  IoFlashOutline,
-  IoAlertCircleOutline,
-  IoTimeOutline,
-  IoCheckmarkCircleOutline,
-  IoPaperPlaneOutline,
-  IoCloseOutline,
-  IoMenuOutline,
-} from "react-icons/io5";
+  PiArrowRight,
+  PiBroadcast,
+  PiCaretDown,
+  PiCheckCircle,
+  PiClock,
+  PiCompass,
+  PiCpu,
+  PiCrosshair,
+  PiGauge,
+  PiHeart,
+  PiHeartbeat,
+  PiLightning,
+  PiList,
+  PiLock,
+  PiMoon,
+  PiPaperPlaneTilt,
+  PiShieldCheck,
+  PiStack,
+  PiSun,
+  PiThermometer,
+  PiTrendUp,
+  PiWarningCircle,
+  PiWifiHigh,
+  PiX,
+} from "react-icons/pi";
 
 /* =========================================================================
    1. INDUSTRIAL SURFACE CARD CONTAINER
@@ -101,9 +104,9 @@ function HeroTelemetryConsole({ isDark = true }) {
         }`}
       >
         {[
-          { id: "vitals", label: "Vitals & PPG", icon: IoPulseOutline },
-          { id: "kinematics", label: "Kinematic Engine", icon: IoSpeedometerOutline },
-          { id: "mesh", label: "LoRa 15km Mesh", icon: IoRadioOutline },
+          { id: "vitals", label: "Vitals & PPG", icon: PiHeartbeat },
+          { id: "kinematics", label: "Kinematic Engine", icon: PiGauge },
+          { id: "mesh", label: "LoRa 15km Mesh", icon: PiBroadcast },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -170,7 +173,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           >
             <div className="flex items-center justify-between font-mono text-xs mb-2">
               <span className="text-slate-400 flex items-center gap-1.5">
-                <IoPulseOutline className="h-3.5 w-3.5 text-emerald-400" />
+                <PiHeartbeat className="h-3.5 w-3.5 text-emerald-400" />
                 <span className={`font-medium ${isDark ? "text-slate-300" : "text-slate-700"}`}>
                   MAX30100 Optical PPG
                 </span>
@@ -355,7 +358,7 @@ function HowItWorksSection({ isDark = true }) {
       description:
         "Instant 0.5s local BLE pairing with Ed25519 keys. Completely offline with zero account friction.",
       specTag: "Ed25519 · Zero-Cloud",
-      icon: IoShieldCheckmarkOutline,
+      icon: PiShieldCheck,
     },
     {
       number: "02",
@@ -363,7 +366,7 @@ function HowItWorksSection({ isDark = true }) {
       description:
         "Continuous 200Hz motion and pulse evaluation saved strictly in an on-device 7-day rolling buffer.",
       specTag: "7-Day Local Buffer",
-      icon: IoPulseOutline,
+      icon: PiHeartbeat,
     },
     {
       number: "03",
@@ -371,7 +374,7 @@ function HowItWorksSection({ isDark = true }) {
       description:
         "Severe impacts (>3.0g) or uncancelled SOS broadcast live GPS up to 15 km over LoRa mesh in <60s.",
       specTag: "15 km LoRa Mesh",
-      icon: IoRadioOutline,
+      icon: PiBroadcast,
     },
   ];
 
@@ -386,7 +389,7 @@ function HowItWorksSection({ isDark = true }) {
         {/* Section Heading */}
         <div className="max-w-xl">
           <div className="flex items-center gap-2 font-mono text-xs text-cyan-500 dark:text-cyan-400 font-semibold uppercase tracking-wider">
-            <IoShieldCheckmarkOutline className="h-4 w-4" />
+            <PiShieldCheck className="h-4 w-4" />
             <span>Workflow</span>
           </div>
           <h2
@@ -478,13 +481,13 @@ function HowItWorksSection({ isDark = true }) {
    ========================================================================= */
 function TelemetryMarqueeStrip({ isDark = true }) {
   const items = [
-    "🛰 GNSS FIX: 12-SATELLITE LOCK · LAT 45.8326° N, LON 6.8652° E",
-    "📡 LORA 868MHz MESH: +20dBm · 15 KM MOUNTAIN REACH",
-    "⚡ KINEMATIC THRESHOLD: <3.0G IMPACT ENGINE ACTIVE",
-    "❤️ OPTICAL PPG: 74 BPM · 99% SPO2 · ZERO-CLOUD STREAMING",
-    "🏔 ELEVATION BAROMETER: 2,840M · 712 hPa",
-    "🔒 PRIVACY INVARIANT: 7-DAY ROLLING LOCAL SQLITE BUFFER",
-    "🛡 FAIL-CLOSED AUDIT: ED25519 ASYMMETRIC DEVICE SIGNATURES",
+    { icon: PiCrosshair, text: "GNSS FIX: 12-SATELLITE LOCK · LAT 45.8326° N, LON 6.8652° E" },
+    { icon: PiBroadcast, text: "LORA 868MHz MESH: +20dBm · 15 KM MOUNTAIN REACH" },
+    { icon: PiGauge, text: "KINEMATIC THRESHOLD: >3.0G IMPACT ENGINE ACTIVE" },
+    { icon: PiHeart, text: "OPTICAL PPG: 74 BPM · 99% SPO2 · ZERO-CLOUD STREAMING" },
+    { icon: PiTrendUp, text: "ELEVATION BAROMETER: 2,840M · 712 hPa" },
+    { icon: PiLock, text: "PRIVACY INVARIANT: 7-DAY ROLLING LOCAL SQLITE BUFFER" },
+    { icon: PiShieldCheck, text: "FAIL-CLOSED AUDIT: ED25519 ASYMMETRIC DEVICE SIGNATURES" },
   ];
 
   return (
@@ -496,9 +499,10 @@ function TelemetryMarqueeStrip({ isDark = true }) {
       }`}
     >
       <div className="animate-marquee-scroll flex gap-8 whitespace-nowrap">
-        {[...items, ...items].map((text, idx) => (
-          <div key={`${text}-${idx}`} className="flex items-center gap-3">
+        {[...items, ...items].map(({ icon: Icon, text }, idx) => (
+          <div key={`${text}-${idx}`} className="flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            <Icon className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
             <span className="font-medium tracking-wider">{text}</span>
           </div>
         ))}
@@ -519,7 +523,7 @@ function AnimatedBeamMeshDiagram({ isDark = true }) {
     >
       <div className="text-center max-w-xl mx-auto">
         <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
-          <IoWifiOutline className="h-4 w-4" />
+          <PiWifiHigh className="h-4 w-4" />
           <span>Multi-Hop Radio Mesh Network</span>
         </div>
         <h3 className={`text-xl sm:text-2xl font-bold tracking-normal ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -539,7 +543,7 @@ function AnimatedBeamMeshDiagram({ isDark = true }) {
               isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
             }`}
           >
-            <IoHardwareChipOutline className="h-8 w-8 text-cyan-500 dark:text-cyan-400" />
+            <PiCpu className="h-8 w-8 text-cyan-500 dark:text-cyan-400" />
             <span
               className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-rose-500 border-2 ${
                 isDark ? "border-slate-950" : "border-white"
@@ -562,7 +566,7 @@ function AnimatedBeamMeshDiagram({ isDark = true }) {
               isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
             }`}
           >
-            <IoRadioOutline className="h-8 w-8 text-amber-500 dark:text-amber-400" />
+            <PiBroadcast className="h-8 w-8 text-amber-500 dark:text-amber-400" />
             <span
               className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-400 border-2 ${
                 isDark ? "border-slate-950" : "border-white"
@@ -585,7 +589,7 @@ function AnimatedBeamMeshDiagram({ isDark = true }) {
               isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
             }`}
           >
-            <IoShieldCheckmarkOutline className="h-8 w-8 text-emerald-500 dark:text-emerald-400" />
+            <PiShieldCheck className="h-8 w-8 text-emerald-500 dark:text-emerald-400" />
             <span
               className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 border-2 ${
                 isDark ? "border-slate-950" : "border-white"
@@ -646,7 +650,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       <div className={`md:col-span-2 rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
-            <IoPulseOutline className="h-4 w-4" />
+            <PiHeartbeat className="h-4 w-4" />
             <span>MAX30100 Optical Biosensor</span>
           </span>
           <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5">
@@ -696,7 +700,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-blue-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-blue-600 dark:text-blue-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
-            <IoRadioOutline className="h-4 w-4" />
+            <PiBroadcast className="h-4 w-4" />
             <span>SX1278 Transceiver</span>
           </span>
           <span className="rounded-full bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5">
@@ -721,7 +725,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-cyan-700 dark:text-cyan-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
-            <IoSpeedometerOutline className="h-4 w-4" />
+            <PiGauge className="h-4 w-4" />
             <span>MPU6050 Motion</span>
           </span>
           <span className="rounded-full bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5">
@@ -746,7 +750,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-amber-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-amber-600 dark:text-amber-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
-            <IoCompassOutline className="h-4 w-4" />
+            <PiCompass className="h-4 w-4" />
             <span>NEO-6M GNSS</span>
           </span>
           <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5">
@@ -771,7 +775,7 @@ function InteractiveBentoGrid({ isDark = true }) {
       <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-rose-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-rose-600 dark:text-rose-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
-            <IoLayersOutline className="h-4 w-4" />
+            <PiStack className="h-4 w-4" />
             <span>ESP32-S3 Core</span>
           </span>
           <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5">
@@ -848,12 +852,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("normal")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
+            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "normal"
-                ? "bg-emerald-600 text-white shadow-sm hover:shadow"
+                ? "border-emerald-500 bg-emerald-500 text-[#070D1B]"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
             Nominal
@@ -861,12 +865,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("impact")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
+            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "impact"
-                ? "bg-amber-600 text-white shadow-sm hover:shadow"
+                ? "border-amber-500 bg-amber-500 text-[#070D1B]"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
             Simulate Fall
@@ -874,12 +878,12 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("sos")}
-            className={`rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-xs ${
+            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "sos"
-                ? "bg-rose-600 text-white shadow-sm hover:shadow"
+                ? "border-rose-500 bg-rose-500 text-white"
                 : isDark
-                ? "border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:bg-slate-800"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
             }`}
           >
             Emergency SOS
@@ -952,14 +956,14 @@ function TacticalRadarTerminal({ isDark = true }) {
                   <button
                     type="button"
                     onClick={() => setSimMode("normal")}
-                    className="rounded-full bg-emerald-600 px-4 py-1.5 font-medium text-white hover:bg-emerald-500 hover:-translate-y-0.5 hover:shadow active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
+                    className="rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500 px-4 py-1.5 font-semibold text-[#070D1B] hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
                   >
                     I&apos;m Okay (Cancel)
                   </button>
                   <button
                     type="button"
                     onClick={() => setSimMode("sos")}
-                    className="rounded-full bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-500 hover:-translate-y-0.5 hover:shadow active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
+                    className="rounded-lg border-[1.5px] border-rose-500 bg-rose-500 px-4 py-1.5 font-semibold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
                   >
                     Dispatch Now
                   </button>
@@ -994,10 +998,10 @@ function TacticalRadarTerminal({ isDark = true }) {
               <div className="mt-5">
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-lg bg-rose-600 hover:bg-rose-500 px-5 py-2 font-mono text-xs font-semibold text-white shadow-md transition"
+                  className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 hover:bg-transparent hover:text-rose-400 px-5 py-2 font-mono text-xs font-semibold text-white transition-colors"
                 >
                   <span>Open Rescue Dashboard</span>
-                  <IoArrowForwardOutline className="h-3.5 w-3.5" />
+                  <PiArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -1077,7 +1081,7 @@ function SwaasProblemSolutionSection({ isDark = true }) {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3.5 py-1 font-mono text-xs font-medium text-[#00D4FF]">
-            <IoAlertCircleOutline className="h-4 w-4" />
+            <PiWarningCircle className="h-4 w-4" />
             <span>THE WILDERNESS SAFETY PROBLEM VS SOLUTION</span>
           </div>
           <h2
@@ -1122,15 +1126,15 @@ function SwaasProblemSolutionSection({ isDark = true }) {
 
             <div className="mt-5 space-y-3 font-mono text-xs">
               <div className="flex items-center gap-2.5 text-slate-300">
-                <IoTimeOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <PiClock className="h-4 w-4 text-rose-400 shrink-0" />
                 <span>Requires manual SOS button activation</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
-                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <PiWarningCircle className="h-4 w-4 text-rose-400 shrink-0" />
                 <span>100% reliant on cellular network coverage</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
-                <IoAlertCircleOutline className="h-4 w-4 text-rose-400 shrink-0" />
+                <PiWarningCircle className="h-4 w-4 text-rose-400 shrink-0" />
                 <span>Frequent false alarms with no haptic cancel</span>
               </div>
             </div>
@@ -1161,15 +1165,15 @@ function SwaasProblemSolutionSection({ isDark = true }) {
 
             <div className="mt-5 space-y-3 font-mono text-xs">
               <div className="flex items-center gap-2.5 text-slate-200">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
                 <span>Autonomous 3-stage fall confirmation (&gt;3.0g)</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-200">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
                 <span>15 km LoRa mesh network reach to basecamp</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-200">
-                <IoCheckmarkCircleOutline className="h-4 w-4 text-[#00D4FF] shrink-0" />
+                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
                 <span>30s vibrating wrist cancel to dismiss false trips</span>
               </div>
             </div>
@@ -1194,7 +1198,7 @@ function SarAirborneExtractionSection({ isDark = true }) {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-amber-400 font-medium">
-            <IoShieldCheckmarkOutline className="h-4 w-4" />
+            <PiShieldCheck className="h-4 w-4" />
             <span>Mountain Search & Rescue (SAR) Support</span>
           </div>
           <h2
@@ -1413,8 +1417,8 @@ export default function Landing() {
               className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg"
               onClick={() => setMenuOpen(false)}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white shadow-xs">
-                <IoShieldCheckmarkOutline className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
+                <PiShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-base font-bold tracking-tight font-sans">
@@ -1475,16 +1479,16 @@ export default function Landing() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isDark
-                    ? "border-slate-700 bg-[#0c1017] text-slate-200 hover:border-slate-500"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
               >
                 {isDark ? (
-                  <IoSunnyOutline className="h-3.5 w-3.5 text-amber-400" />
+                  <PiSun className="h-3.5 w-3.5" />
                 ) : (
-                  <IoMoonOutline className="h-3.5 w-3.5 text-slate-700" />
+                  <PiMoon className="h-3.5 w-3.5" />
                 )}
                 <span className="hidden sm:inline font-mono text-[11px]">
                   {isDark ? "LIGHT MODE" : "DARK MODE"}
@@ -1495,10 +1499,10 @@ export default function Landing() {
                 to="/login"
                 onMouseEnter={() => prefetchRoute("/login")}
                 onFocus={() => prefetchRoute("/login")}
-                className={`hidden rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`hidden rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isDark
-                    ? "border-slate-700 text-slate-200 hover:border-slate-500 hover:bg-slate-800/60"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                    ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
               >
                 Login
@@ -1508,7 +1512,11 @@ export default function Landing() {
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
                 onFocus={() => prefetchRoute("/dashboard")}
-                className="hidden items-center gap-1.5 rounded-lg bg-teal-400 px-3.5 py-1.5 text-xs font-semibold text-[#070D1B] transition-colors hover:bg-teal-300 sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                className={`hidden items-center gap-1.5 rounded-lg border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition-colors sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  isDark
+                    ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
+                }`}
               >
                 <span className="xl:hidden">Dashboard</span>
                 <span className="hidden xl:inline">Access Web Dashboard</span>
@@ -1516,17 +1524,17 @@ export default function Landing() {
 
               <button
                 type="button"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isDark
-                    ? "border-slate-700 text-slate-200 hover:bg-slate-800"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-100"
+                    ? "border-slate-600 text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    : "border-slate-400 text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
                 aria-expanded={menuOpen}
                 aria-controls="landing-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMenuOpen((open) => !open)}
               >
-                {menuOpen ? <IoCloseOutline className="h-4 w-4" /> : <IoMenuOutline className="h-4 w-4" />}
+                {menuOpen ? <PiX className="h-4 w-4" /> : <PiList className="h-4 w-4" />}
               </button>
             </div>
           </div>
@@ -1634,28 +1642,32 @@ export default function Landing() {
                 Autonomous on-body kinematic fall detection and 15 km LoRa mesh telemetry for backcountry operators and lone hikers. Local-first SQLite buffering with emergency-bounded rescue dispatch.
               </p>
 
-              {/* Primary Call-to-Action + Secondary Live Simulator */}
+              {/* Primary Call-to-Action + Secondary Live Simulator (Swiss Geometric) */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/register"
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
-                  className="group relative inline-flex items-center gap-3 rounded-xl bg-teal-400 px-7 py-3.5 text-sm sm:text-base font-bold text-[#070D1B] shadow-[0_0_30px_rgba(45,212,191,0.3)] transition-all duration-300 hover:bg-teal-300 hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(45,212,191,0.45)] active:translate-y-0 active:scale-[0.98]"
+                  className={`group inline-flex items-center gap-3 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-120 ${
+                    isDark
+                      ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
+                      : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
+                  }`}
                 >
                   <span>Create Operator Account</span>
-                  <IoArrowForwardOutline className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
+                  <PiArrowRight className="text-lg transition-transform duration-120 group-hover:translate-x-0.5" />
                 </Link>
 
                 <a
                   href="#simulator"
                   onClick={(e) => smoothScrollTo(e, "#simulator")}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] cursor-pointer ${
+                  className={`inline-flex items-center gap-2 rounded-lg border-[1.5px] px-6 py-3 text-sm font-semibold transition-colors duration-120 cursor-pointer ${
                     isDark
-                      ? "border-slate-800 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-slate-700"
-                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                      ? "border-slate-500 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#070D1B]"
+                      : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
                   }`}
                 >
-                  <IoRadioOutline className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                  <PiBroadcast className="h-4 w-4" />
                   <span>Launch Live Simulator</span>
                 </a>
               </div>
@@ -1729,7 +1741,7 @@ export default function Landing() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
-              <IoHardwareChipOutline className="h-4 w-4" />
+              <PiCpu className="h-4 w-4" />
               <span>Hardware Specification</span>
             </div>
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
@@ -1771,7 +1783,7 @@ export default function Landing() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
-              <IoRadioOutline className="h-4 w-4" />
+              <PiBroadcast className="h-4 w-4" />
               <span>Interactive Incident Simulator</span>
             </div>
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
@@ -1800,7 +1812,7 @@ export default function Landing() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
-              <IoLockClosedOutline className="h-4 w-4" />
+              <PiLock className="h-4 w-4" />
               <span>Complete Biometric Privacy</span>
             </div>
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
@@ -1839,7 +1851,7 @@ export default function Landing() {
               >
                 <div className="flex items-center justify-between font-mono text-[10px] text-cyan-400 font-medium">
                   <span>{pillar.tag}</span>
-                  <IoLockClosedOutline className="h-3.5 w-3.5" />
+                  <PiLock className="h-3.5 w-3.5" />
                 </div>
                 <h3 className={`mt-3 text-sm font-semibold tracking-tight ${
                   isDark ? "text-white" : "text-slate-900"
@@ -1924,7 +1936,7 @@ export default function Landing() {
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium mb-1.5">
-              <IoShieldCheckmarkOutline className="h-4 w-4" />
+              <PiShieldCheck className="h-4 w-4" />
               <span>Field Operations FAQ</span>
             </div>
             <h2 className={`text-2xl sm:text-3xl font-semibold tracking-tight ${
@@ -1950,7 +1962,7 @@ export default function Landing() {
                     className="flex w-full items-center justify-between p-4.5 text-left font-sans text-sm font-medium tracking-tight cursor-pointer"
                   >
                     <span className={isDark ? "text-slate-200" : "text-slate-900"}>{faq.q}</span>
-                    <IoChevronDownOutline
+                    <PiCaretDown
                       className={`h-4 w-4 text-cyan-400 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
@@ -1976,8 +1988,8 @@ export default function Landing() {
       }`}>
         <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-5 sm:flex-row">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-cyan-600 text-[10px] font-bold text-white">
-              🛡
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-cyan-600 text-[10px] font-bold text-white">
+              <PiShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <span className="font-medium text-slate-400">
               TRAILGUARD / SWAAS · Autonomous Wilderness Safety

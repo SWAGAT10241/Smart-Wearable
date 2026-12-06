@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IoIosNotificationsOutline } from "react-icons/io";
+import { TbAlertTriangle, TbBell } from "react-icons/tb";
 
 export default function NotificationBell({ notifications = [] }) {
   const [open, setOpen] = useState(false);
@@ -13,18 +13,14 @@ export default function NotificationBell({ notifications = [] }) {
         onClick={() => setOpen((prev) => !prev)}
         className="
           relative flex h-10 w-10 items-center justify-center
-          rounded-full text-[var(--color-text-secondary)]
-          transition-all duration-200 hover:bg-[var(--color-surface)]
-          hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.92]
+          rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] text-[var(--color-text)]
+          transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]
         "
       >
-        <IoIosNotificationsOutline size={28} />
+        <TbBell size={20} strokeWidth={1.85} />
 
         {hasNotifications && (
-          <span className="absolute right-[7px] top-[6px] flex h-3 w-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-60" />
-            <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[var(--color-bg)] bg-red-500" />
-          </span>
+          <span className="absolute right-[7px] top-[6px] inline-flex h-2.5 w-2.5 rounded-full border-2 border-[var(--color-bg)] bg-red-500" />
         )}
       </button>
 
@@ -52,9 +48,10 @@ export default function NotificationBell({ notifications = [] }) {
 
           {notifications.length === 0 ? (
             <div className="px-4 py-8 text-center">
-              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-surface-alt)]">
-                <IoIosNotificationsOutline
-                  size={22}
+              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-alt)]">
+                <TbBell
+                  size={20}
+                  strokeWidth={1.85}
                   className="text-[var(--color-text-muted)]"
                 />
               </div>
@@ -79,8 +76,8 @@ export default function NotificationBell({ notifications = [] }) {
                   "
                 >
                   <div className="flex gap-[var(--space-3)]">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-red-50 text-red-500">
-                      ⚠
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-red-500/10 text-red-500">
+                      <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
                     </div>
 
                     <div className="min-w-0">
