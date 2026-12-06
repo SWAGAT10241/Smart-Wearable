@@ -1,206 +1,136 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  PiArrowBendDownLeft,
-  PiArrowLeft,
-  PiBroadcast,
-  PiCompass,
-  PiHouse,
-  PiMagnifyingGlass,
-  PiNavigationArrow,
-} from "react-icons/pi";
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { TbArrowLeft, TbCompass, TbMapPin } from "react-icons/tb";
 import { useAuth } from "../context/AuthContext";
-import loginBackground from "../assets/images/login-background.webp";
+import ghostImg from "../assets/images/ghost-404.png";
 
-const TYPEWRITER_PHRASES = [
-  "Searching GPS constellation... 0 satellites responding.",
-  "Warning: Out of designated geo-fence bounds.",
-  "Coordinates invalid: Waymark 404 does not exist on trail.",
-  "Telemetry signal lost on this route.",
-];
+function GhostIllustration() {
+  return (
+    <div className="tg-ghost-body relative flex h-32 w-28 items-center justify-center select-none sm:h-44 sm:w-36 md:h-52 md:w-44">
+      <img
+        src={ghostImg}
+        alt="Floating ghost illustration"
+        width={202}
+        height={248}
+        draggable={false}
+        className="h-full w-full object-contain drop-shadow-[0_14px_22px_oklch(0.15_0.02_240/0.16)] dark:drop-shadow-[0_14px_26px_oklch(0.65_0.19_155/0.22)]"
+      />
+
+      {/* Soft ground shadow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-2.5 h-2.5 w-20 rounded-full bg-slate-900/12 blur-[4px] sm:w-28 dark:bg-teal-400/15"
+      />
+    </div>
+  );
+}
 
 export default function NotFound() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [show404Info, setShow404Info] = useState(false);
 
-  // Typewriter effect state
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [searchTarget, setSearchTarget] = useState("");
-
-  useEffect(() => {
-    const currentPhrase = TYPEWRITER_PHRASES[phraseIndex];
-    const typingSpeed = isDeleting ? 30 : 50;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayText.length < currentPhrase.length) {
-          setDisplayText(currentPhrase.slice(0, displayText.length + 1));
-        } else {
-          // Pause before deleting
-          setTimeout(() => setIsDeleting(true), 2400);
-        }
-      } else {
-        if (displayText.length > 0) {
-          setDisplayText(currentPhrase.slice(0, displayText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setPhraseIndex((prev) => (prev + 1) % TYPEWRITER_PHRASES.length);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, phraseIndex]);
-
-  const handleRouteSubmit = (e) => {
-    e.preventDefault();
-    const clean = searchTarget.trim().toLowerCase();
-    if (!clean) return;
-
-    if (clean.includes("hist")) navigate("/history");
-    else if (clean.includes("set")) navigate("/settings");
-    else if (clean.includes("ab")) navigate("/about");
-    else if (clean.includes("log")) navigate("/login");
-    else if (clean.includes("reg")) navigate("/register");
-    else navigate(user ? "/dashboard" : "/login");
-  };
+  const homeTarget = user ? "/dashboard" : "/";
+  const waypoints = [
+    { to: user ? "/dashboard" : "/login", label: "Dashboard" },
+    { to: "/history", label: "History" },
+    { to: "/about", label: "About SWAAS" },
+    { to: "/settings", label: "Settings" },
+  ];
 
   return (
-    <div
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--brand-navy)] px-4 py-12 text-[var(--text-primary)]"
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(6, 27, 45, 0.88), rgba(6, 27, 45, 0.96)), url(${loginBackground})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* Background Topographic Glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,212,191,0.08),transparent_70%)]" />
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-4 py-12 text-[var(--color-text)] transition-colors duration-200">
+      <div
+        className="pointer-events-none fixed inset-0 z-0 tg-topographic-mesh"
+        aria-hidden="true"
+      />
 
-      {/* Main Container Card */}
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border border-white/10 bg-[var(--brand-navy-card-hover)] p-6 text-center shadow-2xl sm:p-10">
-        
-        {/* Animated Sonar Radar Beacon */}
-        <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
-          {/* Outer Pulsing Radar Rings */}
-          <span className="absolute inset-0 animate-ping rounded-full border border-teal-400/20 bg-teal-500/5 duration-1000" />
-          <span className="absolute -inset-4 animate-pulse rounded-full border border-teal-400/10" />
-          <span className="absolute inset-2 rounded-full border border-teal-500/30 bg-teal-950/40" />
-
-          {/* Center Glow Icon */}
-          <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-400/40 bg-gradient-to-br from-teal-500/20 to-teal-900/40 text-[var(--brand-teal)] shadow-[0_0_20px_var(--brand-teal-glow)]">
-            <PiCompass className="h-8 w-8 animate-[spin_10s_linear_infinite]" />
-          </div>
-
-          {/* Status Badge */}
-          <span className="absolute -bottom-2 z-20 flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-950 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
-            <PiBroadcast className="h-2.5 w-2.5 animate-pulse text-amber-400" />
-            NO FIX
+      <div className="tg-ghost-enter relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center text-center">
+        {/* 4 [Ghost] 4 Hero */}
+        <div
+          className="mb-8 flex items-center justify-center gap-5 sm:mb-10 sm:gap-8"
+          aria-label="Error 404"
+        >
+          <span className="tg-ghost-digit-left select-none text-[108px] font-bold leading-none tracking-tight text-[oklch(0.56_0.01_255)] dark:text-[oklch(0.94_0.005_255)] sm:text-[152px] md:text-[180px]">
+            4
+          </span>
+          <GhostIllustration />
+          <span className="tg-ghost-digit-right select-none text-[108px] font-bold leading-none tracking-tight text-[oklch(0.56_0.01_255)] dark:text-[oklch(0.94_0.005_255)] sm:text-[152px] md:text-[180px]">
+            4
           </span>
         </div>
 
-        {/* 404 Headline */}
-        <div className="mb-2">
-          <span className="font-mono text-5xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-teal-100 to-amber-200 sm:text-6xl">
-            404
-          </span>
-          <h1 className="mt-1 text-lg font-bold text-white sm:text-xl">
-            Off-Trail: Route Not Found
-          </h1>
-        </div>
+        <h1 className="text-4xl font-extrabold tracking-tight text-[var(--color-text)] sm:text-5xl md:text-6xl">
+          Boo! Page missing!
+        </h1>
 
-        {/* Typewriter Terminal Console */}
-        <div className="mb-6 flex min-h-[46px] w-full items-center justify-center rounded-xl border border-teal-500/20 bg-black/40 px-4 py-2 font-mono text-xs text-teal-300/90 shadow-inner">
-          <span className="mr-2 text-teal-500/60">$</span>
-          <span>{displayText}</span>
-          <span className="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-teal-400" />
-        </div>
-
-        <p className="mb-6 text-xs text-slate-300 sm:text-sm">
-          The requested coordinate does not exist in the active TrailGuard topographic registry. You may have typed an incorrect URL or the waypoint has expired.
+        <p className="mt-4 max-w-lg text-base text-[var(--color-text-secondary)] sm:text-xl">
+          Whoops! This page must be a ghost - it&apos;s not here!
         </p>
 
-        {/* Interactive Animated Re-Route Form */}
-        <form
-          onSubmit={handleRouteSubmit}
-          className="mb-6 flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 sm:flex-row sm:items-center"
-        >
-          <div className="relative flex-1">
-            <PiMagnifyingGlass className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchTarget}
-              onChange={(e) => setSearchTarget(e.target.value)}
-              placeholder="Quick jump: dashboard, history, about, settings..."
-              className="w-full rounded-lg border border-white/15 bg-[var(--brand-navy)]/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-teal-400 focus:outline-none focus:ring-1 focus:ring-teal-400"
-            />
-          </div>
-          <button
-            type="submit"
-            className="flex items-center justify-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-4 py-2 text-xs font-bold text-[#070D1B] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
-          >
-            <span>Re-Route</span>
-            <PiArrowBendDownLeft className="h-3.5 w-3.5" />
-          </button>
-        </form>
-
-        {/* Quick Location Waypoint Pills */}
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
-          <span className="text-[11px] font-semibold text-slate-400">Waypoints:</span>
+        {/* Primary Action */}
+        <div className="mt-9">
           <Link
-            to={user ? "/dashboard" : "/login"}
-            className="rounded-lg border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-300 transition hover:bg-teal-500/20 hover:text-teal-200"
+            to={homeTarget}
+            className="inline-flex items-center justify-center rounded-full border-[1.5px] border-[var(--color-text)] bg-[var(--color-text)] px-9 py-3.5 text-base font-medium text-[var(--color-bg)] transition-transform duration-150 hover:scale-[1.03]"
           >
-            Dashboard
-          </Link>
-          <Link
-            to="/history"
-            className="rounded-lg border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-300 transition hover:bg-teal-500/20 hover:text-teal-200"
-          >
-            History
-          </Link>
-          <Link
-            to="/about"
-            className="rounded-lg border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-300 transition hover:bg-teal-500/20 hover:text-teal-200"
-          >
-            About SWAAS
-          </Link>
-          <Link
-            to="/settings"
-            className="rounded-lg border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-300 transition hover:bg-teal-500/20 hover:text-teal-200"
-          >
-            Settings
+            Find shelter
           </Link>
         </div>
 
-        {/* Primary Navigation Actions */}
-        <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-center">
-          <Link
-            to={user ? "/dashboard" : "/login"}
-            className="flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-5 py-2.5 text-xs font-bold text-[#070D1B] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
-          >
-            <PiHouse className="h-4 w-4" />
-            <span>Return to Base Camp</span>
-          </Link>
-
+        {/* Explanation & Trail Recovery Disclosure */}
+        <div className="mt-10 flex flex-col items-center">
           <button
             type="button"
-            onClick={() => navigate(-1)}
-            className="flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-white/40 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
+            onClick={() => setShow404Info((prev) => !prev)}
+            aria-expanded={show404Info}
+            className="text-xs font-medium text-[var(--color-text-muted)] underline underline-offset-4 transition-colors hover:text-[var(--color-text)] cursor-pointer"
           >
-            <PiArrowLeft className="h-4 w-4" />
-            <span>Go Back</span>
+            What means 404?
           </button>
+
+          {show404Info && (
+            <div className="mt-4 w-full max-w-md rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+              <p>
+                HTTP 404 means route{" "}
+                <span className="font-mono font-semibold text-[var(--color-text)]">
+                  {location.pathname}
+                </span>{" "}
+                does not match any active page in TrailGuard.
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(-1)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] cursor-pointer"
+                >
+                  <TbArrowLeft className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <span>Go Back</span>
+                </button>
+                <span className="inline-flex items-center gap-1 text-[var(--color-text-muted)]">
+                  <TbMapPin className="h-3.5 w-3.5 text-[var(--action-primary)]" strokeWidth={1.85} />
+                </span>
+                {waypoints.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--action-primary)] hover:text-[var(--color-text)]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Brand Watermark */}
-        <div className="mt-8 flex items-center gap-2 text-[10px] text-slate-400">
-          <PiNavigationArrow className="h-3 w-3 text-teal-400" />
-          <span>TrailGuard · Smart Wearable Assistance & Alert System</span>
+        <div className="mt-8 flex items-center gap-1.5 text-[11px] text-[var(--color-text-muted)] opacity-80">
+          <TbCompass className="h-3.5 w-3.5 text-[var(--action-primary)]" strokeWidth={1.85} />
+          <span>TrailGuard · Smart Wearable Assistance &amp; Alert System</span>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
