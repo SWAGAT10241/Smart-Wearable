@@ -75,11 +75,11 @@ export default function FallAlertModal() {
       aria-modal="true"
       aria-label="Critical Fall Detection Alert"
       data-lenis-prevent="true"
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 backdrop-blur-md bg-black/75 animate-fadeIn"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 backdrop-blur-sm bg-[oklch(0_0_0/0.65)] animate-fadeIn"
     >
       <div
         data-lenis-prevent="true"
-        className="relative flex w-[540px] max-w-[94vw] flex-col items-center gap-4 rounded-2xl border-2 bg-white dark:bg-[#0c1017] p-6 sm:p-7 text-center shadow-[0_24px_64px_oklch(0_0_0/0.65)] transition-all overflow-hidden"
+        className="relative flex w-[540px] max-w-[94vw] flex-col items-center gap-4 rounded-[var(--card-radius)] border-2 bg-[var(--surface-card)] p-6 sm:p-7 text-center shadow-2xl transition-all overflow-hidden"
         style={{
           borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
         }}
@@ -118,21 +118,21 @@ export default function FallAlertModal() {
 
         {/* Main Alert Headline */}
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text)]">
             Fall Detected
           </h1>
-          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-[var(--color-text-secondary)]">
             Emergency response protocol initiated · Confirm wearer safety immediately
           </p>
         </div>
 
         {/* Telemetry Metric Snapshot Strip */}
-        <div className="w-full grid grid-cols-2 gap-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
+        <div className="w-full grid grid-cols-2 gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-3 text-left font-mono text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <TbMapPin className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
+            <TbMapPin className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
-              <div className="text-[9px] font-bold text-slate-500 uppercase">GPS Location</div>
-              <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
+              <div className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase">GPS Location</div>
+              <div className="font-semibold text-[var(--color-text)] truncate">
                 {activeFall.latitude && activeFall.longitude
                   ? `${activeFall.latitude.toFixed(4)}, ${activeFall.longitude.toFixed(4)}`
                   : "Awaiting GNSS fix"}
@@ -141,10 +141,10 @@ export default function FallAlertModal() {
           </div>
 
           <div className="flex items-center gap-2 min-w-0">
-            <TbGauge className="h-4 w-4 text-amber-500 shrink-0" strokeWidth={1.85} />
+            <TbGauge className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
-              <div className="text-[9px] font-bold text-slate-500 uppercase">Impact Vector</div>
-              <div className="font-semibold text-slate-900 dark:text-slate-200 truncate">
+              <div className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase">Impact Vector</div>
+              <div className="font-semibold text-[var(--color-text)] truncate">
                 {activeFall.tiltAngle ? `${activeFall.tiltAngle}° Repose` : "High-G Shock"}
               </div>
             </div>
@@ -155,7 +155,7 @@ export default function FallAlertModal() {
         {error ? (
           <div
             role="alert"
-            className="w-full rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300"
+            className="w-full rounded-[var(--btn-radius)] border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300"
           >
             {error}
           </div>
@@ -193,11 +193,11 @@ export default function FallAlertModal() {
         </div>
 
         {/* Safety Protocol & Contact Information */}
-        <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-          <TbPhone className="h-3.5 w-3.5 text-teal-500 shrink-0" strokeWidth={1.85} />
+        <div className="flex items-center gap-2 text-[11px] font-medium text-[var(--color-text-muted)]">
+          <TbPhone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
           <span>
             Designated contact{" "}
-            <strong className="text-slate-700 dark:text-slate-300">
+            <strong className="text-[var(--color-text)]">
               {user?.emergencyContactName || "Rescue Coordinator"}
             </strong>{" "}
             will receive automatic dispatch telemetry.

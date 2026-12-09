@@ -6,6 +6,7 @@ import DashboardHeader from "../src/components/dashboard/DashboardHeader";
 import Landing from "../src/pages/Landing";
 import Compliance from "../src/pages/Compliance";
 import ProtectedRoute from "../src/components/ProtectedRoute";
+import NotificationBell from "../src/components/app/NotificationBell";
 import Register from "../src/pages/Register";
 import { ThemeProvider } from "../src/context/ThemeContext";
 
@@ -115,5 +116,38 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
 
     expect(screen.getByRole("status")).toBeTruthy();
     expect(screen.getByText("Loading…")).toBeTruthy();
+  });
+
+  it("closes NotificationBell on Escape and outside pointerdown, and links alerts to /history", () => {
+    render(
+      <MemoryRouter>
+        <div>
+          <NotificationBell
+            notifications={[
+              {
+                id: "n-1",
+                title: "severe fall detected",
+                message: "Check rider coordinates",
+                time: "10:15 AM",
+              },
+            ]}
+          />
+          <button type="button">Outside Target</button>
+        </div>
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Notifications/i }));
+    const region = screen.getByRole("region", { name: /Recent alert notifications/i });
+    expect(region).toBeTruthy();
+    expect(screen.getByRole("link", { name: /severe fall detected/i }).getAttribute("href")).toBe("/history");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("region", { name: /Recent alert notifications/i })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Notifications/i }));
+    expect(screen.getByRole("region", { name: /Recent alert notifications/i })).toBeTruthy();
+    fireEvent.pointerDown(screen.getByRole("button", { name: /Outside Target/i }));
+    expect(screen.queryByRole("region", { name: /Recent alert notifications/i })).toBeNull();
   });
 });
