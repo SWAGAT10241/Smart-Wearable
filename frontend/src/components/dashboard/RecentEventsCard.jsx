@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { TbGauge, TbShieldCheck } from "react-icons/tb";
+import { Link } from "react-router-dom";
+import { TbArrowRight, TbGauge, TbShieldCheck } from "react-icons/tb";
 import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
 
 export default function RecentEventsCard({ recentFalls = [] }) {
@@ -35,6 +36,14 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               <span>Triage & Risk</span>
             </button>
 
+            <Link
+              to="/history"
+              className="flex items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
+            >
+              <span>History</span>
+              <TbArrowRight className="h-3 w-3" strokeWidth={1.85} />
+            </Link>
+
             <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
               {recentFalls.length} today
             </span>
@@ -46,39 +55,20 @@ export default function RecentEventsCard({ recentFalls = [] }) {
         className="min-h-0 flex-1 overflow-y-auto pr-[var(--space-1)] scrollbar-thin"
       >
         {recentFalls.length === 0 ? (
-          <div
-            className="flex h-full flex-col items-center justify-center gap-2.5 rounded-[var(--radius-card-inner)] border p-[var(--space-6)] text-center transition-all"
-            style={{
-              borderColor: "oklch(0.60 0.18 155 / 0.25)",
-              background: "oklch(0.24 0.10 155 / 0.08)",
-            }}
-          >
-            {/* Live Monitoring Status Emblem */}
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-full border"
-              style={{
-                background: "oklch(0.24 0.10 155 / 0.35)",
-                borderColor: "oklch(0.60 0.18 155)",
-                color: "oklch(0.96 0.16 155)",
-              }}
-            >
-              <TbShieldCheck className="h-5 w-5" strokeWidth={1.85} />
-            </div>
+          <div className="flex h-full flex-col items-center justify-center gap-2 rounded-[var(--radius-card-inner)] border border-[var(--border-default)] bg-[var(--surface-elevated)]/40 p-[var(--space-6)] text-center">
+            <TbShieldCheck
+              className="h-6 w-6 text-[var(--status-optimal)]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
 
             <div>
-              <div className="text-sm font-bold tracking-tight text-[var(--color-text)]">
-                Incident Detection Armed
+              <div className="text-sm font-semibold tracking-tight text-[var(--color-text)]">
+                No Incidents Recorded
               </div>
 
-              <div
-                className="mt-1 text-xs font-semibold tracking-wide font-mono"
-                style={{ color: "oklch(0.85 0.18 155)" }}
-              >
-                NOMINAL · 50Hz IMU SAMPLING ACTIVE
-              </div>
-
-              <p className="mt-1.5 text-[11px] text-[var(--color-text-muted)] max-w-[240px] mx-auto">
-                No falls or hard impacts detected in this session.
+              <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-[230px] mx-auto">
+                50Hz impact monitoring is running. Alerts will appear here if triggered.
               </p>
             </div>
           </div>

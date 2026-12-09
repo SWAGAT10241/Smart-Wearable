@@ -11,19 +11,19 @@ export default function MiniStats({ items = [] }) {
   if (!Array.isArray(items) || items.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-xs">
+    <div className="grid grid-cols-3 border-t border-[var(--border-default)] pt-2.5">
       {items.map(([label, value], index) => (
         <div
           key={`${label}-${index}`}
           className={`min-w-0 text-center ${
-            index > 0 ? "border-l border-slate-200 dark:border-slate-800" : ""
+            index > 0 ? "border-l border-[var(--border-default)]" : ""
           } px-1.5`}
         >
-          <div className="truncate font-mono text-xs font-black tabular-nums text-slate-950 dark:text-white sm:text-sm">
+          <div className="truncate font-mono text-xs font-bold tabular-nums text-[var(--color-text)] sm:text-sm">
             {value}
           </div>
 
-          <div className="mt-0.5 truncate font-mono text-[9px] font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
+          <div className="mt-0.5 truncate font-mono text-[9px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
             {label}
           </div>
         </div>

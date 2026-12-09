@@ -19,6 +19,7 @@ const Register = lazy(() => import("./pages/Register"));
 const OAuthSuccess = lazy(() => import("./pages/OAuthSuccess"));
 const CompleteProfile = lazy(() => import("./pages/CompleteProfile"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Activity = lazy(() => import("./pages/Activity"));
 const History = lazy(() => import("./pages/History"));
 const Settings = lazy(() => import("./pages/Settings"));
 const About = lazy(() => import("./pages/About"));
@@ -36,6 +37,7 @@ const Compliance = lazy(() => import("./pages/Compliance"));
 // Register route prefetch loaders at application root to avoid circular dependencies
 registerRouteLoaders({
   "/dashboard": () => import("./pages/Dashboard"),
+  "/activity": () => import("./pages/Activity"),
   "/history": () => import("./pages/History"),
   "/settings": () => import("./pages/Settings"),
   "/about": () => import("./pages/About"),
@@ -95,6 +97,7 @@ export default function App() {
 
                       <Route element={<ProtectedRoute />}>
                         <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/activity" element={<Activity />} />
                         <Route path="/history" element={<History />} />
                         <Route path="/settings" element={<Settings />} />
                         <Route path="/about" element={<About />} />

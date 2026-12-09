@@ -16,6 +16,7 @@ import {
   TbMoon,
   TbSettings,
   TbSun,
+  TbWalk,
 } from "react-icons/tb";
 import { triggerOnboardingTour } from "../lib/onboardingTour";
 
@@ -32,8 +33,13 @@ const OPERATIONS_NAV_ITEMS = [
     to: "/dashboard",
     label: "Dashboard",
     icon: TbLayoutDashboard,
-    badge: "LIVE",
     hasAlertBadge: true,
+  },
+  {
+    to: "/activity",
+    label: "Activity",
+    icon: TbWalk,
+    hasAlertBadge: false,
   },
   {
     to: "/history",
@@ -234,19 +240,9 @@ export default function Sidebar() {
             </span>
 
             {!isCollapsed && (
-              <div className="flex flex-col min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[17px] font-bold tracking-tight text-white font-sans leading-tight">
-                    TrailGuard
-                  </span>
-                  <span className="rounded-[var(--radius-xs)] border border-teal-400/40 bg-teal-500/15 px-1 py-0.2 font-mono text-[8px] font-bold text-teal-300 tracking-wider">
-                    RESCUE
-                  </span>
-                </div>
-                <span className="text-[10px] font-sans text-slate-400 font-medium leading-tight">
-                  Safety System
-                </span>
-              </div>
+              <span className="truncate text-[17px] font-bold tracking-tight text-white font-sans leading-tight">
+                TrailGuard
+              </span>
             )}
           </Link>
 
@@ -272,7 +268,7 @@ export default function Sidebar() {
         <div className="mb-3" data-tour="wearable-status">
           {selectedDevice ? (
             <div
-              className={`rounded-xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-2.5 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.08),0_4px_12px_oklch(0_0_0/0.2)] backdrop-blur-md transition-all ${
+              className={`rounded-xl border border-white/10 bg-[var(--brand-navy-card-bg)] p-2.5 transition-colors ${
                 isCollapsed ? "flex justify-center p-2" : "flex items-center justify-between gap-2"
               }`}
             >

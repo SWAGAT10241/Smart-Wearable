@@ -1,5 +1,5 @@
 import React from "react";
-import { TbClock } from "react-icons/tb";
+import { TbArrowRight, TbClock } from "react-icons/tb";
 import useUpdatedTime from "../hooks/useUpdatedTime";
 import { useTheme } from "../context/ThemeContext";
 import MiniStats from "./common/MiniStats";
@@ -176,123 +176,43 @@ const STATUS_COLORS = {
     },
     standby: {
       text: "oklch(0.28 0.04 250)",
-      bg: "#ffffff",
-      border: "oklch(0.20 0.01 240 / 0.22)",
+      bg: "var(--surface-elevated)",
+      border: "var(--border-default)",
       dot: "oklch(0.38 0.04 250)",
     },
   },
 };
 
-const STYLES = {
+export const SENSOR_STYLES = {
   heart: {
     color: "oklch(0.55 0.24 25)",
     darkColor: "oklch(0.75 0.19 25)",
-    lightBg:
-      "linear-gradient(180deg, oklch(0.985 0.015 25) 0%, #ffffff 32%, #ffffff 100%)",
-    darkBg:
-      "linear-gradient(180deg, #161a29 0%, #0f172a 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.58 0.22 25)",
-    dropletDeep: "oklch(0.40 0.24 25)",
-    dropletDarkBase: "#0f172a",
-    dropletDarkRim: "oklch(0.70 0.14 25 / 0.50)",
-    lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.55 0.24 25 / 0.40), transparent)",
-    darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.75 0.19 25 / 0.60), transparent)",
     lightBorder: "oklch(0.88 0.02 25)",
     darkBorder: "oklch(0.30 0.03 25)",
-    lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
-    darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   oxygen: {
     color: "oklch(0.58 0.18 165)",
     darkColor: "oklch(0.76 0.16 165)",
-    lightBg:
-      "linear-gradient(180deg, oklch(0.985 0.015 165) 0%, #ffffff 32%, #ffffff 100%)",
-    darkBg:
-      "linear-gradient(180deg, #10222a 0%, #0f172a 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.56 0.18 165)",
-    dropletDeep: "oklch(0.38 0.18 165)",
-    dropletDarkBase: "#0f172a",
-    dropletDarkRim: "oklch(0.70 0.12 165 / 0.50)",
-    lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.58 0.18 165 / 0.40), transparent)",
-    darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.76 0.16 165 / 0.60), transparent)",
     lightBorder: "oklch(0.88 0.02 165)",
     darkBorder: "oklch(0.30 0.03 165)",
-    lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
-    darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   temperature: {
     color: "oklch(0.65 0.18 60)",
     darkColor: "oklch(0.78 0.16 60)",
-    lightBg:
-      "linear-gradient(180deg, oklch(0.985 0.015 60) 0%, #ffffff 32%, #ffffff 100%)",
-    darkBg:
-      "linear-gradient(180deg, #1c1c24 0%, #0f172a 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.60 0.18 60)",
-    dropletDeep: "oklch(0.42 0.18 60)",
-    dropletDarkBase: "#0f172a",
-    dropletDarkRim: "oklch(0.70 0.12 60 / 0.50)",
-    lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.65 0.18 60 / 0.40), transparent)",
-    darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.78 0.16 60 / 0.60), transparent)",
     lightBorder: "oklch(0.88 0.02 60)",
     darkBorder: "oklch(0.30 0.03 60)",
-    lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
-    darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   humidity: {
     color: "oklch(0.60 0.18 235)",
     darkColor: "oklch(0.76 0.16 235)",
-    lightBg:
-      "linear-gradient(180deg, oklch(0.985 0.015 235) 0%, #ffffff 32%, #ffffff 100%)",
-    darkBg:
-      "linear-gradient(180deg, #111e2e 0%, #0f172a 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.58 0.18 235)",
-    dropletDeep: "oklch(0.40 0.18 235)",
-    dropletDarkBase: "#0f172a",
-    dropletDarkRim: "oklch(0.70 0.12 235 / 0.50)",
-    lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.60 0.18 235 / 0.40), transparent)",
-    darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.76 0.16 235 / 0.60), transparent)",
     lightBorder: "oklch(0.88 0.02 235)",
     darkBorder: "oklch(0.30 0.03 235)",
-    lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
-    darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
   pressure: {
     color: "oklch(0.58 0.20 285)",
     darkColor: "oklch(0.76 0.18 285)",
-    lightBg:
-      "linear-gradient(180deg, oklch(0.985 0.015 285) 0%, #ffffff 32%, #ffffff 100%)",
-    darkBg:
-      "linear-gradient(180deg, #17182c 0%, #0f172a 45%, #0b0f19 100%)",
-    dropletColor: "oklch(0.54 0.20 285)",
-    dropletDeep: "oklch(0.38 0.20 285)",
-    dropletDarkBase: "#0f172a",
-    dropletDarkRim: "oklch(0.70 0.12 285 / 0.50)",
-    lightHairline:
-      "linear-gradient(90deg, transparent, oklch(0.58 0.20 285 / 0.40), transparent)",
-    darkHairline:
-      "linear-gradient(90deg, transparent, oklch(0.76 0.18 285 / 0.60), transparent)",
     lightBorder: "oklch(0.88 0.02 285)",
     darkBorder: "oklch(0.30 0.03 285)",
-    lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
-    darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
   },
 };
 
@@ -314,8 +234,10 @@ export default function StatCard({
   signal = [],
   normalRange,
   updatedAt,
+  compact = false,
+  onInspect,
 }) {
-  const style = STYLES[iconType] || STYLES.oxygen;
+  const style = SENSOR_STYLES[iconType] || SENSOR_STYLES.oxygen;
   const updatedText = useUpdatedTime(updatedAt);
   const displayStatus = status || (value !== "--" ? "Nominal" : "Standby");
 
@@ -339,36 +261,96 @@ export default function StatCard({
     ? "oklch(1 0 0 / 0.12)"
     : style.lightBorder;
   const iconColor = isDark ? (style.darkColor || style.color) : style.color;
-
   const currentBorder = isDark ? style.darkBorder : style.lightBorder;
-  const currentHairline = isDark ? style.darkHairline : style.lightHairline;
-  const currentCardBg = isDark ? style.darkBg : style.lightBg;
-  const currentCardShadow = isDark ? style.darkShadow : style.lightShadow;
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={onInspect}
+        aria-label={`Inspect ${label} chart and stats`}
+        className="group flex h-full w-full min-w-0 flex-col justify-between rounded-[var(--card-radius)] border p-3.5 text-left transition-colors duration-150 hover:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] cursor-pointer"
+        style={{
+          background: "var(--surface-card)",
+          borderColor: currentBorder,
+          boxShadow: "var(--shadow-card)",
+        }}
+      >
+        <div className="flex w-full items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors"
+              style={{
+                background: iconBoxBg,
+                borderColor: iconBoxBorder,
+                color: iconColor,
+              }}
+            >
+              {icon}
+            </div>
+            <span className="truncate text-[11px] font-bold tracking-wider text-[var(--color-text)] uppercase font-mono">
+              {label}
+            </span>
+          </div>
+
+          <span
+            className="shrink-0 flex items-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono border"
+            style={{
+              background: statusStyle.bg,
+              borderColor: statusStyle.border,
+              color: statusStyle.text,
+            }}
+          >
+            <span
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ background: statusStyle.dot }}
+            />
+            <span>{displayStatus}</span>
+          </span>
+        </div>
+
+        <div className="my-2.5 flex items-baseline gap-1.5">
+          <span
+            key={value}
+            className="animate-telemetry-flash text-2xl sm:text-3xl font-black leading-none tracking-tight tabular-nums text-[var(--color-text)]"
+          >
+            {value}
+          </span>
+          {unit && (
+            <span className="text-xs font-semibold font-mono text-[var(--color-text-secondary)]">
+              {unit}
+            </span>
+          )}
+        </div>
+
+        <div className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-default)] pt-2 text-[11px] font-medium text-[var(--color-text-muted)] font-mono">
+          <span className="truncate">
+            {updatedText ? `Updated ${updatedText}` : "Live telemetry"}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-teal-600 dark:text-teal-400 transition-transform group-hover:translate-x-0.5">
+            <span>Details</span>
+            <TbArrowRight className="h-3 w-3" strokeWidth={2} />
+          </span>
+        </div>
+      </button>
+    );
+  }
 
   return (
     <article
-      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-500/60"
+      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[var(--card-radius)] border p-4 transition-colors duration-200 hover:border-teal-500/60"
       style={{
-        background: currentCardBg,
+        background: "var(--surface-card)",
         borderColor: currentBorder,
-        boxShadow: currentCardShadow,
+        boxShadow: "var(--shadow-card)",
       }}
     >
-      {/* Subtle Top Accent Hairline */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-        style={{
-          background: currentHairline,
-        }}
-        aria-hidden="true"
-      />
-
       <div className="relative z-10">
         {/* Metric Title, Icon & Status Flag */}
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
               style={{
                 background: iconBoxBg,
                 borderColor: iconBoxBorder,
@@ -378,14 +360,14 @@ export default function StatCard({
               {icon}
             </div>
 
-            <span className="truncate text-sm font-black tracking-wider text-slate-900 dark:text-white uppercase font-mono">
+            <span className="truncate text-xs font-bold tracking-wider text-[var(--color-text)] uppercase font-mono">
               {label}
             </span>
           </div>
 
-          {/* Tactical Status Flag Pill */}
+          {/* Status Tag */}
           <span
-            className="shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider font-mono border"
+            className="shrink-0 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono border"
             style={{
               background: statusStyle.bg,
               borderColor: statusStyle.border,
@@ -404,20 +386,20 @@ export default function StatCard({
         <div className="mb-3 flex min-h-[38px] items-baseline gap-1.5">
           <span
             key={value}
-            className="animate-telemetry-flash text-3xl font-black leading-none tracking-tight tabular-nums text-slate-950 dark:text-white"
+            className="animate-telemetry-flash text-3xl font-black leading-none tracking-tight tabular-nums text-[var(--color-text)]"
           >
             {value}
           </span>
 
           {unit && (
-            <span className="text-xs font-bold font-mono text-slate-800 dark:text-slate-300">
+            <span className="text-xs font-semibold font-mono text-[var(--color-text-secondary)]">
               {unit}
             </span>
           )}
         </div>
 
-        {/* Recessed Tactical Display Screen (86px height across all 5 cards) */}
-        <div className="mb-3 flex h-[86px] w-full flex-col justify-center overflow-hidden rounded-[var(--radius-card-inner)] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-inner">
+        {/* Clean Chart Area */}
+        <div className="mb-2.5 flex h-[82px] w-full flex-col justify-center overflow-hidden">
           {variant === "ppg" && (
             <LineTrace
               color={isDark ? style.darkColor : style.color}
@@ -461,17 +443,12 @@ export default function StatCard({
           {variant === "plain" && <div className="h-[86px]" />}
         </div>
 
-        {/* Normal Range Reference Indicator */}
+        {/* Normal Range Reference Caption */}
         {normalRange && (
-          <div className="mb-3 flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 px-2.5 py-1 shadow-xs">
-            <span
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ background: "#10b981" }}
-            />
+          <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] font-mono">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-optimal)]" />
 
-            <span className="truncate text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">
-              {normalRange}
-            </span>
+            <span className="truncate">{normalRange}</span>
           </div>
         )}
       </div>
@@ -484,7 +461,7 @@ export default function StatCard({
 
         {/* Relative Updated Timestamp */}
         {updatedText && (
-          <div className="mt-2.5 flex items-center gap-1.5 border-t border-black/15 dark:border-white/10 pt-2 text-[11px] font-bold text-slate-700 dark:text-slate-300 font-mono">
+          <div className="mt-2 flex items-center gap-1.5 border-t border-[var(--border-default)] pt-2 text-[11px] font-medium text-[var(--color-text-muted)] font-mono">
             <TbClock className="text-xs" strokeWidth={1.85} />
             <span>Last seen {updatedText}</span>
           </div>

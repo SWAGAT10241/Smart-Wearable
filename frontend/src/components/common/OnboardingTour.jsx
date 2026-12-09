@@ -294,7 +294,7 @@ export default function OnboardingTour() {
             width: `${targetRect.width}px`,
             height: `${targetRect.height}px`,
             boxShadow:
-              "0 0 0 9999px rgba(2, 6, 23, 0.72), 0 0 28px rgba(45, 212, 191, 0.35)",
+              "0 0 0 9999px oklch(0.11 0.01 240 / 0.72), 0 0 28px oklch(0.78 0.14 175 / 0.35)",
           }}
         />
       )}

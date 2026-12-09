@@ -70,14 +70,6 @@ export default function GaugeBar({ pct = 0, color }) {
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between py-1 px-1">
-      {/* Standby Watermark Badge (Aligned with Heart Rate, Humidity, and Pressure) */}
-      {isStandby && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <span className="rounded-md bg-white dark:bg-slate-900 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm">
-            Standby
-          </span>
-        </div>
-      )}
 
       {/* Segmented Meter Track */}
       <div className="relative flex h-[48px] w-full items-end justify-between gap-[3px] px-0.5">
@@ -102,7 +94,7 @@ export default function GaugeBar({ pct = 0, color }) {
                   className="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center z-10"
                   title="95% Optimal Threshold Target"
                 >
-                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)]" />
+                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_oklch(0.65_0.19_155/0.70)]" />
                   <div className="w-[1px] h-1 bg-emerald-500/60" />
                 </div>
               )}
@@ -118,20 +110,20 @@ export default function GaugeBar({ pct = 0, color }) {
                     ? activeColor
                     : isStandby
                       ? isOptimalZone
-                        ? "rgba(16, 185, 129, 0.08)"
+                        ? "oklch(0.65 0.19 155 / 0.08)"
                         : isWarningZone
-                          ? "rgba(245, 158, 11, 0.07)"
-                          : "rgba(239, 68, 68, 0.06)"
-                      : "rgba(125, 125, 125, 0.12)",
+                          ? "oklch(0.72 0.18 65 / 0.07)"
+                          : "oklch(0.62 0.24 25 / 0.06)"
+                      : "oklch(0.55 0.01 240 / 0.12)",
                   border: isActive
                     ? `1px solid ${activeColor}`
                     : isStandby
                       ? isOptimalZone
-                        ? "1px solid rgba(16, 185, 129, 0.20)"
+                        ? "1px solid oklch(0.65 0.19 155 / 0.20)"
                         : isWarningZone
-                          ? "1px solid rgba(245, 158, 11, 0.18)"
-                          : "1px solid rgba(239, 68, 68, 0.15)"
-                      : "1px solid rgba(125, 125, 125, 0.18)",
+                          ? "1px solid oklch(0.72 0.18 65 / 0.18)"
+                          : "1px solid oklch(0.62 0.24 25 / 0.15)"
+                      : "1px solid oklch(0.55 0.01 240 / 0.18)",
                   boxShadow: isActive
                     ? isPeakActive
                       ? `0 0 10px ${activeGlow}, 0 0 4px ${activeColor}`
@@ -161,7 +153,7 @@ export default function GaugeBar({ pct = 0, color }) {
 
         {/* Optimal Target Zone Legend / Live Status */}
         <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_4px_rgba(16,185,129,0.8)]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_4px_oklch(0.65_0.19_155/0.80)]" />
           {isStandby ? "≥95% Optimal" : `${value.toFixed(0)}% • ${statusBadgeText}`}
         </span>
       </div>
