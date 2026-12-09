@@ -54,7 +54,7 @@ export default function Field({
 
       <div className="relative">
         {(isEmail || isPassword) && (
-          <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-[20px] text-[var(--color-text-muted)]">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 flex -translate-y-1/2 items-center text-[19px] text-[var(--color-text-muted)]">
             {isEmail ? <PiEnvelope /> : <PiLockKey />}
           </span>
         )}
@@ -71,8 +71,8 @@ export default function Field({
             transition-all placeholder:text-[var(--color-text-muted)]
             focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/15
             disabled:cursor-not-allowed disabled:opacity-60
-            ${isEmail || isPassword ? "pl-12" : ""}
-            ${isPassword || isEmail ? "pr-12" : ""}
+            ${isEmail || isPassword ? "pl-10" : ""}
+            ${isPassword || (isEmail && isEmailValid) ? "pr-11" : ""}
           `}
         />
 

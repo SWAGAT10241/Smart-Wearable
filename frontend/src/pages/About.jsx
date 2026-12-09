@@ -53,17 +53,10 @@ export default function About() {
 
           <div className="relative z-10 flex flex-col gap-5">
             {/* Domain Telemetry Eyebrow */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-400">
                 <PiShieldCheck className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
-              </span>
-              <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)]">
-                Autonomous Wilderness Safety
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Off-Grid Ready · 15km LoRa
               </span>
             </div>
 
@@ -73,30 +66,8 @@ export default function About() {
                 Protection That Goes Where Cell Towers Can't
               </h1>
               <p className="mt-3 max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                TrailGuard (SWAAS) is an autonomous safety companion designed for lone hikers, mountaineers,
-                and search-and-rescue teams. Combining real-time on-wrist biometrics, edge kinematic fall
-                detection, and long-range sub-GHz mesh telemetry, TrailGuard ensures you never explore alone.
+                TrailGuard (SWAAS) pairs wrist vitals, fall detection, and long-range LoRa radio so hikers and mountain rescue teams stay connected where cell towers drop out.
               </p>
-            </div>
-
-            {/* Quick Tactical Specs Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--color-border)] font-mono text-xs">
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>868MHz LoRa Mesh</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>Ed25519 Device Auth</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>200Hz Edge IMU</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>7-Day Local Buffer</span>
-              </div>
             </div>
           </div>
         </div>
@@ -151,31 +122,31 @@ function OverviewTab() {
   const pillars = [
     {
       icon: PiBroadcast,
-      title: "Zero-Cellular Autonomy",
-      spec: "15 km Sub-GHz Mesh",
+      title: "Works Beyond Cell Towers",
+      spec: "15 km LoRa Mesh",
       description:
-        "Standard smartwatches stop working when cell signal drops. TrailGuard features an integrated long-range radio (LoRa) capable of beaconing distress signals directly to basecamps and rangers up to 15 kilometers away.",
+        "Built-in LoRa radio sends distress pings straight to basecamps and rangers up to 15 km away without cellular coverage.",
     },
     {
       icon: PiHeartbeat,
-      title: "Autonomous Fall Detection",
-      spec: "200Hz Dynamic IMU",
+      title: "Automatic Fall Detection",
+      spec: "200Hz IMU",
       description:
-        "High-rate motion tracking analyzes sudden impact g-forces (>3.0g), body orientation, and post-fall stillness to distinguish real emergencies from dropped backpacks, minimizing false alarms.",
+        "Watches sudden impact (>3.0g), tilt angle, and post-fall stillness so dropped gear won't set off rescue alarms.",
     },
     {
       icon: PiHeart,
-      title: "Continuous Vitals Monitoring",
-      spec: "PPG Infrared + Red",
+      title: "Live Vitals Check",
+      spec: "PPG Red + IR",
       description:
-        "Tracks your heart rate and blood oxygen levels (SpO₂) in real time. If fatigue, hypoxia, or abnormal vitals are detected at altitude, the system issues early advisory alerts.",
+        "Tracks heart rate and blood oxygen (SpO₂) on your wrist and flags abnormal drops at high altitude.",
     },
     {
       icon: PiLifebuoy,
-      title: "One-Touch Emergency SOS",
-      spec: "Instant GNSS Dispatch",
+      title: "One-Touch SOS",
+      spec: "Direct GPS Alert",
       description:
-        "A dedicated physical SOS button triggers an immediate emergency packet broadcasting your exact satellite coordinates, elevation, and latest vital signs to emergency contacts.",
+        "Hold the physical SOS button to send your GPS fix, elevation, and latest vitals to emergency contacts right away.",
     },
   ];
 
@@ -267,28 +238,28 @@ function HowItWorksTab() {
     {
       step: "01",
       title: "On-Wrist Sensing",
-      desc: "The ESP32-S3 wearable continuously samples pulse, blood oxygen, altitude, motion, and barometric pressure directly on your wrist.",
+      desc: "The ESP32-S3 band tracks pulse, blood oxygen, motion, temperature, and air pressure right on your wrist.",
       tag: "Sensors & Sampling",
       icon: PiCpu,
     },
     {
       step: "02",
-      title: "Local Edge Processing",
-      desc: "Data is analyzed directly on the companion device. If you're safe, telemetry stays strictly stored in your private local archive.",
-      tag: "Zero-Cloud Normal",
+      title: "Local Processing",
+      desc: "Readings stay on your phone in local storage while everything is normal—nothing goes to the cloud.",
+      tag: "Local Normal",
       icon: PiDeviceMobile,
     },
     {
       step: "03",
       title: "Distress Detection",
-      desc: "If a severe fall occurs or the SOS trigger is pushed, the device alerts you with a 30-second haptic countdown before calling for rescue.",
+      desc: "On a hard fall or SOS press, your band vibrates for 30 seconds so you can cancel false alerts.",
       tag: "30s Cancel Window",
       icon: PiLightning,
     },
     {
       step: "04",
-      title: "Rescue Coordination",
-      desc: "Emergency responders receive your exact GPS coordinates, altitude profile, and recent vitals to dispatch immediate search and medical aid.",
+      title: "Rescue Dispatch",
+      desc: "Rescuers get your GPS location, elevation, and recent vitals so they know where to go and what to bring.",
       tag: "SAR Dispatch",
       icon: PiMapPin,
     },
@@ -439,22 +410,22 @@ function PrivacyTab() {
   const commitments = [
     {
       title: "Local-First Storage",
-      desc: "Your continuous everyday health data (heart rate, step counts, routine coordinates) stays strictly stored on your phone. It is never automatically uploaded to any cloud server during normal safe conditions.",
-      badge: "Zero-Cloud Normal",
+      desc: "Routine heart rate and location logs stay on your device—never automatically streamed to the cloud while you're safe.",
+      badge: "Local By Default",
     },
     {
       title: "Emergency-Only Cloud Sharing",
-      desc: "Cloud transmission only activates when an SOS button is triggered or a verified fall countdown expires without cancellation. Cloud sharing is strictly bounded to the active emergency.",
+      desc: "Uploads start only on SOS or an uncancelled fall, and stay strictly limited to that emergency.",
       badge: "Incident Bounded",
     },
     {
       title: "Hardware Device Authentication",
-      desc: "Every TrailGuard wearable contains a dedicated hardware digital key. Unauthorized devices cannot spoof your identity or inject counterfeit readings.",
+      desc: "Each band has its own hardware key, so unknown devices can't spoof your ID or inject fake alerts.",
       badge: "Ed25519 Verified",
     },
     {
       title: "Automated Data Expiration",
-      desc: "Once an emergency incident is fully resolved, all transient real-time emergency records expire and are automatically purged, ensuring your location history is never retained indefinitely.",
+      desc: "Emergency sessions automatically expire after 48 hours so your trail history isn't kept forever.",
       badge: "48-Hour TTL Purge",
     },
   ];

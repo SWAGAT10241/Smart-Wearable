@@ -162,7 +162,7 @@ export default function HistorySharePanel({
   };
 
   return (
-    <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
+    <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
           <PiCalendarBlank className="h-4 w-4 text-teal-400" />
@@ -178,7 +178,7 @@ export default function HistorySharePanel({
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+          className="rounded-[var(--btn-radius)] border-[1.5px] border-transparent bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           {expanded ? "Hide Range & Requests" : "Custom Range / Request User"}
         </button>
@@ -189,7 +189,7 @@ export default function HistorySharePanel({
           {feedback && (
             <div
               role="status"
-              className={`rounded-xl border px-3 py-2 text-xs font-medium ${
+              className={`rounded-md border px-3 py-2 text-xs font-medium ${
                 feedback.type === "error"
                   ? "border-red-500/30 bg-red-500/10 text-red-400"
                   : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
@@ -235,7 +235,7 @@ export default function HistorySharePanel({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="submit"
-                className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+                className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
               >
                 Apply Range
               </button>
@@ -243,7 +243,7 @@ export default function HistorySharePanel({
                 type="button"
                 disabled={busy || !deviceId}
                 onClick={handleRequestFromUser}
-                className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-3 py-1.5 text-xs font-semibold text-[#070D1B] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
               >
                 <PiCloudArrowDown className="h-3.5 w-3.5" />
                 <span>Request From User</span>
@@ -253,7 +253,7 @@ export default function HistorySharePanel({
 
           {/* Pending Requests for Device Owner */}
           {pending.length > 0 && (
-            <div className="space-y-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+            <div className="space-y-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                 Pending Consent Requests ({pending.length})
               </div>
@@ -276,7 +276,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "approve")}
-                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-400 hover:text-[#070D1B] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
                     >
                       <PiCheckCircle className="h-3.5 w-3.5" />
                       <span>Approve</span>
@@ -285,7 +285,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "reject")}
-                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-red-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors cursor-pointer"
                     >
                       <PiXCircle className="h-3.5 w-3.5" />
                       <span>Decline</span>

@@ -209,7 +209,7 @@ export default function History() {
     <AppLayout>
       <div className="flex flex-col gap-3.5">
         {/* HEADER & CONTROLS */}
-        <div className="flex flex-col gap-3 rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
@@ -221,7 +221,7 @@ export default function History() {
                   onClick={() =>
                     incidentsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-amber-500 bg-transparent px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-400 transition-colors hover:bg-amber-400 hover:text-[#070D1B] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500 bg-transparent px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-400 transition-colors hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
                 >
                   <PiWarning className="h-3.5 w-3.5" />
                   <span>{fallStats.unresolved} Open Incident{fallStats.unresolved > 1 ? "s" : ""}</span>
@@ -278,7 +278,7 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh telemetry and incident history"
-              className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <PiArrowsClockwise className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-400" : ""}`} />
               <span>Refresh</span>
@@ -440,10 +440,10 @@ export default function History() {
           {loading && !mapCenterLocation ? (
             <LiveMapSkeleton />
           ) : (
-            <div className="flex flex-col rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm">
+            <div className="flex flex-col rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/10 text-[var(--brand-teal)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-teal-500/30 bg-teal-500/10 text-[var(--brand-teal)]">
                     <PiMapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -475,7 +475,7 @@ export default function History() {
                 </div>
               </div>
 
-              <div className="h-[360px] overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] sm:h-[400px]">
+              <div className="h-[360px] overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] sm:h-[400px]">
                 {mapCenterLocation ? (
                   <LiveMap
                     latitude={mapCenterLocation.latitude}
@@ -495,12 +495,12 @@ export default function History() {
         {/* FALL INCIDENTS CATEGORIZED TIMELINE */}
         <div
           ref={incidentsSectionRef}
-          className="flex flex-col rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm"
+          className="flex flex-col rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm"
         >
           {/* Header & Badges */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400">
                 <PiShield className="h-5 w-5" />
               </div>
               <div>
@@ -535,7 +535,7 @@ export default function History() {
           {actionFeedback && (
             <div
               role="status"
-              className={`mb-3 flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium ${
+              className={`mb-3 flex items-center justify-between rounded-md border px-3 py-2 text-xs font-medium ${
                 actionFeedback.type === "error"
                   ? "border-red-500/30 bg-red-500/10 text-red-400"
                   : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
@@ -555,7 +555,7 @@ export default function History() {
 
           {/* Filter & Search Toolbar */}
           {falls.length > 0 && (
-            <div className="mb-3 flex flex-col gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mb-3 flex flex-col gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
               {/* Severity & Window Chips */}
               <div className="flex flex-wrap items-center gap-1">
                 {[
@@ -595,7 +595,7 @@ export default function History() {
                       setFallSeverityFilter(chip.id);
                       setCurrentPage(1);
                     }}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                    className={`rounded-sm px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                       fallSeverityFilter === chip.id ? chip.activeClass : chip.inactiveClass
                     }`}
                   >
@@ -792,13 +792,13 @@ export default function History() {
                               </div>
                             </div>
 
-                            {/* Right: Interactive Actions */}
+                            {/* Right: Interactive Actions (Primary / Secondary / Tertiary hierarchy) */}
                             <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                               {item.hasValidLocation && (
                                 <button
                                   type="button"
                                   onClick={() => handleLocateFall(fall)}
-                                  className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
                                   title="Focus coordinates on GPS map"
                                 >
                                   <PiNavigationArrow className="h-3 w-3" />
@@ -809,7 +809,7 @@ export default function History() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenTriage(fall)}
-                                className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-teal-400 transition-colors hover:bg-teal-400 hover:text-[#070D1B] cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-teal-400 transition-colors hover:bg-teal-400 hover:text-slate-950 cursor-pointer"
                                 title="Inspect kinematic risk breakdown and rescue triage"
                               >
                                 <PiGauge className="h-3 w-3" />
@@ -822,7 +822,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "confirmed_false_alarm")}
-                                    className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:opacity-50 cursor-pointer"
+                                    className="rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
                                   >
                                     False Alarm
                                   </button>
@@ -830,7 +830,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "resolved")}
-                                    className="rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-2 py-1 text-[11px] font-semibold text-emerald-400 transition-colors hover:bg-emerald-400 hover:text-[#070D1B] disabled:opacity-50 cursor-pointer"
+                                    className="rounded-[var(--btn-radius)] border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 transition-colors hover:bg-transparent hover:text-emerald-400 disabled:opacity-50 cursor-pointer"
                                   >
                                     Resolve
                                   </button>
@@ -897,7 +897,7 @@ export default function History() {
                     aria-label="Previous incidents page"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage <= 1}
-                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
                     <PiCaretLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -913,7 +913,7 @@ export default function History() {
                     aria-label="Next incidents page"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage >= totalPages}
-                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
                     <span>Next</span>
                     <PiCaretRight className="h-3.5 w-3.5" />

@@ -54,14 +54,14 @@ export default function Login() {
         </>
       }
     >
-      <Card className="w-full max-w-[var(--auth-card-max-width)] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
+      <Card className="w-full max-w-[var(--auth-card-max-width)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl">
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Sign In
             </CardTitle>
             <CardDescription className="text-sm text-slate-500 dark:text-slate-400">
-              Enter your credentials to access your safety dashboard.
+              Sign in to check your wearable and trail status.
             </CardDescription>
           </div>
           <Badge
@@ -123,9 +123,9 @@ export default function Login() {
             {/* Divider: Clean Tailwind line */}
             <div className="relative my-3 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+                <div className="w-full border-t border-[var(--border-default)]" />
               </div>
-              <div className="relative bg-white/95 dark:bg-slate-900/90 px-3 text-xs uppercase tracking-wider text-slate-400">
+              <div className="relative bg-[var(--surface-card)] px-3 text-xs uppercase tracking-wider text-[var(--text-muted)]">
                 or
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function Login() {
           </form>
         </CardContent>
 
-        <CardFooter className="justify-center border-t border-slate-100 dark:border-slate-800/60 pt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+        <CardFooter className="justify-center border-t border-[var(--border-default)] pt-4 text-center text-sm text-[var(--text-secondary)]">
           <span>
             Don't have an account?{" "}
             <Link

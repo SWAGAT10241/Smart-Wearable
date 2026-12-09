@@ -31,7 +31,7 @@ export default function ChartCard({
 
   return (
     <div
-      className={`rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
+      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
     >
       {/* Header */}
       <div className="mb-3.5 flex items-start justify-between gap-3">
@@ -63,7 +63,7 @@ export default function ChartCard({
       </div>
 
       {/* Chart with scale */}
-      <div className="rounded-xl bg-[var(--color-surface-alt)] p-3">
+      <div className="rounded-md bg-[var(--color-surface-alt)] p-3">
         <Sparkline
           points={values}
           color={color}

@@ -341,7 +341,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
   };
 
   return (
-    <div className="relative h-full min-h-[var(--map-min-height)] w-full overflow-hidden rounded-[var(--radius-xl)]">
+    <div className="relative h-full min-h-[var(--map-min-height)] w-full overflow-hidden rounded-[inherit]">
       <div ref={mapContainer} className="h-full min-h-[var(--map-min-height)] w-full" />
 
       {/* Standby overlay when location is acquiring */}
@@ -392,7 +392,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
               mt-[var(--space-2)]
               w-[var(--dash-map-menu-width)]
               overflow-hidden
-              rounded-[var(--radius-xl)]
+              rounded-[var(--radius-lg)]
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
               p-[var(--space-1-5)]
@@ -407,7 +407,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
                 className={`
                     flex w-full items-center
                     justify-between
-                    rounded-[var(--radius-lg)]
+                    rounded-[var(--radius-sm)]
                     px-[var(--space-3)] py-[var(--space-2-5)]
                     text-left text-sm
                     transition-colors

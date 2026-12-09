@@ -112,12 +112,12 @@ export default function Docs() {
             : "border-slate-200 bg-white/95"
         }`}
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium min-w-0">
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 isDark
                   ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                   : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
@@ -126,11 +126,11 @@ export default function Docs() {
               <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
             </Link>
-            <nav aria-label="Documentation links" className="flex flex-wrap items-center gap-3">
+            <nav aria-label="Documentation links" className="flex flex-wrap items-center gap-1.5 sm:gap-3">
               <Link
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 ${
+                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
                   isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
                 }`}
               >
@@ -139,7 +139,7 @@ export default function Docs() {
               <Link
                 to="/privacy"
                 onMouseEnter={() => prefetchRoute("/privacy")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 ${
+                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
                   isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
                 }`}
               >
@@ -148,7 +148,7 @@ export default function Docs() {
               <Link
                 to="/compliance"
                 onMouseEnter={() => prefetchRoute("/compliance")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 ${
+                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
                   isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
                 }`}
               >
@@ -161,7 +161,7 @@ export default function Docs() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
               isDark
                 ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                 : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
@@ -170,12 +170,12 @@ export default function Docs() {
             {isDark ? (
               <>
                 <PiSun className="h-3.5 w-3.5" />
-                <span>Light Mode</span>
+                <span className="hidden sm:inline">Light Mode</span>
               </>
             ) : (
               <>
                 <PiMoon className="h-3.5 w-3.5" />
-                <span>Dark Mode</span>
+                <span className="hidden sm:inline">Dark Mode</span>
               </>
             )}
           </button>
@@ -268,7 +268,7 @@ export default function Docs() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDomain(domain)}
-                  className={`rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                     active
                       ? isDark
                         ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"

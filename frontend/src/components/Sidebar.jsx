@@ -256,7 +256,7 @@ export default function Sidebar() {
             onClick={toggleCollapse}
             title={isCollapsed ? "Expand sidebar ( [ )" : "Collapse sidebar ( [ )"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-white hover:bg-white hover:text-[#070D1B] cursor-pointer"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
           >
             {isCollapsed ? (
               <TbChevronRight className="h-4 w-4" strokeWidth={1.85} />
@@ -354,7 +354,7 @@ export default function Sidebar() {
                   </div>
                   <Link
                     to="/settings"
-                    className="shrink-0 rounded-lg border-[1.5px] border-[var(--brand-teal)] bg-[var(--brand-teal)] px-2.5 py-1 text-[10px] font-bold text-[var(--brand-navy-text)] transition-colors hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    className="shrink-0 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-on-action)] transition-colors hover:border-white hover:bg-white hover:text-slate-950"
                   >
                     Pair
                   </Link>
@@ -506,7 +506,7 @@ export default function Sidebar() {
                   onClick={() => triggerOnboardingTour("manual")}
                   title="Replay Interactive Control Guide"
                   aria-label="Replay Guided Tour"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-teal-300 transition-colors hover:border-teal-400 hover:bg-teal-400 hover:text-[#070D1B] cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-teal-300 transition-colors hover:bg-teal-400/15 hover:text-teal-200 cursor-pointer"
                 >
                   <TbCompass className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </button>
@@ -517,7 +517,7 @@ export default function Sidebar() {
                   onClick={toggleTheme}
                   title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
                   aria-label="Toggle Theme"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-white hover:bg-white hover:text-[#070D1B] cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   {isDark ? (
                     <TbSun className="h-3.5 w-3.5" strokeWidth={1.85} />
@@ -532,7 +532,7 @@ export default function Sidebar() {
                   onClick={logout}
                   title="Sign out of console"
                   aria-label="Sign out"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 transition-colors hover:border-rose-500 hover:bg-rose-500 hover:text-white cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
                 >
                   <TbLogout className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </button>

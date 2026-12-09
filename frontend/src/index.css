@@ -194,44 +194,43 @@
      3. The Exception: When Padding >= R_outer, use micro radius (4-6px) or pill
      ========================================================================= */
   --radius-xs: 4px;                          /* Micro: kbd shortcuts, tiny chips */
-  --radius-sm: 6px;                          /* 1. Micro: Badges, tags, inner sub-elements */
-  --radius-md: 8px;                          /* 2. Concentric Inner: Elements inside 20-24px cards with 12-16px padding */
-  --radius-lg: 12px;                         /* 3. Interactive: Buttons, inputs, search fields, secondary containers */
-  --radius-xl: 16px;                         /* 4. Medium Surfaces: Floating popovers, dropdowns, nested cards */
-  --radius-card: 24px;                       /* 5. Primary Surfaces: Dashboard cards, modals, sheets */
-  --radius-full: 9999px;                     /* 6. Pill: Round badges, circular avatars, status dots */
+  --radius-sm: 6px;                          /* 1. Micro: Badges, tags, tight inner sub-elements */
+  --radius-md: 8px;                          /* 2. Concentric Inner: Elements inside 20px cards with 12-16px padding */
+  --radius-lg: 12px;                         /* 3. Interactive: Inputs, search fields, secondary containers */
+  --radius-xl: 16px;                         /* 4. Medium Surfaces: Sub-cards, banners, elevated panels */
+  --radius-2xl: 20px;                        /* 5. Standard Surfaces: Dashboard cards, modals, charts */
+  --radius-3xl: 24px;                        /* 6. Hero Surfaces: Landing bento tiles, spacious sections */
+  --radius-card: var(--radius-2xl);          /* Unified primary card radius (20px) */
+  --radius-full: 9999px;                     /* 7. Pill: Round badges, circular avatars, status dots */
 
-  /* Mathematical Concentric Curve (R_inner = R_card - padding - border) */
-  --radius-card-inner: calc(var(--radius-card) - var(--card-padding, 16px) - 1px); /* 24 - 16 - 1 = 7px -> matches --radius-md (8px) */
+  /* Mathematical Concentric Curve (floor at 8px so cards with 16-20px padding never collapse to sharp 3px corners) */
+  --radius-card-inner: max(8px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px));
   --radius-inner: var(--radius-card-inner);
 
-  /* Unified Semantic Aliases (Zero Broken References Across Codebase) */
+  /* Unified Semantic Aliases (Zero Collisions Across Codebase) */
   --radius-none: 0px;
-  --radius-xl: var(--radius-lg);
-  --radius-2xl: var(--radius-card);
-  --radius-3xl: var(--radius-card);
   --radius-button: var(--radius-md);
   --radius-stat-card: var(--radius-card);
   --radius-section-card: var(--radius-card);
   --radius-auth-card: var(--radius-card);
   --card-radius: var(--radius-card);
   --card-radius-compact: var(--radius-card);
-  --card-radius-expanded: var(--radius-card);
+  --card-radius-expanded: var(--radius-3xl);
   --card-radius-inner: var(--radius-inner);
   --card-radius-inner-compact: var(--radius-inner);
   --btn-radius: var(--radius-md);
   --input-radius: var(--radius-md);
   --modal-radius: var(--radius-card);
   --popover-radius: var(--radius-lg);
-  --auth-notice-radius: var(--radius-md);
+  --auth-notice-radius: var(--radius-lg);
   --auth-badge-radius: var(--radius-full);
   --auth-meter-radius: var(--radius-full);
 
   /* Component Dimensions & Layout Constraints */
   --sidebar-width: 250px;
   --mobile-nav-height: 72px;
-  --input-height: 56px;
-  --button-height-lg: 48px;
+  --input-height: 44px;
+  --button-height-lg: 44px;
   --map-min-height: 320px;
   --chart-height-sm: 64px;
   --chart-height-md: 76px;
@@ -486,18 +485,18 @@ html.dark {
   --color-status-warning: var(--status-warning);
   --color-status-info: var(--status-info);
 
-  /* Core 5-Tier Radius Theme Mappings */
+  /* Core 7-Tier Radius Theme Mappings (Monotonic Step Scale) */
+  --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
   --radius-card: var(--radius-card);
   --radius-full: var(--radius-full);
 
   /* Semantic Theme Aliases */
-  --radius-xs: var(--radius-sm);
-  --radius-xl: var(--radius-lg);
-  --radius-2xl: var(--radius-card);
-  --radius-3xl: var(--radius-card);
   --radius-button: var(--radius-md);
   --radius-stat: var(--radius-card);
   --radius-auth: var(--radius-card);
@@ -616,6 +615,12 @@ html.dark {
     font-size: var(--font-size-sm-alt);
   }
 
+  html.dark .tg-formcard__error {
+    background-color: var(--surface-error);
+    border-color: var(--border-error);
+    color: var(--text-error);
+  }
+
   .tg-formcard__divider {
     @apply flex items-center;
     gap: var(--space-2-5);
@@ -680,6 +685,11 @@ html.dark {
     font-size: var(--font-size-2xs);
   }
 
+  html.dark .tg-badge-pill {
+    background-color: oklch(0.65 0.16 175 / 0.18);
+    color: var(--brand-teal);
+  }
+
   /* MapLibre marker */
   .tg-map-marker {
     position: relative;
@@ -737,7 +747,7 @@ html.dark {
     height: var(--input-height);
     overflow: hidden;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--input-radius);
     background: var(--color-surface);
     color: var(--color-text);
     transition:
@@ -827,108 +837,8 @@ html.dark {
   }
 }
 
-@layer utilities {
-  html.dark .bg-white {
-    background-color: var(--color-surface) !important;
-  }
-
-  html.dark .bg-slate-50 {
-    background-color: var(--color-surface-alt) !important;
-  }
-
-  html.dark .bg-slate-100 {
-    background-color: var(--color-slate-800) !important;
-  }
-
-  html.dark .text-slate-900 {
-    color: var(--color-text) !important;
-  }
-
-  html.dark .text-slate-800 {
-    color: var(--color-slate-200) !important;
-  }
-
-  html.dark .text-slate-700 {
-    color: var(--color-slate-300) !important;
-  }
-
-  html.dark .text-slate-600 {
-    color: var(--color-text-secondary) !important;
-  }
-
-  html.dark .text-slate-500 {
-    color: var(--color-text-muted) !important;
-  }
-
-  html.dark .text-slate-400 {
-    color: var(--color-slate-400) !important;
-  }
-
-  html.dark .border-slate-200 {
-    border-color: var(--color-border) !important;
-  }
-
-  html.dark .border-slate-300 {
-    border-color: var(--color-slate-600) !important;
-  }
-
-  html.dark .hover\:border-slate-300:hover {
-    border-color: var(--color-slate-500) !important;
-  }
-
-  html.dark .bg-teal-50 {
-    background-color: rgba(45, 212, 191, 0.1) !important;
-  }
-
-  html.dark .bg-teal-100 {
-    background-color: rgba(45, 212, 191, 0.18) !important;
-  }
-
-  html.dark .text-teal-700 {
-    color: var(--color-teal-300) !important;
-  }
-
-  html.dark .text-sky-700 {
-    color: var(--color-teal-400) !important;
-  }
-
-  html.dark .bg-red-50 {
-    background-color: rgba(239, 68, 68, 0.12) !important;
-  }
-
-  html.dark .bg-red-100 {
-    background-color: rgba(239, 68, 68, 0.2) !important;
-  }
-
-  html.dark .border-red-200 {
-    border-color: rgba(248, 113, 113, 0.35) !important;
-  }
-
-  html.dark .text-red-600,
-  html.dark .text-red-700 {
-    color: var(--color-red-300) !important;
-  }
-
-  html.dark .bg-emerald-50 {
-    background-color: rgba(16, 185, 129, 0.12) !important;
-  }
-
-  html.dark .bg-emerald-100 {
-    background-color: rgba(16, 185, 129, 0.18) !important;
-  }
-
-  html.dark .text-emerald-700 {
-    color: var(--color-emerald-300) !important;
-  }
-
-  html.dark .shadow-\[var\(--shadow-card\)\] {
-    box-shadow: var(--shadow-card) !important;
-  }
-
-  html.dark .shadow-\[var\(--shadow-card-lg\)\] {
-    box-shadow: var(--shadow-card-lg) !important;
-  }
-}
+/* Legacy utility override block removed: components use semantic CSS variables
+   or explicit dark: / isDark styles without !important cascade collisions. */
 
 /* =========================================================================
    MODERN WEB PLATFORM ENHANCEMENTS
@@ -1293,89 +1203,98 @@ html.dark .tg-scrollbar::-webkit-scrollbar-track {
    SWISS / HIGH-CONTRAST GEOMETRIC BUTTON PHILOSOPHY
    Concentric 8px corners, 1.5px solid borders, flat zero-shadow surfaces,
    instant contrast inversion on hover, and tactile 1px click press.
+   Scoped to @layer base / @layer components so Tailwind utilities compose cleanly.
    ========================================================================= */
-button:not(:disabled),
-.tg-btn,
-[role="button"]:not([aria-disabled="true"]) {
-  transition: background-color 120ms ease,
-              border-color 120ms ease,
-              color 120ms ease,
-              opacity 120ms ease,
-              transform 90ms ease;
+@layer base {
+  button:not(:disabled),
+  .tg-btn,
+  [role="button"]:not([aria-disabled="true"]) {
+    transition: background-color 120ms ease,
+                border-color 120ms ease,
+                color 120ms ease,
+                opacity 120ms ease,
+                transform 90ms ease;
+  }
+
+  button:not(:disabled):active,
+  .tg-btn:active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: translateY(1px);
+  }
+
+  :focus-visible,
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--brand-teal, #14b8a6);
+    outline-offset: 2px;
+  }
 }
 
-button:not(:disabled):active,
-.tg-btn:active,
-[role="button"]:not([aria-disabled="true"]):active {
-  transform: translateY(1px);
-}
+@layer components {
+  .tg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    box-shadow: none;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+  }
 
-.tg-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 8px;
-  border: 1.5px solid transparent;
-  box-shadow: none;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-}
+  .tg-btn-primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary);
+    color: var(--text-on-action);
+  }
 
-.tg-btn-primary {
-  background-color: var(--action-primary);
-  border-color: var(--action-primary);
-  color: var(--text-on-action);
-}
+  .tg-btn-primary:hover:not(:disabled) {
+    background-color: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--surface-canvas);
+  }
 
-.tg-btn-primary:hover:not(:disabled) {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--surface-canvas);
-}
+  .tg-btn-secondary {
+    background-color: transparent;
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
 
-.tg-btn-secondary {
-  background-color: transparent;
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
+  .tg-btn-secondary:hover:not(:disabled) {
+    background-color: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--surface-canvas);
+  }
 
-.tg-btn-secondary:hover:not(:disabled) {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--surface-canvas);
-}
+  .tg-btn-danger {
+    background-color: var(--action-destructive);
+    border-color: var(--action-destructive);
+    color: #ffffff;
+  }
 
-.tg-btn-danger {
-  background-color: var(--action-destructive);
-  border-color: var(--action-destructive);
-  color: #ffffff;
-}
+  .tg-btn-danger:hover:not(:disabled) {
+    background-color: transparent;
+    border-color: var(--action-destructive);
+    color: var(--action-destructive);
+  }
 
-.tg-btn-danger:hover:not(:disabled) {
-  background-color: transparent;
-  border-color: var(--action-destructive);
-  color: var(--action-destructive);
-}
+  .tg-btn-tertiary {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--text-secondary);
+  }
 
-/* =========================================================================
-   TACTICAL ACCESSIBILITY FOCUS RINGS
-   High-contrast 2px solid teal outline with 2px offset for keyboard navigation
-   ========================================================================= */
-:focus-visible {
-  outline: 2px solid var(--brand-teal, #14b8a6) !important;
-  outline-offset: 2px !important;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
-  outline: 2px solid var(--brand-teal, #14b8a6) !important;
-  outline-offset: 2px !important;
+  .tg-btn-tertiary:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: transparent;
+    color: var(--text-primary);
+  }
 }
 
 /* =========================================================================

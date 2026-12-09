@@ -41,7 +41,7 @@ export default function DashboardHeader({
 
         <p className="mt-[var(--space-0-5)] text-sm text-[var(--color-text-secondary)] font-medium">
           {selectedDevice
-            ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · Live trail telemetry and incident monitoring.`
+            ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · Live vitals & trail status.`
             : "No device selected · Pair your wearable in Settings."}
         </p>
       </div>
@@ -55,11 +55,11 @@ export default function DashboardHeader({
           type="button"
           onClick={openGlobalSearch}
           title="Search incidents, actions, navigation (⌘K)"
-          className="hidden md:flex items-center gap-2.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] cursor-pointer group"
+          className="hidden md:flex items-center gap-2.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer group"
         >
-          <TbSearch className="h-4 w-4 text-teal-500 group-hover:text-current shrink-0" strokeWidth={1.85} />
+          <TbSearch className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
           <span>Quick search or command…</span>
-          <kbd className="ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold border border-current/25 opacity-80">
+          <kbd className="ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold border border-current/20 opacity-80">
             ⌘K
           </kbd>
         </button>
@@ -69,9 +69,9 @@ export default function DashboardHeader({
           onClick={() => triggerOnboardingTour("manual")}
           title="Interactive Dashboard Control Guide"
           aria-label="Start Guided Control Tour"
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-text)] transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] cursor-pointer group"
+          className="inline-flex h-10 items-center gap-1.5 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-3 text-xs font-semibold text-[var(--color-text-secondary)] transition-colors duration-120 hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer group"
         >
-          <TbCompass className="h-4 w-4 text-teal-500 group-hover:text-current shrink-0" strokeWidth={1.85} />
+          <TbCompass className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
           <span className="hidden sm:inline">Guide</span>
         </button>
 
