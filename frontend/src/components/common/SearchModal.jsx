@@ -111,17 +111,6 @@ export default function SearchModal({ isOpen, onClose }) {
         },
       },
       {
-        id: "nav-activity",
-        category: "Navigation",
-        label: "Trail Activity Summary",
-        description: "Daily distance, duration, elevation gain, and calories",
-        icon: PiCompass,
-        action: () => {
-          navigate("/activity");
-          onClose();
-        },
-      },
-      {
         id: "nav-history",
         category: "Navigation",
         label: "Telemetry & Incident History",

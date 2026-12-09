@@ -49,6 +49,7 @@ vi.mock("../src/hooks/useDashboardData", () => ({
     activity: {
       distance: 6.4,
       duration: "01:42:00",
+      durationMs: 6_120_000,
       elevationGain: 320,
       distancePoints: [1, 2, 4, 6.4],
       durationPoints: [20, 40, 80, 102],
@@ -57,7 +58,10 @@ vi.mock("../src/hooks/useDashboardData", () => ({
     },
     calories: 310,
     recentFalls: [],
-    trail: [],
+    trail: [
+      { latitude: 30.1, longitude: 78.5, altitude: 400, timestamp: "2026-12-09T08:00:00.000Z" },
+      { latitude: 30.12345, longitude: 78.54321, altitude: 720, timestamp: "2026-12-09T09:42:00.000Z" },
+    ],
     vitalsHistory: [{ heartRate: 72 }, { heartRate: 74 }],
     environmentHistory: [
       { temperature: 22, humidity: 47, pressure: 1013 },
@@ -100,7 +104,15 @@ describe("Dashboard priority hierarchy & click-to-open navigation", () => {
     const historyLinks = screen.getAllByRole("link", { name: /^History$/i });
     expect(historyLinks.length).toBeGreaterThanOrEqual(2);
     expect(historyLinks.every((l) => l.getAttribute("href") === "/history")).toBe(true);
-    expect(screen.getByRole("link", { name: /Open Activity/i }).getAttribute("href")).toBe("/activity");
+    expect(screen.queryByRole("link", { name: /^Activity$/i })).toBeNull();
+
+    // Clicking Activity Details opens ActivityDetailModal directly without switching routes
+    fireEvent.click(screen.getByRole("button", { name: /Activity Details/i }));
+    const activityDialog = screen.getByRole("dialog", { name: /Today's Trail Activity Details/i });
+    expect(activityDialog).toBeTruthy();
+    expect(within(activityDialog).getByText("Pace & Speed")).toBeTruthy();
+    expect(within(activityDialog).getByText("Elevation & Waypoints")).toBeTruthy();
+    fireEvent.click(within(activityDialog).getByRole("button", { name: /Close activity modal/i }));
 
     // Inline 4-chart ActivitySummary is NOT crowded onto /dashboard
     expect(screen.queryByText("Today's telemetry metrics and physiological energy expenditure")).toBeNull();
@@ -117,7 +129,7 @@ describe("Dashboard priority hierarchy & click-to-open navigation", () => {
     expect(screen.getByText("Sensor 2 of 5")).toBeTruthy();
   });
 
-  it("renders dedicated /activity route with ActivitySummary and updates MobileNav tabs", () => {
+  it("renders clean 3-tab MobileNav without duplicate Activity tab and pure movement /activity route", () => {
     render(
       <ThemeProvider>
         <MemoryRouter initialEntries={["/activity"]}>
@@ -129,9 +141,14 @@ describe("Dashboard priority hierarchy & click-to-open navigation", () => {
 
     expect(screen.getByText("Trail Activity")).toBeTruthy();
     expect(screen.getByText("Activity Summary")).toBeTruthy();
+    expect(screen.getByText("Pace & Speed")).toBeTruthy();
+    expect(screen.getByText("Elevation & Waypoints")).toBeTruthy();
+    expect(screen.getByText("Distance Progression")).toBeTruthy();
+    expect(screen.getByText("Cumulative Elevation Gain")).toBeTruthy();
+    expect(screen.queryByText("Recorded Trail Route (24h)")).toBeNull();
+    expect(screen.queryByRole("link", { name: /^Activity$/i })).toBeNull();
     const dashboardLinks = screen.getAllByRole("link", { name: /Dashboard/i });
     expect(dashboardLinks.some((link) => link.getAttribute("href") === "/dashboard")).toBe(true);
-    expect(screen.getAllByRole("link", { name: /Activity/i })[0].getAttribute("href")).toBe("/activity");
   });
 
   it("opens updated Rescue Dispatch & Triage modal without fake placeholders when clicking a detected incident", async () => {
