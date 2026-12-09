@@ -3,7 +3,7 @@ import * as React from "react";
 export function Card({ className = "", ...props }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-950 dark:text-slate-50 shadow-xl transition-all ${className}`}
+      className={`rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--text-primary)] shadow-xl transition-all ${className}`}
       {...props}
     />
   );
@@ -16,7 +16,7 @@ export function CardHeader({ className = "", ...props }) {
 export function CardTitle({ className = "", ...props }) {
   return (
     <h3
-      className={`text-xl font-bold leading-none tracking-tight text-slate-900 dark:text-white ${className}`}
+      className={`text-xl font-bold leading-none tracking-tight text-[var(--text-primary)] ${className}`}
       {...props}
     />
   );
@@ -25,7 +25,7 @@ export function CardTitle({ className = "", ...props }) {
 export function CardDescription({ className = "", ...props }) {
   return (
     <p
-      className={`text-sm text-slate-500 dark:text-slate-400 leading-relaxed ${className}`}
+      className={`text-sm text-[var(--text-secondary)] leading-relaxed ${className}`}
       {...props}
     />
   );

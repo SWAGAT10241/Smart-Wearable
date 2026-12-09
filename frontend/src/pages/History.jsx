@@ -278,7 +278,7 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh telemetry and incident history"
-              className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-default)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <PiArrowsClockwise className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-400" : ""}`} />
               <span>Refresh</span>
@@ -792,13 +792,13 @@ export default function History() {
                               </div>
                             </div>
 
-                            {/* Right: Interactive Actions */}
+                            {/* Right: Interactive Actions (Primary / Secondary / Tertiary hierarchy) */}
                             <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                               {item.hasValidLocation && (
                                 <button
                                   type="button"
                                   onClick={() => handleLocateFall(fall)}
-                                  className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
                                   title="Focus coordinates on GPS map"
                                 >
                                   <PiNavigationArrow className="h-3 w-3" />
@@ -822,7 +822,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "confirmed_false_alarm")}
-                                    className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:opacity-50 cursor-pointer"
+                                    className="rounded-lg border border-transparent bg-transparent px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
                                   >
                                     False Alarm
                                   </button>
@@ -830,7 +830,7 @@ export default function History() {
                                     type="button"
                                     disabled={isUpdating}
                                     onClick={() => handleUpdateFallStatus(fall, "resolved")}
-                                    className="rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-2 py-1 text-[11px] font-semibold text-emerald-400 transition-colors hover:bg-emerald-400 hover:text-[#070D1B] disabled:opacity-50 cursor-pointer"
+                                    className="rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-[#070D1B] transition-colors hover:bg-transparent hover:text-emerald-400 disabled:opacity-50 cursor-pointer"
                                   >
                                     Resolve
                                   </button>
@@ -897,7 +897,7 @@ export default function History() {
                     aria-label="Previous incidents page"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage <= 1}
-                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-lg border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
                     <PiCaretLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -913,7 +913,7 @@ export default function History() {
                     aria-label="Next incidents page"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage >= totalPages}
-                    className="flex h-7 items-center gap-1 rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                    className="flex h-7 items-center gap-1 rounded-lg border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                   >
                     <span>Next</span>
                     <PiCaretRight className="h-3.5 w-3.5" />

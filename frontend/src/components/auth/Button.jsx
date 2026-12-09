@@ -1,18 +1,23 @@
+const SIZE_CLASSES = {
+  sm: "inline-flex w-auto h-8 px-3 text-xs gap-1.5",
+  md: "inline-flex w-auto h-10 px-4 text-sm gap-2",
+  lg: "flex w-full h-[var(--btn-height)] px-[var(--btn-padding-x)] text-[var(--font-size-sm)] gap-[var(--btn-gap)]",
+};
+
 export default function Button({
   variant = "primary",
+  size = "lg",
   type = "button",
   children,
   className = "",
   ...props
 }) {
+  const sizeClass = SIZE_CLASSES[size] || SIZE_CLASSES.lg;
   const baseButtonLayout = `
-    flex w-full
-    h-[var(--btn-height)]
+    ${sizeClass}
     items-center justify-center
     rounded-[var(--btn-radius)]
     border-[1.5px]
-    px-[var(--btn-padding-x)]
-    text-[var(--font-size-sm)]
     font-semibold tracking-[0.02em]
     shadow-none
     transition-colors duration-120 ease-out
@@ -22,10 +27,9 @@ export default function Button({
   `;
 
   const variants = {
-    // Swiss high-contrast primary action with instant invert hover
+    // Primary: solid brand fill, highest contrast
     primary: `
       ${baseButtonLayout}
-      gap-[var(--btn-gap)]
       border-[var(--action-primary)]
       bg-[var(--action-primary)]
       text-[var(--text-on-action)]
@@ -34,24 +38,32 @@ export default function Button({
       hover:text-[var(--surface-canvas)]
     `,
 
-    // Crisp bordered secondary action with instant invert hover
+    // Secondary: crisp 1.5px bordered supporting action
     secondary: `
       ${baseButtonLayout}
-      gap-[var(--space-3)]
       border-[var(--border-strong)]
-      bg-[var(--surface-card)]
+      bg-transparent
       text-[var(--text-primary)]
       hover:border-[var(--text-primary)]
       hover:bg-[var(--text-primary)]
       hover:text-[var(--surface-canvas)]
     `,
 
+    // Tertiary: borderless subtle utility/dismiss action
+    tertiary: `
+      ${baseButtonLayout}
+      border-transparent
+      bg-transparent
+      text-[var(--text-secondary)]
+      hover:bg-[var(--surface-hover)]
+      hover:text-[var(--text-primary)]
+    `,
+
     // Secondary brand accent
     blue: `
       ${baseButtonLayout}
-      gap-[var(--btn-gap)]
-      border-[var(--color-secondary)]
-      bg-[var(--color-secondary)]
+      border-[var(--color-secondary-500)]
+      bg-[var(--color-secondary-500)]
       text-white
       hover:border-[var(--text-primary)]
       hover:bg-transparent
@@ -61,7 +73,6 @@ export default function Button({
     // High-contrast outline (e.g. OAuth / secondary flows)
     outline: `
       ${baseButtonLayout}
-      gap-[var(--space-3)]
       border-[var(--border-strong)]
       bg-transparent
       text-[var(--text-primary)]
@@ -73,7 +84,6 @@ export default function Button({
     // Subtle flat button
     light: `
       ${baseButtonLayout}
-      gap-[var(--btn-gap)]
       border-[var(--border-default)]
       bg-[var(--color-bg-alt)]
       text-[var(--color-text)]
@@ -82,10 +92,9 @@ export default function Button({
       hover:text-[var(--surface-canvas)]
     `,
 
-    // Destructive high-contrast action
+    // Destructive primary action
     danger: `
       ${baseButtonLayout}
-      gap-[var(--btn-gap)]
       border-[var(--action-destructive)]
       bg-[var(--action-destructive)]
       text-white
@@ -93,16 +102,14 @@ export default function Button({
       hover:text-[var(--action-destructive)]
     `,
 
-    // Bordered destructive ghost
+    // Destructive subtle ghost
     ghost: `
       ${baseButtonLayout}
-      gap-[var(--btn-gap)]
-      border-[var(--action-destructive)]/50
+      border-transparent
       bg-transparent
       text-[var(--text-error)]
-      hover:border-[var(--action-destructive)]
-      hover:bg-[var(--action-destructive)]
-      hover:text-white
+      hover:border-[var(--action-destructive)]/40
+      hover:bg-[var(--action-destructive)]/10
     `,
   };
 

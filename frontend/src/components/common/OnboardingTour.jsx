@@ -328,10 +328,10 @@ export default function OnboardingTour() {
             type="button"
             onClick={() => handleClose("dismiss")}
             aria-label="Skip guided tour"
-            className={`flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] transition-colors cursor-pointer ${
+            className={`flex h-7 w-7 items-center justify-center rounded-lg border border-transparent transition-colors cursor-pointer ${
               isDark
-                ? "border-slate-600 text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-300 text-slate-600 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                ? "text-slate-400 hover:bg-slate-800 hover:text-white"
+                : "text-slate-500 hover:bg-slate-200 hover:text-slate-900"
             }`}
           >
             <PiX className="h-4 w-4" />

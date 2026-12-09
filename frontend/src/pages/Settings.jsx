@@ -372,7 +372,7 @@ export default function Settings() {
                 </div>
 
                 {!editingSafety && (
-                  <Button variant="secondary" onClick={() => setEditingSafety(true)}>
+                  <Button variant="secondary" size="sm" onClick={() => setEditingSafety(true)}>
                     Edit Info
                   </Button>
                 )}
@@ -428,10 +428,10 @@ export default function Settings() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 pt-2">
-                    <Button onClick={saveSafety} disabled={busy}>
+                    <Button size="md" onClick={saveSafety} disabled={busy}>
                       {busy ? "Saving…" : "Save changes"}
                     </Button>
-                    <Button variant="secondary" onClick={cancelSafety} disabled={busy}>
+                    <Button variant="tertiary" size="md" onClick={cancelSafety} disabled={busy}>
                       Cancel
                     </Button>
                   </div>

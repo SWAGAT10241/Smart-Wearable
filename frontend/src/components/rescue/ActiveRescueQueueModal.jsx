@@ -158,7 +158,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
               onClick={fetchActiveSessions}
               disabled={loading}
               title="Refresh queue"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B] transition-colors"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <PiArrowsClockwise className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
@@ -166,7 +166,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
               type="button"
               onClick={onClose}
               title="Close modal"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.5px] border-white/25 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B] transition-colors"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <PiX className="h-5 w-5" />
             </button>

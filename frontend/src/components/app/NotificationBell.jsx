@@ -13,8 +13,8 @@ export default function NotificationBell({ notifications = [] }) {
         onClick={() => setOpen((prev) => !prev)}
         className="
           relative flex h-10 w-10 items-center justify-center
-          rounded-lg border-[1.5px] border-[var(--border-strong)] bg-[var(--color-surface)] text-[var(--color-text)]
-          transition-colors duration-120 hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]
+          rounded-lg border border-transparent bg-transparent text-[var(--color-text-secondary)]
+          transition-colors duration-120 hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)]
         "
       >
         <TbBell size={20} strokeWidth={1.85} />
