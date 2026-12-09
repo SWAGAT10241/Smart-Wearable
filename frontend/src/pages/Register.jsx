@@ -86,7 +86,7 @@ export default function Register() {
                 Create your account
               </CardTitle>
               <CardDescription className="text-sm text-[var(--text-secondary)]">
-                Set up your baseline safety profile for automated rescue dispatch.
+                Add your emergency contact so rescuers know who to reach.
               </CardDescription>
             </div>
             <Badge

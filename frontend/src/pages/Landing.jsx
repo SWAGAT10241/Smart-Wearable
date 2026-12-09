@@ -355,25 +355,25 @@ function HowItWorksSection({ isDark = true }) {
   const steps = [
     {
       number: "01",
-      title: "Equip & Local Pair",
+      title: "Pair over Bluetooth",
       description:
-        "Instant 0.5s local BLE pairing with Ed25519 keys. Completely offline with zero account friction.",
-      specTag: "Ed25519 · Zero-Cloud",
+        "Connect your band to your phone in half a second with built-in Ed25519 keys.",
+      specTag: "Ed25519 · Offline Pair",
       icon: PiShieldCheck,
     },
     {
       number: "02",
-      title: "Edge Kinematics Watch",
+      title: "Watch locally on-device",
       description:
-        "Continuous 200Hz motion and pulse evaluation saved strictly in an on-device 7-day rolling buffer.",
+        "Motion and pulse stay on your device in a rolling 7-day buffer—never streamed to the cloud.",
       specTag: "7-Day Local Buffer",
       icon: PiHeartbeat,
     },
     {
       number: "03",
-      title: "Autonomous SAR Dispatch",
+      title: "Alert rescue off-grid",
       description:
-        "Severe impacts (>3.0g) or uncancelled SOS broadcast live GPS up to 15 km over LoRa mesh in <60s.",
+        "Hard falls (>3.0g) or manual SOS send your GPS location up to 15 km over LoRa radio.",
       specTag: "15 km LoRa Mesh",
       icon: PiBroadcast,
     },
@@ -398,14 +398,14 @@ function HowItWorksSection({ isDark = true }) {
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            How TrailGuard Protects in 3 Steps
+            How TrailGuard protects you in 3 steps
           </h2>
           <p
             className={`mt-2 text-sm leading-relaxed ${
               isDark ? "text-slate-400" : "text-slate-600"
             }`}
           >
-            Decentralized safety from the trailhead to extreme backcountry terrain.
+            Pair once, keep telemetry on-device, and alert rescuers only if something goes wrong.
           </p>
         </div>
 
@@ -525,13 +525,13 @@ function AnimatedBeamMeshDiagram({ isDark = true }) {
       <div className="text-center max-w-xl mx-auto">
         <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
           <PiWifiHigh className="h-4 w-4" />
-          <span>Multi-Hop Radio Mesh Network</span>
+          <span>Multi-Hop LoRa Link</span>
         </div>
         <h3 className={`text-xl sm:text-2xl font-bold tracking-normal ${isDark ? "text-white" : "text-slate-900"}`}>
-          Decentralized LoRa Mesh Signal Propagation
+          How your alert reaches basecamp
         </h3>
         <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-          Emergency telemetry travels along physical radio links from valley ravines over mountain ridges to rescue headquarters.
+          Distress packets hop from ridge relays straight to rescue headquarters without cell towers.
         </p>
       </div>
 
@@ -661,10 +661,10 @@ function InteractiveBentoGrid({ isDark = true }) {
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
           <div>
             <div className={`text-xl font-semibold tracking-tight ${titleCls}`}>
-              Cardiac Stress &amp; Hypoxia Detection
+              Heart Rate &amp; Blood Oxygen
             </div>
             <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
-              Continuously samples red (660nm) and infrared (880nm) photoplethysmogram waveforms to detect rapid tachycardia, bradycardia, and cold-induced hypothermia.
+              Optical PPG tracks pulse and SpO2 on your wrist to catch sudden fatigue or hypoxia early.
             </p>
           </div>
           <div className={`rounded-lg border p-4 ${isDark ? "border-slate-800 bg-black/60" : "border-slate-200 bg-slate-50"}`}>
@@ -710,10 +710,10 @@ function InteractiveBentoGrid({ isDark = true }) {
         </div>
         <div className="mt-4">
           <div className={`text-lg font-semibold tracking-tight ${titleCls}`}>
-            Sub-GHz Mesh Radio
+            Long-Range Radio
           </div>
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
-            Operates on license-free 868MHz frequencies with +20dBm power, reaching through alpine pine canopy without cellular towers.
+            Sends alerts on 868MHz LoRa through dense forest and ridges with zero cellular plan.
           </p>
           <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Sensitivity:</span>
@@ -735,10 +735,10 @@ function InteractiveBentoGrid({ isDark = true }) {
         </div>
         <div className="mt-4">
           <div className={`text-lg font-semibold tracking-tight ${titleCls}`}>
-            Kinematic Fall Engine
+            Fall Detection
           </div>
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
-            Detects freefall deceleration (&lt;0.2g), impact shock (&gt;3.0g), and post-impact repose angle to dismiss false trips.
+            Watches freefall (&lt;0.2g), hard impact (&gt;3.0g), and stillness to ignore simple stumbles.
           </p>
           <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Current Shock:</span>
@@ -760,10 +760,10 @@ function InteractiveBentoGrid({ isDark = true }) {
         </div>
         <div className="mt-4">
           <div className={`text-lg font-semibold tracking-tight ${titleCls}`}>
-            High-Precision Satellite Lock
+            Satellite GPS Fix
           </div>
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
-            Maintains continuous 2.5m accuracy even when hiking through deep granite ravines and dense cloud cover.
+            Keeps 2.5m location accuracy even inside deep canyons or under heavy tree cover.
           </p>
           <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Satellites Tracked:</span>
@@ -785,10 +785,10 @@ function InteractiveBentoGrid({ isDark = true }) {
         </div>
         <div className="mt-4">
           <div className={`text-lg font-semibold tracking-tight ${titleCls}`}>
-            Hardware Flash Encryption
+            Encrypted On-Device Storage
           </div>
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
-            Executes Ed25519 asymmetric signing and local SQLite retention directly on silicon with zero cloud telemetry leakage.
+            Signs distress packets with Ed25519 keys and keeps everyday vitals out of the cloud.
           </p>
           <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Crypto Engine:</span>
@@ -913,7 +913,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                 </span>
               </div>
               <p className={`mt-2.5 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-                Continuous biometric and spatial metrics are locked inside on-device SQLite. Background radio transmission is paused until an authorized emergency occurs.
+                Vitals and location stay saved locally in SQLite. Nothing goes over the radio unless you trigger an emergency.
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-3 font-mono text-xs">
@@ -947,7 +947,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                 </span>
               </div>
               <p className={`mt-2.5 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-                Kinematic shock exceeded 3.0g followed by horizontal repose. Wrist haptic alert active to allow conscious cancellation.
+                Detected impact above 3.0g followed by stillness. Your wrist vibrates so you can cancel if you are fine.
               </p>
 
               <div className={`mt-5 rounded-lg border p-4 ${
@@ -1002,7 +1002,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                 </span>
               </div>
               <p className={`mt-2.5 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-                Emergency package transmitted with Ed25519 signature, satellite coordinates, and preceding 6-hour vital summary.
+                Sent your signed alert, GPS fix, and last 6 hours of vitals to rescuers.
               </p>
 
               <div className="mt-5 space-y-2 font-mono text-xs">
@@ -1107,23 +1107,22 @@ function SwaasProblemSolutionSection({ isDark = true }) {
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3.5 py-1 font-mono text-xs font-medium text-[#00D4FF]">
-            <PiWarningCircle className="h-4 w-4" />
-            <span>THE WILDERNESS SAFETY PROBLEM VS SOLUTION</span>
-          </div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-[#00D4FF]">
+            Why It Matters
+          </p>
           <h2
-            className={`mt-3.5 text-2xl sm:text-4xl font-extrabold tracking-tight ${
+            className={`mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            Why Traditional Distress Beacons Fail in the Field
+            Where regular watches stop helping
           </h2>
           <p
             className={`mt-3 text-sm sm:text-base leading-relaxed ${
               isDark ? "text-slate-400" : "text-slate-600"
             }`}
           >
-            Commercial smartwatches and satellite trackers require manual button pushes, recurring subscriptions, or clear cell signals. SWAAS solves this with autonomous edge detection.
+            Phones lose signal in the mountains. Standard watches rely on cell towers or expect you to stay conscious and press SOS.
           </p>
         </div>
 
@@ -1136,33 +1135,33 @@ function SwaasProblemSolutionSection({ isDark = true }) {
                 : "border-rose-200 bg-rose-50"
             }`}
           >
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-rose-400">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-rose-500 dark:text-rose-400">
               <span className="flex h-2 w-2 rounded-full bg-rose-500" />
-              <span>THE PROBLEM · TRADITIONAL WEARABLES</span>
+              <span>STANDARD WEARABLES</span>
             </div>
             <h3
               className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
                 isDark ? "text-rose-100" : "text-rose-900"
               }`}
             >
-              Minutes Lost in Cellular Dead Zones
+              Dead zones leave you unreachable
             </h3>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-400">
-              Standard smartwatches require cellular reception or manual button presses—failing during unconscious falls.
+            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-rose-950/75"}`}>
+              Normal watches go silent without cell service or someone awake to trigger an alert.
             </p>
 
             <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <PiClock className="h-4 w-4 text-rose-400 shrink-0" />
-                <span>Requires manual SOS button activation</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
+                <PiClock className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
+                <span>Manual SOS press needed</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <PiWarningCircle className="h-4 w-4 text-rose-400 shrink-0" />
-                <span>100% reliant on cellular network coverage</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
+                <PiWarningCircle className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
+                <span>Stops working outside cell coverage</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <PiWarningCircle className="h-4 w-4 text-rose-400 shrink-0" />
-                <span>Frequent false alarms with no haptic cancel</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
+                <PiWarningCircle className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
+                <span>False trips with no wrist cancel timer</span>
               </div>
             </div>
           </div>
@@ -1175,33 +1174,33 @@ function SwaasProblemSolutionSection({ isDark = true }) {
                 : "border-cyan-200 bg-cyan-50"
             }`}
           >
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#00D4FF]">
-              <span className="flex h-2 w-2 rounded-full bg-cyan-400" />
-              <span>THE SOLUTION · TRAILGUARD SWAAS</span>
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-cyan-700 dark:text-[#00D4FF]">
+              <span className="flex h-2 w-2 rounded-full bg-cyan-500 dark:bg-cyan-400" />
+              <span>TRAILGUARD SWAAS</span>
             </div>
             <h3
               className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
                 isDark ? "text-white" : "text-slate-900"
               }`}
             >
-              Under 60-Second Autonomous Dispatch
+              Automatic alerts under 60 seconds
             </h3>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-300">
-              On-wrist kinematics paired with 15 km LoRa mesh radio directly alerts rescuers—no cell towers required.
+            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+              On-wrist fall detection pairs with 15 km LoRa radio to warn basecamp without cell towers.
             </p>
 
             <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
-                <span>Autonomous 3-stage fall confirmation (&gt;3.0g)</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
+                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
+                <span>3-step fall detection (&gt;3.0g)</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
-                <span>15 km LoRa mesh network reach to basecamp</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
+                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
+                <span>15 km LoRa link straight to basecamp</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <PiCheckCircle className="h-4 w-4 text-[#00D4FF] shrink-0" />
-                <span>30s vibrating wrist cancel to dismiss false trips</span>
+              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
+                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
+                <span>30s wrist buzz to cancel false alarms</span>
               </div>
             </div>
           </div>
@@ -1233,14 +1232,14 @@ function SarAirborneExtractionSection({ isDark = true }) {
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            Direct Handshake with Mountain Rescue Teams
+            Direct alerts for mountain rescue
           </h2>
           <p
             className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
               isDark ? "text-slate-400" : "text-slate-600"
             }`}
           >
-            When an uncancelled fall occurs, TrailGuard dispatches cryptographic coordinates directly to regional emergency responders with zero reliance on consumer cellular towers.
+            If a fall countdown finishes uncancelled, your signed GPS fix and last vitals go straight to nearby rescue teams without cell service.
           </p>
         </div>
 
@@ -1291,10 +1290,10 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 <span className="tabular-nums">&lt; 60 SECONDS</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-                Zero Cellular Latency
+                Works without cell towers
               </h3>
               <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                Emergency beacon routes over 868MHz LoRa mesh hops, bypassing downed mobile cell towers to notify SAR coordinators instantly.
+                Distress pings hop across 868MHz LoRa relays straight to basecamp coordinators.
               </p>
             </div>
 
@@ -1308,10 +1307,10 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 <span>FAIL-CLOSED AUDIT</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-                Pre-Arrival Vital Trends
+                Pre-arrival vitals
               </h3>
               <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                Flight medics receive preceding 6-hour SpO2 and cardiac trends so triage preparation begins before the aircraft touches down.
+                Responders see your last 6 hours of SpO2 and heart rate trends before reaching you.
               </p>
             </div>
 
@@ -1325,10 +1324,10 @@ function SarAirborneExtractionSection({ isDark = true }) {
                 <span className="tabular-nums">2.5M RADIAL ACCURACY</span>
               </div>
               <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-                Granite Ravine Fix
+                Canyon &amp; canopy GPS
               </h3>
               <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                NEO-6M satellite lock pinpoints rescue coordinates even under alpine tree canopy and steep granite walls.
+                NEO-6M satellite lock holds steady under steep rock walls and pine cover.
               </p>
             </div>
           </div>
@@ -1666,7 +1665,7 @@ export default function Landing() {
               <p className={`mt-4 max-w-[540px] text-base leading-relaxed sm:text-lg [text-wrap:pretty] ${
                 isDark ? "text-slate-300" : "text-slate-600"
               }`}>
-                Autonomous on-body kinematic fall detection and 15 km LoRa mesh telemetry for backcountry operators and lone hikers. Local-first SQLite buffering with emergency-bounded rescue dispatch.
+                Detects hard falls, checks your pulse, and alerts rescue over 15 km LoRa radio—even without cell signal. Your health logs stay on-device unless an emergency starts.
               </p>
 
               {/* Primary Call-to-Action + Secondary Live Simulator (Swiss Geometric) */}
@@ -1774,10 +1773,10 @@ export default function Landing() {
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}>
-              Embedded Wearable Sensor & Edge Architecture
+              Hardware built for long battery &amp; zero signal
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              Modular hardware architecture optimized for extreme battery life, long-range sub-GHz RF propagation, and zero-cloud dependence.
+              Five low-power sensors and radios that run locally on the band without depending on the cloud.
             </p>
           </div>
 
@@ -1816,10 +1815,10 @@ export default function Landing() {
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}>
-              Autonomous Fall Detection & Dispatch
+              Try a simulated fall
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              Test the real-time kinematic fallback engine and 360° LoRa mesh radar terminal that triggers during emergency falls.
+              Trigger a fall impact below to see the 30-second cancel timer and live LoRa radar alert.
             </p>
           </div>
 
@@ -1845,10 +1844,10 @@ export default function Landing() {
             <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
               isDark ? "text-white" : "text-slate-900"
             }`}>
-              Zero-Surveillance Privacy
+              No continuous tracking
             </h2>
             <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-              TrailGuard is an emergency coordinator, never a commercial tracker. Your biometric privacy is absolute.
+              TrailGuard only uploads data during an active emergency—it never tracks your everyday hikes.
             </p>
           </div>
 
@@ -1857,17 +1856,17 @@ export default function Landing() {
               {
                 title: "Local-First 7-Day Buffer",
                 tag: "Invariant 01",
-                desc: "Continuous vitals and motion stay on-device in encrypted SQLite. Auto-purges after 7 days with zero cloud streaming.",
+                desc: "Vitals and motion stay in SQLite on your device for 7 days with zero background cloud uploads.",
               },
               {
                 title: "Emergency 6-Hour Window",
                 tag: "Invariant 02",
-                desc: "Cloud sync activates only during an authorized emergency, strictly capped to the incident plus preceding 6 hours.",
+                desc: "Cloud sync turns on only during an SOS or uncancelled fall, capped to the incident plus 6 hours prior.",
               },
               {
                 title: "Fail-Closed Security Audit",
                 tag: "Invariant 03",
-                desc: "Responder data access writes an immutable audit log before reading. If the log fails, data access halts immediately.",
+                desc: "Every responder read logs to an audit trail first. If logging fails, access stops immediately.",
               },
             ].map((pillar) => (
               <div

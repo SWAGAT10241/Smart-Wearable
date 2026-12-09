@@ -61,7 +61,7 @@ export default function Login() {
               Sign In
             </CardTitle>
             <CardDescription className="text-sm text-slate-500 dark:text-slate-400">
-              Enter your credentials to access your safety dashboard.
+              Sign in to check your wearable and trail status.
             </CardDescription>
           </div>
           <Badge

@@ -41,7 +41,7 @@ export default function DashboardHeader({
 
         <p className="mt-[var(--space-0-5)] text-sm text-[var(--color-text-secondary)] font-medium">
           {selectedDevice
-            ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · Live trail telemetry and incident monitoring.`
+            ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · Live vitals & trail status.`
             : "No device selected · Pair your wearable in Settings."}
         </p>
       </div>
