@@ -39,8 +39,8 @@ export const ONBOARDING_STEPS = [
     badge: "03 · BIOMETRICS",
     title: "Real-Time Vitals & Environment Grid",
     description:
-      "Monitor live Heart Rate, Blood SpO2, Ambient Temperature, Humidity, and Barometric Pressure with status badges and sparkline trends.",
-    controlHint: "Readout: Status turns Amber/Red when thresholds trip",
+      "Monitor live Heart Rate, Blood SpO2, Ambient Temperature, Humidity, and Barometric Pressure. Click any card to inspect its live chart and stats.",
+    controlHint: "Control: Click any sensor card to open its chart modal",
   },
   {
     id: "live-map",
@@ -48,8 +48,8 @@ export const ONBOARDING_STEPS = [
     badge: "04 · GPS & TRAIL",
     title: "Tactical Trail Map & Coordinates",
     description:
-      "Track live GNSS location and recent trail breadcrumbs. Use Copy Coordinates to share an exact latitude/longitude fix with rescuers.",
-    controlHint: "Control: Copy Coordinates or zoom trail trace",
+      "Track live GNSS location and recent trail breadcrumbs. Re-center anytime, expand the map to fullscreen, or copy exact coordinates for rescuers.",
+    controlHint: "Control: Re-center, Expand Map, or Copy Lat/Lng",
   },
   {
     id: "recent-events",
@@ -66,7 +66,7 @@ export const ONBOARDING_STEPS = [
     badge: "06 · NAVIGATION",
     title: "History, Settings & Anytime Replay",
     description:
-      "Use Incident History for 24h–7d replays and consent snapshots, or Settings to update emergency contacts. Press Guide in the sidebar anytime to replay this tour.",
+      "Use Incident History for 3-view replays (Incidents & Map, Location Data, Telemetry Charts) or Settings for emergency contacts. Replay this guide anytime from the header.",
     controlHint: "Shortcut: Press [ to collapse/expand sidebar",
     actionLabel: "Explore Incident History",
     actionRoute: "/history",
