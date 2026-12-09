@@ -794,8 +794,8 @@ function TacticalRadarTerminal({ isDark = true }) {
               simMode === "normal"
                 ? "border-emerald-500/30 bg-slate-950/90"
                 : simMode === "impact"
-                ? "border-amber-500/50 bg-slate-950/90 shadow-[0_0_24px_rgba(245,158,11,0.2)]"
-                : "border-rose-500/60 bg-slate-950/90 shadow-[0_0_28px_rgba(225,29,72,0.25)]"
+                ? "border-amber-500/50 bg-slate-950/90 shadow-[0_0_24px_oklch(0.72_0.18_65/0.22)]"
+                : "border-rose-500/60 bg-slate-950/90 shadow-[0_0_28px_oklch(0.62_0.24_20/0.25)]"
             }`}
           >
             {/* Concentric Distance Rings */}
