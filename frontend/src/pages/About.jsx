@@ -47,14 +47,10 @@ export default function About() {
         {/* =========================================================================
             1. HERO BANNER: PHOTO-DRIVEN NEGATIVE SPACE & TACTICAL BACKDROP
             ========================================================================= */}
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-all">
-          {/* Subtle Tactical Grid Backdrop Texture */}
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(#2dd4bf15_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_70%,transparent_100%)] opacity-50 pointer-events-none" />
-
+        <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-all">
           <div className="relative z-10 flex flex-col gap-5">
-            {/* Domain Telemetry Eyebrow */}
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-400">
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
                 <PiShieldCheck className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
               </span>
@@ -86,9 +82,9 @@ export default function About() {
                 key={id}
                 type="button"
                 onClick={() => handleTabChange(id)}
-                className={`flex items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                    ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
                     : "border-transparent text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)]"
                 }`}
               >

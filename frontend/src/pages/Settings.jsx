@@ -13,16 +13,16 @@ import DeviceCard from "../components/devices/DeviceCard";
 import { DeviceCardSkeleton } from "../components/common/Skeleton";
 import Row from "../components/common/InfoRow";
 import {
-  PiCheckCircle,
-  PiMoon,
-  PiPalette,
-  PiShieldCheck,
-  PiSignOut,
-  PiSun,
-  PiUser,
-  PiWarningCircle,
-  PiWatch,
-} from "react-icons/pi";
+  TbAlertTriangle,
+  TbCircleCheck,
+  TbDeviceWatch,
+  TbLogout,
+  TbMoon,
+  TbPalette,
+  TbShieldCheck,
+  TbSun,
+  TbUser,
+} from "react-icons/tb";
 
 // Lazy-load heavy pairing panel (@zxing/browser) to accelerate initial settings render
 const PairDevicePanel = lazy(() => import("../components/PairDevicePanel"));
@@ -189,14 +189,14 @@ export default function Settings() {
     }`;
 
   const tabs = [
-    { id: "account", label: "Account & Safety", icon: PiShieldCheck },
+    { id: "account", label: "Account & Safety", icon: TbShieldCheck },
     {
       id: "wearables",
       label: "Wearables & Hardware",
-      icon: PiWatch,
+      icon: TbDeviceWatch,
       badge: devices.length,
     },
-    { id: "preferences", label: "System & Theme", icon: PiPalette },
+    { id: "preferences", label: "System & Theme", icon: TbPalette },
   ];
 
   const onTabKeyDown = (e, index) => {
@@ -221,7 +221,7 @@ export default function Settings() {
               <h1 className="text-2xl font-black tracking-tight text-[var(--color-text)] font-sans">
                 Settings
               </h1>
-              <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-teal-400 uppercase">
+              <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
                 Operator Station
               </span>
             </div>
@@ -231,15 +231,21 @@ export default function Settings() {
           </div>
 
           {/* Safety Readiness Progress Pill */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)]">
             <span
               className={`h-2 w-2 rounded-full ${
-                readinessPercent === 100 ? "bg-teal-400 animate-pulse" : "bg-amber-400"
+                readinessPercent === 100 ? "bg-[var(--status-optimal)]" : "bg-amber-500"
               }`}
             />
             <span>
               Safety Profile:{" "}
-              <strong className={readinessPercent === 100 ? "text-teal-400" : "text-amber-400"}>
+              <strong
+                className={
+                  readinessPercent === 100
+                    ? "text-teal-700 dark:text-teal-400"
+                    : "text-amber-700 dark:text-amber-400"
+                }
+              >
                 {readinessPercent}%
               </strong>
             </span>
@@ -250,17 +256,17 @@ export default function Settings() {
         {feedback && (
           <div
             role="alert"
-            className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
+            className={`flex items-center justify-between gap-3 rounded-[var(--card-radius)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
               feedback.type === "success"
-                ? "border-teal-500/30 bg-teal-500/10 text-teal-300"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
+                : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
             }`}
           >
             <div className="flex items-center gap-2">
               {feedback.type === "success" ? (
-                <PiCheckCircle className="h-4 w-4 shrink-0 text-teal-400" />
+                <TbCircleCheck className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
               ) : (
-                <PiWarningCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <TbAlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" strokeWidth={1.85} />
               )}
               <span>{feedback.message}</span>
             </div>
@@ -295,19 +301,19 @@ export default function Settings() {
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
-                className={`flex items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                    ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
                     : "border-transparent text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)]"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.85} />
                 <span>{tab.label}</span>
                 {tab.badge != null && (
                   <span
-                    className={`ml-0.5 rounded-full px-2 py-0.5 text-[10px] font-mono font-bold ${
+                    className={`ml-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[10px] font-mono font-bold ${
                       active
-                        ? "bg-teal-500/30 text-teal-300"
+                        ? "bg-[oklch(1_0_0/0.2)] text-[var(--text-on-action)]"
                         : "bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
                     }`}
                   >
@@ -330,8 +336,8 @@ export default function Settings() {
             {/* Account Profile Card */}
             <section className={cardStyle}>
               <div className="mb-4 flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                  <PiUser className="h-4 w-4" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                  <TbUser className="h-4 w-4" strokeWidth={1.85} />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -358,8 +364,8 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                    <PiShieldCheck className="h-4 w-4" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                    <TbShieldCheck className="h-4 w-4" strokeWidth={1.85} />
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -453,8 +459,8 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/15 text-teal-400">
-                    <PiWatch className="h-4 w-4" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                    <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-[var(--color-text)]">
@@ -647,8 +653,8 @@ export default function Settings() {
                   aria-pressed={theme === "light"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-500">
-                      <PiSun className="h-5 w-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
+                      <TbSun className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Light Mode</p>
@@ -664,8 +670,8 @@ export default function Settings() {
                   aria-pressed={theme === "dark"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/30 bg-teal-400/10 text-teal-300">
-                      <PiMoon className="h-5 w-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
+                      <TbMoon className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Dark Mode</p>
@@ -679,8 +685,8 @@ export default function Settings() {
             {/* Session & Station Security Card */}
             <section className={cardStyle}>
               <div className="mb-3 flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/15 text-rose-400">
-                  <PiSignOut className="h-4 w-4" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                  <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[var(--color-text)]">
