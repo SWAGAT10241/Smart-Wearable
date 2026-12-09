@@ -140,7 +140,7 @@ export function DeviceCardSkeleton() {
 export function ChartCardSkeleton({ className = "" }) {
   return (
     <div
-      className={`rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3.5 ${className}`}
+      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3.5 ${className}`}
     >
       {/* Chart Title and Metric Header */}
       <div className="flex items-start justify-between gap-3">
@@ -158,7 +158,7 @@ export function ChartCardSkeleton({ className = "" }) {
       </div>
 
       {/* Chart Waveform Trace Box */}
-      <Skeleton className="h-[204px] sm:h-[224px] w-full" rounded="rounded-xl" />
+      <Skeleton className="h-[204px] sm:h-[224px] w-full" rounded="rounded-md" />
 
       {/* Bottom Summary Stats */}
       <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--color-border)]">
@@ -198,10 +198,10 @@ export function RecentEventsSkeleton() {
         {[1, 2, 3].map((idx) => (
           <div
             key={idx}
-            className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3"
+            className="flex items-center justify-between rounded-[var(--radius-card-inner)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3"
           >
             <div className="flex items-center gap-3">
-              <Skeleton className="h-8 w-8" rounded="rounded-lg" />
+              <Skeleton className="h-8 w-8" rounded="rounded-md" />
               <div className="space-y-1.5">
                 <Skeleton className="h-4 w-28" rounded="rounded-md" />
                 <Skeleton className="h-3 w-40" rounded="rounded-md" />

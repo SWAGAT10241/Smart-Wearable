@@ -162,7 +162,7 @@ export default function HistorySharePanel({
   };
 
   return (
-    <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
+    <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
           <PiCalendarBlank className="h-4 w-4 text-teal-400" />
@@ -189,7 +189,7 @@ export default function HistorySharePanel({
           {feedback && (
             <div
               role="status"
-              className={`rounded-xl border px-3 py-2 text-xs font-medium ${
+              className={`rounded-md border px-3 py-2 text-xs font-medium ${
                 feedback.type === "error"
                   ? "border-red-500/30 bg-red-500/10 text-red-400"
                   : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
@@ -253,7 +253,7 @@ export default function HistorySharePanel({
 
           {/* Pending Requests for Device Owner */}
           {pending.length > 0 && (
-            <div className="space-y-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+            <div className="space-y-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                 Pending Consent Requests ({pending.length})
               </div>

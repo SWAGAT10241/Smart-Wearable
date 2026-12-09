@@ -209,7 +209,7 @@ export default function History() {
     <AppLayout>
       <div className="flex flex-col gap-3.5">
         {/* HEADER & CONTROLS */}
-        <div className="flex flex-col gap-3 rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
@@ -440,10 +440,10 @@ export default function History() {
           {loading && !mapCenterLocation ? (
             <LiveMapSkeleton />
           ) : (
-            <div className="flex flex-col rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm">
+            <div className="flex flex-col rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/10 text-[var(--brand-teal)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-teal-500/30 bg-teal-500/10 text-[var(--brand-teal)]">
                     <PiMapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -475,7 +475,7 @@ export default function History() {
                 </div>
               </div>
 
-              <div className="h-[360px] overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] sm:h-[400px]">
+              <div className="h-[360px] overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] sm:h-[400px]">
                 {mapCenterLocation ? (
                   <LiveMap
                     latitude={mapCenterLocation.latitude}
@@ -495,12 +495,12 @@ export default function History() {
         {/* FALL INCIDENTS CATEGORIZED TIMELINE */}
         <div
           ref={incidentsSectionRef}
-          className="flex flex-col rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm"
+          className="flex flex-col rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-sm"
         >
           {/* Header & Badges */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400">
                 <PiShield className="h-5 w-5" />
               </div>
               <div>
@@ -535,7 +535,7 @@ export default function History() {
           {actionFeedback && (
             <div
               role="status"
-              className={`mb-3 flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium ${
+              className={`mb-3 flex items-center justify-between rounded-md border px-3 py-2 text-xs font-medium ${
                 actionFeedback.type === "error"
                   ? "border-red-500/30 bg-red-500/10 text-red-400"
                   : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
@@ -555,7 +555,7 @@ export default function History() {
 
           {/* Filter & Search Toolbar */}
           {falls.length > 0 && (
-            <div className="mb-3 flex flex-col gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mb-3 flex flex-col gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
               {/* Severity & Window Chips */}
               <div className="flex flex-wrap items-center gap-1">
                 {[
@@ -595,7 +595,7 @@ export default function History() {
                       setFallSeverityFilter(chip.id);
                       setCurrentPage(1);
                     }}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                    className={`rounded-sm px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                       fallSeverityFilter === chip.id ? chip.activeClass : chip.inactiveClass
                     }`}
                   >

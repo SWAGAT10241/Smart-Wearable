@@ -127,7 +127,7 @@ export default function FallAlertModal() {
         </div>
 
         {/* Telemetry Metric Snapshot Strip */}
-        <div className="w-full grid grid-cols-2 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
+        <div className="w-full grid grid-cols-2 gap-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <TbMapPin className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
