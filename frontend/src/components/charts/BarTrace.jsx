@@ -5,7 +5,7 @@ import React from "react";
  * Features gradient vertical bars, tactical dashed gridlines, and theme-adaptive text.
  */
 export default function BarTrace({
-  color = "#0ea5e9",
+  color = "oklch(0.68 0.16 230)",
   samples = [],
   emptyText = "Waiting for data...",
 }) {
@@ -54,14 +54,6 @@ export default function BarTrace({
           <div className="border-t border-dashed border-black/15 dark:border-white/10" />
         </div>
 
-        {isBaseline && (
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-            <span className="rounded bg-white dark:bg-slate-900 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-xs">
-              Standby
-            </span>
-          </div>
-        )}
-
         <div className="relative flex h-full items-end justify-between px-1">
           {chartValues.map((value, index) => {
             const safeValue = Math.min(Math.max(value, 0), 100);
@@ -75,7 +67,7 @@ export default function BarTrace({
                   background: `linear-gradient(to top, ${
                     typeof color === "string" && color.startsWith("oklch(")
                       ? color.replace(")", " / 0.25)")
-                      : "rgba(2, 132, 199, 0.25)"
+                      : "oklch(0.65 0.18 230 / 0.25)"
                   }, ${color})`,
                   opacity: isBaseline ? 0.45 : 0.85,
                 }}

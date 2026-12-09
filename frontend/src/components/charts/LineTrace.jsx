@@ -189,7 +189,7 @@ export default function LineTrace({
               y1="0"
               x2="0"
               y2={height}
-              stroke="var(--brand-teal, #2dd4bf)"
+              stroke="var(--brand-teal)"
               strokeWidth="1.5"
               className="animate-oscilloscope-beam-wide"
             />
@@ -212,12 +212,6 @@ export default function LineTrace({
             opacity={isBaseline ? 0.3 : 0.5}
           />
         </svg>
-
-        {isBaseline && (
-          <span className="absolute right-1.5 top-1 rounded bg-white dark:bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-xs">
-            Standby
-          </span>
-        )}
       </div>
     </div>
   );

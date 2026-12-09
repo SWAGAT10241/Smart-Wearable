@@ -1,20 +1,42 @@
 import { useState, useEffect, useCallback } from "react";
 import {
-  PiAirplaneTilt,
-  PiArrowsClockwise,
-  PiChecks,
-  PiMapPin,
-  PiPhone,
-  PiShieldCheck,
-  PiUserPlus,
-  PiWarningCircle,
-  PiX,
-} from "react-icons/pi";
+  TbAlertTriangle,
+  TbCheck,
+  TbMapPin,
+  TbPhone,
+  TbRefresh,
+  TbShieldCheck,
+  TbUrgent,
+  TbUserPlus,
+  TbX,
+} from "react-icons/tb";
 import { emergencyApi } from "../../lib/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import KinematicRiskBreakdown from "./KinematicRiskBreakdown";
 
-export default function ActiveRescueQueueModal({ isOpen, onClose, initialIncident = null }) {
+const SESSION_BADGE_STYLES = {
+  escalated: {
+    color: "oklch(0.62 0.22 25)",
+    bg: "oklch(0.62 0.22 25 / 0.14)",
+    border: "oklch(0.62 0.22 25 / 0.35)",
+  },
+  resolved: {
+    color: "oklch(0.58 0.17 155)",
+    bg: "oklch(0.58 0.17 155 / 0.14)",
+    border: "oklch(0.58 0.17 155 / 0.35)",
+  },
+  default: {
+    color: "oklch(0.68 0.18 65)",
+    bg: "oklch(0.68 0.18 65 / 0.14)",
+    border: "oklch(0.68 0.18 65 / 0.35)",
+  },
+};
+
+export default function ActiveRescueQueueModal({
+  isOpen,
+  onClose,
+  initialIncident = null,
+}) {
   const { user } = useAuth();
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -56,17 +78,25 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
 
   if (!isOpen) return null;
 
+  const fallbackOperator = {
+    username: user?.username || "Operator",
+    phoneNumber: user?.phoneNumber || "--",
+  };
+
   const currentSession =
     sessions.find((s) => s.sessionId === selectedSessionId) ||
     sessions[0] ||
     (initialIncident
       ? {
-          sessionId: initialIncident._id || "SIM-EMERGENCY-01",
-          triggerType: initialIncident.severity === "severe" ? "fall_confirmed" : "manual_sos",
-          status: initialIncident.status || "active",
-          location: initialIncident.location || { latitude: 20.30852, longitude: 85.84646 },
-          deviceId: initialIncident.deviceId || "TG-ESP32-S3",
-          userId: { username: "rahul_hikes", phoneNumber: "+91-9876543210" },
+          sessionId: initialIncident._id || "INCIDENT-REVIEW",
+          triggerType:
+            initialIncident.severity === "severe"
+              ? "fall_confirmed"
+              : "impact_detected",
+          status: initialIncident.status || "detected",
+          location: initialIncident.location || null,
+          deviceId: initialIncident.deviceId || "--",
+          userId: fallbackOperator,
         }
       : null);
 
@@ -117,203 +147,232 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
     }
   };
 
+  const sessionList =
+    sessions.length > 0 ? sessions : currentSession ? [currentSession] : [];
+  const activeCount = sessions.length || (initialIncident ? 1 : 0);
   const isSevere = currentSession?.triggerType === "fall_confirmed";
+  const hasCoords =
+    Number.isFinite(Number(currentSession?.location?.latitude)) &&
+    Number.isFinite(Number(currentSession?.location?.longitude));
+  const coordsLabel = hasCoords
+    ? `${Number(currentSession.location.latitude).toFixed(5)}, ${Number(
+        currentSession.location.longitude,
+      ).toFixed(5)}`
+    : "--";
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Active Rescue Missions Dispatch Console"
+      aria-label="Rescue Dispatch and Triage"
       data-lenis-prevent="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-md bg-black/75 animate-fadeIn"
+      onClick={onClose}
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm animate-fadeIn"
     >
       <div
         data-lenis-prevent="true"
-        className="relative flex w-[900px] max-w-[96vw] max-h-[92vh] flex-col rounded-2xl border border-white/10 bg-[var(--brand-navy-deep)] text-white shadow-[0_24px_64px_oklch(0_0_0/0.7)] overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex w-[880px] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
       >
-        {/* Header Strip */}
-        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3 bg-[var(--brand-navy)]">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-teal-500/40 bg-teal-500/15 text-[var(--brand-teal)]">
-              <PiWarningCircle className="h-5 w-5" />
+        {/* Modal Header */}
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-default)] px-5 py-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+              <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-sans text-sm sm:text-base font-bold tracking-tight text-white">
-                  Rescue Operations & Dispatch Queue
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-sans text-base font-bold tracking-tight text-[var(--color-text)]">
+                  Rescue Dispatch & Triage
                 </h2>
-                <span className="rounded-full border border-rose-500/30 bg-rose-500/15 px-2 py-0.2 font-mono text-[9px] font-bold text-rose-400">
-                  {sessions.length || (initialIncident ? 1 : 0)} ACTIVE INCIDENT
+                <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {activeCount} ACTIVE
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 font-mono">
-                Fail-Closed Session Coordination · Ed25519 Cryptographic Link
+              <p className="mt-0.5 text-xs text-[var(--color-text-muted)] font-mono truncate">
+                Incident assessment and responder coordination
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={fetchActiveSessions}
               disabled={loading}
+              aria-label="Refresh active incidents"
               title="Refresh queue"
-              className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
-              <PiArrowsClockwise className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              <TbRefresh
+                className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
+                strokeWidth={1.85}
+              />
             </button>
             <button
               type="button"
               onClick={onClose}
+              aria-label="Close rescue modal"
               title="Close modal"
-              className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
-              <PiX className="h-5 w-5" />
+              <TbX className="h-4 w-4" strokeWidth={1.85} />
             </button>
           </div>
         </div>
 
-        {/* Content Body: Left Sessions List + Right Detail/Risk Breakdown */}
-        <div className="flex min-h-0 flex-1 flex-col md:flex-row overflow-hidden">
-          {/* Left Sessions Sidebar List */}
-          <div className="w-full md:w-[300px] shrink-0 border-b md:border-b-0 md:border-r border-white/[0.08] p-3 overflow-y-auto space-y-2 bg-black/15">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
-              Trail Incidents Queue
+        {/* Empty State (no active emergency session or incident selected) */}
+        {!currentSession ? (
+          <div className="flex flex-col items-center justify-center gap-2.5 p-10 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--status-optimal)]">
+              <TbShieldCheck className="h-6 w-6" strokeWidth={1.85} />
             </div>
-
-            {sessions.length === 0 && !initialIncident ? (
-              <div className="p-4 text-center text-xs text-slate-400 font-mono">
-                No active emergency missions reported. All trails nominal.
+            <h3 className="text-sm font-bold text-[var(--color-text)]">
+              No Active Incidents
+            </h3>
+            <p className="max-w-sm text-xs text-[var(--color-text-muted)]">
+              All monitored sensors are nominal. Detected falls or SOS alerts appear here with risk scoring and dispatch controls.
+            </p>
+          </div>
+        ) : (
+          <div className="flex min-h-0 flex-1 flex-col md:flex-row overflow-hidden">
+            {/* Left Queue Column (only shown when inspecting a queue or multi-session list) */}
+            <div className="w-full md:w-[270px] shrink-0 border-b md:border-b-0 md:border-r border-[var(--border-default)] bg-[var(--surface-elevated)]/30 p-3.5 overflow-y-auto space-y-2">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-1">
+                Incident Queue ({sessionList.length})
               </div>
-            ) : (
-              (sessions.length > 0 ? sessions : [currentSession]).map((s) => {
-                const isSelected = s?.sessionId === selectedSessionId;
-                const statusColor =
-                  s?.status === "escalated"
-                    ? "oklch(0.65 0.22 25)"
-                    : "oklch(0.75 0.18 70)";
+
+              {sessionList.map((s) => {
+                const isSelected =
+                  s?.sessionId === (currentSession?.sessionId || selectedSessionId);
+                const badgeStyle =
+                  SESSION_BADGE_STYLES[s?.status] || SESSION_BADGE_STYLES.default;
+                const itemCoords =
+                  Number.isFinite(Number(s?.location?.latitude)) &&
+                  Number.isFinite(Number(s?.location?.longitude))
+                    ? `${Number(s.location.latitude).toFixed(4)}, ${Number(
+                        s.location.longitude,
+                      ).toFixed(4)}`
+                    : "Coordinates unavailable";
+
                 return (
                   <button
                     key={s?.sessionId}
                     type="button"
                     onClick={() => setSelectedSessionId(s?.sessionId)}
-                    className={`w-full text-left rounded-xl p-3 border transition-all ${
+                    className={`w-full text-left rounded-[var(--radius-lg)] p-3 border transition-colors cursor-pointer ${
                       isSelected
-                        ? "border-teal-500/40 bg-teal-500/10 shadow-[0_0_12px_oklch(0.85_0.16_175/0.15)]"
-                        : "border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06]"
+                        ? "border-teal-500/60 bg-[var(--surface-card)] shadow-xs"
+                        : "border-[var(--border-default)] bg-transparent hover:bg-[var(--surface-hover)]"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-white truncate">
-                        {s?.userId?.username || "Hiker in Distress"}
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[var(--color-text)] truncate">
+                        {s?.userId?.username || fallbackOperator.username}
                       </span>
                       <span
-                        className="rounded px-1.5 py-0.2 font-mono text-[9px] font-bold uppercase border"
+                        className="shrink-0 rounded-[var(--radius-sm)] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase border"
                         style={{
-                          color: statusColor,
-                          borderColor: statusColor,
-                          background: `${statusColor} / 0.15`,
+                          color: badgeStyle.color,
+                          borderColor: badgeStyle.border,
+                          background: badgeStyle.bg,
                         }}
                       >
-                        {s?.status || "active"}
+                        {String(s?.status || "detected").replace(/_/g, " ")}
                       </span>
                     </div>
 
-                    <div className="mt-1 flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
-                      <PiMapPin className="h-3 w-3 text-teal-400 shrink-0" />
-                      <span className="truncate">
-                        {s?.location?.latitude?.toFixed(4)}, {s?.location?.longitude?.toFixed(4)}
-                      </span>
+                    <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-text-secondary)]">
+                      <TbMapPin
+                        className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0"
+                        strokeWidth={1.85}
+                      />
+                      <span className="truncate">{itemCoords}</span>
                     </div>
 
-                    <div className="mt-1 text-[9px] font-mono text-teal-300/80 uppercase">
-                      Trigger: {s?.triggerType?.replace("_", " ") || "Fall Detected"}
+                    <div className="mt-1 text-[10px] font-mono text-[var(--color-text-muted)] uppercase">
+                      {s?.triggerType?.replace(/_/g, " ") || "Fall Detected"}
                     </div>
                   </button>
                 );
-              })
-            )}
-          </div>
+              })}
+            </div>
 
-          {/* Right Detail Pane */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-4">
-            {errorMsg && (
-              <div className="rounded-lg border border-rose-500/30 bg-rose-500/15 p-2.5 text-xs text-rose-300 font-mono">
-                {errorMsg}
-              </div>
-            )}
+            {/* Right Detail & Risk Breakdown */}
+            <div className="flex-1 p-5 overflow-y-auto space-y-4">
+              {errorMsg && (
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-error)] bg-[var(--surface-error)] p-3 text-xs text-[var(--text-error)] font-mono">
+                  {errorMsg}
+                </div>
+              )}
 
-            {currentSession && (
-              <>
-                {/* Victim Profile & Geolocation Strip */}
-                <div className="rounded-xl border border-white/[0.09] bg-[var(--brand-navy-card-bg)] p-3 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
-                    <div>
-                      <div className="text-sm font-bold text-white">
-                        {currentSession.userId?.username || "rahul_hikes"}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-2 text-[10px] font-mono text-slate-400">
-                        <span>Device: {currentSession.deviceId}</span>
-                        <span>·</span>
-                        <span className="flex items-center gap-1 text-teal-300">
-                          <PiPhone className="h-3 w-3" />
-                          {currentSession.userId?.phoneNumber || "+91-9876543210"}
-                        </span>
-                      </div>
+              {/* Subject Summary & Dispatch Controls */}
+              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)]/30 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-3">
+                  <div>
+                    <div className="text-sm font-bold text-[var(--color-text)]">
+                      {currentSession.userId?.username || fallbackOperator.username}
                     </div>
-
-                    <div className="flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 font-mono text-xs text-teal-300">
-                      <PiMapPin className="h-4 w-4 text-teal-400" />
-                      <span>
-                        WGS84: {currentSession.location?.latitude?.toFixed(5)},{" "}
-                        {currentSession.location?.longitude?.toFixed(5)}
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--color-text-secondary)]">
+                      <span>Device: {currentSession.deviceId || "--"}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <TbPhone className="h-3.5 w-3.5" strokeWidth={1.85} />
+                        {currentSession.userId?.phoneNumber || "--"}
                       </span>
                     </div>
                   </div>
 
-                  {/* Rescue Dispatch Actions Bar */}
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={actionBusy}
-                      onClick={handleJoin}
-                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-teal-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-teal-300 hover:bg-teal-400 hover:text-slate-950 transition-colors cursor-pointer"
-                    >
-                      <PiUserPlus className="h-3.5 w-3.5" />
-                      <span>Join as Responder</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={actionBusy}
-                      onClick={handleEscalate}
-                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-rose-500 bg-rose-500 px-3 py-1.5 font-mono text-xs font-bold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
-                    >
-                      <PiAirplaneTilt className="h-3.5 w-3.5" />
-                      <span>Dispatch Air SAR</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={actionBusy}
-                      onClick={handleResolve}
-                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-emerald-300 hover:bg-emerald-400 hover:text-slate-950 transition-colors cursor-pointer"
-                    >
-                      <PiChecks className="h-3.5 w-3.5" />
-                      <span>Mark Resolved</span>
-                    </button>
+                  <div className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 py-1 font-mono text-xs text-[var(--color-text)]">
+                    <TbMapPin
+                      className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+                      strokeWidth={1.85}
+                    />
+                    <span className="tabular-nums">WGS84: {coordsLabel}</span>
                   </div>
                 </div>
 
-                {/* Kinematic Risk Factor Breakdown Component */}
-                <KinematicRiskBreakdown
-                  riskData={currentSession.initialRisk || null}
-                  isSevere={isSevere}
-                />
-              </>
-            )}
+                {/* Action Buttons (Unified --btn-radius geometry) */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={actionBusy}
+                    onClick={handleJoin}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <TbUserPlus className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <span>Join as Responder</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={actionBusy}
+                    onClick={handleEscalate}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-destructive-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <TbUrgent className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <span>Dispatch SAR</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={actionBusy}
+                    onClick={handleResolve}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <TbCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <span>Mark Resolved</span>
+                  </button>
+                </div>
+              </div>
+
+              <KinematicRiskBreakdown
+                riskData={currentSession.initialRisk || null}
+                isSevere={isSevere}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
