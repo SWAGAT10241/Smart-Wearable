@@ -81,7 +81,7 @@ export default function Motion3DCard({
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
             style={{
-              background: `radial-gradient(circle 350px at ${coords.glareX}% ${coords.glareY}%, rgba(0, 212, 255, 0.16), transparent 80%)`,
+              background: `radial-gradient(circle 350px at ${coords.glareX}% ${coords.glareY}%, oklch(0.78 0.14 175 / 0.14), transparent 80%)`,
               mixBlendMode: "screen",
             }}
           />

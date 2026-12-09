@@ -202,9 +202,9 @@ const STYLES = {
     lightBorder: "oklch(0.88 0.02 25)",
     darkBorder: "oklch(0.30 0.03 25)",
     lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
+      "0 1px 3px oklch(0.18 0.04 235 / 0.05), 0 6px 18px -2px oklch(0.18 0.04 235 / 0.06)",
     darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
+      "0 4px 16px -2px oklch(0 0 0 / 0.50), 0 10px 24px -4px oklch(0 0 0 / 0.60)",
   },
   oxygen: {
     color: "oklch(0.58 0.18 165)",
@@ -224,9 +224,9 @@ const STYLES = {
     lightBorder: "oklch(0.88 0.02 165)",
     darkBorder: "oklch(0.30 0.03 165)",
     lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
+      "0 1px 3px oklch(0.18 0.04 235 / 0.05), 0 6px 18px -2px oklch(0.18 0.04 235 / 0.06)",
     darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
+      "0 4px 16px -2px oklch(0 0 0 / 0.50), 0 10px 24px -4px oklch(0 0 0 / 0.60)",
   },
   temperature: {
     color: "oklch(0.65 0.18 60)",
@@ -246,9 +246,9 @@ const STYLES = {
     lightBorder: "oklch(0.88 0.02 60)",
     darkBorder: "oklch(0.30 0.03 60)",
     lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
+      "0 1px 3px oklch(0.18 0.04 235 / 0.05), 0 6px 18px -2px oklch(0.18 0.04 235 / 0.06)",
     darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
+      "0 4px 16px -2px oklch(0 0 0 / 0.50), 0 10px 24px -4px oklch(0 0 0 / 0.60)",
   },
   humidity: {
     color: "oklch(0.60 0.18 235)",
@@ -268,9 +268,9 @@ const STYLES = {
     lightBorder: "oklch(0.88 0.02 235)",
     darkBorder: "oklch(0.30 0.03 235)",
     lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
+      "0 1px 3px oklch(0.18 0.04 235 / 0.05), 0 6px 18px -2px oklch(0.18 0.04 235 / 0.06)",
     darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
+      "0 4px 16px -2px oklch(0 0 0 / 0.50), 0 10px 24px -4px oklch(0 0 0 / 0.60)",
   },
   pressure: {
     color: "oklch(0.58 0.20 285)",
@@ -290,9 +290,9 @@ const STYLES = {
     lightBorder: "oklch(0.88 0.02 285)",
     darkBorder: "oklch(0.30 0.03 285)",
     lightShadow:
-      "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -2px rgba(15, 23, 42, 0.06)",
+      "0 1px 3px oklch(0.18 0.04 235 / 0.05), 0 6px 18px -2px oklch(0.18 0.04 235 / 0.06)",
     darkShadow:
-      "0 4px 16px -2px rgba(0, 0, 0, 0.50), 0 10px 24px -4px rgba(0, 0, 0, 0.60)",
+      "0 4px 16px -2px oklch(0 0 0 / 0.50), 0 10px 24px -4px oklch(0 0 0 / 0.60)",
   },
 };
 

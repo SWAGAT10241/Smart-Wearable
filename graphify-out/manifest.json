@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/FallAlertModal.jsx": {
-    "mtime": 1796575240.2741816,
-    "seen": 1796795496.211956,
-    "ast_hash": "9fadef4e2b055f762bca1d36a8357065",
+    "mtime": 1796800331.8738956,
+    "seen": 1796800993.504888,
+    "ast_hash": "a05671d20772a0c1858975b9048f6e50",
     "semantic_hash": ""
   },
   "frontend/src/components/LiveMap.jsx": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.jsx": {
-    "mtime": 1796797052.3498871,
-    "seen": 1796799067.1990201,
-    "ast_hash": "7d4836a943b6e5a4eccd945209a74ec4",
+    "mtime": 1796800331.6736019,
+    "seen": 1796800993.5048919,
+    "ast_hash": "c6777a6edf9dbe820e7e9eba121b01ac",
     "semantic_hash": ""
   },
   "frontend/src/components/StatCard.jsx": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/auth/AuthLayout.jsx": {
-    "mtime": 1796799270.0426435,
-    "seen": 1796799501.6734002,
-    "ast_hash": "c0119ed97590375353aad3d9651efaf7",
+    "mtime": 1796800200.1966648,
+    "seen": 1796800993.504898,
+    "ast_hash": "e7571c8ea6f963553dd3575f2ff78480",
     "semantic_hash": ""
   },
   "frontend/src/components/auth/Button.jsx": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/DashboardHeader.jsx": {
-    "mtime": 1796799270.324039,
-    "seen": 1796799501.673426,
-    "ast_hash": "3d2ef871d596cde4998132a1ffbecbb4",
+    "mtime": 1796800331.581208,
+    "seen": 1796800993.5049229,
+    "ast_hash": "d728f1178a56e4820e6092a806580793",
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/LiveLocationCard.jsx": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/RecentEventsCard.jsx": {
-    "mtime": 1796799270.4120576,
-    "seen": 1796799501.67343,
-    "ast_hash": "46b3c7ab620c6bdc7930fbc38ac70a16",
+    "mtime": 1796800331.7646415,
+    "seen": 1796800993.504927,
+    "ast_hash": "bee478798ccd01e34d00ca64e6e1c86b",
     "semantic_hash": ""
   },
   "frontend/src/components/devices/DeviceCard.jsx": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/History.jsx": {
-    "mtime": 1796797053.7892444,
-    "seen": 1796799067.199101,
-    "ast_hash": "6fcaa1575d383be2bc55d0114ad990ea",
+    "mtime": 1796800474.8324523,
+    "seen": 1796800993.504967,
+    "ast_hash": "13ad058f285c15fee7f15c8a099414ef",
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
-    "mtime": 1796799270.2306435,
-    "seen": 1796799501.67348,
-    "ast_hash": "e0fdb3960a0229d50bebf1ee3aef3571",
+    "mtime": 1796799612.3095016,
+    "seen": 1796800993.504975,
+    "ast_hash": "d88ca5f1b34d1df02c09bf73e3815169",
     "semantic_hash": ""
   },
   "frontend/src/pages/Settings.jsx": {
@@ -1122,15 +1122,15 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/About.jsx": {
-    "mtime": 1796799259.7624214,
-    "seen": 1796799501.673464,
-    "ast_hash": "e8b416b3ef5272375a1391a0b074f7ab",
+    "mtime": 1796799612.3943276,
+    "seen": 1796800993.50496,
+    "ast_hash": "3d722847efa47d19322b3dd9609f835d",
     "semantic_hash": ""
   },
   "frontend/src/pages/NotFound.jsx": {
-    "mtime": 1796798491.6804392,
-    "seen": 1796799067.199104,
-    "ast_hash": "d69cba1b1a497dc161864e3d1a7a551c",
+    "mtime": 1796800331.9840217,
+    "seen": 1796800993.50497,
+    "ast_hash": "d89fa5bf1d50d9e4ea02c9aafc68578e",
     "semantic_hash": ""
   },
   "frontend/src/utils/masking.js": {
@@ -1686,9 +1686,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Landing.jsx": {
-    "mtime": 1796799259.6697567,
-    "seen": 1796799501.673472,
-    "ast_hash": "0f94ae75f3faf3ed9156f8ea42e78836",
+    "mtime": 1796800570.9097173,
+    "seen": 1796800993.504968,
+    "ast_hash": "6a238bb30ea9359e7dfdd62a38a68d1c",
     "semantic_hash": ""
   },
   "frontend/src/registerServiceWorker.js": {
@@ -2082,9 +2082,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/rescue/ActiveRescueQueueModal.jsx": {
-    "mtime": 1796797053.3351905,
-    "seen": 1796799067.199062,
-    "ast_hash": "3eafe564c73e90dd0d232b7610f461be",
+    "mtime": 1796800507.3375494,
+    "seen": 1796800993.504931,
+    "ast_hash": "81b5c8ca8e07b8bde0400c6c06783a1a",
     "semantic_hash": ""
   },
   "frontend/src/components/rescue/KinematicRiskBreakdown.jsx": {
@@ -2118,9 +2118,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Docs.jsx": {
-    "mtime": 1796798491.84145,
-    "seen": 1796799067.1991,
-    "ast_hash": "83c83042cd7608fff854c10e7664ae88",
+    "mtime": 1796800475.261468,
+    "seen": 1796800993.5049658,
+    "ast_hash": "418f133705621e7863356f927935af07",
     "semantic_hash": ""
   },
   "frontend/src/pages/Pilot.jsx": {
@@ -2268,9 +2268,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/history/HistorySharePanel.jsx": {
-    "mtime": 1796797054.0874825,
-    "seen": 1796799067.19906,
-    "ast_hash": "04ed97c98ab62579887a089e9e2cb65e",
+    "mtime": 1796800474.9521556,
+    "seen": 1796800993.504929,
+    "ast_hash": "07f9680bc665a8506cd804878fdc5d0b",
     "semantic_hash": ""
   },
   "frontend/src/lib/engineeringRfcs.js": {
@@ -2424,9 +2424,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/PublicPageLayout.jsx": {
-    "mtime": 1796562985.6296654,
-    "seen": 1796562987.003754,
-    "ast_hash": "00e74a4d54eb4dce25833b4427dcea46",
+    "mtime": 1796800475.16671,
+    "seen": 1796800993.504919,
+    "ast_hash": "8e2cb867480cef348144ef35e0179025",
     "semantic_hash": ""
   },
   "frontend/test/uiuxFixes.test.jsx": {
@@ -2436,9 +2436,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/OnboardingTour.jsx": {
-    "mtime": 1796797053.191834,
-    "seen": 1796799067.1990469,
-    "ast_hash": "75c40ec93b2d2f506d994d80c2575365",
+    "mtime": 1796800475.0781748,
+    "seen": 1796800993.504917,
+    "ast_hash": "de0a934a159ad9daed2c580b6d03ac57",
     "semantic_hash": ""
   },
   "frontend/src/lib/onboardingTour.js": {

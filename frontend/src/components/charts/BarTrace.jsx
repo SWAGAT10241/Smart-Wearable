@@ -75,7 +75,7 @@ export default function BarTrace({
                   background: `linear-gradient(to top, ${
                     typeof color === "string" && color.startsWith("oklch(")
                       ? color.replace(")", " / 0.25)")
-                      : "rgba(2, 132, 199, 0.25)"
+                      : "oklch(0.65 0.18 230 / 0.25)"
                   }, ${color})`,
                   opacity: isBaseline ? 0.45 : 0.85,
                 }}
