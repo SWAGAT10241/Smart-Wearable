@@ -64,8 +64,8 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
               <span>3D FIX ACTIVE</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-medium border border-slate-700 bg-slate-800 text-slate-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-medium border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-text-muted)]" />
               <span>ACQUIRING GNSS</span>
             </span>
           )}
@@ -105,9 +105,9 @@ export default function LiveLocationCard({ loc, trail, hasLocation, locationUpda
           <button
             type="button"
             onClick={handleCopy}
-            className={`flex items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
               copied
-                ? "border-teal-400 bg-teal-400 text-[#070D1B]"
+                ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
                 : "border-[var(--border-strong)] text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]"
             }`}
             aria-label="Copy coordinates to clipboard"

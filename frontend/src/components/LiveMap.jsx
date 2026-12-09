@@ -364,7 +364,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
           onClick={() => setStyleMenuOpen((value) => !value)}
           className="
             flex items-center gap-[var(--space-2)]
-            rounded-lg
+            rounded-[var(--btn-radius)]
             border-[1.5px] border-[var(--border-strong)]
             bg-[var(--color-surface)]
             px-[var(--space-3)] py-[var(--space-2)]
