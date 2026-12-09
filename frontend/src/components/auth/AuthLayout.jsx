@@ -5,7 +5,6 @@ import {
   PiPersonSimpleThrow,
   PiShieldCheck,
 } from "react-icons/pi";
-import Typewriter from "typewriter-effect";
 
 const FEATURES = [
   [
@@ -40,7 +39,7 @@ export default function AuthLayout({ headline, children }) {
         backgroundPosition: "center",
       }}
     >
-      <div className="absolute inset-0 bg-[var(--surface-canvas)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[var(--surface-canvas)] opacity-[0.84]" />
 
       {/* Gradients */}
       <div className="hidden lg:block absolute inset-y-0 left-0 w-[52%] bg-gradient-to-b from-[var(--surface-canvas)] via-[var(--surface-canvas)]/90 to-transparent" />
@@ -56,24 +55,9 @@ export default function AuthLayout({ headline, children }) {
             <PiShieldCheck className="h-6 w-6" aria-hidden="true" />
           </span>
 
-          <Typewriter
-            options={{
-              autoStart: true,
-              loop: true,
-              delay: 100,
-              deleteSpeed: 60,
-            }}
-            onInit={(typewriter) =>
-              typewriter
-                .typeString("Trail")
-                .pauseFor(400)
-                .typeString('<span style="color:var(--action-primary)">Guard</span>')
-                .pauseFor(1800)
-                .deleteAll()
-                .pauseFor(500)
-                .start()
-            }
-          />
+          <span>
+            Trail<span className="text-[var(--action-primary)]">Guard</span>
+          </span>
         </div>
 
         {/* Main headline */}
@@ -86,8 +70,8 @@ export default function AuthLayout({ headline, children }) {
           Track vitals, falls, and trail GPS—with instant alerts only when you need help.
         </p>
 
-        {/* Features */}
-        <ul className="mt-[var(--space-6)] sm:mt-[var(--space-8)] flex list-none flex-col gap-[var(--space-3)] sm:gap-[var(--space-4)] p-0">
+        {/* Features (Desktop split only so mobile keeps forms above the fold) */}
+        <ul className="mt-[var(--space-8)] hidden lg:flex list-none flex-col gap-[var(--space-4)] p-0">
           {FEATURES.map(([icon, title, sub]) => (
             <li
               key={title}

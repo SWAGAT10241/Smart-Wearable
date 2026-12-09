@@ -117,7 +117,7 @@ export default function Docs() {
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 sm:px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 isDark
                   ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                   : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
@@ -161,7 +161,7 @@ export default function Docs() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 sm:px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
               isDark
                 ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                 : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
@@ -268,7 +268,7 @@ export default function Docs() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDomain(domain)}
-                  className={`rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                     active
                       ? isDark
                         ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"

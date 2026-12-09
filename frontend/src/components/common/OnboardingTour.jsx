@@ -328,7 +328,7 @@ export default function OnboardingTour() {
             type="button"
             onClick={() => handleClose("dismiss")}
             aria-label="Skip guided tour"
-            className={`flex h-7 w-7 items-center justify-center rounded-lg border border-transparent transition-colors cursor-pointer ${
+            className={`flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent transition-colors cursor-pointer ${
               isDark
                 ? "text-slate-400 hover:bg-slate-800 hover:text-white"
                 : "text-slate-500 hover:bg-slate-200 hover:text-slate-900"
@@ -387,9 +387,9 @@ export default function OnboardingTour() {
           <button
             type="button"
             onClick={handleInteractiveAction}
-            className={`mt-3 inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`mt-3 inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               isDark
-                ? "border-teal-400 bg-transparent text-teal-300 hover:bg-teal-400 hover:text-[#070D1B]"
+                ? "border-teal-400 bg-transparent text-teal-300 hover:bg-teal-400 hover:text-slate-950"
                 : "border-teal-700 bg-transparent text-teal-800 hover:bg-teal-700 hover:text-white"
             }`}
           >
@@ -407,7 +407,7 @@ export default function OnboardingTour() {
           <button
             type="button"
             onClick={() => handleClose("dismiss")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
+            className={`rounded-[var(--btn-radius)] px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
               isDark ? "text-slate-400 hover:bg-slate-800 hover:text-white" : "text-slate-600 hover:bg-slate-200 hover:text-slate-900"
             }`}
           >
@@ -419,9 +419,9 @@ export default function OnboardingTour() {
               <button
                 type="button"
                 onClick={handlePrev}
-                className={`inline-flex items-center gap-1 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                   isDark
-                    ? "border-slate-600 text-slate-200 hover:border-white hover:bg-white hover:text-[#070D1B]"
+                    ? "border-slate-600 text-slate-200 hover:border-white hover:bg-white hover:text-slate-950"
                     : "border-slate-400 text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 }`}
               >
@@ -432,9 +432,9 @@ export default function OnboardingTour() {
             <button
               type="button"
               onClick={handleNext}
-              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
                 isDark
-                  ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
+                  ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-slate-950 hover:border-white hover:bg-white hover:text-slate-950"
                   : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
               }`}
             >

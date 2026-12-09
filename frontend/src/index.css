@@ -229,8 +229,8 @@
   /* Component Dimensions & Layout Constraints */
   --sidebar-width: 250px;
   --mobile-nav-height: 72px;
-  --input-height: 56px;
-  --button-height-lg: 48px;
+  --input-height: 44px;
+  --button-height-lg: 44px;
   --map-min-height: 320px;
   --chart-height-sm: 64px;
   --chart-height-md: 76px;
@@ -747,7 +747,7 @@ html.dark {
     height: var(--input-height);
     overflow: hidden;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--input-radius);
     background: var(--color-surface);
     color: var(--color-text);
     transition:

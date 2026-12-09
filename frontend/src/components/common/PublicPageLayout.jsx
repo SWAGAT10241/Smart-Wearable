@@ -35,7 +35,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 isDark
                   ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                   : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
@@ -79,7 +79,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
               isDark
                 ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
                 : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"

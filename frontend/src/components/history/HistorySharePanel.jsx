@@ -178,7 +178,7 @@ export default function HistorySharePanel({
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="rounded-lg border-[1.5px] border-transparent bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="rounded-[var(--btn-radius)] border-[1.5px] border-transparent bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           {expanded ? "Hide Range & Requests" : "Custom Range / Request User"}
         </button>
@@ -235,7 +235,7 @@ export default function HistorySharePanel({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="submit"
-                className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+                className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
               >
                 Apply Range
               </button>
@@ -243,7 +243,7 @@ export default function HistorySharePanel({
                 type="button"
                 disabled={busy || !deviceId}
                 onClick={handleRequestFromUser}
-                className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-teal-400 px-3 py-1.5 text-xs font-semibold text-[#070D1B] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
               >
                 <PiCloudArrowDown className="h-3.5 w-3.5" />
                 <span>Request From User</span>
@@ -276,7 +276,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "approve")}
-                      className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-[#070D1B] hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
                     >
                       <PiCheckCircle className="h-3.5 w-3.5" />
                       <span>Approve</span>
@@ -285,7 +285,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "reject")}
-                      className="inline-flex items-center gap-1 rounded-lg border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors cursor-pointer"
                     >
                       <PiXCircle className="h-3.5 w-3.5" />
                       <span>Decline</span>

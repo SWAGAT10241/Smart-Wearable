@@ -3,52 +3,24 @@ import { Link } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { prefetchRoute } from "../utils/prefetch";
 import Motion3DCard from "../components/ui/Motion3DCard";
-import EngineeringRfcSection from "../components/EngineeringRfcSection";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
 import {
   PiArrowRight,
   PiBroadcast,
   PiCaretDown,
-  PiCheckCircle,
-  PiClock,
   PiCompass,
   PiCpu,
-  PiCrosshair,
   PiGauge,
-  PiHeart,
   PiHeartbeat,
-  PiLightning,
   PiList,
   PiLock,
   PiMoon,
-  PiPaperPlaneTilt,
   PiShieldCheck,
   PiStack,
   PiSun,
-  PiThermometer,
-  PiTrendUp,
-  PiWarningCircle,
-  PiWifiHigh,
   PiX,
 } from "react-icons/pi";
-
-/* =========================================================================
-   1. INDUSTRIAL SURFACE CARD CONTAINER
-   ========================================================================= */
-function BorderBeamCard({ children, className = "", isDark = true }) {
-  return (
-    <div
-      className={`relative rounded-2xl border p-6 sm:p-7 transition-all duration-300 ${
-        isDark
-          ? "border-slate-800 bg-[#0c1017] text-slate-100 shadow-xl"
-          : "border-slate-200 bg-white text-slate-900 shadow-lg"
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
 
 /* =========================================================================
    1B. HERO INTERACTIVE TELEMETRY CONSOLE
@@ -67,19 +39,9 @@ function HeroTelemetryConsole({ isDark = true }) {
 
   return (
     <Motion3DCard maxTilt={8} scale={1.015}>
-      <div
-        className={`rounded-2xl border p-5 sm:p-6 transition-all duration-300 shadow-2xl ${
-          isDark
-            ? "border-slate-800 bg-[#0c1017] text-slate-100"
-            : "border-slate-200 bg-white text-slate-900 shadow-slate-200/60"
-        }`}
-      >
+      <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 sm:p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-lg)] transition-all duration-300">
       {/* Console Top Header */}
-      <div
-        className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3.5 text-xs ${
-          isDark ? "border-slate-800" : "border-slate-200"
-        }`}
-      >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-3.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -89,7 +51,7 @@ function HeroTelemetryConsole({ isDark = true }) {
             ESP32-S3 Live Console
           </span>
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+        <div className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Ed25519 Verified</span>
           <span>·</span>
@@ -98,11 +60,7 @@ function HeroTelemetryConsole({ isDark = true }) {
       </div>
 
       {/* Interactive Tabs */}
-      <div
-        className={`mt-3.5 flex items-center gap-1.5 rounded-lg p-1 text-xs font-mono ${
-          isDark ? "bg-slate-900/80 border border-slate-800/80" : "bg-slate-100 border border-slate-200/80"
-        }`}
-      >
+      <div className="mt-3.5 flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-1 text-xs font-mono">
         {[
           { id: "vitals", label: "Vitals & PPG", mdLabel: "Vitals", short: "VITALS", icon: PiHeartbeat },
           { id: "kinematics", label: "Kinematics", mdLabel: "Motion", short: "MOTION", icon: PiGauge },
@@ -115,14 +73,12 @@ function HeroTelemetryConsole({ isDark = true }) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`min-w-0 flex-1 flex items-center justify-center gap-1.5 whitespace-nowrap border py-1.5 px-1.5 xl:px-2 rounded-md transition-colors cursor-pointer text-[11px] xl:text-xs font-medium ${
+              className={`min-w-0 flex-1 flex items-center justify-center gap-1.5 whitespace-nowrap border py-1.5 px-1.5 xl:px-2 rounded-[var(--radius-sm)] transition-colors cursor-pointer text-[11px] xl:text-xs font-medium ${
                 isActive
                   ? isDark
-                    ? "bg-[#00D4FF]/15 text-[#00D4FF] border-[#00D4FF]/30 font-semibold shadow-xs"
-                    : "bg-white text-cyan-700 border-slate-200 font-semibold shadow-xs"
-                  : isDark
-                  ? "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
-                  : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
+                    ? "bg-teal-500/15 text-teal-300 border-teal-500/35 font-semibold shadow-xs"
+                    : "bg-[var(--surface-card)] text-teal-700 border-[var(--border-default)] font-semibold shadow-xs"
+                  : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]/60"
               }`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -234,7 +190,7 @@ function HeroTelemetryConsole({ isDark = true }) {
               }`}
             >
               <div className="text-[10px] font-mono text-slate-400 uppercase">Current Force (G)</div>
-              <div className="text-xl font-bold font-mono text-[#00D4FF] mt-1 tabular-nums">
+              <div className="text-xl font-bold font-mono text-teal-600 dark:text-teal-400 mt-1 tabular-nums">
                 0.98 G
               </div>
               <div className="text-[10px] text-emerald-500 mt-0.5">● Nominal Gravity Vector</div>
@@ -382,29 +338,19 @@ function HowItWorksSection({ isDark = true }) {
   return (
     <section
       id="how-it-works"
-      className={`relative z-10 border-b px-4 py-16 sm:px-6 sm:py-20 lg:px-8 transition-colors duration-500 ${
-        isDark ? "border-white/[0.06] bg-[#080b12]" : "border-slate-200/80 bg-slate-50/80"
-      }`}
+      className="relative z-10 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/45 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 font-mono text-xs text-cyan-500 dark:text-cyan-400 font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">
             <PiShieldCheck className="h-4 w-4" />
             <span>Workflow</span>
           </div>
-          <h2
-            className={`mt-2 text-2xl sm:text-3xl font-bold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
+          <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             How TrailGuard protects you in 3 steps
           </h2>
-          <p
-            className={`mt-2 text-sm leading-relaxed ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}
-          >
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
             Pair once, keep telemetry on-device, and alert rescuers only if something goes wrong.
           </p>
         </div>
@@ -415,55 +361,31 @@ function HowItWorksSection({ isDark = true }) {
             const Icon = step.icon;
             return (
               <Motion3DCard key={step.number} maxTilt={9} scale={1.02}>
-                <div
-                  className={`h-full group relative rounded-2xl border p-6 transition-all duration-300 hover:border-cyan-500/40 hover:shadow-lg ${
-                    isDark
-                      ? "border-slate-800 bg-[#0c1017] text-slate-100"
-                      : "border-slate-200 bg-white text-slate-900 shadow-sm"
-                  }`}
-                >
+                <div className="h-full group relative rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-all duration-300 hover:border-teal-500/40">
                   {/* Step Pill & Icon */}
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-black text-cyan-500 dark:text-cyan-400">
+                    <span className="font-mono text-2xl font-black text-teal-600 dark:text-teal-400">
                       {step.number}
                     </span>
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
-                        isDark
-                          ? "border-slate-800 bg-slate-900/80 text-cyan-400"
-                          : "border-slate-200 bg-slate-50 text-cyan-600"
-                      }`}
-                    >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
 
                   {/* Title */}
-                  <h3
-                    className={`mt-4 text-base font-bold tracking-tight ${
-                      isDark ? "text-white" : "text-slate-900"
-                    }`}
-                  >
+                  <h3 className="mt-4 text-base font-bold tracking-tight text-[var(--text-primary)]">
                     {step.title}
                   </h3>
 
                   {/* Description */}
-                  <p
-                    className={`mt-2 text-xs leading-relaxed ${
-                      isDark ? "text-slate-400" : "text-slate-600"
-                    }`}
-                  >
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {step.description}
                   </p>
 
                   {/* Bottom Technical Spec Pill */}
-                  <div
-                    className={`mt-4 flex items-center justify-between border-t pt-3 text-xs font-mono ${
-                      isDark ? "border-slate-800/80 text-slate-400" : "border-slate-100 text-slate-500"
-                    }`}
-                  >
-                    <span className="text-[11px] text-slate-400">Spec:</span>
-                    <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400">
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border-default)] pt-3 text-xs font-mono text-[var(--text-muted)]">
+                    <span className="text-[11px]">Spec:</span>
+                    <span className="rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
                       {step.specTag}
                     </span>
                   </div>
@@ -478,172 +400,14 @@ function HowItWorksSection({ isDark = true }) {
 }
 
 /* =========================================================================
-   4. 21ST.DEV MARQUEE TICKER (SILKY SMOOTH REALTIME TELEMETRY FEED)
-   ========================================================================= */
-function TelemetryMarqueeStrip({ isDark = true }) {
-  const items = [
-    { icon: PiCrosshair, text: "GNSS FIX: 12-SATELLITE LOCK · LAT 45.8326° N, LON 6.8652° E" },
-    { icon: PiBroadcast, text: "LORA 868MHz MESH: +20dBm · 15 KM MOUNTAIN REACH" },
-    { icon: PiGauge, text: "KINEMATIC THRESHOLD: >3.0G IMPACT ENGINE ACTIVE" },
-    { icon: PiHeart, text: "OPTICAL PPG: 74 BPM · 99% SPO2 · ZERO-CLOUD STREAMING" },
-    { icon: PiTrendUp, text: "ELEVATION BAROMETER: 2,840M · 712 hPa" },
-    { icon: PiLock, text: "PRIVACY INVARIANT: 7-DAY ROLLING LOCAL SQLITE BUFFER" },
-    { icon: PiShieldCheck, text: "FAIL-CLOSED AUDIT: ED25519 ASYMMETRIC DEVICE SIGNATURES" },
-  ];
-
-  return (
-    <div
-      className={`relative overflow-hidden border-y py-3 font-mono text-xs ${
-        isDark
-          ? "border-white/[0.08] bg-[#070910] text-slate-400"
-          : "border-slate-200 bg-slate-100 text-slate-600"
-      }`}
-    >
-      <div className="animate-marquee-scroll flex gap-8 whitespace-nowrap">
-        {[...items, ...items].map(({ icon: Icon, text }, idx) => (
-          <div key={`${text}-${idx}`} className="flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            <Icon className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
-            <span className="font-medium tracking-wider">{text}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================================
-   5. 21ST.DEV ANIMATED BEAM MULTI-NODE MESH NETWORK DIAGRAM
-   ========================================================================= */
-function AnimatedBeamMeshDiagram({ isDark = true }) {
-  return (
-    <div
-      className={`mt-12 rounded-2xl border p-6 sm:p-8 ${
-        isDark ? "border-slate-800 bg-[#0c1017] shadow-xl" : "border-slate-200 bg-white shadow-md"
-      }`}
-    >
-      <div className="text-center max-w-xl mx-auto">
-        <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
-          <PiWifiHigh className="h-4 w-4" />
-          <span>Multi-Hop LoRa Link</span>
-        </div>
-        <h3 className={`text-xl sm:text-2xl font-bold tracking-normal ${isDark ? "text-white" : "text-slate-900"}`}>
-          How your alert reaches basecamp
-        </h3>
-        <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-          Distress packets hop from ridge relays straight to rescue headquarters without cell towers.
-        </p>
-      </div>
-
-      {/* Visual Multi-Node Beam Flow */}
-      <div className="relative mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-        {/* Node 1: Hiker Wearable */}
-        <div className="relative z-10 flex flex-col items-center text-center">
-          <div
-            className={`relative flex h-16 w-16 items-center justify-center rounded-xl border ${
-              isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
-            }`}
-          >
-            <PiCpu className="h-8 w-8 text-cyan-500 dark:text-cyan-400" />
-            <span
-              className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-rose-500 border-2 ${
-                isDark ? "border-slate-950" : "border-white"
-              }`}
-            />
-          </div>
-          <div className={`mt-3 font-semibold text-sm ${isDark ? "text-white" : "text-slate-900"}`}>
-            ESP32-S3 Wearable
-          </div>
-          <div className="text-xs text-cyan-600 dark:text-cyan-400">Origin: Field Sensor</div>
-          <div className={`mt-1 font-mono text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-            868 MHz · 64-byte payload
-          </div>
-        </div>
-
-        {/* Node 2: Ridge Drone / Repeater */}
-        <div className="relative z-10 flex flex-col items-center text-center">
-          <div
-            className={`relative flex h-16 w-16 items-center justify-center rounded-xl border ${
-              isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
-            }`}
-          >
-            <PiBroadcast className="h-8 w-8 text-amber-500 dark:text-amber-400" />
-            <span
-              className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-400 border-2 ${
-                isDark ? "border-slate-950" : "border-white"
-              }`}
-            />
-          </div>
-          <div className={`mt-3 font-semibold text-sm ${isDark ? "text-white" : "text-slate-900"}`}>
-            Alpine Ridge Relay
-          </div>
-          <div className="text-xs text-amber-600 dark:text-amber-400">Relay: 15 km Line-of-Sight</div>
-          <div className={`mt-1 font-mono text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-            Zero Cellular Required
-          </div>
-        </div>
-
-        {/* Node 3: SAR Basecamp Command */}
-        <div className="relative z-10 flex flex-col items-center text-center">
-          <div
-            className={`relative flex h-16 w-16 items-center justify-center rounded-xl border ${
-              isDark ? "border-slate-700 bg-slate-900" : "border-slate-300 bg-slate-50"
-            }`}
-          >
-            <PiShieldCheck className="h-8 w-8 text-emerald-500 dark:text-emerald-400" />
-            <span
-              className={`absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 border-2 ${
-                isDark ? "border-slate-950" : "border-white"
-              }`}
-            />
-          </div>
-          <div className={`mt-3 font-semibold text-sm ${isDark ? "text-white" : "text-slate-900"}`}>
-            Basecamp Command HQ
-          </div>
-          <div className="text-xs text-emerald-600 dark:text-emerald-400">Terminal: Rescue Dispatch</div>
-          <div className={`mt-1 font-mono text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-            Offline PWA Live Map
-          </div>
-        </div>
-
-        {/* Connecting SVG Beams */}
-        <svg
-          className="pointer-events-none absolute inset-0 hidden md:block h-full w-full"
-          viewBox="0 0 900 160"
-          fill="none"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M 180 80 L 410 80"
-            stroke="rgba(100, 116, 139, 0.45)"
-            strokeWidth="2"
-            strokeDasharray="6 6"
-          />
-          <path
-            d="M 490 80 L 720 80"
-            stroke="rgba(100, 116, 139, 0.45)"
-            strokeWidth="2"
-            strokeDasharray="6 6"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================================
    6. 21ST.DEV INTERACTIVE BENTO GRID (WITH DYNAMIC SENSOR VISUALIZERS)
    ========================================================================= */
-function InteractiveBentoGrid({ isDark = true }) {
-  const cardCls = isDark
-    ? "border-slate-800 bg-[#0c0d14]"
-    : "border-slate-200 bg-white shadow-sm";
-  const headerBorder = isDark ? "border-slate-800" : "border-slate-200";
-  const titleCls = isDark ? "text-white" : "text-slate-900";
-  const descCls = isDark ? "text-slate-400" : "text-slate-600";
-  const statBoxCls = isDark
-    ? "border-slate-800 bg-[#131722]"
-    : "border-slate-200 bg-slate-50";
+function InteractiveBentoGrid() {
+  const cardCls = "border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]";
+  const headerBorder = "border-[var(--border-default)]";
+  const titleCls = "text-[var(--text-primary)]";
+  const descCls = "text-[var(--text-secondary)]";
+  const statBoxCls = "border-[var(--border-default)] bg-[var(--surface-elevated)]";
 
   return (
     <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -667,7 +431,7 @@ function InteractiveBentoGrid({ isDark = true }) {
               Optical PPG tracks pulse and SpO2 on your wrist to catch sudden fatigue or hypoxia early.
             </p>
           </div>
-          <div className={`rounded-lg border p-4 ${isDark ? "border-slate-800 bg-black/60" : "border-slate-200 bg-slate-50"}`}>
+          <div className={`rounded-lg border p-4 ${statBoxCls}`}>
             <div className="flex items-center justify-between font-mono text-xs mb-2">
               <span className={descCls}>Optical Waveform</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">74 BPM · 99% SpO2</span>
@@ -825,17 +589,11 @@ function TacticalRadarTerminal({ isDark = true }) {
   }, [simMode]);
 
   return (
-    <div
-      className={`rounded-3xl border p-6 sm:p-8 transition-all duration-300 ${
-        isDark ? "border-slate-800 bg-[#0c0d14] shadow-2xl" : "border-slate-200 bg-white shadow-xl"
-      }`}
-    >
+    <div className="rounded-3xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-card-lg)] transition-all duration-300">
       {/* Simulation Stage Pills */}
-      <div className={`flex flex-wrap items-center justify-between gap-4 border-b pb-5 font-mono text-xs ${
-        isDark ? "border-slate-800/60" : "border-slate-200"
-      }`}>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-default)] pb-5 font-mono text-xs">
         <div className="flex items-center gap-2">
-          <span className={isDark ? "text-slate-400 font-medium" : "text-slate-600 font-medium"}>Incident Stage:</span>
+          <span className="font-medium text-[var(--text-secondary)]">Incident Stage:</span>
           <span
             className={`rounded-full border px-3 py-1 font-semibold text-[11px] ${
               simMode === "normal"
@@ -861,12 +619,10 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("normal")}
-            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
+            className={`rounded-[var(--btn-radius)] border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "normal"
-                ? "border-emerald-500 bg-emerald-500 text-[#070D1B]"
-                : isDark
-                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
+                : "border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
             }`}
           >
             Nominal
@@ -874,12 +630,10 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("impact")}
-            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
+            className={`rounded-[var(--btn-radius)] border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "impact"
-                ? "border-amber-500 bg-amber-500 text-[#070D1B]"
-                : isDark
-                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                ? "border-amber-500 bg-amber-500 text-slate-950"
+                : "border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
             }`}
           >
             Simulate Fall
@@ -887,12 +641,10 @@ function TacticalRadarTerminal({ isDark = true }) {
           <button
             type="button"
             onClick={() => setSimMode("sos")}
-            className={`rounded-lg border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
+            className={`rounded-[var(--btn-radius)] border-[1.5px] px-3.5 py-1.5 font-semibold transition-colors duration-120 cursor-pointer text-xs ${
               simMode === "sos"
-                ? "border-rose-500 bg-rose-500 text-white"
-                : isDark
-                ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-300 bg-transparent text-slate-800 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                ? "border-[var(--action-destructive)] bg-[var(--action-destructive)] text-white"
+                : "border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
             }`}
           >
             Emergency SOS
@@ -971,9 +723,9 @@ function TacticalRadarTerminal({ isDark = true }) {
                   <button
                     type="button"
                     onClick={() => setSimMode("normal")}
-                    className={`rounded-lg border-[1.5px] bg-transparent px-4 py-1.5 font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-[var(--btn-radius)] border-[1.5px] bg-transparent px-4 py-1.5 font-semibold transition-colors cursor-pointer ${
                       isDark
-                        ? "border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-[#070D1B]"
+                        ? "border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950"
                         : "border-emerald-700 text-emerald-800 hover:bg-emerald-700 hover:text-white"
                     }`}
                   >
@@ -982,7 +734,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                   <button
                     type="button"
                     onClick={() => setSimMode("sos")}
-                    className={`rounded-lg border-[1.5px] border-rose-600 bg-rose-600 px-4 py-1.5 font-semibold text-white hover:bg-transparent transition-colors cursor-pointer ${
+                    className={`rounded-[var(--btn-radius)] border-[1.5px] border-rose-600 bg-rose-600 px-4 py-1.5 font-semibold text-white hover:bg-transparent transition-colors cursor-pointer ${
                       isDark ? "hover:text-rose-400" : "hover:text-rose-700"
                     }`}
                   >
@@ -1023,7 +775,7 @@ function TacticalRadarTerminal({ isDark = true }) {
               <div className="mt-5">
                 <Link
                   to="/dashboard"
-                  className={`inline-flex items-center gap-2 rounded-lg border-[1.5px] border-rose-600 bg-rose-600 hover:bg-transparent px-5 py-2 font-mono text-xs font-semibold text-white transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-rose-600 bg-rose-600 hover:bg-transparent px-5 py-2 font-mono text-xs font-semibold text-white transition-colors ${
                     isDark ? "hover:text-rose-400" : "hover:text-rose-700"
                   }`}
                 >
@@ -1095,150 +847,24 @@ function TacticalRadarTerminal({ isDark = true }) {
 }
 
 /* =========================================================================
-   8.5. SWAAS PROBLEM VS SOLUTION SECTION (MISSION-CRITICAL BREAKDOWN)
-   ========================================================================= */
-function SwaasProblemSolutionSection({ isDark = true }) {
-  return (
-    <section
-      id="problem-solution"
-      className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-        isDark ? "border-white/[0.06] bg-[#070D1B]/80" : "border-slate-200/80 bg-slate-50/80"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-[#00D4FF]">
-            Why It Matters
-          </p>
-          <h2
-            className={`mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
-            Where regular watches stop helping
-          </h2>
-          <p
-            className={`mt-3 text-sm sm:text-base leading-relaxed ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}
-          >
-            Phones lose signal in the mountains. Standard watches rely on cell towers or expect you to stay conscious and press SOS.
-          </p>
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Left: The Critical Problem */}
-          <div
-            className={`rounded-3xl border p-6 sm:p-8 ${
-              isDark
-                ? "border-rose-900/60 bg-[#140a10] shadow-xl"
-                : "border-rose-200 bg-rose-50"
-            }`}
-          >
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-rose-500 dark:text-rose-400">
-              <span className="flex h-2 w-2 rounded-full bg-rose-500" />
-              <span>STANDARD WEARABLES</span>
-            </div>
-            <h3
-              className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
-                isDark ? "text-rose-100" : "text-rose-900"
-              }`}
-            >
-              Dead zones leave you unreachable
-            </h3>
-            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-rose-950/75"}`}>
-              Normal watches go silent without cell service or someone awake to trigger an alert.
-            </p>
-
-            <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
-                <PiClock className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
-                <span>Manual SOS press needed</span>
-              </div>
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
-                <PiWarningCircle className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
-                <span>Stops working outside cell coverage</span>
-              </div>
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-300" : "text-rose-950"}`}>
-                <PiWarningCircle className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
-                <span>False trips with no wrist cancel timer</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: The SWAAS Solution */}
-          <div
-            className={`rounded-3xl border p-6 sm:p-8 ${
-              isDark
-                ? "border-cyan-800/60 bg-[#061424] shadow-xl"
-                : "border-cyan-200 bg-cyan-50"
-            }`}
-          >
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-cyan-700 dark:text-[#00D4FF]">
-              <span className="flex h-2 w-2 rounded-full bg-cyan-500 dark:bg-cyan-400" />
-              <span>TRAILGUARD SWAAS</span>
-            </div>
-            <h3
-              className={`mt-3 text-lg sm:text-xl font-bold tracking-tight ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
-            >
-              Automatic alerts under 60 seconds
-            </h3>
-            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
-              On-wrist fall detection pairs with 15 km LoRa radio to warn basecamp without cell towers.
-            </p>
-
-            <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
-                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
-                <span>3-step fall detection (&gt;3.0g)</span>
-              </div>
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
-                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
-                <span>15 km LoRa link straight to basecamp</span>
-              </div>
-              <div className={`flex items-center gap-2.5 ${isDark ? "text-slate-200" : "text-slate-900"}`}>
-                <PiCheckCircle className="h-4 w-4 text-cyan-700 dark:text-[#00D4FF] shrink-0" />
-                <span>30s wrist buzz to cancel false alarms</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* =========================================================================
    8.7. SAR MOUNTAIN EXTRACTION & AIRBORNE RAPID RESPONSE SECTION
    ========================================================================= */
-function SarAirborneExtractionSection({ isDark = true }) {
+function SarAirborneExtractionSection() {
   return (
     <section
       id="sar-extraction"
-      className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-        isDark ? "border-white/[0.06] bg-[#060810]/70" : "border-slate-200/80 bg-slate-50/70"
-      }`}
+      className="relative z-10 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-amber-400 font-medium">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-amber-600 dark:text-amber-400 font-medium">
             <PiShieldCheck className="h-4 w-4" />
             <span>Mountain Search & Rescue (SAR) Support</span>
           </div>
-          <h2
-            className={`mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
+          <h2 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
             Direct alerts for mountain rescue
           </h2>
-          <p
-            className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}
-          >
+          <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
             If a fall countdown finishes uncancelled, your signed GPS fix and last vitals go straight to nearby rescue teams without cell service.
           </p>
         </div>
@@ -1246,13 +872,7 @@ function SarAirborneExtractionSection({ isDark = true }) {
         <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Real Photograph with Taste-Skill Micro-Hover Zoom */}
           <div className="lg:col-span-7">
-            <div
-              className={`group relative overflow-hidden rounded-[var(--card-radius)] border transition-all duration-500 ${
-                isDark
-                  ? "border-slate-800 bg-[#0c0d16] shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
-                  : "border-slate-200 bg-white shadow-xl"
-              }`}
-            >
+            <div className="group relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card-lg)] transition-all duration-500">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={sarHelicopterImg}
@@ -1262,7 +882,7 @@ function SarAirborneExtractionSection({ isDark = true }) {
                   decoding="async"
                   fetchPriority="low"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060810] via-transparent to-transparent opacity-80" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
 
                 {/* Telemetry Tag */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-200">
@@ -1280,53 +900,41 @@ function SarAirborneExtractionSection({ isDark = true }) {
 
           {/* Tactical Specs List */}
           <div className="lg:col-span-5 space-y-4">
-            <div
-              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
-                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
-              }`}
-            >
-              <div className="flex items-center justify-between font-mono text-xs text-cyan-700 dark:text-cyan-400 font-semibold">
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
+              <div className="flex items-center justify-between font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold">
                 <span>01 · AUTONOMOUS DISPATCH</span>
                 <span className="tabular-nums">&lt; 60 SECONDS</span>
               </div>
-              <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
                 Works without cell towers
               </h3>
-              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Distress pings hop across 868MHz LoRa relays straight to basecamp coordinators.
               </p>
             </div>
 
-            <div
-              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
-                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
-              }`}
-            >
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
               <div className="flex items-center justify-between font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span>02 · BIOMETRIC TRIAGE</span>
                 <span>FAIL-CLOSED AUDIT</span>
               </div>
-              <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
                 Pre-arrival vitals
               </h3>
-              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Responders see your last 6 hours of SpO2 and heart rate trends before reaching you.
               </p>
             </div>
 
-            <div
-              className={`rounded-[var(--radius-xl)] border p-5 transition-all ${
-                isDark ? "border-slate-800 bg-[#0c0d16]" : "border-slate-200 bg-white"
-              }`}
-            >
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
               <div className="flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold">
                 <span>03 · MULTI-CONSTELLATION GNSS</span>
                 <span className="tabular-nums">2.5M RADIAL ACCURACY</span>
               </div>
-              <h3 className={`mt-2 text-base font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
                 Canyon &amp; canopy GPS
               </h3>
-              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 NEO-6M satellite lock holds steady under steep rock walls and pine cover.
               </p>
             </div>
@@ -1350,14 +958,11 @@ export default function Landing() {
     const handleScroll = () => {
       const sectionIds = [
         "overview",
-        "problem-solution",
         "how-it-works",
         "sensors",
-        "mesh",
         "sar-extraction",
         "simulator",
         "privacy",
-        "engineering",
         "faq",
       ];
       const scrollPos = window.scrollY + 140;
@@ -1396,7 +1001,6 @@ export default function Landing() {
     { id: "#sensors", label: "Sensors", key: "sensors" },
     { id: "#simulator", label: "Simulator", key: "simulator" },
     { id: "#privacy", label: "Privacy", key: "privacy" },
-    { id: "#engineering", label: "RFCs", key: "engineering" },
   ];
 
   const faqs = [
@@ -1423,47 +1027,31 @@ export default function Landing() {
   ];
 
   return (
-    <div
-      className={`relative min-h-screen transition-colors duration-500 ${
-        isDark ? "bg-[#070D1B] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
-      }`}
-    >
+    <div className="relative min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       {/* Full-Width Sticky Navigation Bar */}
-      <header
-        className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
-          isDark
-            ? "border-slate-800/80 bg-[#070D1B]/90 text-slate-200"
-            : "border-slate-200 bg-white/90 text-slate-800"
-        }`}
-      >
+      <header className="sticky top-0 z-50 border-b border-[var(--border-default)] bg-[var(--surface-canvas)]/90 text-[var(--text-primary)] backdrop-blur-md transition-colors duration-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
             <Link
               to="/"
-              className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-lg"
+              className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-[var(--btn-radius)]"
               onClick={() => setMenuOpen(false)}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] bg-[var(--action-primary)] text-[var(--text-on-action)]">
                 <PiShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-base font-bold tracking-tight font-sans">
-                  Trail<span className="text-teal-500 dark:text-teal-400">Guard</span>
+                  Trail<span className="text-[var(--action-primary)]">Guard</span>
                 </span>
-                <span
-                  className={`hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider ${
-                    isDark ? "text-slate-400" : "text-slate-500"
-                  }`}
-                >
+                <span className="hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider text-[var(--text-muted)]">
                   SWAAS
                 </span>
               </div>
             </Link>
 
             <nav
-              className={`hidden items-center gap-1 text-xs font-medium lg:flex ${
-                isDark ? "text-slate-300" : "text-slate-600"
-              }`}
+              className="hidden items-center gap-1 text-xs font-medium text-[var(--text-secondary)] lg:flex"
               aria-label="Page sections"
             >
               {NAV_ITEMS.map((item) => {
@@ -1473,14 +1061,10 @@ export default function Landing() {
                     key={item.id}
                     href={item.id}
                     onClick={(e) => smoothScrollTo(e, item.id)}
-                    className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                    className={`rounded-[var(--btn-radius)] px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                       isActive
-                        ? isDark
-                          ? "bg-cyan-500/15 text-cyan-300 font-semibold"
-                          : "bg-cyan-50 text-cyan-800 font-semibold"
-                        : isDark
-                        ? "hover:text-white hover:bg-slate-800/70"
-                        : "hover:text-slate-900 hover:bg-slate-100"
+                        ? "bg-teal-500/15 text-teal-600 dark:text-teal-300 font-semibold"
+                        : "hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                     }`}
                   >
                     {item.label}
@@ -1490,11 +1074,7 @@ export default function Landing() {
               <Link
                 to="/docs"
                 onMouseEnter={() => prefetchRoute("/docs")}
-                className={`rounded-lg px-3 py-1.5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark
-                    ? "hover:text-white hover:bg-slate-800/70"
-                    : "hover:text-slate-900 hover:bg-slate-100"
-                }`}
+                className="rounded-[var(--btn-radius)] px-3 py-1.5 transition-colors whitespace-nowrap hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 Docs
               </Link>
@@ -1505,11 +1085,7 @@ export default function Landing() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className={`inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark
-                    ? "bg-transparent text-slate-300 hover:bg-slate-800/80 hover:text-white"
-                    : "bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900"
-                }`}
+                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 {isDark ? (
                   <PiSun className="h-3.5 w-3.5" />
@@ -1525,11 +1101,7 @@ export default function Landing() {
                 to="/login"
                 onMouseEnter={() => prefetchRoute("/login")}
                 onFocus={() => prefetchRoute("/login")}
-                className={`hidden rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark
-                    ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                    : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                }`}
+                className="hidden rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 Login
               </Link>
@@ -1538,11 +1110,7 @@ export default function Landing() {
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
                 onFocus={() => prefetchRoute("/dashboard")}
-                className={`hidden items-center gap-1.5 rounded-lg border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition-colors sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark
-                    ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
-                    : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
-                }`}
+                className="hidden items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 <span className="xl:hidden">Dashboard</span>
                 <span className="hidden xl:inline">Access Web Dashboard</span>
@@ -1550,11 +1118,7 @@ export default function Landing() {
 
               <button
                 type="button"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark
-                    ? "border-slate-600 text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                    : "border-slate-400 text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                }`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 aria-expanded={menuOpen}
                 aria-controls="landing-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -1568,9 +1132,7 @@ export default function Landing() {
           {menuOpen && (
             <nav
               id="landing-menu"
-              className={`flex flex-col gap-1 border-t py-3 lg:hidden ${
-                isDark ? "border-slate-800" : "border-slate-200"
-              }`}
+              className="flex flex-col gap-1 border-t border-[var(--border-default)] py-3 lg:hidden"
               aria-label="Page sections"
             >
               {NAV_ITEMS.map((item) => (
@@ -1581,9 +1143,7 @@ export default function Landing() {
                     smoothScrollTo(e, item.id);
                     setMenuOpen(false);
                   }}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                    isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
-                  }`}
+                  className="rounded-[var(--btn-radius)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                 >
                   {item.label}
                 </a>
@@ -1591,27 +1151,21 @@ export default function Landing() {
               <Link
                 to="/docs"
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                  isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
-                }`}
+                className="rounded-[var(--btn-radius)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               >
                 Engineering Docs
               </Link>
               <Link
                 to="/login"
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium sm:hidden ${
-                  isDark ? "text-slate-200 hover:bg-slate-800/70" : "text-slate-700 hover:bg-slate-100"
-                }`}
+                className="rounded-[var(--btn-radius)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] sm:hidden"
               >
                 Operator login
               </Link>
               <Link
                 to="/dashboard"
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold sm:hidden ${
-                  isDark ? "text-teal-300 hover:bg-slate-800/70" : "text-teal-700 hover:bg-slate-100"
-                }`}
+                className="rounded-[var(--btn-radius)] px-3 py-2 text-sm font-semibold text-teal-600 dark:text-teal-300 hover:bg-[var(--surface-hover)] sm:hidden"
               >
                 Open Dashboard
               </Link>
@@ -1623,7 +1177,7 @@ export default function Landing() {
       {/* Hero Section (Photo-Driven & Focused Hero Framework) */}
       <section
         id="overview"
-        className="relative z-10 border-b px-4 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8 overflow-hidden min-h-[620px] flex items-center"
+        className="relative z-10 border-b border-[var(--border-default)] px-4 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8 overflow-hidden min-h-[620px] flex items-center"
       >
         {/* Alpine Mountain Backdrop with Contrast-Preserving Scrim */}
         <img
@@ -1633,38 +1187,28 @@ export default function Landing() {
           decoding="async"
           fetchPriority="high"
           className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-500 ${
-            isDark ? "opacity-30" : "opacity-[0.20]"
+            isDark ? "opacity-25" : "opacity-[0.18]"
           }`}
         />
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 -z-10 ${
-            isDark
-              ? "bg-gradient-to-b from-[#070D1B]/80 via-[#070D1B]/65 to-[#070D1B]"
-              : "bg-gradient-to-b from-[#F8FAFC]/82 via-[#F8FAFC]/70 to-[#F8FAFC]"
-          }`}
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[var(--surface-canvas)]/75 via-[var(--surface-canvas)]/65 to-[var(--surface-canvas)]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
                 Autonomous Fall Rescue · 15 km LoRa Mesh · Zero Cellular
               </p>
 
               {/* Bold Headline in High-Contrast Negative Space */}
-              <h1
-                className={`mt-3 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] [text-wrap:balance] ${
-                  isDark ? "text-white" : "text-slate-900"
-                }`}
-              >
+              <h1 className="mt-3 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
                 Off-Grid Telemetry and Fall Rescue for Wilderness Operations
               </h1>
 
               {/* Supporting Subheading Clarifying Purpose & Privacy */}
-              <p className={`mt-4 max-w-[540px] text-base leading-relaxed sm:text-lg [text-wrap:pretty] ${
-                isDark ? "text-slate-300" : "text-slate-600"
-              }`}>
+              <p className="mt-4 max-w-[540px] text-base leading-relaxed sm:text-lg text-[var(--text-secondary)] [text-wrap:pretty]">
                 Detects hard falls, checks your pulse, and alerts rescue over 15 km LoRa radio—even without cell signal. Your health logs stay on-device unless an emergency starts.
               </p>
 
@@ -1674,11 +1218,7 @@ export default function Landing() {
                   to="/register"
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
-                  className={`group inline-flex min-h-[48px] items-center gap-3 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-120 ${
-                    isDark
-                      ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
-                      : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
-                  }`}
+                  className="group inline-flex min-h-[var(--btn-height)] items-center gap-3 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-6 py-2.5 text-sm sm:text-base font-bold text-[var(--text-on-action)] transition-colors duration-120 hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
                 >
                   <span>Create Operator Account</span>
                   <PiArrowRight className="text-lg transition-transform duration-120 group-hover:translate-x-0.5" />
@@ -1687,55 +1227,30 @@ export default function Landing() {
                 <a
                   href="#simulator"
                   onClick={(e) => smoothScrollTo(e, "#simulator")}
-                  className={`inline-flex min-h-[48px] items-center gap-2 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-semibold transition-colors duration-120 cursor-pointer ${
-                    isDark
-                      ? "border-slate-500 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#070D1B]"
-                      : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
-                  }`}
+                  className="inline-flex min-h-[var(--btn-height)] items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-6 py-2.5 text-sm sm:text-base font-semibold text-[var(--text-primary)] transition-colors duration-120 hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
                 >
                   <PiBroadcast className="h-4 w-4" />
                   <span>Launch Live Simulator</span>
                 </a>
               </div>
 
-              {/* Risk Reversals & Operational Guarantees */}
-              <div
-                className={`mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] xl:text-xs font-mono ${
-                  isDark ? "text-slate-400" : "text-slate-600"
-                }`}
-              >
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
-                  Free account signup, no card
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
-                  Hardware pairing via Web Bluetooth
-                </span>
-                <Link to="/compliance" className="underline decoration-slate-500 underline-offset-2 hover:text-teal-500 dark:hover:text-teal-400">
-                  Certification status
-                </Link>
-              </div>
-
               {/* Floating Indicators */}
-              <div className={`mt-10 grid grid-cols-2 gap-4 border-t pt-7 sm:grid-cols-4 font-mono tabular-nums ${
-                isDark ? "border-white/10" : "border-slate-200/80"
-              }`}>
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--border-default)] pt-7 sm:grid-cols-4 font-mono tabular-nums">
                 <div>
-                  <div className="text-xl font-bold text-cyan-600 dark:text-[#00D4FF]">15 km</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>LoRa Mesh</div>
+                  <div className="text-xl font-bold text-teal-600 dark:text-teal-400">15 km</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">LoRa Mesh</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">&gt; 3.0g</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Kinematic Threshold</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Kinematic Threshold</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-blue-600 dark:text-blue-400">7-Day</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Local Buffer</div>
+                  <div className="text-xl font-bold text-sky-600 dark:text-sky-400">7-Day</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Local Buffer</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-amber-600 dark:text-amber-400">Zero</div>
-                  <div className={`text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>Cellular Dependent</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Cellular Dependent</div>
                 </div>
               </div>
             </div>
@@ -1748,51 +1263,29 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Telemetry Ticker Strip */}
-      <TelemetryMarqueeStrip isDark={isDark} />
-
-      {/* SWAAS Problem vs Solution Section */}
-      <SwaasProblemSolutionSection isDark={isDark} />
-
       {/* How It Works 3-Step Timeline */}
       <HowItWorksSection isDark={isDark} />
 
       {/* Interactive Bento Grid (Sensor Specifications) */}
       <section
         id="sensors"
-        className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-          isDark ? "border-white/[0.06]" : "border-slate-200/80"
-        }`}
+        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
+            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
               <PiCpu className="h-4 w-4" />
               <span>Hardware Specification</span>
             </div>
-            <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
               Hardware built for long battery &amp; zero signal
             </h2>
-            <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               Five low-power sensors and radios that run locally on the band without depending on the cloud.
             </p>
           </div>
 
           <InteractiveBentoGrid isDark={isDark} />
-        </div>
-      </section>
-
-      {/* Animated Beam Multi-Node Mesh Integration */}
-      <section
-        id="mesh"
-        className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-          isDark ? "border-white/[0.06] bg-[#07080c]/60" : "border-slate-200/80 bg-slate-50/70"
-        }`}
-      >
-        <div className="mx-auto max-w-7xl">
-          <AnimatedBeamMeshDiagram isDark={isDark} />
         </div>
       </section>
 
@@ -1802,22 +1295,18 @@ export default function Landing() {
       {/* Simulator Section with 360° Rotating Radar */}
       <section
         id="simulator"
-        className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-          isDark ? "border-white/[0.06]" : "border-slate-200/80"
-        }`}
+        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
+            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
               <PiBroadcast className="h-4 w-4" />
               <span>Interactive Incident Simulator</span>
             </div>
-            <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
               Try a simulated fall
             </h2>
-            <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               Trigger a fall impact below to see the 30-second cancel timer and live LoRa radar alert.
             </p>
           </div>
@@ -1831,22 +1320,18 @@ export default function Landing() {
       {/* Privacy Architecture */}
       <section
         id="privacy"
-        className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-          isDark ? "border-white/[0.06] bg-[#07080c]/60" : "border-slate-200/80 bg-slate-50/70"
-        }`}
+        className="relative z-10 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium">
+            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
               <PiLock className="h-4 w-4" />
               <span>Complete Biometric Privacy</span>
             </div>
-            <h2 className={`mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
               No continuous tracking
             </h2>
-            <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               TrailGuard only uploads data during an active emergency—it never tracks your everyday hikes.
             </p>
           </div>
@@ -1871,24 +1356,20 @@ export default function Landing() {
             ].map((pillar) => (
               <div
                 key={pillar.title}
-                className={`rounded-2xl border p-5 ${
-                  isDark ? "border-slate-800 bg-[#0c0d14]" : "border-slate-200 bg-white shadow-xs"
-                }`}
+                className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-cyan-400 font-medium">
+                <div className="flex items-center justify-between font-mono text-[10px] text-teal-600 dark:text-teal-400 font-medium">
                   <span>{pillar.tag}</span>
                   <PiLock className="h-3.5 w-3.5" />
                 </div>
-                <h3 className={`mt-3 text-sm font-semibold tracking-tight ${
-                  isDark ? "text-white" : "text-slate-900"
-                }`}>
+                <h3 className="mt-3 text-sm font-semibold tracking-tight text-[var(--text-primary)]">
                   {pillar.title}
                 </h3>
-                <p className={`mt-2 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {pillar.desc}
                 </p>
                 {pillar.tag === "Invariant 01" && (
-                  <Link to="/privacy" className="mt-3 inline-block text-xs font-medium text-cyan-400 hover:underline">
+                  <Link to="/privacy" className="mt-3 inline-block text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline">
                     Read the privacy policy →
                   </Link>
                 )}
@@ -1898,15 +1379,10 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Engineering RFCs & Architecture Decision Records */}
-      <EngineeringRfcSection isDark={isDark} />
-
       {/* FAQ */}
       <section
         id="faq"
-        className={`relative z-10 border-b px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-500 ${
-          isDark ? "border-white/[0.06]" : "border-slate-200/80"
-        }`}
+        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <script
           type="application/ld+json"
@@ -1961,13 +1437,11 @@ export default function Landing() {
         />
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 font-medium mb-1.5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium mb-1.5">
               <PiShieldCheck className="h-4 w-4" />
               <span>Field Operations FAQ</span>
             </div>
-            <h2 className={`text-2xl sm:text-3xl font-semibold tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
               Operational & Technical Clarifications
             </h2>
           </div>
@@ -1978,26 +1452,22 @@ export default function Landing() {
               return (
                 <div
                   key={faq.q}
-                  className={`rounded-2xl border transition-all duration-200 ${
-                    isDark ? "border-white/[0.07] bg-[#0c0d14]/80" : "border-slate-200 bg-white shadow-xs"
-                  }`}
+                  className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] transition-all duration-200"
                 >
                   <button
                     type="button"
                     onClick={() => setFaqOpenIndex(isOpen ? -1 : index)}
                     className="flex w-full items-center justify-between p-4.5 text-left font-sans text-sm font-medium tracking-tight cursor-pointer"
                   >
-                    <span className={isDark ? "text-slate-200" : "text-slate-900"}>{faq.q}</span>
+                    <span className="text-[var(--text-primary)]">{faq.q}</span>
                     <PiCaretDown
-                      className={`h-4 w-4 text-cyan-400 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-teal-600 dark:text-teal-400 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className={`border-t px-4.5 pb-4.5 pt-2.5 text-xs leading-relaxed ${
-                      isDark ? "border-slate-800/50 text-slate-400" : "border-slate-100 text-slate-600"
-                    }`}>
+                    <div className="border-t border-[var(--border-default)] px-4.5 pb-4.5 pt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {faq.a}
                     </div>
                   )}
@@ -2009,50 +1479,42 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className={`relative z-10 px-4 py-10 sm:px-6 lg:px-8 border-t font-mono text-xs ${
-        isDark ? "border-white/[0.06] bg-[#06070a] text-slate-500" : "border-slate-200 bg-slate-100 text-slate-600"
-      }`}>
+      <footer className="relative z-10 border-t border-[var(--border-default)] bg-[var(--surface-elevated)]/55 px-4 py-10 sm:px-6 lg:px-8 font-mono text-xs text-[var(--text-secondary)]">
         <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-4 lg:flex-row">
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-cyan-600 text-[10px] font-bold text-white">
+            <span className="flex h-5 w-5 items-center justify-center rounded-[var(--btn-radius)] bg-[var(--action-primary)] text-[10px] font-bold text-[var(--text-on-action)]">
               <PiShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className={`font-medium whitespace-nowrap ${isDark ? "text-slate-400" : "text-slate-700"}`}>
+            <span className="font-medium whitespace-nowrap text-[var(--text-secondary)]">
               TRAILGUARD / SWAAS · Wilderness Safety
             </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px]">
-            <Link to="/dashboard" className="hover:text-cyan-400 transition whitespace-nowrap">
-              Dashboard
-            </Link>
-            <Link to="/login" className="hover:text-cyan-400 transition whitespace-nowrap">
-              Login
-            </Link>
-            <Link to="/privacy" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/privacy" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Privacy
             </Link>
-            <Link to="/terms" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/terms" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Terms
             </Link>
-            <Link to="/contact" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/contact" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Contact
             </Link>
-            <Link to="/pricing" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/pricing" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Pricing
             </Link>
-            <Link to="/docs" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/docs" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Docs
             </Link>
-            <Link to="/compliance" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <Link to="/compliance" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Compliance
             </Link>
-            <a href="#overview" className="hover:text-cyan-400 transition whitespace-nowrap">
+            <a href="#overview" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Back to Top
             </a>
           </div>
 
-          <div className={`text-[10px] shrink-0 whitespace-nowrap ${isDark ? "text-slate-500" : "text-slate-600"}`}>
+          <div className="text-[10px] shrink-0 whitespace-nowrap text-[var(--text-muted)]">
             ESP32-S3 · LoRa SX1278 · MAX30100 · MPU6050
           </div>
         </div>

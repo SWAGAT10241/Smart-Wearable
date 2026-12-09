@@ -1,17 +1,17 @@
 # Graph Report - TrailGuard  (2026-12-09)
 
 ## Corpus Check
-- 408 files · ~213,214 words
+- 408 files · ~213,110 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 38 file(s) not represented in the graph (top: (none) 27, .toml 2, .example 2)
 
 ## Summary
-- 3064 nodes · 5435 edges · 220 communities (177 shown, 43 thin omitted)
+- 3064 nodes · 5429 edges · 215 communities (172 shown, 43 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 194 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8b303bfb`
+- Built from commit: `1f727f8b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,6 @@
 - User.js
 - mongoose
 - app.js
-- LiveMap.jsx
 - Settings.jsx
 - DashboardScreen.js
 - LiveDataContext.jsx
@@ -43,7 +42,7 @@
 - Contributor Covenant Code of Conduct
 - Security Policy
 - socketManager.js
-- History.jsx
+- Dashboard.jsx
 - deviceController.js
 - SWAAS / TrailGuard — Unified AI Agent Directives & Architecture
 - Landing.jsx
@@ -80,7 +79,6 @@
 - jobs
 - Hub
 - steps
-- ActiveRescueQueueModal.jsx
 - pr-preflight.agent.md
 - security-triage.agent.md
 - expo
@@ -124,7 +122,6 @@
 - mobile/src/lib/apiClient.js
 - Icons.js
 - ApiError
-- uiuxFixes.test.jsx
 - check-all.sh
 - setup-env.sh
 - Color Space & Token Standards (OKLCH & Hex Exclusivity)
@@ -172,7 +169,6 @@
 - analytics
 - App.js
 - authorization.test.js
-- frontend/src/hooks/useDashboardData.js
 - Small Atomic PR & Branching Workflow Rule
 - TrailGuard / SWAAS — API & WebSocket Reference
 - sync-skills.sh
@@ -217,7 +213,6 @@
 - 6. Emergency session and rescue authorization
 - sanitizeObject
 - emergencySessionController.js
-- ActivitySummary.jsx
 - protect
 - generate-device-authority-keys.js
 - TrailGuard / SWAAS — Debugging & Troubleshooting Guide
@@ -249,11 +244,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (220 total, 43 thin omitted)
+## Communities (215 total, 43 thin omitted)
 
 ### Community 0 - "History.jsx"
-Cohesion: 0.26
-Nodes (12): History(), computeFallStats(), filterFallIncidents(), formatRelativeTime(), getTimeGroup(), isValidCoordinate(), prepareFallIncidents(), mockHistoryState (+4 more)
+Cohesion: 0.18
+Nodes (17): HistorySharePanel(), toDateInputValue(), ActiveRescueQueueModal(), KinematicRiskBreakdown(), History(), STATUS_BADGE_CLASSES, computeFallStats(), filterFallIncidents() (+9 more)
 
 ### Community 1 - "SWAAS / TrailGuard — Unified AI Agent Directives & Architecture"
 Cohesion: 0.10
@@ -268,8 +263,8 @@ Cohesion: 0.13
 Nodes (23): completePairingChallenge, getTelemetryReceipt, startPairingChallenge, getDeviceById(), registerDevice(), renameDevice(), unpairDevice(), updateDeviceStatus() (+15 more)
 
 ### Community 4 - "StatCard.jsx"
-Cohesion: 0.16
-Nodes (11): BarTrace(), ChartCard(), GaugeBar(), LineTrace(), Sparkline(), TemperatureGauge(), MiniStats(), QuickStatsGrid() (+3 more)
+Cohesion: 0.11
+Nodes (19): BarTrace(), ChartCard(), GaugeBar(), LineTrace(), Sparkline(), TemperatureGauge(), MiniStats(), QuickStatsGrid() (+11 more)
 
 ### Community 5 - "mobile/package.json"
 Cohesion: 0.15
@@ -298,10 +293,6 @@ Nodes (46): defaults, name, runs-on, steps, concurrency, cancel-in-progress, gro
 ### Community 11 - "app.js"
 Cohesion: 0.09
 Nodes (17): app, cors, express, helmet, mongoose, passport, clientUrls, config (+9 more)
-
-### Community 12 - "LiveMap.jsx"
-Cohesion: 0.36
-Nodes (7): LiveLocationCard(), LiveMap, MapLoadingFallback(), createMarkerElement(), LiveMap(), MAP_STYLES, useDarkMode()
 
 ### Community 13 - "Settings.jsx"
 Cohesion: 0.06
@@ -336,8 +327,8 @@ Cohesion: 0.15
 Nodes (12): 1. Correction, 2. Warning, 3. Temporary Ban, 4. Permanent Ban, Attribution, Contributor Covenant Code of Conduct, Enforcement, Enforcement Guidelines (+4 more)
 
 ### Community 21 - "socketManager.js"
-Cohesion: 0.10
-Nodes (16): 1. Install Dependencies, 2. Verify Server Syntax, 3. Run Development Server, 📡 API Endpoint Overview, 🏗️ Architecture & Core Responsibilities, 🛠️ CLI Utilities & Device Provisioning, 🔐 Environment Configuration, 🚀 Getting Started (+8 more)
+Cohesion: 0.18
+Nodes (11): 1. Install Dependencies, 2. Verify Server Syntax, 3. Run Development Server, 📡 API Endpoint Overview, 🏗️ Architecture & Core Responsibilities, 🛠️ CLI Utilities & Device Provisioning, 🔐 Environment Configuration, 🚀 Getting Started (+3 more)
 
 ### Community 24 - "MAX30100"
 Cohesion: 0.10
@@ -351,9 +342,9 @@ Nodes (18): Authentication, Authorization, CI/CD Security, Data Security, Device
 Cohesion: 0.21
 Nodes (18): buildTelemetryPacket(), clamp(), createSignature(), crypto, fs, generateEnvironment(), generateLocation(), generateMotion() (+10 more)
 
-### Community 28 - "History.jsx"
-Cohesion: 0.22
-Nodes (15): ActivitySummarySkeleton(), ChartCardSkeleton(), DeviceCardSkeleton(), IncidentTimelineSkeleton(), LiveMapSkeleton(), QuickStatsGridSkeleton(), RecentEventsSkeleton(), Skeleton() (+7 more)
+### Community 28 - "Dashboard.jsx"
+Cohesion: 0.09
+Nodes (32): Pre-Calculated Concentric Pairs, Standard Token Radius Matrix, ActivitySummary(), METRIC_PALETTES, MiniGraph(), SummaryItem(), NotificationBell(), ActivitySummarySkeleton() (+24 more)
 
 ### Community 29 - "deviceController.js"
 Cohesion: 0.11
@@ -365,7 +356,7 @@ Nodes (20): patterns, patterns, patterns, patterns, actions-dependencies, backen
 
 ### Community 31 - "Landing.jsx"
 Cohesion: 0.10
-Nodes (27): ADR-0001, ADR-0002, items, DOMAINS, EngineeringRfcSection(), Motion3DCard(), ENGINEERING_DOCS, REMAINING_ROADMAP_ITEMS (+19 more)
+Nodes (28): ADR-0001, ADR-0002, items, DOMAINS, EngineeringRfcSection(), Motion3DCard(), ThemeContext, ThemeProvider() (+20 more)
 
 ### Community 33 - "gateway/main.go"
 Cohesion: 0.10
@@ -413,7 +404,7 @@ Nodes (8): 1. Install Dependencies, 2. Build the Native Development App, ⚡ Cor
 
 ### Community 46 - "Settings.jsx"
 Cohesion: 0.12
-Nodes (25): 2. Frontend Strict Layering Hierarchy, Layer Constraints:, 7. Component Reference Catalog, AppLayout(), MobileNav(), OfflineBanner(), SearchModal(), CONFIGURATION_NAV_ITEMS (+17 more)
+Nodes (24): 2. Frontend Strict Layering Hierarchy, Layer Constraints:, 7. Component Reference Catalog, AppLayout(), MobileNav(), OfflineBanner(), SearchModal(), CONFIGURATION_NAV_ITEMS (+16 more)
 
 ### Community 47 - "mongoose"
 Cohesion: 0.08
@@ -444,8 +435,8 @@ Cohesion: 0.17
 Nodes (11): 1. Executive Summary & Objective, 2. Final Phase 1 4-Tier Architecture, 3. Mandatory Architectural Invariant Compliance Review, 5. End-to-End Integration Test Suite, 6. Comprehensive Multi-Tier Verification Results, 7. Phase 1 Completion & Readiness Sign-Off, Day 7 — Integration Testing, Architecture Compliance Review & Phase 1 Sign-Off, Journey 1: Citizen Registration, Login & Profile Retrieval (+3 more)
 
 ### Community 55 - "AuthContext.js"
-Cohesion: 0.14
-Nodes (26): AuthLayout(), FEATURES, Button(), SIZE_CLASSES, Field(), PhoneField(), DeviceCard(), Badge() (+18 more)
+Cohesion: 0.17
+Nodes (22): AuthLayout(), FEATURES, Button(), SIZE_CLASSES, Field(), PhoneField(), DeviceCard(), Badge() (+14 more)
 
 ### Community 56 - "with"
 Cohesion: 0.17
@@ -486,10 +477,6 @@ Nodes (12): base_branches, drafts, enabled, chat, auto_reply, language, reviews,
 ### Community 68 - "steps"
 Cohesion: 0.22
 Nodes (12): BottomTabBar(), styles, tabs, AlertIcon(), HistoryIcon(), HomeIcon(), MapIcon(), SettingsIcon() (+4 more)
-
-### Community 69 - "ActiveRescueQueueModal.jsx"
-Cohesion: 0.18
-Nodes (11): 2. The Concentric Corner Radius System (Nested Corners), Invariant 1: Share the Center, Invariant 2: Count the Border, Invariant 3: The Exception ($\text{Padding} \ge R_{\text{outer}}$), Pre-Calculated Concentric Pairs, Standard Token Radius Matrix, The Three Golden Invariants, The Universal Concentric Formula (+3 more)
 
 ### Community 70 - "pr-preflight.agent.md"
 Cohesion: 0.15
@@ -532,8 +519,8 @@ Cohesion: 0.15
 Nodes (7): trailguard_free_string(), trailguard_unpack_telemetry_packet(), trailguard_verify_canonical_signature(), build_canonical_message(), compute_body_sha256(), test_c_abi_foreign_function_interface(), test_ed25519_canonical_verification_success_and_tamper()
 
 ### Community 83 - "TrailGuard / SWAAS — Visual Design System & UI Architecture"
-Cohesion: 0.14
-Nodes (14): 1. System Overview & Philosophy, 3. Color Space Architecture (OKLCH & Hex Exclusivity), 4. Typography & Telemetry Data Presentation, 5. Spacing, Rhythm & Layout Grid, 6. Anti-Slop Industrial Design Invariants, 8. Verification & Maintenance, Forbidden Formats, Layer 1: Primitives (`frontend/src/index.css`) (+6 more)
+Cohesion: 0.10
+Nodes (20): 1. System Overview & Philosophy, 2. The Concentric Corner Radius System (Nested Corners), 3. Color Space Architecture (OKLCH & Hex Exclusivity), 4. Typography & Telemetry Data Presentation, 5. Spacing, Rhythm & Layout Grid, 6. Anti-Slop Industrial Design Invariants, 8. Verification & Maintenance, Forbidden Formats (+12 more)
 
 ### Community 84 - "ErrorMessage.jsx"
 Cohesion: 0.13
@@ -628,20 +615,16 @@ Cohesion: 0.50
 Nodes (3): CI Failure Debugging, Procedure, Repository gates
 
 ### Community 113 - "OnboardingTour.jsx"
-Cohesion: 0.17
-Nodes (20): NotificationBell(), computePopoverStyle(), computeTargetRect(), OnboardingTour(), STEP_ICONS, DashboardHeader(), completeTour(), dismissTour() (+12 more)
+Cohesion: 0.25
+Nodes (17): computePopoverStyle(), computeTargetRect(), OnboardingTour(), STEP_ICONS, completeTour(), dismissTour(), getSafeStorage(), INACTIVITY_RETRIGGER_DAYS (+9 more)
 
 ### Community 114 - "react-router-dom"
-Cohesion: 0.30
-Nodes (10): PublicPageLayout(), usePageMeta(), Compliance(), ROWS, Contact(), Pilot(), Pricing(), Privacy() (+2 more)
+Cohesion: 0.23
+Nodes (12): LoadingSpinner(), PublicPageLayout(), ProtectedRoute(), usePageMeta(), Compliance(), ROWS, Contact(), Pilot() (+4 more)
 
 ### Community 115 - "mobile/src/lib/apiClient.js"
 Cohesion: 0.15
 Nodes (17): deferred(), device, request(), API_URL, WS_URL, DeviceContext, DeviceProvider(), LiveDataContext (+9 more)
-
-### Community 118 - "uiuxFixes.test.jsx"
-Cohesion: 0.35
-Nodes (6): LoadingSpinner(), ProtectedRoute(), saveToken(), hasText(), isProfileComplete(), OAuthSuccess()
 
 ### Community 122 - "Color Space & Token Standards (OKLCH & Hex Exclusivity)"
 Cohesion: 0.33
@@ -724,8 +707,8 @@ Cohesion: 0.25
 Nodes (8): 1. 4-Tier Zero-Tolerance System Architecture, 2. Cryptographic Device Ingestion & Authentication Sequence, 3. Fail-Closed Security Audit Logging Sequence, 4. Single-Use Ticket WebSocket Handshake Sequence, 5. The 10 Mandatory Architectural Invariants, 6. Role-Based Access Control (RBAC) Matrix, 7. Polyglot Scaling Architecture (Future Roadmap), System Architecture & Component Topology
 
 ### Community 144 - "TrailGuard deployment runbook"
-Cohesion: 0.20
-Nodes (8): Environment boundaries, Local Compose stack, Production release, Required configuration, Rollback procedure, Rollback triggers, Staging release, TrailGuard deployment runbook
+Cohesion: 0.11
+Nodes (13): Environment boundaries, Local Compose stack, Production release, Required configuration, Rollback procedure, Rollback triggers, Staging release, TrailGuard deployment runbook (+5 more)
 
 ### Community 145 - "verifier.rs"
 Cohesion: 0.31
@@ -744,8 +727,8 @@ Cohesion: 0.48
 Nodes (4): main(), print_usage(), run_benchmark(), verify_canonical_request()
 
 ### Community 151 - "frontend/package.json"
-Cohesion: 0.05
-Nodes (44): dependencies, lenis@^1.3.29, maplibre-gl@^6.18.0, react@^19.3.0, react-dom@^19.3.0, react-icons@^5.7.0, react-phone-number-input@^3.4.18, react-router-dom@^7.18.5 (+36 more)
+Cohesion: 0.06
+Nodes (43): dependencies, lenis@^1.3.29, maplibre-gl@^6.18.0, react@^19.3.0, react-dom@^19.3.0, react-icons@^5.7.0, react-phone-number-input@^3.4.18, react-router-dom@^7.18.5 (+35 more)
 
 ### Community 152 - "redis"
 Cohesion: 0.25
@@ -756,8 +739,8 @@ Cohesion: 0.40
 Nodes (4): 1. The Core Law: Strict Directed Acyclic Graph (DAG), 3. Inversion-of-Control Registry Pattern (Avoiding Cycles), 4. Verification Gate, Strict No-Circular-Dependencies & Architectural Layering Rule
 
 ### Community 154 - "App.jsx"
-Cohesion: 0.09
-Nodes (28): About, App(), CompleteProfile, Compliance, Contact, Dashboard, Docs, FallAlertModal (+20 more)
+Cohesion: 0.08
+Nodes (26): About, App(), CompleteProfile, Compliance, Contact, Dashboard, Docs, FallAlertModal (+18 more)
 
 ### Community 159 - "TestAnalytics"
 Cohesion: 0.06
@@ -803,10 +786,6 @@ Nodes (14): App(), AppContent(), AuthContext, AuthProvider(), initialize(), logi
 Cohesion: 0.16
 Nodes (9): getReconnectDelay(), getSignalQuality(), RECONNECT_DELAYS_MS, assert, { describe, it }, nonce, receipt, assert (+1 more)
 
-### Community 171 - "frontend/src/hooks/useDashboardData.js"
-Cohesion: 0.35
-Nodes (8): useDashboardData(), useUpdatedTime(), formatDuration(), formatUpdatedText(), getReadingTimestamp(), calculateCalories(), calculateNumericStats(), distanceBetweenPoints()
-
 ### Community 172 - "Small Atomic PR & Branching Workflow Rule"
 Cohesion: 0.40
 Nodes (5): 1. Atomic Scope (One Feature or Bugfix per PR), 2. Mandatory Verification Before Opening a PR, 3. Clear Branch Naming Convention, 4. Step-by-Step Cycle: Plan → Work → Review → PR, Small Atomic PR & Branching Workflow Rule
@@ -820,16 +799,16 @@ Cohesion: 0.20
 Nodes (9): connectDB(), mongoose, seedDevices(), mongoose, runSeeds(), SEED_USERS, seedUsers(), deviceSchema (+1 more)
 
 ### Community 176 - "vitest"
-Cohesion: 0.12
-Nodes (9): FallAlertModal(), GhostIllustration(), NotFound(), mockDismissFall, mockUpdateStatus, __dirname, EXPECTED_HEADERS, repoRoot (+1 more)
+Cohesion: 0.10
+Nodes (11): FallAlertModal(), GhostIllustration(), NotFound(), cleanEmail(), mockDismissFall, mockUpdateStatus, __dirname, EXPECTED_HEADERS (+3 more)
 
 ### Community 177 - "dependencies"
 Cohesion: 0.15
 Nodes (13): dependencies, expo-device@~58.0.5, expo-notifications@~58.1.9, expo-status-bar@~58.0.5, react-native@0.88.1, react-native-maps@1.29.11, react-native-safe-area-context@5.11.1, @react-navigation/native@^7.5.2 (+5 more)
 
 ### Community 178 - "History.jsx"
-Cohesion: 0.14
-Nodes (15): PRECACHE_ASSETS, HistorySharePanel(), toDateInputValue(), extractNumericSeries(), HISTORY_RANGES, isValidCoord(), useTelemetryHistory(), environmentApi (+7 more)
+Cohesion: 0.12
+Nodes (21): PRECACHE_ASSETS, AuthContext, AuthProvider(), extractNumericSeries(), HISTORY_RANGES, isValidCoord(), useTelemetryHistory(), authApi (+13 more)
 
 ### Community 179 - "mobileHistoryShareRequests.test.js"
 Cohesion: 0.35
@@ -943,10 +922,6 @@ Nodes (3): FORBIDDEN_OPERATORS, injectionGuard(), sanitizeObject()
 Cohesion: 0.24
 Nodes (12): assignOrJoinResponder, createSession, extractMeta(), generateWsTicket, getActiveSessions, getDossierPublicKey, getHistoricalData, getSessionAudit (+4 more)
 
-### Community 216 - "ActivitySummary.jsx"
-Cohesion: 0.60
-Nodes (4): ActivitySummary(), METRIC_PALETTES, MiniGraph(), SummaryItem()
-
 ### Community 217 - "protect"
 Cohesion: 0.33
 Nodes (7): protect(), emergencyRoutes(), historyRequestRoutes(), createApiRouter(), 1. Authentication & Security Headers, Physical Device / Gateway Authentication (Ed25519), User JWT Authentication
@@ -968,7 +943,7 @@ Nodes (7): 1. Backend Health & Database Connectivity, 2. Device Authentication (
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` connect `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` to `Security Alert Triage`?**
-  _High betweenness centrality (0.234) - this node is a cross-community bridge._
+  _High betweenness centrality (0.256) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `AppError` (e.g. with `2. Naming Conventions & Code Style Standards` and `📐 Code Style & Conventions`) actually correct?**
   _`AppError` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ChecksumMismatch`, `InvalidNonce`, `InvalidPacketHeader` to the rest of the system?**
@@ -976,8 +951,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Why does `AppError` connect `AppError` to `telemetryService.js`, `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture`, `TrailGuard / SWAAS — Feature Development Guide`, `MCP_CONNECTION.md`, `parseHistoryWindow`, `GitHub Copilot & Codex Instructions — TrailGuard / SWAAS`, `LiveDataContext.js`, `run`, `historyRequestService.js`, `FallEvent.js`?**
-  _High betweenness centrality (0.175) - this node is a cross-community bridge._
+  _High betweenness centrality (0.198) - this node is a cross-community bridge._
 - **Should `AppError` be split into smaller, more focused modules?**
   _Cohesion score 0.1310344827586207 - nodes in this community are weakly interconnected._
-- **Why does `4. Mandatory Architectural Invariants (Zero-Tolerance Rules)` connect `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` to `DashboardScreen.js`?**
-  _High betweenness centrality (0.174) - this node is a cross-community bridge._
+- **Why does `2. Naming Conventions & Code Style Standards` connect `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` to `AppError`?**
+  _High betweenness centrality (0.192) - this node is a cross-community bridge._
