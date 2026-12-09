@@ -93,6 +93,10 @@ describe("Dashboard priority hierarchy & click-to-open navigation", () => {
     expect(screen.getByText("Live Field Location")).toBeTruthy();
     expect(screen.getByText("Incident Monitor")).toBeTruthy();
     expect(await screen.findByTestId("mock-live-map")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Expand map view/i }));
+    expect(screen.getByRole("button", { name: /Collapse map view/i })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Collapse map view/i }));
+    expect(screen.getByRole("button", { name: /Expand map view/i })).toBeTruthy();
     const historyLinks = screen.getAllByRole("link", { name: /^History$/i });
     expect(historyLinks.length).toBeGreaterThanOrEqual(2);
     expect(historyLinks.every((l) => l.getAttribute("href") === "/history")).toBe(true);
