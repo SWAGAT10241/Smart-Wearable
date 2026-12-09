@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { TbArrowRight, TbWalk } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
 import SensorDetailModal from "../components/dashboard/SensorDetailModal";
+import ActivityDetailModal from "../components/dashboard/ActivityDetailModal";
 import {
   QuickStatsGridSkeleton,
   LiveMapSkeleton,
@@ -30,6 +30,7 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { selectedDeviceId, selectedDevice } = useDevices();
   const [activeSensorIndex, setActiveSensorIndex] = useState(null);
+  const [isActivityOpen, setIsActivityOpen] = useState(false);
 
   const {
     hr,
@@ -340,7 +341,7 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Low Priority: Slim Activity Summary Link Strip -> /activity */}
+        {/* Low Priority: Slim Click-to-Open Activity Summary Strip */}
         <section className="shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] px-4 py-3 shadow-[var(--shadow-card)]">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono">
@@ -374,13 +375,14 @@ export default function Dashboard() {
               </span>
             </div>
 
-            <Link
-              to="/activity"
-              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)]"
+            <button
+              type="button"
+              onClick={() => setIsActivityOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
             >
-              <span>Open Activity</span>
+              <span>Activity Details</span>
               <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
-            </Link>
+            </button>
           </div>
         </section>
       </div>
@@ -391,6 +393,15 @@ export default function Dashboard() {
         activeIndex={activeSensorIndex}
         onSelectIndex={setActiveSensorIndex}
         onClose={() => setActiveSensorIndex(null)}
+      />
+
+      {/* Focused Trail Activity Modal */}
+      <ActivityDetailModal
+        isOpen={isActivityOpen}
+        onClose={() => setIsActivityOpen(false)}
+        activity={activity}
+        calories={calories}
+        trail={trail}
       />
     </AppLayout>
   );
