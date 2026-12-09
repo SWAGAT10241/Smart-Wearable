@@ -73,7 +73,7 @@ export default function NotFound() {
         <div className="mt-9">
           <Link
             to={homeTarget}
-            className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-[var(--color-text)] bg-[var(--color-text)] px-7 py-3 text-sm sm:text-base font-semibold text-[var(--color-bg)] transition-colors duration-120 hover:bg-transparent hover:text-[var(--color-text)]"
+            className="inline-flex min-h-[var(--btn-height)] items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--color-text)] bg-[var(--color-text)] px-7 py-2.5 text-sm sm:text-base font-semibold text-[var(--color-bg)] transition-colors duration-120 hover:bg-transparent hover:text-[var(--color-text)]"
           >
             Find shelter
           </Link>
@@ -104,7 +104,7 @@ export default function NotFound() {
                 <button
                   type="button"
                   onClick={() => navigate(-1)}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] cursor-pointer"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] cursor-pointer"
                 >
                   <TbArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />
                   <span>Go Back</span>
@@ -113,7 +113,7 @@ export default function NotFound() {
                   <Link
                     key={item.label}
                     to={item.to}
-                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--action-primary)] hover:text-[var(--color-text)]"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-[var(--btn-radius)] border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--action-primary)] hover:text-[var(--color-text)]"
                   >
                     {item.label}
                   </Link>

@@ -158,7 +158,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
               onClick={fetchActiveSessions}
               disabled={loading}
               title="Refresh queue"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <PiArrowsClockwise className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
@@ -166,7 +166,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
               type="button"
               onClick={onClose}
               title="Close modal"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <PiX className="h-5 w-5" />
             </button>
@@ -277,7 +277,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleJoin}
-                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-teal-300 hover:bg-teal-400 hover:text-[#070D1B] transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-teal-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-teal-300 hover:bg-teal-400 hover:text-slate-950 transition-colors cursor-pointer"
                     >
                       <PiUserPlus className="h-3.5 w-3.5" />
                       <span>Join as Responder</span>
@@ -287,7 +287,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleEscalate}
-                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 px-3 py-1.5 font-mono text-xs font-bold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-rose-500 bg-rose-500 px-3 py-1.5 font-mono text-xs font-bold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
                     >
                       <PiAirplaneTilt className="h-3.5 w-3.5" />
                       <span>Dispatch Air SAR</span>
@@ -297,7 +297,7 @@ export default function ActiveRescueQueueModal({ isOpen, onClose, initialInciden
                       type="button"
                       disabled={actionBusy}
                       onClick={handleResolve}
-                      className="flex items-center gap-1.5 rounded-lg border-[1.5px] border-emerald-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-emerald-300 hover:bg-emerald-400 hover:text-[#070D1B] transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-400 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-emerald-300 hover:bg-emerald-400 hover:text-slate-950 transition-colors cursor-pointer"
                     >
                       <PiChecks className="h-3.5 w-3.5" />
                       <span>Mark Resolved</span>

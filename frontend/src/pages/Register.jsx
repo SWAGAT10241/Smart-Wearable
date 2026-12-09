@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { PiBroadcast, PiShield, PiUserCheck } from "react-icons/pi";
+import { PiShield, PiUserCheck } from "react-icons/pi";
 import AuthLayout from "../components/auth/AuthLayout";
 import {
   Card,
@@ -13,8 +13,6 @@ import {
 import Field from "../components/auth/Field";
 import PhoneField from "../components/auth/PhoneField";
 import Button from "../components/auth/Button";
-import { Badge } from "../components/ui/badge";
-import { Progress } from "../components/ui/progress";
 import { useAuth } from "../context/AuthContext";
 import { cleanEmail } from "../utils/sanitizeEmail";
 
@@ -37,27 +35,6 @@ export default function Register() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Dynamic safety profile readiness calculation (8 required fields)
-  const checks = [
-    Boolean(form.username.trim()),
-    cleanEmail(form.email).includes("@") && cleanEmail(form.email).includes("."),
-    form.password.length >= 6,
-    Boolean(form.phoneNumber.trim()),
-    Boolean(form.height) && Number(form.height) > 0,
-    Boolean(form.emergencyContactName.trim()),
-    Boolean(form.weight) && Number(form.weight) > 0,
-    Boolean(form.emergencyContactPhone.trim()),
-  ];
-  const completedCount = checks.filter(Boolean).length;
-  const progressPercent = Math.round((completedCount / checks.length) * 100);
-
-  const getStatusText = () => {
-    if (completedCount === 8) return "100% • Trail-Ready";
-    if (completedCount >= 5) return `${progressPercent}% • Calibrating (${completedCount}/8)`;
-    if (completedCount >= 1) return `${progressPercent}% • In Progress (${completedCount}/8)`;
-    return "0% • Awaiting Input";
-  };
-
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -79,50 +56,14 @@ export default function Register() {
   return (
     <AuthLayout headline="Set up your safety profile.">
       <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl">
-        <CardHeader className="space-y-4 pb-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <CardTitle className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                Create your account
-              </CardTitle>
-              <CardDescription className="text-sm text-[var(--text-secondary)]">
-                Add your emergency contact so rescuers know who to reach.
-              </CardDescription>
-            </div>
-            <Badge
-              variant={completedCount === 8 ? "tactical" : "secondary"}
-              className="shrink-0 uppercase font-mono tracking-wider text-[11px]"
-            >
-              {completedCount === 8 ? "ARMED & READY" : "SAFETY PROFILE"}
-            </Badge>
-          </div>
-
-          {/* Live Dynamic Readiness Meter */}
-          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[var(--text-secondary)]">
-                Safety Readiness
-              </span>
-              <span
-                className={`font-semibold font-mono transition-colors duration-300 ${
-                  completedCount === 8
-                    ? "text-emerald-500 dark:text-emerald-400"
-                    : "text-[var(--action-primary)]"
-                }`}
-              >
-                {getStatusText()}
-              </span>
-            </div>
-            <Progress
-              value={progressPercent}
-              max={100}
-              className="mt-2 h-2 bg-slate-200 dark:bg-slate-800"
-              indicatorClassName={
-                completedCount === 8
-                  ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"
-                  : "bg-[var(--action-primary)]"
-              }
-            />
+        <CardHeader className="pb-4">
+          <div className="space-y-1">
+            <CardTitle className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Create your account
+            </CardTitle>
+            <CardDescription className="text-sm text-[var(--text-secondary)]">
+              Add your emergency contact so rescuers know who to reach.
+            </CardDescription>
           </div>
         </CardHeader>
 
@@ -232,14 +173,6 @@ export default function Register() {
               defaultCountry="IN"
               required
             />
-
-            {/* HARDWARE STATUS REASSURANCE */}
-            <div className="flex items-center gap-3 rounded-xl border border-[var(--action-primary)]/20 bg-[var(--action-primary)]/5 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-400">
-              <PiBroadcast className="h-4 w-4 shrink-0 text-[var(--action-primary)] animate-pulse" />
-              <span>
-                <strong className="text-slate-900 dark:text-slate-200">Hardware Link:</strong> ESP32-S3 wearable & Ed25519 pairing activates post-setup.
-              </span>
-            </div>
 
             {/* ACTION BUTTON */}
             <div className="pt-2">

@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/auth/AuthLayout.jsx": {
-    "mtime": 1796798858.3571057,
-    "seen": 1796799067.1990259,
-    "ast_hash": "9e45b58e2e41515c0fd4c4b447d99e36",
+    "mtime": 1796799270.0426435,
+    "seen": 1796799501.6734002,
+    "ast_hash": "c0119ed97590375353aad3d9651efaf7",
     "semantic_hash": ""
   },
   "frontend/src/components/auth/Button.jsx": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/DashboardHeader.jsx": {
-    "mtime": 1796797023.8572507,
-    "seen": 1796799067.199054,
-    "ast_hash": "959bffec9a56c2b3168700f155101aeb",
+    "mtime": 1796799270.324039,
+    "seen": 1796799501.673426,
+    "ast_hash": "3d2ef871d596cde4998132a1ffbecbb4",
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/LiveLocationCard.jsx": {
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/RecentEventsCard.jsx": {
-    "mtime": 1796562985.63201,
-    "seen": 1796562987.003762,
-    "ast_hash": "740932e0fc874e41581e8b63b4eeb577",
+    "mtime": 1796799270.4120576,
+    "seen": 1796799501.67343,
+    "ast_hash": "46b3c7ab620c6bdc7930fbc38ac70a16",
     "semantic_hash": ""
   },
   "frontend/src/components/devices/DeviceCard.jsx": {
@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
-    "mtime": 1796798491.591144,
-    "seen": 1796799067.1991029,
-    "ast_hash": "32485ee6cbf1ab2cd6e9ed504d0dfc8e",
+    "mtime": 1796799270.129372,
+    "seen": 1796799501.6734731,
+    "ast_hash": "7d693c83d10ce27264fd077a516bff52",
     "semantic_hash": ""
   },
   "frontend/src/pages/OAuthSuccess.jsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
-    "mtime": 1796798858.633868,
-    "seen": 1796799067.1991098,
-    "ast_hash": "852a1939c6321acac13696eca10afe67",
+    "mtime": 1796799270.2306435,
+    "seen": 1796799501.67348,
+    "ast_hash": "e0fdb3960a0229d50bebf1ee3aef3571",
     "semantic_hash": ""
   },
   "frontend/src/pages/Settings.jsx": {
@@ -1122,9 +1122,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/About.jsx": {
-    "mtime": 1796562985.698387,
-    "seen": 1796562987.003795,
-    "ast_hash": "3ed17ad16c9195b91252e760b3c98b94",
+    "mtime": 1796799259.7624214,
+    "seen": 1796799501.673464,
+    "ast_hash": "e8b416b3ef5272375a1391a0b074f7ab",
     "semantic_hash": ""
   },
   "frontend/src/pages/NotFound.jsx": {
@@ -1686,9 +1686,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Landing.jsx": {
-    "mtime": 1796798858.1976707,
-    "seen": 1796799067.199102,
-    "ast_hash": "a615963f24f218aa9e81ab02366d1f23",
+    "mtime": 1796799259.6697567,
+    "seen": 1796799501.673472,
+    "ast_hash": "0f94ae75f3faf3ed9156f8ea42e78836",
     "semantic_hash": ""
   },
   "frontend/src/registerServiceWorker.js": {
@@ -2256,9 +2256,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/EngineeringRfcSection.jsx": {
-    "mtime": 1796562985.6235528,
-    "seen": 1796562987.003724,
-    "ast_hash": "4893d47085fda45b163652736c177874",
+    "mtime": 1796799212.8265014,
+    "seen": 1796799501.673388,
+    "ast_hash": "68cb17e860eab28fa72ac073ae2fe439",
     "semantic_hash": ""
   },
   "frontend/src/components/common/Skeleton.jsx": {

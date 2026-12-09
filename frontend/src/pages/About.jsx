@@ -53,17 +53,10 @@ export default function About() {
 
           <div className="relative z-10 flex flex-col gap-5">
             {/* Domain Telemetry Eyebrow */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-400">
                 <PiShieldCheck className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
-              </span>
-              <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)]">
-                Autonomous Wilderness Safety
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Off-Grid Ready · 15km LoRa
               </span>
             </div>
 
@@ -75,26 +68,6 @@ export default function About() {
               <p className="mt-3 max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
                 TrailGuard (SWAAS) pairs wrist vitals, fall detection, and long-range LoRa radio so hikers and mountain rescue teams stay connected where cell towers drop out.
               </p>
-            </div>
-
-            {/* Quick Tactical Specs Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--color-border)] font-mono text-xs">
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>868MHz LoRa Mesh</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>Ed25519 Device Auth</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>200Hz Edge IMU</span>
-              </div>
-              <div className="flex items-center gap-2 text-[var(--color-text-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                <span>7-Day Local Buffer</span>
-              </div>
             </div>
           </div>
         </div>

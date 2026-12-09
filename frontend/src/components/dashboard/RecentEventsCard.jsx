@@ -29,7 +29,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
             <button
               type="button"
               onClick={() => openTriage(recentFalls[0] || null)}
-              className="flex items-center gap-1 rounded-lg border-[1.5px] border-teal-400 bg-transparent px-2.5 py-1 font-mono text-[10px] font-bold text-teal-400 hover:bg-teal-400 hover:text-[#070D1B] transition-colors cursor-pointer"
+              className="flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 font-mono text-[10px] font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-white dark:hover:text-slate-950 transition-colors cursor-pointer"
             >
               <TbGauge className="h-3 w-3" strokeWidth={1.85} />
               <span>Triage & Risk</span>
