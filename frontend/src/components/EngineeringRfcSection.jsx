@@ -53,8 +53,8 @@ export default function EngineeringRfcSection({ isDark = true }) {
                 isDark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              Why TrailGuard uses a 4-tier polyglot pipeline across Go, Rust, Python, Node.js, and
-              SQLCipher — including rejected alternatives and production bottlenecks we engineered out.
+              Notes on why TrailGuard splits work across Go, Rust, Python, Node.js, and SQLCipher—including
+              approaches we rejected and bugs we fixed.
             </p>
           </div>
 

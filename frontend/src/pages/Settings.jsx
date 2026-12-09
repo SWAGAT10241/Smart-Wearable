@@ -372,7 +372,7 @@ export default function Settings() {
                 </div>
 
                 {!editingSafety && (
-                  <Button variant="secondary" onClick={() => setEditingSafety(true)}>
+                  <Button variant="secondary" size="sm" onClick={() => setEditingSafety(true)}>
                     Edit Info
                   </Button>
                 )}
@@ -428,10 +428,10 @@ export default function Settings() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 pt-2">
-                    <Button onClick={saveSafety} disabled={busy}>
+                    <Button size="md" onClick={saveSafety} disabled={busy}>
                       {busy ? "Saving…" : "Save changes"}
                     </Button>
-                    <Button variant="secondary" onClick={cancelSafety} disabled={busy}>
+                    <Button variant="tertiary" size="md" onClick={cancelSafety} disabled={busy}>
                       Cancel
                     </Button>
                   </div>
@@ -469,7 +469,7 @@ export default function Settings() {
 
               <Suspense
                 fallback={
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-8 text-center text-xs text-[var(--color-text-secondary)]">
+                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-8 text-center text-xs text-[var(--color-text-secondary)]">
                     Loading hardware pairing scanner…
                   </div>
                 }
@@ -482,7 +482,7 @@ export default function Settings() {
                 />
               </Suspense>
 
-              <div className="mt-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3 text-xs">
+              <div className="mt-4 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-[var(--color-text-secondary)]">
                     Bluetooth link status:
@@ -524,19 +524,19 @@ export default function Settings() {
                 </div>
 
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs pt-1">
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
                     <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Device State</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.deviceState}
                     </dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
                     <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Firmware</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.firmwareVersion}
                     </dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
                     <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Battery Health</dt>
                     <dd className="mt-1 font-bold text-sm text-teal-400">
                       {deviceStatus.batteryHealth === "not_integrated"
@@ -546,7 +546,7 @@ export default function Settings() {
                           : `${deviceStatus.batteryPercent}%`}
                     </dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
+                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
                     <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Edge Risk Engine</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.riskEngineStatus}
@@ -578,7 +578,7 @@ export default function Settings() {
                   <DeviceCardSkeleton />
                 </div>
               ) : devices.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">
+                <div className="rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">
                   <div className="text-xs font-semibold text-[var(--color-text)]">
                     No wearables paired yet
                   </div>
@@ -604,7 +604,7 @@ export default function Settings() {
 
               {/* Active Selected Device Pill */}
               {selectedDevice && (
-                <div className="mt-4 rounded-xl border border-teal-400/30 bg-teal-400/5 px-4 py-3">
+                <div className="mt-4 rounded-md border border-teal-400/30 bg-teal-400/5 px-4 py-3">
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400">
                     Active Primary Sensor
                   </div>

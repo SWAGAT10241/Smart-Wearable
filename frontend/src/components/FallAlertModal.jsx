@@ -127,7 +127,7 @@ export default function FallAlertModal() {
         </div>
 
         {/* Telemetry Metric Snapshot Strip */}
-        <div className="w-full grid grid-cols-2 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
+        <div className="w-full grid grid-cols-2 gap-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-left font-mono text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <TbMapPin className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
@@ -167,7 +167,7 @@ export default function FallAlertModal() {
             type="button"
             onClick={handleUserOkay}
             disabled={busy}
-            className="flex-1 flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500/15 py-3 px-4 font-bold text-sm text-emerald-400 transition-colors hover:bg-emerald-500 hover:text-[#070D1B] cursor-pointer disabled:opacity-50"
+            className="flex-1 min-h-[var(--btn-height)] flex items-center justify-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-600 dark:border-emerald-500 bg-transparent py-2.5 px-4 font-bold text-sm text-emerald-700 dark:text-emerald-400 transition-colors hover:bg-emerald-600 dark:hover:bg-emerald-500 hover:text-white dark:hover:text-slate-950 cursor-pointer disabled:opacity-50"
           >
             <TbCircleCheck className="text-lg" strokeWidth={1.85} />
             <span>
@@ -181,7 +181,7 @@ export default function FallAlertModal() {
             type="button"
             onClick={handleAlertReceived}
             disabled={busy}
-            className="flex-1 flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 py-3 px-4 font-bold text-sm text-white transition-colors hover:bg-transparent hover:text-rose-400 cursor-pointer disabled:opacity-50"
+            className="flex-1 min-h-[var(--btn-height)] flex items-center justify-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] py-2.5 px-4 font-bold text-sm text-white transition-colors hover:bg-transparent hover:text-[var(--action-destructive)] cursor-pointer disabled:opacity-50"
           >
             <TbUrgent className="text-lg" strokeWidth={1.85} />
             <span>
