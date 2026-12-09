@@ -53,11 +53,12 @@ export default function DeviceCard({
               />
 
               <div className="flex gap-2">
-                <Button onClick={saveName} disabled={busy || !name.trim()}>
+                <Button size="sm" onClick={saveName} disabled={busy || !name.trim()}>
                   {busy ? "Saving…" : "Save"}
                 </Button>
                 <Button
-                  variant="secondary"
+                  variant="tertiary"
+                  size="sm"
                   onClick={() => {
                     setName(deviceName);
                     setEditing(false);
@@ -108,11 +109,11 @@ export default function DeviceCard({
       </div>
 
       {!editing && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           {isActive && !selected && (
             <Button
               variant="secondary"
-              className="!h-11 !w-auto px-5"
+              size="sm"
               onClick={() => onSelect(device.deviceId)}
             >
               Select
@@ -120,16 +121,16 @@ export default function DeviceCard({
           )}
 
           <Button
-            variant="secondary"
-            className="!h-11 !w-auto px-5"
+            variant="tertiary"
+            size="sm"
             onClick={() => setEditing(true)}
           >
             Rename
           </Button>
 
           <Button
-            variant="secondary"
-            className="!h-11 !w-auto px-5"
+            variant="tertiary"
+            size="sm"
             onClick={() => onStatusChange(device.deviceId, device.status)}
           >
             {isActive ? "Deactivate" : "Activate"}
@@ -138,7 +139,7 @@ export default function DeviceCard({
           {onRemove && (
             <Button
               variant="ghost"
-              className="!h-11 !w-auto px-5"
+              size="sm"
               onClick={() => onRemove(device.deviceId)}
             >
               Unpair

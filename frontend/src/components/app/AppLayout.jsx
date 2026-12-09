@@ -14,7 +14,7 @@ export default function AppLayout({ children }) {
 
       <Sidebar />
 
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col gap-[var(--page-section-gap)] p-[var(--page-padding-mobile)] sm:p-[var(--page-padding-tablet)] lg:p-[var(--page-padding-desktop)]">
+      <main className="relative z-10 flex min-w-0 flex-1 flex-col gap-[var(--page-section-gap)] p-[var(--page-padding-mobile)] pb-[calc(var(--mobile-nav-height)+var(--space-4))] sm:p-[var(--page-padding-tablet)] sm:pb-[calc(var(--mobile-nav-height)+var(--space-5))] lg:p-[var(--page-padding-desktop)]">
         <OfflineBanner />
         {children}
       </main>

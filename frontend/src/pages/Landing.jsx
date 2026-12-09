@@ -104,9 +104,9 @@ function HeroTelemetryConsole({ isDark = true }) {
         }`}
       >
         {[
-          { id: "vitals", label: "Vitals & PPG", icon: PiHeartbeat },
-          { id: "kinematics", label: "Kinematic Engine", icon: PiGauge },
-          { id: "mesh", label: "LoRa 15km Mesh", icon: PiBroadcast },
+          { id: "vitals", label: "Vitals & PPG", mdLabel: "Vitals", short: "VITALS", icon: PiHeartbeat },
+          { id: "kinematics", label: "Kinematics", mdLabel: "Motion", short: "MOTION", icon: PiGauge },
+          { id: "mesh", label: "LoRa Mesh", mdLabel: "LoRa", short: "MESH", icon: PiBroadcast },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -115,19 +115,20 @@ function HeroTelemetryConsole({ isDark = true }) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md transition-all cursor-pointer font-medium ${
+              className={`min-w-0 flex-1 flex items-center justify-center gap-1.5 whitespace-nowrap border py-1.5 px-1.5 xl:px-2 rounded-md transition-colors cursor-pointer text-[11px] xl:text-xs font-medium ${
                 isActive
                   ? isDark
-                    ? "bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/30 font-semibold shadow-xs"
-                    : "bg-white text-cyan-700 border border-slate-200 font-semibold shadow-xs"
+                    ? "bg-[#00D4FF]/15 text-[#00D4FF] border-[#00D4FF]/30 font-semibold shadow-xs"
+                    : "bg-white text-cyan-700 border-slate-200 font-semibold shadow-xs"
                   : isDark
-                  ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
+                  ? "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+                  : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
               }`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">{tab.label}</span>
-              <span className="sm:hidden">{tab.id.toUpperCase()}</span>
+              <span className="sm:hidden">{tab.short}</span>
+              <span className="hidden sm:inline xl:hidden">{tab.mdLabel}</span>
+              <span className="hidden xl:inline">{tab.label}</span>
             </button>
           );
         })}
@@ -830,16 +831,24 @@ function TacticalRadarTerminal({ isDark = true }) {
       }`}
     >
       {/* Simulation Stage Pills */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-5 font-mono text-xs border-slate-800/60">
+      <div className={`flex flex-wrap items-center justify-between gap-4 border-b pb-5 font-mono text-xs ${
+        isDark ? "border-slate-800/60" : "border-slate-200"
+      }`}>
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 font-medium">Incident Stage:</span>
+          <span className={isDark ? "text-slate-400 font-medium" : "text-slate-600 font-medium"}>Incident Stage:</span>
           <span
-            className={`rounded-full px-3 py-1 font-semibold text-[11px] ${
+            className={`rounded-full border px-3 py-1 font-semibold text-[11px] ${
               simMode === "normal"
-                ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                ? isDark
+                  ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                  : "bg-emerald-50 text-emerald-800 border-emerald-300"
                 : simMode === "impact"
-                ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                ? isDark
+                  ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
+                  : "bg-amber-50 text-amber-900 border-amber-300"
+                : isDark
+                ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                : "bg-rose-50 text-rose-800 border-rose-300"
             }`}
           >
             {simMode === "normal" && "Nominal Patrol"}
@@ -899,7 +908,7 @@ function TacticalRadarTerminal({ isDark = true }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                <span className="font-mono text-xs font-semibold text-emerald-400">
+                <span className={`font-mono text-xs font-semibold ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                   All Sensors Nominal · Local Buffer Secure
                 </span>
               </div>
@@ -909,21 +918,21 @@ function TacticalRadarTerminal({ isDark = true }) {
 
               <div className="mt-6 grid grid-cols-3 gap-3 font-mono text-xs">
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className="text-[10px] text-slate-500">HEART RATE</div>
-                  <div className="mt-1 text-xl font-bold text-emerald-400">74 BPM</div>
-                  <div className="text-[9px] text-slate-400">Optical PPG</div>
+                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>HEART RATE</div>
+                  <div className={`mt-1 text-xl font-bold ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>74 BPM</div>
+                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Optical PPG</div>
                 </div>
 
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className="text-[10px] text-slate-500">BLOOD SPO2</div>
-                  <div className="mt-1 text-xl font-bold text-cyan-400">99%</div>
-                  <div className="text-[9px] text-slate-400">Steady</div>
+                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>BLOOD SPO2</div>
+                  <div className={`mt-1 text-xl font-bold ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>99%</div>
+                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Steady</div>
                 </div>
 
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className="text-[10px] text-slate-500">KINEMATICS</div>
-                  <div className="mt-1 text-xl font-bold text-blue-400">0.98g</div>
-                  <div className="text-[9px] text-slate-400">Rest Posture</div>
+                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>KINEMATICS</div>
+                  <div className={`mt-1 text-xl font-bold ${isDark ? "text-blue-400" : "text-blue-700"}`}>0.98g</div>
+                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Rest Posture</div>
                 </div>
               </div>
             </div>
@@ -933,7 +942,7 @@ function TacticalRadarTerminal({ isDark = true }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-amber-500" />
-                <span className="font-mono text-xs font-semibold text-amber-400">
+                <span className={`font-mono text-xs font-semibold ${isDark ? "text-amber-400" : "text-amber-800"}`}>
                   3.84g Impact Shock · 30-Second Cancel Window
                 </span>
               </div>
@@ -941,12 +950,18 @@ function TacticalRadarTerminal({ isDark = true }) {
                 Kinematic shock exceeded 3.0g followed by horizontal repose. Wrist haptic alert active to allow conscious cancellation.
               </p>
 
-              <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-950/15 p-4">
-                <div className="flex items-center justify-between font-mono text-xs text-amber-300">
+              <div className={`mt-5 rounded-lg border p-4 ${
+                isDark ? "border-amber-500/30 bg-amber-950/15" : "border-amber-300 bg-amber-50"
+              }`}>
+                <div className={`flex items-center justify-between font-mono text-xs ${
+                  isDark ? "text-amber-300" : "text-amber-900"
+                }`}>
                   <span>Haptic Cancel Timer:</span>
-                  <span className="text-lg font-bold text-amber-400">{simTimer}s</span>
+                  <span className={`text-lg font-bold ${isDark ? "text-amber-400" : "text-amber-800"}`}>{simTimer}s</span>
                 </div>
-                <div className="mt-2.5 w-full bg-slate-800/60 rounded-full h-1.5 overflow-hidden">
+                <div className={`mt-2.5 w-full rounded-full h-1.5 overflow-hidden ${
+                  isDark ? "bg-slate-800/60" : "bg-amber-200"
+                }`}>
                   <div
                     className="bg-amber-500 h-full transition-all duration-1000 ease-linear"
                     style={{ width: `${(simTimer / 30) * 100}%` }}
@@ -956,14 +971,20 @@ function TacticalRadarTerminal({ isDark = true }) {
                   <button
                     type="button"
                     onClick={() => setSimMode("normal")}
-                    className="rounded-lg border-[1.5px] border-emerald-500 bg-emerald-500 px-4 py-1.5 font-semibold text-[#070D1B] hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
+                    className={`rounded-lg border-[1.5px] bg-transparent px-4 py-1.5 font-semibold transition-colors cursor-pointer ${
+                      isDark
+                        ? "border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-[#070D1B]"
+                        : "border-emerald-700 text-emerald-800 hover:bg-emerald-700 hover:text-white"
+                    }`}
                   >
                     I&apos;m Okay (Cancel)
                   </button>
                   <button
                     type="button"
                     onClick={() => setSimMode("sos")}
-                    className="rounded-lg border-[1.5px] border-rose-500 bg-rose-500 px-4 py-1.5 font-semibold text-white hover:bg-transparent hover:text-rose-400 transition-colors cursor-pointer"
+                    className={`rounded-lg border-[1.5px] border-rose-600 bg-rose-600 px-4 py-1.5 font-semibold text-white hover:bg-transparent transition-colors cursor-pointer ${
+                      isDark ? "hover:text-rose-400" : "hover:text-rose-700"
+                    }`}
                   >
                     Dispatch Now
                   </button>
@@ -976,7 +997,7 @@ function TacticalRadarTerminal({ isDark = true }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500" />
-                <span className="font-mono text-xs font-semibold text-rose-400">
+                <span className={`font-mono text-xs font-semibold ${isDark ? "text-rose-400" : "text-rose-700"}`}>
                   Emergency Beacon Active · LoRa Mesh Broadcasting
                 </span>
               </div>
@@ -985,11 +1006,15 @@ function TacticalRadarTerminal({ isDark = true }) {
               </p>
 
               <div className="mt-5 space-y-2 font-mono text-xs">
-                <div className="flex items-center justify-between rounded-lg border border-rose-500/20 bg-rose-950/20 px-3 py-2 text-rose-300">
+                <div className={`flex items-center justify-between rounded-lg border px-3 py-2 ${
+                  isDark ? "border-rose-500/20 bg-rose-950/20 text-rose-300" : "border-rose-300 bg-rose-50 text-rose-900"
+                }`}>
                   <span>Coordinates:</span>
                   <span className="font-medium">45.8326° N, 6.8652° E</span>
                 </div>
-                <div className="flex items-center justify-between rounded-lg border border-rose-500/20 bg-rose-950/20 px-3 py-2 text-rose-300">
+                <div className={`flex items-center justify-between rounded-lg border px-3 py-2 ${
+                  isDark ? "border-rose-500/20 bg-rose-950/20 text-rose-300" : "border-rose-300 bg-rose-50 text-rose-900"
+                }`}>
                   <span>Authentication:</span>
                   <span className="font-medium">Ed25519 Signature Verified</span>
                 </div>
@@ -998,7 +1023,9 @@ function TacticalRadarTerminal({ isDark = true }) {
               <div className="mt-5">
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-rose-500 bg-rose-500 hover:bg-transparent hover:text-rose-400 px-5 py-2 font-mono text-xs font-semibold text-white transition-colors"
+                  className={`inline-flex items-center gap-2 rounded-lg border-[1.5px] border-rose-600 bg-rose-600 hover:bg-transparent px-5 py-2 font-mono text-xs font-semibold text-white transition-colors ${
+                    isDark ? "hover:text-rose-400" : "hover:text-rose-700"
+                  }`}
                 >
                   <span>Open Rescue Dashboard</span>
                   <PiArrowRight className="h-3.5 w-3.5" />
@@ -1479,10 +1506,10 @@ export default function Landing() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className={`inline-flex items-center gap-1.5 rounded-lg border-[1.5px] px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isDark
-                    ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                    : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                    ? "bg-transparent text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                    : "bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
                 {isDark ? (
@@ -1648,7 +1675,7 @@ export default function Landing() {
                   to="/register"
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
-                  className={`group inline-flex items-center gap-3 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-120 ${
+                  className={`group inline-flex min-h-[48px] items-center gap-3 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-bold transition-colors duration-120 ${
                     isDark
                       ? "border-teal-400 bg-teal-400 text-[#070D1B] hover:border-white hover:bg-white hover:text-[#070D1B]"
                       : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
@@ -1661,7 +1688,7 @@ export default function Landing() {
                 <a
                   href="#simulator"
                   onClick={(e) => smoothScrollTo(e, "#simulator")}
-                  className={`inline-flex items-center gap-2 rounded-lg border-[1.5px] px-6 py-3 text-sm font-semibold transition-colors duration-120 cursor-pointer ${
+                  className={`inline-flex min-h-[48px] items-center gap-2 rounded-lg border-[1.5px] px-6 py-3 text-sm sm:text-base font-semibold transition-colors duration-120 cursor-pointer ${
                     isDark
                       ? "border-slate-500 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#070D1B]"
                       : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
@@ -1674,7 +1701,7 @@ export default function Landing() {
 
               {/* Risk Reversals & Operational Guarantees */}
               <div
-                className={`mt-4 flex flex-wrap items-center gap-4 text-xs font-mono ${
+                className={`mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] xl:text-xs font-mono ${
                   isDark ? "text-slate-400" : "text-slate-600"
                 }`}
               >
@@ -1986,48 +2013,48 @@ export default function Landing() {
       <footer className={`relative z-10 px-4 py-10 sm:px-6 lg:px-8 border-t font-mono text-xs ${
         isDark ? "border-white/[0.06] bg-[#06070a] text-slate-500" : "border-slate-200 bg-slate-100 text-slate-600"
       }`}>
-        <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-5 sm:flex-row">
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-4 lg:flex-row">
+          <div className="flex items-center gap-2.5 shrink-0">
             <span className="flex h-5 w-5 items-center justify-center rounded-md bg-cyan-600 text-[10px] font-bold text-white">
               <PiShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="font-medium text-slate-400">
-              TRAILGUARD / SWAAS · Autonomous Wilderness Safety
+            <span className={`font-medium whitespace-nowrap ${isDark ? "text-slate-400" : "text-slate-700"}`}>
+              TRAILGUARD / SWAAS · Wilderness Safety
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-[11px]">
-            <Link to="/dashboard" className="hover:text-cyan-400 transition">
+          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px]">
+            <Link to="/dashboard" className="hover:text-cyan-400 transition whitespace-nowrap">
               Dashboard
             </Link>
-            <Link to="/login" className="hover:text-cyan-400 transition">
+            <Link to="/login" className="hover:text-cyan-400 transition whitespace-nowrap">
               Login
             </Link>
-            <Link to="/privacy" className="hover:text-cyan-400 transition">
+            <Link to="/privacy" className="hover:text-cyan-400 transition whitespace-nowrap">
               Privacy
             </Link>
-            <Link to="/terms" className="hover:text-cyan-400 transition">
+            <Link to="/terms" className="hover:text-cyan-400 transition whitespace-nowrap">
               Terms
             </Link>
-            <Link to="/contact" className="hover:text-cyan-400 transition">
+            <Link to="/contact" className="hover:text-cyan-400 transition whitespace-nowrap">
               Contact
             </Link>
-            <Link to="/pricing" className="hover:text-cyan-400 transition">
+            <Link to="/pricing" className="hover:text-cyan-400 transition whitespace-nowrap">
               Pricing
             </Link>
-            <Link to="/docs" className="hover:text-cyan-400 transition">
+            <Link to="/docs" className="hover:text-cyan-400 transition whitespace-nowrap">
               Docs
             </Link>
-            <Link to="/compliance" className="hover:text-cyan-400 transition">
+            <Link to="/compliance" className="hover:text-cyan-400 transition whitespace-nowrap">
               Compliance
             </Link>
-            <a href="#overview" className="hover:text-cyan-400 transition">
+            <a href="#overview" className="hover:text-cyan-400 transition whitespace-nowrap">
               Back to Top
             </a>
           </div>
 
-          <div className="text-[10px] text-slate-500">
-            ESP32-S3 · LoRa SX1278 · MAX30100 · MPU6050 · MIT Licensed
+          <div className={`text-[10px] shrink-0 whitespace-nowrap ${isDark ? "text-slate-500" : "text-slate-600"}`}>
+            ESP32-S3 · LoRa SX1278 · MAX30100 · MPU6050
           </div>
         </div>
       </footer>

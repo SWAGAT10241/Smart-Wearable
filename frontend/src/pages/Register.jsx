@@ -78,14 +78,14 @@ export default function Register() {
 
   return (
     <AuthLayout headline="Set up your safety profile.">
-      <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
+      <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl">
         <CardHeader className="space-y-4 pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <CardTitle className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 Create your account
               </CardTitle>
-              <CardDescription className="text-sm text-slate-500 dark:text-slate-400">
+              <CardDescription className="text-sm text-[var(--text-secondary)]">
                 Set up your baseline safety profile for automated rescue dispatch.
               </CardDescription>
             </div>
@@ -98,9 +98,9 @@ export default function Register() {
           </div>
 
           {/* Live Dynamic Readiness Meter */}
-          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/60 p-3">
+          <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-600 dark:text-slate-400">
+              <span className="font-medium text-[var(--text-secondary)]">
                 Safety Readiness
               </span>
               <span
@@ -140,7 +140,7 @@ export default function Register() {
               <span>01 / Account & Credentials</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
               <Field
                 label="Username"
                 name="username"
@@ -155,7 +155,7 @@ export default function Register() {
                 name="email"
                 type="email"
                 autoComplete="email"
-                placeholder="hiker@trailguard.org"
+                placeholder="alex@mail.com"
                 value={form.email}
                 onChange={onChange}
                 onBlur={() => setForm((f) => ({ ...f, email: cleanEmail(f.email) }))}
@@ -180,7 +180,7 @@ export default function Register() {
               <span>02 / Emergency Contact & Fall Baseline</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
               <PhoneField
                 label="Phone Number"
                 name="phoneNumber"
@@ -202,7 +202,7 @@ export default function Register() {
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
               <Field
                 label="Emergency contact name"
                 name="emergencyContactName"
