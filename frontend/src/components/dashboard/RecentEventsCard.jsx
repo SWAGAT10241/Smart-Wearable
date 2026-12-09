@@ -78,7 +78,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               </div>
 
               <p className="mt-1.5 text-[11px] text-[var(--color-text-muted)] max-w-[240px] mx-auto">
-                No impact shocks or fall vectors registered during the current monitoring session.
+                No falls or hard impacts detected in this session.
               </p>
             </div>
           </div>

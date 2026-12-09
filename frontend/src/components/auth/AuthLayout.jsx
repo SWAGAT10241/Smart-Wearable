@@ -10,23 +10,23 @@ import Typewriter from "typewriter-effect";
 const FEATURES = [
   [
     <PiHeartbeat key="pulse" />,
-    "Continuous Vitals Telemetry",
-    "Medical-grade SpO₂ & cardiac EKG pulse analyzed by on-device Edge Risk Engine.",
+    "Pulse & Blood Oxygen",
+    "Checks heart rate and SpO₂ right on your wrist.",
   ],
   [
     <PiPersonSimpleThrow key="fall" />,
-    "Autonomous Fall & Impact Detection",
-    "Precision accelerometer telemetry with cancelable countdown to eliminate false alarms.",
+    "Fall & Impact Detection",
+    "Watches for hard falls with a 30s wrist cancel timer.",
   ],
   [
     <PiMapPin key="loc" />,
-    "Tactical SAR Trail Tracking",
-    "Sub-meter NEO-6M GPS coordinates with secure 6-hour incident replay.",
+    "GPS & 6-Hour Trail History",
+    "Shares NEO-6M coordinates and recent vitals only during alerts.",
   ],
   [
     <PiShieldCheck key="shield" />,
-    "Cryptographic Rescue Dispatch",
-    "Ed25519 authenticated device pairing & automated emergency responder coordination.",
+    "Signed Rescue Alerts",
+    "Pairs hardware with Ed25519 keys so responders trust every alert.",
   ],
 ];
 
@@ -83,7 +83,7 @@ export default function AuthLayout({ headline, children }) {
 
         {/* Description */}
         <p className="mt-[var(--space-4)] max-w-[510px] text-[var(--font-size-md)] leading-relaxed text-[var(--text-secondary)]">
-          Live vitals, fall detection, and GPS tracking for hikers — with instant alerts to the people who matter.
+          Track vitals, falls, and trail GPS—with instant alerts only when you need help.
         </p>
 
         {/* Features */}
