@@ -52,6 +52,12 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
 
     fireEvent.click(screen.getByTitle(/Search incidents, actions, navigation/i));
     expect(screen.getAllByRole("dialog").length).toBe(1);
+    expect(screen.getByText("Settings & Safety")).toBeTruthy();
+
+    const searchInput = screen.getByPlaceholderText(/Search pages, wearables, or actions/i);
+    fireEvent.change(searchInput, { target: { value: "wearables" } });
+    expect(screen.getByText("Pair or Manage Wearables")).toBeTruthy();
+    expect(screen.queryByText("About TrailGuard")).toBeNull();
   });
 
   it("navigates directly to /register from Landing CTA without blocking overlay", () => {
