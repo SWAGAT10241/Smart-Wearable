@@ -237,4 +237,31 @@ describe("History Page", () => {
       expect(screen.getByRole("button", { name: /Request From User/i })).toBeInTheDocument();
     });
   });
+
+  it("switches cleanly between Incidents & Map, Location Data, and Telemetry Charts segments", () => {
+    render(
+      <BrowserRouter>
+        <History />
+      </BrowserRouter>,
+    );
+
+    // Default segment: Incidents & Map (5 charts hidden to avoid clutter)
+    expect(screen.getByText("Fall Incidents Timeline")).toBeInTheDocument();
+    expect(screen.getByText("GPS Route & Location Trail")).toBeInTheDocument();
+    expect(screen.queryByText("Heart Rate")).toBeNull();
+
+    // Switch to Location Data
+    fireEvent.click(screen.getByRole("button", { name: "Location Data" }));
+    expect(screen.queryByText("Fall Incidents Timeline")).toBeNull();
+    expect(screen.getByText("GPS Route & Location Trail")).toBeInTheDocument();
+
+    // Switch to Telemetry Charts and toggle Biometrics filter
+    fireEvent.click(screen.getByRole("button", { name: "Telemetry Charts" }));
+    expect(screen.getByText("Heart Rate")).toBeInTheDocument();
+    expect(screen.getByText("Pressure")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Biometrics (2)" }));
+    expect(screen.getByText("Heart Rate")).toBeInTheDocument();
+    expect(screen.queryByText("Pressure")).toBeNull();
+  });
 });

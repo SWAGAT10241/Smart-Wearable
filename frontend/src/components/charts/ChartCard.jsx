@@ -41,7 +41,7 @@ export default function ChartCard({
               {title}
             </h3>
             {normalRange && (
-              <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-emerald-400">
+              <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                 {normalRange}
               </span>
             )}
