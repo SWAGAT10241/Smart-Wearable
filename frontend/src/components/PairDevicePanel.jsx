@@ -343,7 +343,7 @@ export default function PairDevicePanel({
         <div className="mt-4 space-y-2">
           <video
             ref={videoRef}
-            className="aspect-video w-full rounded-xl bg-black object-cover"
+            className="aspect-video w-full rounded-md bg-black object-cover"
             muted
             playsInline
           />

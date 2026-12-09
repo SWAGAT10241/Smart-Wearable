@@ -666,7 +666,7 @@ function InteractiveBentoGrid({ isDark = true }) {
               Continuously samples red (660nm) and infrared (880nm) photoplethysmogram waveforms to detect rapid tachycardia, bradycardia, and cold-induced hypothermia.
             </p>
           </div>
-          <div className={`rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-black/60" : "border-slate-200 bg-slate-50"}`}>
+          <div className={`rounded-lg border p-4 ${isDark ? "border-slate-800 bg-black/60" : "border-slate-200 bg-slate-50"}`}>
             <div className="flex items-center justify-between font-mono text-xs mb-2">
               <span className={descCls}>Optical Waveform</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">74 BPM · 99% SpO2</span>
@@ -941,7 +941,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                 Kinematic shock exceeded 3.0g followed by horizontal repose. Wrist haptic alert active to allow conscious cancellation.
               </p>
 
-              <div className="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/15 p-4">
+              <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-950/15 p-4">
                 <div className="flex items-center justify-between font-mono text-xs text-amber-300">
                   <span>Haptic Cancel Timer:</span>
                   <span className="text-lg font-bold text-amber-400">{simTimer}s</span>
@@ -1240,11 +1240,11 @@ function SarAirborneExtractionSection({ isDark = true }) {
 
                 {/* Telemetry Tag */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-200">
-                  <div className="flex items-center gap-2 rounded-lg bg-black/70 px-3 py-1.5 border border-white/10">
+                  <div className="flex items-center gap-2 rounded-md bg-black/70 px-3 py-1.5 border border-white/10">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
                     <span className="font-medium">Airborne SAR Unit · Standby</span>
                   </div>
-                  <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-black/70 px-3 py-1.5 border border-white/10 text-slate-300">
+                  <div className="hidden sm:flex items-center gap-1.5 rounded-md bg-black/70 px-3 py-1.5 border border-white/10 text-slate-300">
                     <span>Mountain Flight Coordination</span>
                   </div>
                 </div>
