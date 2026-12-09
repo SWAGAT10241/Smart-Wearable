@@ -25,14 +25,13 @@ export default function DashboardHeader({
           </h1>
 
           <div className="flex items-center gap-[var(--dash-status-group-gap)]">
-            <div className="inline-flex items-center gap-[var(--space-1-5)] rounded-full border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider text-[var(--status-optimal)] shadow-sm">
+            <div className="inline-flex items-center gap-[var(--space-1-5)] rounded-full border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider text-[var(--status-optimal)]">
               <span className="inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full bg-[var(--status-optimal)]" />
               <span>{isArmed ? "INCIDENT DETECTION ARMED" : "STANDBY"}</span>
             </div>
 
             {isArmed && effectiveLastSeen && (
-              <span className="hidden sm:inline-flex items-center gap-[var(--space-1)] text-[var(--font-size-xs)] font-mono text-[var(--color-text-muted)]">
-                <span className="h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full bg-[var(--status-optimal)]" />
+              <span className="hidden sm:inline-flex items-center text-[var(--font-size-xs)] font-mono text-[var(--color-text-muted)]">
                 Last sync: {lastSeenText || "Just now"}
               </span>
             )}

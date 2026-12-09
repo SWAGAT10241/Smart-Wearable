@@ -1,16 +1,18 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { TbArrowRight, TbWalk } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
-import ActivitySummary from "../components/ActivitySummary";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
+import SensorDetailModal from "../components/dashboard/SensorDetailModal";
 import {
   QuickStatsGridSkeleton,
   LiveMapSkeleton,
   RecentEventsSkeleton,
-  ActivitySummarySkeleton,
 } from "../components/common/Skeleton";
 import LiveLocationCard from "../components/dashboard/LiveLocationCard";
 import RecentEventsCard from "../components/dashboard/RecentEventsCard";
+import { SENSOR_STYLES } from "../components/StatCard";
 
 import {
   HeartIcon,
@@ -27,6 +29,7 @@ import { useDashboardData } from "../hooks/useDashboardData";
 export default function Dashboard() {
   const { user } = useAuth();
   const { selectedDeviceId, selectedDevice } = useDevices();
+  const [activeSensorIndex, setActiveSensorIndex] = useState(null);
 
   const {
     hr,
@@ -102,6 +105,8 @@ export default function Dashboard() {
   const stats = useMemo(
     () => [
       {
+        color: SENSOR_STYLES.heart.color,
+        darkColor: SENSOR_STYLES.heart.darkColor,
         icon: <HeartIcon color="var(--action-destructive)" />,
         iconType: "heart",
         label: "HEART RATE",
@@ -137,6 +142,8 @@ export default function Dashboard() {
         ],
       },
       {
+        color: SENSOR_STYLES.oxygen.color,
+        darkColor: SENSOR_STYLES.oxygen.darkColor,
         icon: <DropletIcon />,
         iconType: "oxygen",
         label: "BLOOD OXYGEN",
@@ -158,6 +165,8 @@ export default function Dashboard() {
         ],
       },
       {
+        color: SENSOR_STYLES.temperature.color,
+        darkColor: SENSOR_STYLES.temperature.darkColor,
         icon: <ThermometerIcon />,
         iconType: "temperature",
         label: "TEMPERATURE",
@@ -201,6 +210,8 @@ export default function Dashboard() {
         ],
       },
       {
+        color: SENSOR_STYLES.humidity.color,
+        darkColor: SENSOR_STYLES.humidity.darkColor,
         icon: <HumidityIcon />,
         iconType: "humidity",
         label: "HUMIDITY",
@@ -232,6 +243,8 @@ export default function Dashboard() {
         ],
       },
       {
+        color: SENSOR_STYLES.pressure.color,
+        darkColor: SENSOR_STYLES.pressure.darkColor,
         icon: <PressureIcon />,
         iconType: "pressure",
         label: "PRESSURE",
@@ -291,16 +304,7 @@ export default function Dashboard() {
           notifications={notifications}
         />
 
-        {/* Quick Vitals & Environment Statistics */}
-        <div data-tour="vitals-grid">
-          {loading ? (
-            <QuickStatsGridSkeleton count={5} />
-          ) : (
-            <QuickStatsGrid stats={stats} />
-          )}
-        </div>
-
-        {/* Live Location and Recent Events */}
+        {/* High Priority: Live Field Location & Incident Monitor */}
         {loading ? (
           <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
             <div data-tour="live-map">
@@ -323,24 +327,71 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Activity Summary */}
-        <section className="shrink-0">
+        {/* Medium Priority: Compact Vitals & Environment Strip (Click card for chart & history) */}
+        <div data-tour="vitals-grid">
           {loading ? (
-            <ActivitySummarySkeleton />
+            <QuickStatsGridSkeleton count={5} />
           ) : (
-            <ActivitySummary
-              distance={activity.distance}
-              duration={activity.duration}
-              elevationGain={activity.elevationGain}
-              calories={calories}
-              distancePoints={activity.distancePoints}
-              durationPoints={activity.durationPoints}
-              elevationPoints={activity.elevationPoints}
-              caloriePoints={activity.caloriePoints}
+            <QuickStatsGrid
+              stats={stats}
+              compact
+              onInspect={(idx) => setActiveSensorIndex(idx)}
             />
           )}
+        </div>
+
+        {/* Low Priority: Slim Activity Summary Link Strip -> /activity */}
+        <section className="shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] px-4 py-3 shadow-[var(--shadow-card)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono">
+              <span className="inline-flex items-center gap-2 font-bold text-[var(--color-text)]">
+                <TbWalk className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
+                Today&apos;s Activity
+              </span>
+              <span className="text-[var(--color-text-secondary)]">
+                Distance:{" "}
+                <strong className="text-[var(--color-text)] tabular-nums">
+                  {activity.distance != null ? `${Number(activity.distance).toFixed(1)} km` : "--"}
+                </strong>
+              </span>
+              <span className="text-[var(--color-text-secondary)]">
+                Duration:{" "}
+                <strong className="text-[var(--color-text)] tabular-nums">
+                  {activity.duration ?? "--"}
+                </strong>
+              </span>
+              <span className="hidden sm:inline text-[var(--color-text-secondary)]">
+                Elevation:{" "}
+                <strong className="text-[var(--color-text)] tabular-nums">
+                  {activity.elevationGain != null ? `${Math.round(activity.elevationGain)} m` : "--"}
+                </strong>
+              </span>
+              <span className="hidden md:inline text-[var(--color-text-secondary)]">
+                Calories:{" "}
+                <strong className="text-[var(--color-text)] tabular-nums">
+                  {calories != null ? `${Math.round(calories)} kcal` : "--"}
+                </strong>
+              </span>
+            </div>
+
+            <Link
+              to="/activity"
+              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)]"
+            >
+              <span>Open Activity</span>
+              <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+            </Link>
+          </div>
         </section>
       </div>
+
+      {/* Focused Sensor Inspector Modal */}
+      <SensorDetailModal
+        sensors={stats}
+        activeIndex={activeSensorIndex}
+        onSelectIndex={setActiveSensorIndex}
+        onClose={() => setActiveSensorIndex(null)}
+      />
     </AppLayout>
   );
 }

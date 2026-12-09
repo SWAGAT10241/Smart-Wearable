@@ -20,25 +20,23 @@ export function Skeleton({ className = "", rounded = "rounded-xl" }) {
    ========================================================================= */
 export function StatCardSkeleton() {
   return (
-    <div className="relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-[var(--shadow-card)] min-h-[160px]">
+    <div className="relative flex flex-col justify-between rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 shadow-[var(--shadow-card)] min-h-[124px]">
       {/* Top Row: Icon Box & Live Status Pill */}
       <div className="flex items-center justify-between">
-        <Skeleton className="h-10 w-10" rounded="rounded-xl" />
-        <Skeleton className="h-5 w-16" rounded="rounded-full" />
+        <Skeleton className="h-8 w-8" rounded="rounded-lg" />
+        <Skeleton className="h-5 w-16" rounded="rounded-md" />
       </div>
 
-      {/* Metric Value & Label */}
-      <div className="mt-4 space-y-2">
-        <div className="flex items-baseline gap-2">
-          <Skeleton className="h-8 w-24" rounded="rounded-lg" />
-          <Skeleton className="h-4 w-8" rounded="rounded-md" />
-        </div>
-        <Skeleton className="h-3 w-28" rounded="rounded-md" />
+      {/* Metric Value */}
+      <div className="my-2.5 flex items-baseline gap-2">
+        <Skeleton className="h-7 w-20" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-8" rounded="rounded-md" />
       </div>
 
-      {/* Bottom Sparkline / Trace Placeholder */}
-      <div className="mt-4 pt-2 border-t border-[var(--color-border)]">
-        <Skeleton className="h-7 w-full" rounded="rounded-lg" />
+      {/* Bottom Link Placeholder */}
+      <div className="flex items-center justify-between pt-2 border-t border-[var(--color-border)]">
+        <Skeleton className="h-3 w-20" rounded="rounded-md" />
+        <Skeleton className="h-3 w-14" rounded="rounded-md" />
       </div>
     </div>
   );

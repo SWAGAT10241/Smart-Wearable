@@ -103,10 +103,21 @@ export default function SearchModal({ isOpen, onClose }) {
         id: "nav-dashboard",
         category: "Navigation",
         label: "Mission Command Dashboard",
-        description: "Live vitals, tactical map, and real-time telemetry",
+        description: "Live map, incident monitor, and compact vitals",
         icon: PiSquaresFour,
         action: () => {
           navigate("/dashboard");
+          onClose();
+        },
+      },
+      {
+        id: "nav-activity",
+        category: "Navigation",
+        label: "Trail Activity Summary",
+        description: "Daily distance, duration, elevation gain, and calories",
+        icon: PiCompass,
+        action: () => {
+          navigate("/activity");
           onClose();
         },
       },
@@ -251,7 +262,7 @@ export default function SearchModal({ isOpen, onClose }) {
       <div
         data-lenis-prevent="true"
         className={`fixed inset-0 backdrop-blur-md transition-opacity ${
-          isDark ? "bg-[#000000]/70" : "bg-slate-900/40"
+          isDark ? "bg-[oklch(0_0_0/0.70)]" : "bg-slate-900/40"
         }`}
         onClick={onClose}
       />
@@ -259,10 +270,10 @@ export default function SearchModal({ isOpen, onClose }) {
       {/* Modal Dialog Card (Adaptive Raycast/Linear Tactical Style) */}
       <div
         data-lenis-prevent="true"
-        className={`relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border shadow-2xl transition-all ${
+        className={`relative z-10 w-full max-w-xl overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl transition-all ${
           isDark
-            ? "border-slate-800 bg-[#0c1017] text-slate-100 shadow-[0_24px_64px_oklch(0_0_0/0.7)]"
-            : "border-slate-200 bg-white text-slate-900 shadow-[0_24px_64px_oklch(0.2_0.02_240/0.18)]"
+            ? "shadow-[0_24px_64px_oklch(0_0_0/0.7)]"
+            : "shadow-[0_24px_64px_oklch(0.2_0.02_240/0.18)]"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -295,7 +306,7 @@ export default function SearchModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white transition-colors cursor-pointer"
+              className="rounded-[var(--btn-radius)] p-1 text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
               <PiX className="h-4 w-4" />
             </button>

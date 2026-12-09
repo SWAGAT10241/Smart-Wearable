@@ -70,14 +70,6 @@ export default function GaugeBar({ pct = 0, color }) {
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between py-1 px-1">
-      {/* Standby Watermark Badge (Aligned with Heart Rate, Humidity, and Pressure) */}
-      {isStandby && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <span className="rounded-md bg-white dark:bg-slate-900 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm">
-            Standby
-          </span>
-        </div>
-      )}
 
       {/* Segmented Meter Track */}
       <div className="relative flex h-[48px] w-full items-end justify-between gap-[3px] px-0.5">

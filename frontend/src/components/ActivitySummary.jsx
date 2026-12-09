@@ -68,22 +68,12 @@ function MiniGraph({ points = [], strokeColor, gradientId }) {
         strokeLinejoin="round"
       />
 
-      {/* Live Endpoint Value Pulse Dot */}
+      {/* Quiet Endpoint Indicator */}
       <circle
         cx={lastCoord.x}
         cy={lastCoord.y}
-        r="3"
+        r="2.75"
         fill={strokeColor}
-        className="animate-pulse"
-      />
-      <circle
-        cx={lastCoord.x}
-        cy={lastCoord.y}
-        r="5.5"
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="1"
-        opacity="0.45"
       />
     </svg>
   );
@@ -95,25 +85,25 @@ function MiniGraph({ points = [], strokeColor, gradientId }) {
 
 const METRIC_PALETTES = {
   distance: {
-    stroke: "#14b8a6",
+    stroke: "oklch(0.72 0.16 175)",
     boxBg: "oklch(0.75 0.16 175 / 0.12)",
     boxBorder: "oklch(0.75 0.16 175 / 0.35)",
     boxColor: "oklch(0.85 0.16 175)",
   },
   duration: {
-    stroke: "#38bdf8",
+    stroke: "oklch(0.72 0.15 230)",
     boxBg: "oklch(0.75 0.15 230 / 0.12)",
     boxBorder: "oklch(0.75 0.15 230 / 0.35)",
     boxColor: "oklch(0.85 0.15 230)",
   },
   elevation: {
-    stroke: "#34d399",
+    stroke: "oklch(0.72 0.18 155)",
     boxBg: "oklch(0.80 0.18 155 / 0.12)",
     boxBorder: "oklch(0.80 0.18 155 / 0.35)",
     boxColor: "oklch(0.88 0.18 155)",
   },
   calories: {
-    stroke: "#f59e0b",
+    stroke: "oklch(0.75 0.18 65)",
     boxBg: "oklch(0.78 0.18 65 / 0.12)",
     boxBorder: "oklch(0.78 0.18 65 / 0.35)",
     boxColor: "oklch(0.88 0.18 65)",
@@ -254,8 +244,8 @@ export default function ActivitySummary({
           </p>
         </div>
 
-        <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400 shadow-xs">
-          TODAY · ACTIVE
+        <span className="rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--status-optimal)]">
+          TODAY
         </span>
       </div>
 
