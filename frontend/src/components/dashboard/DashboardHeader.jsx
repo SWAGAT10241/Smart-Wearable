@@ -49,16 +49,16 @@ export default function DashboardHeader({
         data-tour="command-search"
         className="flex shrink-0 items-center gap-[var(--space-2)]"
       >
-        {/* Top Header Command Search Trigger (routed to single global SearchModal in Sidebar) */}
+        {/* Compact Header Search Trigger (opens single global SearchModal in Sidebar) */}
         <button
           type="button"
           onClick={openGlobalSearch}
           title="Search incidents, actions, navigation (⌘K)"
-          className="hidden md:flex items-center gap-2.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer group"
+          className="hidden md:flex items-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
         >
-          <TbSearch className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
-          <span>Quick search or command…</span>
-          <kbd className="ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold border border-current/20 opacity-80">
+          <TbSearch className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
+          <span>Search…</span>
+          <kbd className="ml-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-text-muted)]">
             ⌘K
           </kbd>
         </button>
