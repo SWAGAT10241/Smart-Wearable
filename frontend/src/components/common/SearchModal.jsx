@@ -282,7 +282,7 @@ export default function SearchModal({ isOpen, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Row */}
-        <div className="flex items-center gap-3 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-3.5">
+        <div className="flex items-center gap-3 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-3.5 focus-within:ring-2 focus-within:ring-[var(--border-focus)]/50 focus-within:ring-inset">
           <TbSearch
             className="h-4.5 w-4.5 shrink-0 text-teal-600 dark:text-teal-400"
             strokeWidth={1.85}
@@ -308,7 +308,7 @@ export default function SearchModal({ isOpen, onClose }) {
                 inputRef.current?.focus();
               }}
               aria-label="Clear search query"
-              className="flex h-6 w-6 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+              className="flex h-9 w-9 -my-2 shrink-0 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
               <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
             </button>

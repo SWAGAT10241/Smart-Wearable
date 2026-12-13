@@ -16,7 +16,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
     <>
       <section
         data-tour="recent-events"
-        className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all"
+        className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-colors"
       >
         <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">

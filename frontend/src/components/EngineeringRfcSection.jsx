@@ -61,7 +61,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
           <Link
             to={`/docs?doc=${encodeURIComponent(activeDoc.id)}`}
             onMouseEnter={() => prefetchRoute("/docs")}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-lg border-[1.5px] px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               isDark
                 ? "border-cyan-400 bg-transparent text-cyan-300 hover:bg-cyan-400 hover:text-[#070D1B]"
                 : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
@@ -93,7 +93,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
                     setSelectedDocId(nextList[0].id);
                   }
                 }}
-                className={`rounded-lg border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   active
                     ? isDark
                       ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"

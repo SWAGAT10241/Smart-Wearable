@@ -157,10 +157,10 @@ function OverviewTab() {
           >
             <div>
               <div className="flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/15 text-teal-400 group-hover:scale-105 transition-transform">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-teal-500/30 bg-teal-500/15 text-teal-400 group-hover:scale-105 transition-transform">
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2 py-0.5 font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider">
+                <span className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2 py-0.5 font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider">
                   {spec}
                 </span>
               </div>
@@ -187,7 +187,7 @@ function OverviewTab() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
+          <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
             <span className="font-mono text-2xl font-black text-teal-400">
               15 km
             </span>
@@ -195,7 +195,7 @@ function OverviewTab() {
               Off-Grid Radio Range
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
+          <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
             <span className="font-mono text-2xl font-black text-emerald-400">
               IP67
             </span>
@@ -203,7 +203,7 @@ function OverviewTab() {
               Water & Dust Sealed
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
+          <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
             <span className="font-mono text-2xl font-black text-amber-400">
               48 hrs
             </span>
@@ -211,7 +211,7 @@ function OverviewTab() {
               Expedition Battery Life
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
+          <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4 text-center">
             <span className="font-mono text-2xl font-black text-teal-300">
               ±2.5 m
             </span>
@@ -274,7 +274,7 @@ function HowItWorksTab() {
                 <span className="font-mono text-xl font-black text-teal-400">
                   {step}
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] group-hover:text-teal-400 transition-colors">
+                <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] group-hover:text-teal-400 transition-colors">
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
@@ -373,10 +373,10 @@ function HardwareTab({ selectedDevice }) {
           >
             <div>
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/15 text-teal-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-teal-500/30 bg-teal-500/15 text-teal-400">
                   <Icon className="h-4 w-4" />
                 </div>
-                <span className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--color-text)]">
+                <span className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--color-text)]">
                   {model}
                 </span>
               </div>

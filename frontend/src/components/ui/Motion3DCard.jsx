@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 /**
  * High-performance 3D Perspective Motion & Tilt Container
@@ -13,6 +13,7 @@ export default function Motion3DCard({
   ...props
 }) {
   const cardRef = useRef(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [coords, setCoords] = useState({
     rotateX: 0,
     rotateY: 0,
@@ -21,8 +22,17 @@ export default function Motion3DCard({
     active: false,
   });
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotionPreference = () => setPrefersReducedMotion(media.matches);
+    syncMotionPreference();
+    media.addEventListener?.("change", syncMotionPreference);
+    return () => media.removeEventListener?.("change", syncMotionPreference);
+  }, []);
+
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
+    if (prefersReducedMotion || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -64,20 +74,23 @@ export default function Motion3DCard({
     >
       <div
         style={{
-          transform: coords.active
-            ? `rotateX(${coords.rotateX}deg) rotateY(${coords.rotateY}deg) scale(${scale})`
-            : "rotateX(0deg) rotateY(0deg) scale(1)",
+          transform:
+            !prefersReducedMotion && coords.active
+              ? `rotateX(${coords.rotateX}deg) rotateY(${coords.rotateY}deg) scale(${scale})`
+              : "rotateX(0deg) rotateY(0deg) scale(1)",
           transformStyle: "preserve-3d",
-          transition: coords.active
-            ? "transform 0.08s cubic-bezier(0.2, 0.4, 0.3, 1)"
-            : "transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)",
+          transition: prefersReducedMotion
+            ? "none"
+            : coords.active
+              ? "transform 0.08s cubic-bezier(0.2, 0.4, 0.3, 1)"
+              : "transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)",
         }}
         className="relative h-full w-full rounded-2xl will-change-transform"
       >
         {children}
 
         {/* Dynamic 3D Glare Light */}
-        {glare && coords.active && (
+        {glare && !prefersReducedMotion && coords.active && (
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
             style={{

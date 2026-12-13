@@ -50,7 +50,7 @@ export default function OAuthSuccess() {
   const currentStep = OAUTH_STEPS[stepIndex] || OAUTH_STEPS[0];
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[var(--color-bg)] px-4 text-center">
+    <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-[var(--color-bg)] px-4 text-center">
       {authError ? (
         <div className="w-full max-w-md space-y-4">
           <ErrorMessage
@@ -88,7 +88,7 @@ export default function OAuthSuccess() {
           <div className="w-full space-y-1.5">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
               <div
-                className="h-full rounded-full bg-[var(--action-primary)] transition-all duration-300"
+                className="h-full rounded-full bg-[var(--action-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{ width: `${currentStep.pct}%` }}
               />
             </div>
