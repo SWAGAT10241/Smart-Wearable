@@ -99,58 +99,38 @@ export default function Docs() {
   };
 
   return (
-    <div
-      className={`min-h-svh transition-colors duration-300 ${
-        isDark ? "bg-[#070D1B] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
-      }`}
-    >
+    <div className="min-h-svh bg-[var(--surface-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       {/* Top Bar */}
-      <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
-          isDark
-            ? "border-slate-800/90 bg-[#070D1B]/95"
-            : "border-slate-200 bg-white/95"
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium min-w-0">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--surface-canvas)]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 text-xs font-medium">
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-                isDark
-                  ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                  : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-              }`}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             >
               <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
             </Link>
-            <nav aria-label="Documentation links" className="flex flex-wrap items-center gap-1.5 sm:gap-3">
+            <nav aria-label="Documentation links" className="flex items-center gap-1 sm:gap-3 overflow-x-auto">
               <Link
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
                 Dashboard
               </Link>
               <Link
                 to="/privacy"
                 onMouseEnter={() => prefetchRoute("/privacy")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
-                Privacy Policy
+                Privacy<span className="hidden sm:inline"> Policy</span>
               </Link>
               <Link
                 to="/compliance"
                 onMouseEnter={() => prefetchRoute("/compliance")}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded px-1.5 py-1 whitespace-nowrap ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
                 Compliance
               </Link>
@@ -161,11 +141,7 @@ export default function Docs() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-2.5 sm:px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-              isDark
-                ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-            }`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
             {isDark ? (
               <>
@@ -185,18 +161,10 @@ export default function Docs() {
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         {/* Title & Summary */}
         <section className="max-w-3xl">
-          <h1
-            className={`text-3xl font-semibold tracking-tight sm:text-4xl ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             TrailGuard Engineering RFCs &amp; Architecture Docs
           </h1>
-          <p
-            className={`mt-3 text-sm leading-relaxed sm:text-base ${
-              isDark ? "text-slate-300" : "text-slate-700"
-            }`}
-          >
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Technical specifications, Architecture Decision Records (ADRs), rejected alternatives,
             and production bottlenecks eliminated across the ESP32 wearable, mobile companion,
             Node/Go/Rust/Python backend pipeline, and Rescue Web console.
@@ -207,9 +175,7 @@ export default function Docs() {
         <section aria-labelledby="invariants-heading" className="mt-8">
           <h2
             id="invariants-heading"
-            className={`text-sm font-semibold uppercase tracking-wide ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}
+            className="text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]"
           >
             Verified Retention &amp; Security Invariants
           </h2>
@@ -217,31 +183,15 @@ export default function Docs() {
             {SYSTEM_INVARIANTS_SUMMARY.map((item) => (
               <div
                 key={item.label}
-                className={`rounded-xl border p-4 ${
-                  isDark
-                    ? "border-slate-800 bg-[#0c1017]"
-                    : "border-slate-200 bg-white"
-                }`}
+                className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4"
               >
-                <div
-                  className={`text-xs font-medium ${
-                    isDark ? "text-slate-400" : "text-slate-600"
-                  }`}
-                >
+                <div className="text-xs font-medium text-[var(--text-muted)]">
                   {item.label}
                 </div>
-                <div
-                  className={`mt-1 text-xl font-semibold tabular-nums ${
-                    isDark ? "text-cyan-300" : "text-cyan-800"
-                  }`}
-                >
+                <div className="mt-1 text-xl font-semibold tabular-nums text-[var(--action-primary)]">
                   {item.value}
                 </div>
-                <p
-                  className={`mt-1.5 text-xs leading-relaxed ${
-                    isDark ? "text-slate-400" : "text-slate-600"
-                  }`}
-                >
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
                   {item.detail}
                 </p>
               </div>
@@ -252,11 +202,7 @@ export default function Docs() {
         {/* Search & Domain Filter Controls */}
         <section
           aria-label="Filter engineering documents"
-          className={`mt-8 flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
-            isDark
-              ? "border-slate-800 bg-[#0c1017]"
-              : "border-slate-200 bg-white"
-          }`}
+          className="mt-8 flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter RFCs by domain">
             {DOMAINS.map((domain) => {
@@ -268,14 +214,10 @@ export default function Docs() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDomain(domain)}
-                  className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                  className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] ${
                     active
-                      ? isDark
-                        ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"
-                        : "border-slate-900 bg-slate-900 text-white"
-                      : isDark
-                      ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                      : "border-slate-300 bg-transparent text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                      ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
+                      : "border-[var(--border-strong)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
                   }`}
                 >
                   {domain}
@@ -285,22 +227,14 @@ export default function Docs() {
           </div>
 
           <div className="relative w-full sm:w-72">
-            <PiMagnifyingGlass
-              className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${
-                isDark ? "text-slate-400" : "text-slate-500"
-              }`}
-            />
+            <PiMagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search RFC, bottleneck, stack..."
               aria-label="Search engineering RFCs and ADRs"
-              className={`w-full rounded-lg border py-2 pl-9 pr-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                isDark
-                  ? "border-slate-700 bg-[#070D1B] text-slate-100 placeholder:text-slate-500"
-                  : "border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-500"
-              }`}
+              className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] py-2 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             />
           </div>
         </section>
@@ -310,18 +244,12 @@ export default function Docs() {
           {/* Left Index */}
           <aside className="space-y-2.5 lg:col-span-4" aria-label="RFC and ADR index">
             {filteredDocs.length === 0 ? (
-              <div
-                className={`rounded-xl border p-5 text-center text-xs ${
-                  isDark
-                    ? "border-slate-800 bg-[#0c1017] text-slate-400"
-                    : "border-slate-200 bg-white text-slate-600"
-                }`}
-              >
+              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 text-center text-xs text-[var(--text-muted)]">
                 <p>No engineering documents match &ldquo;{query}&rdquo;.</p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-3 rounded-lg border border-cyan-500/50 px-3 py-1.5 font-medium text-cyan-400 hover:bg-cyan-950/40 cursor-pointer"
+                  className="mt-3 rounded-[var(--btn-radius)] border border-[var(--action-primary)] px-3 py-1.5 font-medium text-[var(--action-primary)] hover:bg-[var(--surface-accent)] cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -335,26 +263,18 @@ export default function Docs() {
                     type="button"
                     onClick={() => handleSelectDoc(doc.id)}
                     aria-current={isSelected ? "true" : undefined}
-                    className={`w-full rounded-xl border p-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                    className={`w-full rounded-[var(--radius-lg)] border p-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] ${
                       isSelected
-                        ? isDark
-                          ? "border-cyan-500/70 bg-[#101827]"
-                          : "border-cyan-700 bg-cyan-50/60"
-                        : isDark
-                        ? "border-slate-800 bg-[#0c1017] hover:border-slate-700"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-[var(--action-primary)] bg-[var(--surface-elevated)]"
+                        : "border-[var(--border-default)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono text-xs font-semibold tabular-nums ${
                           isSelected
-                            ? isDark
-                              ? "text-cyan-300"
-                              : "text-cyan-800"
-                            : isDark
-                            ? "text-slate-400"
-                            : "text-slate-600"
+                            ? "text-[var(--action-primary)]"
+                            : "text-[var(--text-muted)]"
                         }`}
                       >
                         {doc.id} &middot; {doc.kind}
@@ -368,18 +288,10 @@ export default function Docs() {
                         {doc.status}
                       </span>
                     </div>
-                    <h3
-                      className={`mt-1.5 text-sm font-semibold leading-snug ${
-                        isDark ? "text-slate-100" : "text-slate-900"
-                      }`}
-                    >
+                    <h3 className="mt-1.5 text-sm font-semibold leading-snug text-[var(--text-primary)]">
                       {doc.title}
                     </h3>
-                    <div
-                      className={`mt-2 text-[11px] font-medium ${
-                        isDark ? "text-slate-400" : "text-slate-600"
-                      }`}
-                    >
+                    <div className="mt-2 text-[11px] font-medium text-[var(--text-muted)]">
                       Domain: {doc.domain}
                     </div>
                   </button>
@@ -389,26 +301,10 @@ export default function Docs() {
           </aside>
 
           {/* Right Document Reader */}
-          <article
-            className={`rounded-2xl border p-6 sm:p-7 lg:col-span-8 ${
-              isDark
-                ? "border-slate-800 bg-[#0c1017]"
-                : "border-slate-200 bg-white"
-            }`}
-          >
-            <div
-              className={`flex flex-wrap items-center justify-between gap-3 border-b pb-5 ${
-                isDark ? "border-slate-800" : "border-slate-200"
-              }`}
-            >
+          <article className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-7 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${
-                    isDark
-                      ? "border-cyan-500/40 bg-cyan-950/50 text-cyan-200"
-                      : "border-cyan-700/30 bg-cyan-50 text-cyan-900"
-                  }`}
-                >
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-success)]/40 bg-[var(--surface-accent)] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[var(--action-primary)]">
                   <PiFileText className="h-3.5 w-3.5" />
                   {activeDoc.id}
                 </span>
@@ -420,59 +316,33 @@ export default function Docs() {
                 >
                   {activeDoc.status}
                 </span>
-                <span
-                  className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
-                    isDark
-                      ? "border-slate-700 bg-[#070D1B] text-slate-300"
-                      : "border-slate-200 bg-slate-100 text-slate-700"
-                  }`}
-                >
+                <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
                   {activeDoc.domain}
                 </span>
               </div>
-              <span
-                className={`text-xs font-medium ${
-                  isDark ? "text-slate-400" : "text-slate-600"
-                }`}
-              >
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {activeDoc.kind}
               </span>
             </div>
 
-            <h2
-              className={`mt-5 text-xl font-semibold tracking-tight sm:text-2xl ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
-            >
+            <h2 className="mt-5 text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
               {activeDoc.title}
             </h2>
-            <p
-              className={`mt-2.5 text-sm leading-relaxed ${
-                isDark ? "text-slate-300" : "text-slate-700"
-              }`}
-            >
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
               {activeDoc.summary}
             </p>
 
             {/* Technology Stack */}
             <div className="mt-5">
-              <div
-                className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${
-                  isDark ? "text-slate-400" : "text-slate-600"
-                }`}
-              >
-                <PiStack className="h-4 w-4 text-cyan-400" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                <PiStack className="h-4 w-4 text-[var(--action-primary)]" />
                 <span>Stack &amp; Components</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {activeDoc.stack.map((tech) => (
                   <span
                     key={tech}
-                    className={`rounded-lg border px-2.5 py-1 font-mono text-xs ${
-                      isDark
-                        ? "border-slate-800 bg-[#070D1B] text-slate-200"
-                        : "border-slate-200 bg-slate-50 text-slate-800"
-                    }`}
+                    className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]"
                   >
                     {tech}
                   </span>
@@ -482,50 +352,22 @@ export default function Docs() {
 
             {/* Context & Decision */}
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div
-                className={`rounded-xl border p-4 ${
-                  isDark
-                    ? "border-slate-800 bg-[#070D1B]"
-                    : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <h3
-                  className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${
-                    isDark ? "text-slate-200" : "text-slate-800"
-                  }`}
-                >
-                  <PiGitBranch className="h-4 w-4 text-cyan-400" />
+              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-canvas)] p-4">
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                  <PiGitBranch className="h-4 w-4 text-[var(--action-primary)]" />
                   <span>Context &amp; Why This Architecture</span>
                 </h3>
-                <p
-                  className={`mt-2 text-xs leading-relaxed sm:text-sm ${
-                    isDark ? "text-slate-300" : "text-slate-700"
-                  }`}
-                >
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                   {activeDoc.context}
                 </p>
               </div>
 
-              <div
-                className={`rounded-xl border p-4 ${
-                  isDark
-                    ? "border-slate-800 bg-[#070D1B]"
-                    : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <h3
-                  className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${
-                    isDark ? "text-slate-200" : "text-slate-800"
-                  }`}
-                >
-                  <PiCheckCircle className="h-4 w-4 text-emerald-400" />
+              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-canvas)] p-4">
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                  <PiCheckCircle className="h-4 w-4 text-emerald-500" />
                   <span>Decision &amp; Protocol</span>
                 </h3>
-                <p
-                  className={`mt-2 text-xs leading-relaxed sm:text-sm ${
-                    isDark ? "text-slate-300" : "text-slate-700"
-                  }`}
-                >
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                   {activeDoc.decision}
                 </p>
               </div>
@@ -533,7 +375,7 @@ export default function Docs() {
 
             {/* Bottleneck Mitigated */}
             <div
-              className={`mt-5 rounded-xl border p-4 sm:p-5 ${
+              className={`mt-5 rounded-[var(--radius-lg)] border p-4 sm:p-5 ${
                 isDark
                   ? "border-amber-500/30 bg-amber-950/20"
                   : "border-amber-600/30 bg-amber-50/70"
@@ -551,8 +393,8 @@ export default function Docs() {
                 <span
                   className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums ${
                     isDark
-                      ? "border-amber-500/40 bg-[#070D1B] text-amber-200"
-                      : "border-amber-600/30 bg-white text-amber-900"
+                      ? "border-amber-500/40 bg-[var(--surface-canvas)] text-amber-200"
+                      : "border-amber-600/30 bg-[var(--surface-card)] text-amber-900"
                   }`}
                 >
                   {activeDoc.bottleneck.verifiedMetric}
@@ -560,34 +402,18 @@ export default function Docs() {
               </div>
               <dl className="mt-3 space-y-2 text-xs leading-relaxed sm:text-sm">
                 <div>
-                  <dt
-                    className={`inline font-semibold ${
-                      isDark ? "text-slate-100" : "text-slate-900"
-                    }`}
-                  >
+                  <dt className="inline font-semibold text-[var(--text-primary)]">
                     Bottleneck:{" "}
                   </dt>
-                  <dd
-                    className={`inline ${
-                      isDark ? "text-slate-300" : "text-slate-700"
-                    }`}
-                  >
+                  <dd className="inline text-[var(--text-secondary)]">
                     {activeDoc.bottleneck.problem}
                   </dd>
                 </div>
                 <div>
-                  <dt
-                    className={`inline font-semibold ${
-                      isDark ? "text-slate-100" : "text-slate-900"
-                    }`}
-                  >
+                  <dt className="inline font-semibold text-[var(--text-primary)]">
                     Mitigation:{" "}
                   </dt>
-                  <dd
-                    className={`inline ${
-                      isDark ? "text-slate-300" : "text-slate-700"
-                    }`}
-                  >
+                  <dd className="inline text-[var(--text-secondary)]">
                     {activeDoc.bottleneck.mitigation}
                   </dd>
                 </div>
@@ -596,23 +422,15 @@ export default function Docs() {
 
             {/* Rejected Alternatives */}
             <div className="mt-5">
-              <h3
-                className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${
-                  isDark ? "text-slate-300" : "text-slate-700"
-                }`}
-              >
-                <PiXCircle className="h-4 w-4 text-rose-400" />
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+                <PiXCircle className="h-4 w-4 text-rose-500 dark:text-rose-400" />
                 <span>Alternatives Considered &amp; Rejected</span>
               </h3>
               <ul className="mt-2.5 space-y-2">
                 {activeDoc.alternativesRejected.map((alt) => (
                   <li
                     key={alt}
-                    className={`rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm ${
-                      isDark
-                        ? "border-slate-800 bg-[#070D1B] text-slate-300"
-                        : "border-slate-200 bg-slate-50 text-slate-700"
-                    }`}
+                    className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
                   >
                     {alt}
                   </li>
@@ -625,12 +443,10 @@ export default function Docs() {
         {/* Remaining Open Roadmap */}
         <section aria-labelledby="roadmap-heading" className="mt-10">
           <div className="flex items-center gap-2">
-            <PiShieldCheck className="h-5 w-5 text-cyan-400" />
+            <PiShieldCheck className="h-5 w-5 text-[var(--action-primary)]" />
             <h2
               id="roadmap-heading"
-              className={`text-lg font-semibold tracking-tight ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
+              className="text-lg font-semibold tracking-tight text-[var(--text-primary)]"
             >
               Open Engineering Roadmap &amp; Known Audit Gaps
             </h2>
@@ -639,42 +455,20 @@ export default function Docs() {
             {REMAINING_ROADMAP_ITEMS.map((item) => (
               <div
                 key={item.id}
-                className={`rounded-xl border p-4 ${
-                  isDark
-                    ? "border-slate-800 bg-[#0c1017]"
-                    : "border-slate-200 bg-white"
-                }`}
+                className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`font-mono text-xs font-semibold ${
-                      isDark ? "text-cyan-300" : "text-cyan-800"
-                    }`}
-                  >
+                  <span className="font-mono text-xs font-semibold text-[var(--action-primary)]">
                     {item.id}
                   </span>
-                  <span
-                    className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
-                      isDark
-                        ? "border-slate-700 bg-[#070D1B] text-slate-300"
-                        : "border-slate-200 bg-slate-100 text-slate-700"
-                    }`}
-                  >
+                  <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                     {item.status}
                   </span>
                 </div>
-                <h3
-                  className={`mt-2 text-sm font-semibold ${
-                    isDark ? "text-white" : "text-slate-900"
-                  }`}
-                >
+                <h3 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
                   {item.title}
                 </h3>
-                <p
-                  className={`mt-1.5 text-xs leading-relaxed ${
-                    isDark ? "text-slate-400" : "text-slate-600"
-                  }`}
-                >
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
                   {item.detail}
                 </p>
               </div>
@@ -685,28 +479,18 @@ export default function Docs() {
         {/* Run Locally & Reference Links */}
         <section
           aria-labelledby="local-setup-heading"
-          className={`mt-10 rounded-2xl border p-6 ${
-            isDark
-              ? "border-slate-800 bg-[#0c1017]"
-              : "border-slate-200 bg-white"
-          }`}
+          className="mt-10 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <h2
                 id="local-setup-heading"
-                className={`flex items-center gap-2 text-base font-semibold ${
-                  isDark ? "text-white" : "text-slate-900"
-                }`}
+                className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]"
               >
-                <PiTerminalWindow className="h-4 w-4 text-cyan-400" />
+                <PiTerminalWindow className="h-4 w-4 text-[var(--action-primary)]" />
                 <span>Run It Locally</span>
               </h2>
-              <ol
-                className={`mt-3 list-decimal space-y-1.5 pl-5 text-xs sm:text-sm ${
-                  isDark ? "text-slate-300" : "text-slate-700"
-                }`}
-              >
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-[var(--text-secondary)] sm:text-sm">
                 <li>API on port <code className="font-mono">3000</code>. Dashboard on port <code className="font-mono">5173</code>.</li>
                 <li>
                   Set <code className="font-mono">VITE_API_URL</code> to{" "}
@@ -717,20 +501,14 @@ export default function Docs() {
             </div>
 
             <div className="space-y-2 text-xs sm:text-sm">
-              <div
-                className={`font-semibold ${
-                  isDark ? "text-slate-200" : "text-slate-800"
-                }`}
-              >
+              <div className="font-semibold text-[var(--text-primary)]">
                 Related References
               </div>
               <ul className="space-y-1.5">
                 <li>
                   <Link
                     to="/privacy"
-                    className={`hover:underline ${
-                      isDark ? "text-cyan-300" : "text-cyan-700"
-                    }`}
+                    className="font-medium text-[var(--action-primary)] hover:underline"
                   >
                     Privacy policy
                   </Link>
@@ -738,9 +516,7 @@ export default function Docs() {
                 <li>
                   <Link
                     to="/compliance"
-                    className={`hover:underline ${
-                      isDark ? "text-cyan-300" : "text-cyan-700"
-                    }`}
+                    className="font-medium text-[var(--action-primary)] hover:underline"
                   >
                     Certification status
                   </Link>
@@ -750,9 +526,7 @@ export default function Docs() {
                     href="https://github.com/SWAGAT10241/Smart-Wearable/wiki"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 hover:underline ${
-                      isDark ? "text-cyan-300" : "text-cyan-700"
-                    }`}
+                    className="inline-flex items-center gap-1 font-medium text-[var(--action-primary)] hover:underline"
                   >
                     <span>Project wiki</span>
                     <PiArrowSquareOut className="h-3.5 w-3.5" />

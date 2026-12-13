@@ -143,7 +143,7 @@ function HeroTelemetryConsole({ isDark = true }) {
                 <path
                   d="M0,20 L30,20 L40,8 L50,32 L60,18 L70,20 L110,20 L120,5 L130,35 L140,15 L150,20 L200,20"
                   fill="none"
-                  stroke="#10B981"
+                  stroke="var(--action-primary)"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -153,7 +153,7 @@ function HeroTelemetryConsole({ isDark = true }) {
                   y1="0"
                   x2="0"
                   y2="40"
-                  stroke="#34d399"
+                  stroke="oklch(0.76 0.16 155)"
                   strokeWidth="2"
                   className="animate-oscilloscope-beam"
                 />
@@ -438,7 +438,7 @@ function InteractiveBentoGrid() {
                 <path
                   d="M0,20 L30,20 L40,8 L50,32 L60,18 L70,20 L110,20 L120,5 L130,35 L140,15 L150,20 L200,20"
                   fill="none"
-                  stroke="#10B981"
+                  stroke="var(--action-primary)"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -448,7 +448,7 @@ function InteractiveBentoGrid() {
                   y1="0"
                   x2="0"
                   y2="40"
-                  stroke="#34d399"
+                  stroke="oklch(0.76 0.16 155)"
                   strokeWidth="2"
                   className="animate-oscilloscope-beam"
                 />

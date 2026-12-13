@@ -96,7 +96,7 @@ export function LiveMapSkeleton() {
 
       {/* Map Radar Canvas Placeholder */}
       <div className="relative flex min-h-[var(--map-min-height)] w-full flex-1 items-center justify-center overflow-hidden bg-[var(--color-surface-alt)]">
-        <div className="absolute inset-0 bg-[radial-gradient(#2dd4bf15_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(oklch(0.75_0.14_175/0.12)_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
         <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/[0.05] to-transparent pointer-events-none" />
 
         {/* Center Target Crosshair & Steady Radar Ring */}

@@ -85,7 +85,7 @@ export default function NotFound() {
             type="button"
             onClick={() => setShow404Info((prev) => !prev)}
             aria-expanded={show404Info}
-            className="text-xs font-medium text-[var(--color-text-muted)] underline underline-offset-4 transition-colors hover:text-[var(--color-text)] cursor-pointer"
+            className="text-xs font-medium text-[var(--text-secondary)] underline underline-offset-4 transition-colors hover:text-[var(--text-primary)] cursor-pointer"
           >
             What means 404?
           </button>
@@ -123,7 +123,7 @@ export default function NotFound() {
           )}
         </div>
 
-        <div className="mt-8 flex items-center gap-1.5 text-[11px] text-[var(--color-text-muted)] opacity-80">
+        <div className="mt-8 flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
           <TbCompass className="h-3.5 w-3.5 text-[var(--action-primary)]" strokeWidth={1.85} />
           <span>TrailGuard · Smart Wearable Assistance &amp; Alert System</span>
         </div>

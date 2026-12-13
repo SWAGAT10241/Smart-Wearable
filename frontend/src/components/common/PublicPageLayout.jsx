@@ -18,57 +18,37 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
   const { isDark, toggleTheme } = themeState;
 
   return (
-    <div
-      className={`min-h-svh transition-colors duration-300 ${
-        isDark ? "bg-[#070D1B] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
-      }`}
-    >
-      <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
-          isDark
-            ? "border-slate-800/90 bg-[#070D1B]/95"
-            : "border-slate-200 bg-white/95"
-        }`}
-      >
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+    <div className="min-h-svh bg-[var(--surface-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--surface-canvas)]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 text-xs font-medium">
             <Link
               to="/"
               onMouseEnter={() => prefetchRoute("/")}
-              className={`inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-                isDark
-                  ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                  : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-              }`}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             >
               <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
             </Link>
-            <nav aria-label="Public page links" className="flex flex-wrap items-center gap-3">
+            <nav aria-label="Public page links" className="flex items-center gap-1 sm:gap-3 overflow-x-auto">
               <Link
                 to="/docs"
                 onMouseEnter={() => prefetchRoute("/docs")}
-                className={`rounded px-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
                 Docs
               </Link>
               <Link
                 to="/privacy"
                 onMouseEnter={() => prefetchRoute("/privacy")}
-                className={`rounded px-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
                 Privacy
               </Link>
               <Link
                 to="/compliance"
                 onMouseEnter={() => prefetchRoute("/compliance")}
-                className={`rounded px-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  isDark ? "text-slate-300 hover:text-cyan-300" : "text-slate-700 hover:text-cyan-700"
-                }`}
+                className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
                 Compliance
               </Link>
@@ -79,21 +59,17 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-              isDark
-                ? "border-slate-600 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                : "border-slate-400 bg-transparent text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-            }`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
             {isDark ? (
               <>
                 <PiSun className="h-3.5 w-3.5" />
-                <span>Light Mode</span>
+                <span className="hidden sm:inline">Light Mode</span>
               </>
             ) : (
               <>
                 <PiMoon className="h-3.5 w-3.5" />
-                <span>Dark Mode</span>
+                <span className="hidden sm:inline">Dark Mode</span>
               </>
             )}
           </button>

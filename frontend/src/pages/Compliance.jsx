@@ -18,16 +18,16 @@ export default function Compliance() {
 
   return (
     <PublicPageLayout>
-      {({ isDark }) => (
+      {() => (
         <>
-          <h1 className="text-3xl font-semibold tracking-tight">Radio and safety marks</h1>
-          <p className={`mt-4 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">Radio and safety marks</h1>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
             This page lists what TrailGuard can verify today. Each item stays &ldquo;Not published&rdquo; until a formal document is linked.
             LoRa radios must still operate within the frequency band permitted in your country.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="mt-8 overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)]">
             <table className="w-full text-left text-sm">
-              <thead className={isDark ? "bg-[#0c1017] text-slate-300" : "bg-slate-100 text-slate-700"}>
+              <thead className="bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Item</th>
                   <th className="px-4 py-3 font-medium">Status</th>
@@ -38,18 +38,18 @@ export default function Compliance() {
                 {ROWS.map(([item, status, note]) => (
                   <tr
                     key={item}
-                    className={`border-t ${isDark ? "border-slate-800" : "border-slate-200"}`}
+                    className="border-t border-[var(--border-default)]"
                   >
-                    <td className="px-4 py-3 font-medium">{item}</td>
-                    <td className="px-4 py-3">{status}</td>
-                    <td className={`px-4 py-3 ${isDark ? "text-slate-300" : "text-slate-600"}`}>{note}</td>
+                    <td className="px-4 py-3 font-medium text-[var(--text-primary)]">{item}</td>
+                    <td className="px-4 py-3 text-[var(--text-primary)]">{status}</td>
+                    <td className="px-4 py-3 text-[var(--text-secondary)]">{note}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-8 text-sm">
-            <Link to="/" className={isDark ? "text-cyan-400 hover:underline" : "text-cyan-700 hover:underline"}>
+            <Link to="/" className="font-medium text-[var(--action-primary)] hover:underline">
               Back to the homepage
             </Link>
           </p>

@@ -11,14 +11,14 @@ export default function Pilot() {
 
   return (
     <PublicPageLayout maxWidth="max-w-2xl">
-      {({ isDark }) => (
+      {() => (
         <>
-          <h1 className="text-3xl font-semibold tracking-tight">Operator access</h1>
-          <p className={`mt-4 text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">Operator access</h1>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
             Register an operator account to sign in, pair an ESP32-S3 wearable over Web Bluetooth, and open the live rescue dashboard.
             There is no billing form or mailed hardware checkout on this site.
           </p>
-          <ul className={`mt-6 list-disc space-y-2 pl-5 text-sm ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+          <ul className="mt-6 list-disc space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
             <li>Web rescue dashboard access on desktop or tablet browsers.</li>
             <li>Mobile companion app for local 7-day SQLite buffer and BLE relay.</li>
             <li>Free operator account signup with role-scoped emergency sessions.</li>
@@ -26,21 +26,13 @@ export default function Pilot() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/register"
-              className={`rounded-lg border-[1.5px] px-5 py-2 text-sm font-bold transition-colors ${
-                isDark
-                  ? "border-cyan-400 bg-cyan-400 text-[#070D1B] hover:border-white hover:bg-white"
-                  : "border-slate-900 bg-slate-900 text-white hover:bg-transparent hover:text-slate-900"
-              }`}
+              className="inline-flex min-h-[var(--btn-height)] items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-5 py-2 text-sm font-bold text-[var(--text-on-action)] transition-colors hover:border-[var(--action-primary-hover)] hover:bg-[var(--action-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             >
               Create operator account
             </Link>
             <Link
               to="/pricing"
-              className={`rounded-lg border-[1.5px] px-5 py-2 text-sm font-semibold transition-colors ${
-                isDark
-                  ? "border-slate-600 text-slate-100 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                  : "border-slate-400 text-slate-900 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-              }`}
+              className="inline-flex min-h-[var(--btn-height)] items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             >
               Pricing details
             </Link>

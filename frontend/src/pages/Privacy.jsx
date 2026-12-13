@@ -13,10 +13,10 @@ export default function Privacy() {
 
   return (
     <PublicPageLayout>
-      {({ isDark }) => {
-        const bodyText = isDark ? "text-slate-300" : "text-slate-700";
-        const mutedText = isDark ? "text-slate-400" : "text-slate-600";
-        const linkCls = isDark ? "text-cyan-400 hover:underline" : "text-cyan-700 hover:underline";
+      {() => {
+        const bodyText = "text-[var(--text-secondary)]";
+        const mutedText = "text-[var(--text-muted)]";
+        const linkCls = "font-medium text-[var(--action-primary)] hover:underline";
 
         return (
           <>

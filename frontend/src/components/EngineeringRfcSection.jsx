@@ -61,11 +61,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
           <Link
             to={`/docs?doc=${encodeURIComponent(activeDoc.id)}`}
             onMouseEnter={() => prefetchRoute("/docs")}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-              isDark
-                ? "border-cyan-400 bg-transparent text-cyan-300 hover:bg-cyan-400 hover:text-[#070D1B]"
-                : "border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white"
-            }`}
+            className="inline-flex shrink-0 items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-transparent px-4 py-2.5 text-xs font-semibold text-[var(--action-primary)] transition-colors hover:bg-[var(--action-primary)] hover:text-[var(--text-on-action)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
             <PiCodeSimple className="h-4 w-4" />
             <span>Open Full Engineering Docs</span>
@@ -93,14 +89,10 @@ export default function EngineeringRfcSection({ isDark = true }) {
                     setSelectedDocId(nextList[0].id);
                   }
                 }}
-                className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`rounded-[var(--btn-radius)] border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] ${
                   active
-                    ? isDark
-                      ? "border-cyan-400 bg-cyan-400 text-[#070D1B]"
-                      : "border-slate-900 bg-slate-900 text-white"
-                    : isDark
-                      ? "border-slate-700 bg-transparent text-slate-300 hover:border-white hover:bg-white hover:text-[#070D1B]"
-                      : "border-slate-300 bg-transparent text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                    ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
+                    : "border-[var(--border-strong)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
                 }`}
               >
                 {domain}
@@ -120,18 +112,14 @@ export default function EngineeringRfcSection({ isDark = true }) {
                   key={doc.id}
                   type="button"
                   onClick={() => setSelectedDocId(doc.id)}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  className={`w-full rounded-[var(--radius-lg)] border p-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] ${
                     isSelected
-                      ? isDark
-                        ? "border-cyan-500/70 bg-[#101826]"
-                        : "border-cyan-700 bg-white shadow-sm"
-                      : isDark
-                        ? "border-slate-800 bg-[#0c1017] hover:border-slate-700"
-                        : "border-slate-200 bg-white/80 hover:border-slate-300"
+                      ? "border-[var(--action-primary)] bg-[var(--surface-elevated)]"
+                      : "border-[var(--border-default)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span className={isDark ? "text-cyan-300 font-semibold" : "text-cyan-800 font-semibold"}>
+                    <span className="font-semibold text-[var(--action-primary)]">
                       {doc.id} · {doc.domain}
                     </span>
                     <span
@@ -164,36 +152,24 @@ export default function EngineeringRfcSection({ isDark = true }) {
           </div>
 
           {/* Right RFC Detail Panel */}
-          <article
-            className={`rounded-2xl border p-6 sm:p-7 lg:col-span-7 ${
-              isDark
-                ? "border-slate-800 bg-[#0c1017] text-slate-100"
-                : "border-slate-200 bg-white text-slate-900 shadow-sm"
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-4 border-slate-800/40">
+          <article className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] sm:p-7 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-4">
               <div className="flex items-center gap-2 font-mono text-xs">
-                <PiStack className={isDark ? "h-4 w-4 text-cyan-400" : "h-4 w-4 text-cyan-700"} />
+                <PiStack className="h-4 w-4 text-[var(--action-primary)]" />
                 <span className="font-semibold">{activeDoc.id}</span>
-                <span className={isDark ? "text-slate-500" : "text-slate-400"}>/</span>
-                <span className={isDark ? "text-slate-300" : "text-slate-700"}>{activeDoc.domain}</span>
+                <span className="text-[var(--text-muted)]">/</span>
+                <span className="text-[var(--text-secondary)]">{activeDoc.domain}</span>
               </div>
               <Link
                 to={`/docs?doc=${encodeURIComponent(activeDoc.id)}`}
                 onMouseEnter={() => prefetchRoute("/docs")}
-                className={`font-mono text-xs font-medium hover:underline ${
-                  isDark ? "text-cyan-300" : "text-cyan-800"
-                }`}
+                className="font-mono text-xs font-medium text-[var(--action-primary)] hover:underline"
               >
                 Read full record →
               </Link>
             </div>
 
-            <h3
-              className={`mt-4 text-lg sm:text-xl font-semibold tracking-tight ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
-            >
+            <h3 className="mt-4 text-lg sm:text-xl font-semibold tracking-tight text-[var(--text-primary)]">
               {activeDoc.title}
             </h3>
 
@@ -201,11 +177,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
               {activeDoc.stack.map((tech) => (
                 <span
                   key={tech}
-                  className={`rounded-md border px-2 py-0.5 font-mono text-[11px] ${
-                    isDark
-                      ? "border-slate-800 bg-[#070D1B] text-slate-300"
-                      : "border-slate-200 bg-slate-50 text-slate-700"
-                  }`}
+                  className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
                 >
                   {tech}
                 </span>
@@ -214,34 +186,24 @@ export default function EngineeringRfcSection({ isDark = true }) {
 
             <div className="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed">
               <div>
-                <h4 className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
-                  isDark ? "text-slate-400" : "text-slate-500"
-                }`}>
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Context &amp; Why We Changed It
                 </h4>
-                <p className={`mt-1 ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                <p className="mt-1 text-[var(--text-secondary)]">
                   {activeDoc.context}
                 </p>
               </div>
 
               <div>
-                <h4 className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
-                  isDark ? "text-slate-400" : "text-slate-500"
-                }`}>
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Architecture Decision
                 </h4>
-                <p className={`mt-1 ${isDark ? "text-slate-200" : "text-slate-800"}`}>
+                <p className="mt-1 text-[var(--text-primary)]">
                   {activeDoc.decision}
                 </p>
               </div>
 
-              <div
-                className={`rounded-lg border p-4 ${
-                  isDark
-                    ? "border-slate-800 bg-[#070D1B]"
-                    : "border-slate-200 bg-slate-50"
-                }`}
-              >
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] p-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-500">
                   <PiGitBranch className="h-3.5 w-3.5" />
                   <span>Bottleneck Mitigated</span>
