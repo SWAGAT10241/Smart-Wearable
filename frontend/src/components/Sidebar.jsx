@@ -245,7 +245,7 @@ export default function Sidebar() {
             onClick={toggleCollapse}
             title={isCollapsed ? "Expand sidebar ( [ )" : "Collapse sidebar ( [ )"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
           >
             {isCollapsed ? (
               <TbChevronRight className="h-4 w-4" strokeWidth={1.85} />
@@ -327,7 +327,7 @@ export default function Sidebar() {
                 <Link
                   to="/settings"
                   title="Pair ESP32-S3 Wearable Sensor"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-[var(--brand-teal)] transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:text-[var(--brand-teal)] transition"
                 >
                   <TbDeviceWatch className="h-4 w-4 opacity-50 hover:opacity-100" strokeWidth={1.85} />
                 </Link>
@@ -406,7 +406,7 @@ export default function Sidebar() {
               <div className="relative shrink-0 flex items-center justify-center">
                 <Icon className="text-[18px]" />
                 {hasAlertBadge && activeFall && (
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--brand-navy)] animate-ping" />
+                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--brand-navy)] animate-pulse" />
                 )}
               </div>
 

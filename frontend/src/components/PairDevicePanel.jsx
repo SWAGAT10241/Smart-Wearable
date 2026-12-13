@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { TbArrowRight, TbCircleCheck } from "react-icons/tb";
 import {
   COMMAND_CHARACTERISTIC_UUID,
   AUTHORIZATION_CHARACTERISTIC_UUID,
@@ -37,6 +39,7 @@ export default function PairDevicePanel({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [pairedDeviceId, setPairedDeviceId] = useState(null);
 
   useEffect(() => {
     if (!cameraOpen) return undefined;
@@ -84,6 +87,7 @@ export default function PairDevicePanel({
     setError("");
     setMessage("");
     setQrData(null);
+    setPairedDeviceId(null);
     setCameraOpen(true);
   };
 
@@ -312,6 +316,7 @@ export default function PairDevicePanel({
         ),
       });
       keepConnection = true;
+      setPairedDeviceId(info.deviceId);
       setMessage(`${info.deviceId} was paired and telemetry link authorized.`);
     } catch (pairingError) {
       await stopNotifications?.();
@@ -327,16 +332,54 @@ export default function PairDevicePanel({
   };
 
   const bluetoothError = getBluetoothSupport();
+  const currentStep = pairedDeviceId ? 3 : busy ? 2 : qrData ? 1 : 0;
+  const stepPct = pairedDeviceId ? 100 : busy ? 72 : qrData ? 40 : 12;
 
   return (
     <section className="mb-5 rounded-2xl border border-teal-400/20 bg-teal-400/5 p-4">
-      <h4 className="text-sm font-semibold text-[var(--color-text)]">
-        Pair TrailGuard Wearable
-      </h4>
-      <ol className="mt-2 list-inside list-decimal space-y-1 text-xs leading-5 text-[var(--color-text-secondary)]">
-        <li>Scan the sealed one-time pairing QR code.</li>
-        <li>Press the physical pairing button on the wearable.</li>
-        <li>Connect over Bluetooth while the device advertises.</li>
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-sm font-semibold text-[var(--color-text)]">
+          Pair TrailGuard Wearable
+        </h4>
+        <span className="font-mono text-[11px] font-semibold text-teal-600 dark:text-teal-400">
+          {pairedDeviceId ? "3/3 Complete" : `Step ${currentStep + 1} of 3`}
+        </span>
+      </div>
+
+      {/* Goal-Gradient Pairing Bar */}
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
+        <div
+          className="h-full rounded-full bg-teal-500 transition-all duration-300"
+          style={{ width: `${stepPct}%` }}
+        />
+      </div>
+
+      <ol className="mt-3 space-y-1 text-xs leading-5 text-[var(--color-text-secondary)]">
+        {[
+          "Scan the sealed one-time pairing QR code.",
+          "Press the physical pairing button on the wearable.",
+          "Connect over Bluetooth & authorize telemetry.",
+        ].map((stepLabel, idx) => {
+          const isDone = currentStep > idx;
+          const isActive = currentStep === idx && !pairedDeviceId;
+          return (
+            <li
+              key={stepLabel}
+              className={`flex items-center gap-2 ${
+                isDone
+                  ? "text-emerald-600 dark:text-emerald-400 font-medium"
+                  : isActive
+                    ? "text-[var(--color-text)] font-semibold"
+                    : "text-[var(--color-text-muted)]"
+              }`}
+            >
+              <span className="font-mono text-[10px] font-bold">
+                {isDone ? "✓" : `${idx + 1}.`}
+              </span>
+              <span>{stepLabel}</span>
+            </li>
+          );
+        })}
       </ol>
 
       {cameraOpen && (
@@ -363,11 +406,35 @@ export default function PairDevicePanel({
         </p>
       )}
 
-      {message && (
+      {pairedDeviceId ? (
+        <div
+          role="status"
+          className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-md border border-emerald-500/35 bg-emerald-500/10 p-3.5"
+        >
+          <div className="flex items-start gap-2.5">
+            <TbCircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" strokeWidth={1.85} />
+            <div>
+              <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                Wearable Paired &amp; Armed
+              </div>
+              <p className="mt-0.5 text-xs text-emerald-700/90 dark:text-emerald-400/90">
+                {message}
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/dashboard"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--btn-radius)] border border-emerald-600 bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+          >
+            <span>Open Dashboard</span>
+            <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+          </Link>
+        </div>
+      ) : message ? (
         <p role="status" className="mt-3 text-xs text-emerald-600">
           {message}
         </p>
-      )}
+      ) : null}
       {error && (
         <p role="alert" className="mt-3 text-xs text-red-500">
           {error}
