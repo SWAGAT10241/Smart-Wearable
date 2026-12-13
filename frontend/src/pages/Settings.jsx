@@ -15,6 +15,7 @@ import Row from "../components/common/InfoRow";
 import {
   TbAlertTriangle,
   TbCircleCheck,
+  TbDeviceDesktop,
   TbDeviceWatch,
   TbLogout,
   TbMoon,
@@ -37,7 +38,7 @@ export default function Settings() {
     deviceStatus,
     deviceStatusUpdatedAt,
   } = useLiveData();
-  const { theme, setLightTheme, setDarkTheme } = useTheme();
+  const { theme, systemTheme, setLightTheme, setDarkTheme, setSystemTheme } = useTheme();
 
   const {
     devices,
@@ -182,7 +183,7 @@ export default function Settings() {
     "rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-[var(--shadow-card)]";
 
   const themeOption = (active) =>
-    `flex-1 rounded-xl border p-4 text-left transition-all cursor-pointer ${
+    `flex-1 rounded-[var(--btn-radius)] border p-4 text-left transition-all cursor-pointer ${
       active
         ? "border-teal-400/80 bg-teal-500/15 ring-2 ring-teal-400/20 shadow-xs"
         : "border-[var(--color-border)] bg-[var(--color-surface-alt)] hover:border-teal-400/40 hover:bg-[var(--color-surface)]"
@@ -641,11 +642,11 @@ export default function Settings() {
                   Console Theme
                 </h2>
                 <p className="text-xs text-[var(--color-text-secondary)]">
-                  Tactical OKLCH contrast modes for field and night operations
+                  Choose Light, Dark, or follow your device System appearance
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button
                   type="button"
                   onClick={setLightTheme}
@@ -676,6 +677,25 @@ export default function Settings() {
                     <div>
                       <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Dark Mode</p>
                       <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">Low light tactical night</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={setSystemTheme}
+                  className={themeOption(theme === "system")}
+                  aria-pressed={theme === "system"}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]">
+                      <TbDeviceDesktop className="h-5 w-5" strokeWidth={1.85} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">System</p>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
+                        Auto · Matches OS ({systemTheme === "dark" ? "Dark" : "Light"})
+                      </p>
                     </div>
                   </div>
                 </button>
