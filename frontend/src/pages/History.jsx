@@ -909,6 +909,16 @@ export default function History() {
               ))}
             </div>
 
+            {loading && (
+              <div
+                role="status"
+                className="mb-3 flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
+              >
+                <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" />
+                <span>Syncing {range}h telemetry series and incident records…</span>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {loading ? (
                 Array.from({ length: chartSkeletonCount }).map((_, idx) => (

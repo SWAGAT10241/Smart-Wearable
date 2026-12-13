@@ -10,7 +10,7 @@ import { useLiveData } from "../context/LiveDataContext";
 import { authApi } from "../lib/apiClient";
 import PhoneField from "../components/auth/PhoneField";
 import DeviceCard from "../components/devices/DeviceCard";
-import { DeviceCardSkeleton } from "../components/common/Skeleton";
+import { DeviceCardSkeleton, PairScannerSkeleton } from "../components/common/Skeleton";
 import Row from "../components/common/InfoRow";
 import {
   TbAlertTriangle,
@@ -474,13 +474,7 @@ export default function Settings() {
                 </div>
               </div>
 
-              <Suspense
-                fallback={
-                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-8 text-center text-xs text-[var(--color-text-secondary)]">
-                    Loading hardware pairing scanner…
-                  </div>
-                }
-              >
+              <Suspense fallback={<PairScannerSkeleton />}>
                 <PairDevicePanel
                   onPaired={refreshDevices}
                   onTelemetry={ingestTelemetryFrame}

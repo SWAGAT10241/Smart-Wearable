@@ -12,6 +12,7 @@ import {
 } from "react-icons/tb";
 import { emergencyApi } from "../../lib/apiClient";
 import { useAuth } from "../../context/AuthContext";
+import { RescueQueueSkeleton } from "../common/Skeleton";
 import KinematicRiskBreakdown from "./KinematicRiskBreakdown";
 
 const SESSION_BADGE_STYLES = {
@@ -221,8 +222,10 @@ export default function ActiveRescueQueueModal({
           </div>
         </div>
 
-        {/* Empty State (no active emergency session or incident selected) */}
-        {!currentSession ? (
+        {/* Loading or Empty State (no active emergency session or incident selected) */}
+        {loading && !currentSession ? (
+          <RescueQueueSkeleton />
+        ) : !currentSession ? (
           <div className="flex flex-col items-center justify-center gap-2.5 p-10 text-center">
             <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--status-optimal)]">
               <TbShieldCheck className="h-6 w-6" strokeWidth={1.85} />

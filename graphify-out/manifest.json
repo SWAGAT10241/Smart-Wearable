@@ -384,15 +384,15 @@
     "semantic_hash": ""
   },
   "frontend/src/components/FallAlertModal.jsx": {
-    "mtime": 1796800331.8738956,
-    "seen": 1796800993.504888,
-    "ast_hash": "a05671d20772a0c1858975b9048f6e50",
+    "mtime": 1796841415.8304682,
+    "seen": 1796841631.72953,
+    "ast_hash": "6bfc72b347fa38890429fc3bc5d493c8",
     "semantic_hash": ""
   },
   "frontend/src/components/LiveMap.jsx": {
-    "mtime": 1796801778.0674014,
-    "seen": 1796838540.2306108,
-    "ast_hash": "7fd23df4176d857ac93c88a7874a5ddb",
+    "mtime": 1796838963.8146698,
+    "seen": 1796839110.101084,
+    "ast_hash": "1c7c81191f0b1624739f0ff9bc945d1f",
     "semantic_hash": ""
   },
   "frontend/src/components/ProtectedRoute.jsx": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.jsx": {
-    "mtime": 1796837937.7265916,
-    "seen": 1796838540.2306151,
-    "ast_hash": "a163a91754918e46f76608da4c36916b",
+    "mtime": 1796839804.1311371,
+    "seen": 1796839920.6114292,
+    "ast_hash": "5c2a944bc969fb2b72b1288c619f65f7",
     "semantic_hash": ""
   },
   "frontend/src/components/StatCard.jsx": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/app/NotificationBell.jsx": {
-    "mtime": 1796797023.992981,
-    "seen": 1796799067.199025,
-    "ast_hash": "05f762d4b63cf82ad678d4dd90b7f167",
+    "mtime": 1796841415.6961896,
+    "seen": 1796841631.7295392,
+    "ast_hash": "abad8e131c7684055e080078b3466893",
     "semantic_hash": ""
   },
   "frontend/src/components/auth/AuthLayout.jsx": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/charts/ChartCard.jsx": {
-    "mtime": 1796575206.8455002,
-    "seen": 1796795496.211971,
-    "ast_hash": "69525b62092f3fa99199e628818952ca",
+    "mtime": 1796840441.6446433,
+    "seen": 1796840640.057739,
+    "ast_hash": "b853d308c0b69d21e9543ed4f17023dd",
     "semantic_hash": ""
   },
   "frontend/src/components/charts/Sparkline.jsx": {
@@ -486,15 +486,15 @@
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/DashboardHeader.jsx": {
-    "mtime": 1796801745.8185687,
-    "seen": 1796838540.230647,
-    "ast_hash": "c03886e6711094e30e2dc6db9b65d50c",
+    "mtime": 1796840055.1127362,
+    "seen": 1796840205.864661,
+    "ast_hash": "f059494b7e3989013af64a3bbcc8409f",
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/LiveLocationCard.jsx": {
-    "mtime": 1796801777.9926555,
-    "seen": 1796838540.230649,
-    "ast_hash": "952cf0fad679ed7283aa3a16c1adf1d1",
+    "mtime": 1796838963.906229,
+    "seen": 1796839110.101123,
+    "ast_hash": "036611424629fe344e7609f923fb52d6",
     "semantic_hash": ""
   },
   "frontend/src/components/dashboard/QuickStatsGrid.jsx": {
@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "frontend/src/context/ThemeContext.jsx": {
-    "mtime": 1796147292.5411763,
-    "seen": 1796239309.742701,
-    "ast_hash": "e9b18abd8916b0a357e25bce9b0d80e6",
+    "mtime": 1796841952.797791,
+    "seen": 1797184681.5284648,
+    "ast_hash": "d3504fef9045c91f4105754cfb6feffb",
     "semantic_hash": ""
   },
   "frontend/src/hooks/useDashboardData.js": {
@@ -588,15 +588,15 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Dashboard.jsx": {
-    "mtime": 1796837946.472164,
-    "seen": 1796838540.230696,
-    "ast_hash": "2c3949129c0ff23ce0c256ab141acc3a",
+    "mtime": 1796839804.0400252,
+    "seen": 1796839920.611548,
+    "ast_hash": "f15d37994315af3715257f539a779b6d",
     "semantic_hash": ""
   },
   "frontend/src/pages/History.jsx": {
-    "mtime": 1796800474.8324523,
-    "seen": 1796800993.504967,
-    "ast_hash": "13ad058f285c15fee7f15c8a099414ef",
+    "mtime": 1796840559.6556485,
+    "seen": 1796840640.0578098,
+    "ast_hash": "402f44877753ea4966fcfbbd91452c87",
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Settings.jsx": {
-    "mtime": 1796797052.722479,
-    "seen": 1796799067.199111,
-    "ast_hash": "3597bd916aa08229fa95cf808bbeb0e6",
+    "mtime": 1796841952.9515352,
+    "seen": 1797184681.528502,
+    "ast_hash": "8f6820059b31c9d419abfe2ee7f1f856",
     "semantic_hash": ""
   },
   "frontend/src/utils/errors.js": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   "frontend/index.html": {
-    "mtime": 1796240923.2495692,
-    "seen": 1796241707.798796,
-    "ast_hash": "a242d20dab61e7b14ca9e4e60defba8b",
+    "mtime": 1796841952.871568,
+    "seen": 1797184681.5287309,
+    "ast_hash": "cfed73f0e4377d087fd8dca13c6e719a",
     "semantic_hash": ""
   },
   "mobile/README.md": {
@@ -1038,9 +1038,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/app/MobileNav.jsx": {
-    "mtime": 1796837937.824508,
-    "seen": 1796838540.230618,
-    "ast_hash": "70f990f39b4e183949e7a64a378d946f",
+    "mtime": 1796839804.226396,
+    "seen": 1796839920.611433,
+    "ast_hash": "1df111023f95e9a58f04b1bee855d014",
     "semantic_hash": ""
   },
   "CODE_OF_CONDUCT.md": {
@@ -1122,9 +1122,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/About.jsx": {
-    "mtime": 1796799612.3943276,
-    "seen": 1796800993.50496,
-    "ast_hash": "3d722847efa47d19322b3dd9609f835d",
+    "mtime": 1796841416.0828743,
+    "seen": 1796841631.7296078,
+    "ast_hash": "2df1ca324e02408cb4a183e5dafffc97",
     "semantic_hash": ""
   },
   "frontend/src/pages/NotFound.jsx": {
@@ -2004,9 +2004,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/SearchModal.jsx": {
-    "mtime": 1796837937.9273338,
-    "seen": 1796838540.230644,
-    "ast_hash": "96c6fd673d01db7d64c5fcc87a74198b",
+    "mtime": 1796840112.8648634,
+    "seen": 1796840205.864655,
+    "ast_hash": "9ad6e586998650348f8e3c24d10f298d",
     "semantic_hash": ""
   },
   "frontend/src/components/ui/badge.jsx": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   ".agents/rules/color-standards.md": {
-    "mtime": 1796147292.4831083,
-    "seen": 1796239309.742898,
-    "ast_hash": "c663dd1e81b45335d4fbd9dc36f27930",
+    "mtime": 1796841043.230926,
+    "seen": 1796841221.984055,
+    "ast_hash": "07d04770426ba2efa03cd1209e6f9adf",
     "semantic_hash": ""
   },
   "frontend/src/assets/images/login-background.webp": {
@@ -2268,9 +2268,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/history/HistorySharePanel.jsx": {
-    "mtime": 1796800474.9521556,
-    "seen": 1796800993.504929,
-    "ast_hash": "07f9680bc665a8506cd804878fdc5d0b",
+    "mtime": 1796840441.7488277,
+    "seen": 1796840640.05777,
+    "ast_hash": "c1647dd893e4b9e1888d1098a003ae39",
     "semantic_hash": ""
   },
   "frontend/src/lib/engineeringRfcs.js": {
@@ -2286,9 +2286,9 @@
     "semantic_hash": ""
   },
   "frontend/test/History.test.jsx": {
-    "mtime": 1796235624.6204166,
-    "seen": 1796239309.7427468,
-    "ast_hash": "4b418dd7db87ed6543deea3ffdc2f7d2",
+    "mtime": 1796840559.80128,
+    "seen": 1796840640.057835,
+    "ast_hash": "12735a6b2c50980cfae68a2e7ab1baa9",
     "semantic_hash": ""
   },
   "frontend/test/engineeringDocs.test.jsx": {
@@ -2430,21 +2430,21 @@
     "semantic_hash": ""
   },
   "frontend/test/uiuxFixes.test.jsx": {
-    "mtime": 1796241587.2853212,
-    "seen": 1796241707.7986019,
-    "ast_hash": "8dbd638d99abf118770b062ff72b97a6",
+    "mtime": 1796841511.762531,
+    "seen": 1796841631.729661,
+    "ast_hash": "9c45a732d2e3a2e14c72f8b9b5aea678",
     "semantic_hash": ""
   },
   "frontend/src/components/common/OnboardingTour.jsx": {
-    "mtime": 1796801180.9987419,
-    "seen": 1796801410.601967,
-    "ast_hash": "94153c485dfe58d26e33e35b48ddc907",
+    "mtime": 1796841072.4797683,
+    "seen": 1796841221.9837718,
+    "ast_hash": "35e53a5639a9fe5ddc3ca3b1b8b80011",
     "semantic_hash": ""
   },
   "frontend/src/lib/onboardingTour.js": {
-    "mtime": 1796273675.0945323,
-    "seen": 1796274585.269687,
-    "ast_hash": "37a2a0f286eb370d2c604195460299ca",
+    "mtime": 1796841072.3766546,
+    "seen": 1796841221.983812,
+    "ast_hash": "7338eaef12605231f1d8ff119a2ab423",
     "semantic_hash": ""
   },
   "frontend/test/onboardingTour.test.jsx": {
@@ -2568,15 +2568,27 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Activity.jsx": {
-    "mtime": 1796837892.1552875,
-    "seen": 1796838540.230691,
-    "ast_hash": "83adfdaad6f2649fb2653b3df412d2f6",
+    "mtime": 1796839824.565587,
+    "seen": 1796839920.611543,
+    "ast_hash": "e9a2b4226f64745438088076cad87f87",
     "semantic_hash": ""
   },
   "frontend/test/dashboardHierarchy.test.jsx": {
-    "mtime": 1796838319.907331,
-    "seen": 1796838540.230731,
-    "ast_hash": "ef72b40d912a60c5fc2f1ce700d8113b",
+    "mtime": 1796839824.6861873,
+    "seen": 1796839920.611583,
+    "ast_hash": "0acb8409a3aed25c613dc8082fb6abcc",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/dashboard/ActivityDetailModal.jsx": {
+    "mtime": 1796839803.9474168,
+    "seen": 1796839920.611495,
+    "ast_hash": "fb28388780b6d5ba19811d0dd985509c",
+    "semantic_hash": ""
+  },
+  "frontend/test/themeSystemMode.test.jsx": {
+    "mtime": 1797184594.0776186,
+    "seen": 1797184681.5285351,
+    "ast_hash": "41bfaf688a22062866f8e98d2dee0793",
     "semantic_hash": ""
   },
   "backend/pnpm-lock.yaml": {
