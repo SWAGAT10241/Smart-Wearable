@@ -20,23 +20,35 @@ export function Skeleton({ className = "", rounded = "rounded-xl" }) {
    ========================================================================= */
 export function StatCardSkeleton() {
   return (
-    <div className="relative flex flex-col justify-between rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 shadow-[var(--shadow-card)] min-h-[124px]">
-      {/* Top Row: Icon Box & Live Status Pill */}
-      <div className="flex items-center justify-between">
-        <Skeleton className="h-8 w-8" rounded="rounded-lg" />
-        <Skeleton className="h-5 w-16" rounded="rounded-md" />
+    <div className="relative flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)]">
+      <div>
+        {/* Top Row: Icon Box & Live Status Pill */}
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-[var(--radius-md)]" />
+            <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+          </div>
+          <Skeleton className="h-5 w-14 shrink-0" rounded="rounded-full" />
+        </div>
+
+        {/* Metric Value */}
+        <div className="mb-3 flex min-h-[38px] items-baseline gap-2">
+          <Skeleton className="h-8 w-16" rounded="rounded-md" />
+          <Skeleton className="h-3.5 w-8" rounded="rounded-md" />
+        </div>
+
+        {/* Recessed Trace Screen Placeholder (matches StatCard h-[86px]) */}
+        <Skeleton
+          className="mb-3 h-[86px] w-full"
+          rounded="rounded-[var(--radius-card-inner)]"
+        />
       </div>
 
-      {/* Metric Value */}
-      <div className="my-2.5 flex items-baseline gap-2">
-        <Skeleton className="h-7 w-20" rounded="rounded-lg" />
-        <Skeleton className="h-4 w-8" rounded="rounded-md" />
-      </div>
-
-      {/* Bottom Link Placeholder */}
-      <div className="flex items-center justify-between pt-2 border-t border-[var(--color-border)]">
-        <Skeleton className="h-3 w-20" rounded="rounded-md" />
-        <Skeleton className="h-3 w-14" rounded="rounded-md" />
+      {/* Bottom Summary Strip */}
+      <div className="grid grid-cols-3 gap-2 border-t border-[var(--color-border)] pt-2.5">
+        <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+        <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+        <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
       </div>
     </div>
   );
@@ -66,12 +78,12 @@ export function QuickStatsGridSkeleton({ count = 5 }) {
 export function LiveMapSkeleton() {
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]"
+      className="flex h-full min-h-[var(--dash-card-min-height)] flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]"
       role="status"
       aria-label="Loading satellite radar and GPS fix"
     >
       {/* Map Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] p-4 sm:p-5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] p-4 sm:p-5">
         <div className="space-y-1.5">
           <Skeleton className="h-5 w-40" rounded="rounded-md" />
           <Skeleton className="h-3 w-56" rounded="rounded-md" />
@@ -83,24 +95,23 @@ export function LiveMapSkeleton() {
       </div>
 
       {/* Map Radar Canvas Placeholder */}
-      <div className="relative h-[320px] sm:h-[380px] w-full bg-[var(--color-surface-alt)] overflow-hidden flex items-center justify-center">
+      <div className="relative flex min-h-[var(--map-min-height)] w-full flex-1 items-center justify-center overflow-hidden bg-[var(--color-surface-alt)]">
         <div className="absolute inset-0 bg-[radial-gradient(#2dd4bf15_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
         <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/[0.05] to-transparent pointer-events-none" />
 
-        {/* Center Target Crosshair & Radar Ping */}
+        {/* Center Target Crosshair & Steady Radar Ring */}
         <div className="relative flex flex-col items-center gap-3 text-center">
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-500/30 bg-teal-500/10">
+          <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-500/35 bg-teal-500/10">
             <span className="h-3 w-3 rounded-full bg-teal-400 animate-pulse" />
-            <span className="absolute h-full w-full rounded-full border border-teal-400/40 animate-ping opacity-60" />
           </div>
-          <span className="font-mono text-xs text-teal-400 font-semibold tracking-wider uppercase">
+          <span className="font-mono text-xs text-teal-500 dark:text-teal-400 font-semibold tracking-wider uppercase">
             Acquiring GNSS Ephemeris…
           </span>
         </div>
       </div>
 
       {/* Map Footer Bar */}
-      <div className="flex items-center justify-between border-t border-[var(--color-border)] p-3 px-4 sm:px-5">
+      <div className="flex shrink-0 items-center justify-between border-t border-[var(--color-border)] p-3 px-4 sm:px-5">
         <Skeleton className="h-4 w-36" rounded="rounded-md" />
         <Skeleton className="h-4 w-28" rounded="rounded-md" />
       </div>
@@ -280,6 +291,74 @@ export function IncidentTimelineSkeleton({ rows = 3 }) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/* =========================================================================
+   10. ACTIVITY STRIP SKELETON (Dashboard Bottom Row)
+   ========================================================================= */
+export function ActivityStripSkeleton() {
+  return (
+    <div
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] px-4 py-3 shadow-[var(--shadow-card)]"
+      role="status"
+      aria-label="Loading today's trail activity"
+    >
+      <div className="flex flex-wrap items-center gap-4">
+        <Skeleton className="h-4 w-28" rounded="rounded-md" />
+        <Skeleton className="h-4 w-20" rounded="rounded-md" />
+        <Skeleton className="h-4 w-20" rounded="rounded-md" />
+        <Skeleton className="hidden sm:block h-4 w-20" rounded="rounded-md" />
+      </div>
+      <Skeleton className="h-7 w-28" rounded="rounded-[var(--btn-radius)]" />
+    </div>
+  );
+}
+
+/* =========================================================================
+   11. PAIR SCANNER SKELETON (Settings Hardware Pairing Lazy Fallback)
+   ========================================================================= */
+export function PairScannerSkeleton() {
+  return (
+    <div
+      className="mb-5 rounded-2xl border border-teal-400/20 bg-teal-400/5 p-4 space-y-3"
+      role="status"
+      aria-label="Loading hardware pairing scanner"
+    >
+      <Skeleton className="h-4 w-44" rounded="rounded-md" />
+      <div className="space-y-1.5">
+        <Skeleton className="h-3 w-64" rounded="rounded-md" />
+        <Skeleton className="h-3 w-56" rounded="rounded-md" />
+        <Skeleton className="h-3 w-60" rounded="rounded-md" />
+      </div>
+      <div className="flex flex-wrap gap-2 pt-1">
+        <Skeleton className="h-9 w-36" rounded="rounded-lg" />
+        <Skeleton className="h-9 w-40" rounded="rounded-lg" />
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   12. RESCUE QUEUE SKELETON (ActiveRescueQueueModal Initial Load)
+   ========================================================================= */
+export function RescueQueueSkeleton() {
+  return (
+    <div
+      className="p-6 space-y-4"
+      role="status"
+      aria-label="Loading active rescue sessions"
+    >
+      <div className="flex items-center justify-between">
+        <Skeleton className="h-4 w-40" rounded="rounded-md" />
+        <Skeleton className="h-5 w-24" rounded="rounded-full" />
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
+        <Skeleton className="h-28 w-full" rounded="rounded-lg" />
+        <Skeleton className="h-28 w-full" rounded="rounded-lg" />
+      </div>
+      <Skeleton className="h-3.5 w-48" rounded="rounded-md" />
     </div>
   );
 }

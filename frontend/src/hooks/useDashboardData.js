@@ -46,7 +46,7 @@ export function useDashboardData(deviceId) {
 
   const [recentFalls, setRecentFalls] = useState([]);
   const [trail, setTrail] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(deviceId));
   const [error, setError] = useState(null);
 
   // Load initial data for selected device
@@ -124,6 +124,21 @@ export function useDashboardData(deviceId) {
       setEnvironmentStats(
         environmentStatsRes.status === "fulfilled" ? environmentStatsRes.value : null,
       );
+
+      const coreResults = [
+        vitalsRes,
+        environmentRes,
+        locationRes,
+        fallsRes,
+        trailRes,
+      ];
+      if (coreResults.every((res) => res.status === "rejected")) {
+        const firstReason = coreResults.find((res) => res.reason?.message)?.reason?.message;
+        setError(
+          firstReason ||
+            "Unable to reach TrailGuard telemetry services. Check your connection and retry.",
+        );
+      }
     } catch (err) {
       setError(err.message || "Failed to load telemetry data");
     } finally {

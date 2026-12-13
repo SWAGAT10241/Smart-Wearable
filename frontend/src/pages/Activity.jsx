@@ -10,6 +10,7 @@ import AppLayout from "../components/app/AppLayout";
 import ActivitySummary from "../components/ActivitySummary";
 import ChartCard from "../components/charts/ChartCard";
 import { ActivitySummarySkeleton } from "../components/common/Skeleton";
+import ErrorMessage from "../components/common/ErrorMessage";
 import { useDevices } from "../context/DeviceContext";
 import { useDashboardData } from "../hooks/useDashboardData";
 
@@ -38,7 +39,7 @@ function formatSpeed(distanceKm, durationMs) {
  */
 export default function Activity() {
   const { selectedDeviceId, selectedDevice } = useDevices();
-  const { activity, calories, trail, loading } = useDashboardData(selectedDeviceId);
+  const { activity, calories, trail, loading, error, refreshDashboard } = useDashboardData(selectedDeviceId);
 
   const trailDetails = useMemo(() => {
     const altitudes = (Array.isArray(trail) ? trail : [])
@@ -88,6 +89,15 @@ export default function Activity() {
             </Link>
           </div>
         </header>
+
+        {error && (
+          <ErrorMessage
+            title="Trail activity unavailable"
+            message={error}
+            onRetry={refreshDashboard}
+            retrying={loading}
+          />
+        )}
 
         {loading ? (
           <ActivitySummarySkeleton />
