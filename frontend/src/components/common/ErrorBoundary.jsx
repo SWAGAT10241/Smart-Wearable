@@ -42,13 +42,13 @@ export class ErrorBoundary extends React.Component {
           <div className="mt-6 flex gap-3">
             <button
               onClick={this.handleReset}
-              className="rounded-lg border-[1.5px] border-teal-500 bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
+              className="rounded-[var(--btn-radius)] border-[1.5px] border-teal-500 bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
             >
               Try again
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
+              className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
             >
               Reload page
             </button>

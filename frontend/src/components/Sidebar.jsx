@@ -261,7 +261,7 @@ export default function Sidebar() {
         <div className="mb-3" data-tour="wearable-status">
           {selectedDevice ? (
             <div
-              className={`rounded-xl border border-white/10 bg-[var(--brand-navy-card-bg)] p-2.5 transition-colors ${
+              className={`rounded-[var(--radius-lg)] border border-white/10 bg-[var(--brand-navy-card-bg)] p-2.5 transition-colors ${
                 isCollapsed ? "flex justify-center p-2" : "flex items-center justify-between gap-2"
               }`}
             >
@@ -319,7 +319,7 @@ export default function Sidebar() {
             </div>
           ) : (
             <div
-              className={`rounded-xl border border-dashed border-white/15 bg-white/5 p-2.5 ${
+              className={`rounded-[var(--radius-lg)] border border-dashed border-white/15 bg-white/5 p-2.5 ${
                 isCollapsed ? "flex justify-center p-2" : "flex items-center justify-between gap-2"
               }`}
             >
@@ -327,7 +327,7 @@ export default function Sidebar() {
                 <Link
                   to="/settings"
                   title="Pair ESP32-S3 Wearable Sensor"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:text-[var(--brand-teal)] transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] text-slate-400 hover:text-[var(--brand-teal)] transition"
                 >
                   <TbDeviceWatch className="h-4 w-4 opacity-50 hover:opacity-100" strokeWidth={1.85} />
                 </Link>
@@ -360,7 +360,7 @@ export default function Sidebar() {
           <Link
             to="/dashboard"
             title="Active Emergency Fall Detected - Click for live rescue triage"
-            className={`mb-3 block rounded-xl border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_oklch(0.65_0.24_25/0.3)] transition hover:border-rose-400 animate-pulse ${
+            className={`mb-3 block rounded-[var(--radius-lg)] border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_oklch(0.65_0.24_25/0.3)] transition hover:border-rose-400 animate-pulse ${
               isCollapsed ? "text-center" : ""
             }`}
           >
@@ -394,7 +394,7 @@ export default function Sidebar() {
               onFocus={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -443,7 +443,7 @@ export default function Sidebar() {
               onFocus={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -470,7 +470,7 @@ export default function Sidebar() {
             >
               <div
                 title={`${userName}`}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-500/30 bg-teal-500/20 font-mono text-xs font-bold text-teal-300 shadow-sm cursor-default"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-teal-500/30 bg-teal-500/20 font-mono text-xs font-bold text-teal-300 shadow-sm cursor-default"
               >
                 {userInitials || "OP"}
               </div>
@@ -488,16 +488,16 @@ export default function Sidebar() {
             </div>
 
             {!isCollapsed && (
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center gap-0.5 shrink-0">
                 {/* Replay Interactive Control Guide */}
                 <button
                   type="button"
                   onClick={() => triggerOnboardingTour("manual")}
                   title="Replay Interactive Control Guide"
                   aria-label="Replay Guided Tour"
-                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-teal-300 transition-colors hover:bg-teal-400/15 hover:text-teal-200 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-teal-300 transition-colors hover:bg-teal-400/15 hover:text-teal-200 cursor-pointer"
                 >
-                  <TbCompass className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <TbCompass className="h-4 w-4" strokeWidth={1.85} />
                 </button>
 
                 {/* 1-Click Theme Switcher */}
@@ -506,12 +506,12 @@ export default function Sidebar() {
                   onClick={toggleTheme}
                   title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
                   aria-label="Toggle Theme"
-                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   {isDark ? (
-                    <TbSun className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <TbSun className="h-4 w-4" strokeWidth={1.85} />
                   ) : (
-                    <TbMoon className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <TbMoon className="h-4 w-4" strokeWidth={1.85} />
                   )}
                 </button>
 
@@ -521,9 +521,9 @@ export default function Sidebar() {
                   onClick={logout}
                   title="Sign out of console"
                   aria-label="Sign out"
-                  className="flex h-7 w-7 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
                 >
-                  <TbLogout className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </button>
               </div>
             )}

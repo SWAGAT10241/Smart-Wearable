@@ -10,7 +10,7 @@ export default function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+      <div className="flex min-h-svh bg-[var(--color-bg)] text-[var(--color-text)]">
         {/* Instant App-Shell Rail Preview */}
         <aside
           aria-hidden="true"

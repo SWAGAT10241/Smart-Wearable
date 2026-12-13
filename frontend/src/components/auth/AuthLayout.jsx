@@ -32,7 +32,7 @@ const FEATURES = [
 export default function AuthLayout({ headline, children }) {
   return (
     <div
-      className="relative flex min-h-screen flex-col overflow-x-hidden tg-scrollbar bg-[var(--surface-canvas)]"
+      className="relative flex min-h-svh flex-col overflow-x-clip tg-scrollbar bg-[var(--surface-canvas)]"
       style={{
         backgroundImage: `url(${loginBackground})`,
         backgroundSize: "cover",

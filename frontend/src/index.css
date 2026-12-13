@@ -539,6 +539,22 @@ html.dark {
     min-height: 100%;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .font-mono,
+  code,
+  pre,
+  kbd {
+    font-variant-numeric: slashed-zero;
+  }
+
+  blockquote {
+    hanging-punctuation: first;
+  }
+
   body {
     margin: 0;
     font-family: var(--font-sans);
@@ -580,7 +596,7 @@ html.dark {
 
 @layer components {
   .tg-page {
-    @apply flex min-h-screen;
+    @apply flex min-h-svh;
   }
 
   .tg-formcard--card {

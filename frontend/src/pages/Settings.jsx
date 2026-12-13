@@ -23,6 +23,7 @@ import {
   TbShieldCheck,
   TbSun,
   TbUser,
+  TbX,
 } from "react-icons/tb";
 
 // Lazy-load heavy pairing panel (@zxing/browser) to accelerate initial settings render
@@ -65,6 +66,8 @@ export default function Settings() {
   const [editingSafety, setEditingSafety] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [pendingDeviceConfirm, setPendingDeviceConfirm] = useState(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   const [form, setForm] = useState({
     phoneNumber: "",
@@ -93,6 +96,17 @@ export default function Settings() {
     return () => clearTimeout(timer);
   }, [feedback]);
 
+  useEffect(() => {
+    if (!pendingDeviceConfirm) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && !confirmBusy) {
+        setPendingDeviceConfirm(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [pendingDeviceConfirm, confirmBusy]);
+
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -103,6 +117,7 @@ export default function Settings() {
     try {
       await authApi.completeProfile({
         ...form,
+        emergencyContactName: String(form.emergencyContactName || "").trim(),
         height: form.height === "" ? "" : Number(form.height),
         weight: form.weight === "" ? "" : Number(form.weight),
       });
@@ -138,23 +153,37 @@ export default function Settings() {
     setFeedback(null);
   };
 
-  const toggleStatus = async (deviceId, status) => {
-    const next = status === "active" ? "inactive" : "active";
+  const toggleStatus = (deviceId, status) => {
+    const nextStatus = status === "active" ? "inactive" : "active";
     const device = devices.find((d) => d.deviceId === deviceId);
     const name = device?.deviceName || device?.name || "this device";
-
-    if (!window.confirm(`${next === "inactive" ? "Deactivate" : "Activate"} ${name}?`)) return;
-
-    await updateDeviceStatus(deviceId, next);
+    setPendingDeviceConfirm({ kind: "status", deviceId, name, nextStatus });
   };
 
-  const remove = async (deviceId) => {
+  const remove = (deviceId) => {
     const device = devices.find((d) => d.deviceId === deviceId);
     const name = device?.deviceName || device?.name || "this device";
+    setPendingDeviceConfirm({ kind: "remove", deviceId, name });
+  };
 
-    if (!window.confirm(`Unpair ${name} from your account?`)) return;
-
-    await removeDevice(deviceId);
+  const executeDeviceConfirm = async () => {
+    if (!pendingDeviceConfirm) return;
+    setConfirmBusy(true);
+    try {
+      if (pendingDeviceConfirm.kind === "status") {
+        await updateDeviceStatus(pendingDeviceConfirm.deviceId, pendingDeviceConfirm.nextStatus);
+      } else {
+        await removeDevice(pendingDeviceConfirm.deviceId);
+      }
+      setPendingDeviceConfirm(null);
+    } catch (e) {
+      setFeedback({
+        type: "error",
+        message: e?.response?.data?.message || "Failed to update device settings. Please try again.",
+      });
+    } finally {
+      setConfirmBusy(false);
+    }
   };
 
   // Readiness Checklist Calculation
@@ -257,7 +286,7 @@ export default function Settings() {
         {feedback && (
           <div
             role="alert"
-            className={`flex items-center justify-between gap-3 rounded-[var(--card-radius)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
+            className={`flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
               feedback.type === "success"
                 ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
@@ -648,7 +677,7 @@ export default function Settings() {
                   aria-pressed={theme === "light"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
                       <TbSun className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -665,7 +694,7 @@ export default function Settings() {
                   aria-pressed={theme === "dark"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
                       <TbMoon className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -682,7 +711,7 @@ export default function Settings() {
                   aria-pressed={theme === "system"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]">
                       <TbDeviceDesktop className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -725,6 +754,85 @@ export default function Settings() {
           </div>
         )}
       </div>
+
+      {pendingDeviceConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="device-confirm-title"
+          onClick={() => !confirmBusy && setPendingDeviceConfirm(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} />
+                </div>
+                <div>
+                  <h3 id="device-confirm-title" className="text-sm font-bold text-[var(--color-text)]">
+                    {pendingDeviceConfirm.kind === "remove"
+                      ? `Unpair ${pendingDeviceConfirm.name}?`
+                      : `${pendingDeviceConfirm.nextStatus === "inactive" ? "Deactivate" : "Activate"} ${pendingDeviceConfirm.name}?`}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                    {pendingDeviceConfirm.kind === "remove"
+                      ? "This device will stop telemetry links and emergency alerts until you pair it again."
+                      : pendingDeviceConfirm.nextStatus === "inactive"
+                        ? "Telemetry alerts from this wearable will pause until you reactivate it."
+                        : "This wearable will resume telemetry monitoring and SOS forwarding."}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close confirmation dialog"
+                disabled={confirmBusy}
+                onClick={() => setPendingDeviceConfirm(null)}
+                className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+              >
+                <TbX className="h-4 w-4" strokeWidth={1.85} />
+              </button>
+            </div>
+
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={confirmBusy}
+                onClick={() => setPendingDeviceConfirm(null)}
+                className="w-auto px-4"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant={
+                  pendingDeviceConfirm.kind === "remove" ||
+                  pendingDeviceConfirm.nextStatus === "inactive"
+                    ? "danger"
+                    : "primary"
+                }
+                disabled={confirmBusy}
+                onClick={executeDeviceConfirm}
+                className="w-auto px-4"
+              >
+                {confirmBusy
+                  ? "Updating…"
+                  : pendingDeviceConfirm.kind === "remove"
+                    ? "Unpair Device"
+                    : pendingDeviceConfirm.nextStatus === "inactive"
+                      ? "Deactivate"
+                      : "Activate"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </AppLayout>
   );
 }

@@ -57,7 +57,7 @@ function RouteLoadingFallback() {
     <div
       role="status"
       aria-label="Loading TrailGuard module"
-      className="relative flex min-h-screen items-center justify-center bg-[var(--color-bg)] text-[var(--color-text)]"
+      className="relative flex min-h-svh items-center justify-center bg-[var(--color-bg)] text-[var(--color-text)]"
     >
       <div className="fixed inset-x-0 top-0 h-0.5 overflow-hidden bg-[var(--color-border)]">
         <div className="h-full w-1/2 animate-shimmer bg-[var(--action-primary)]" />

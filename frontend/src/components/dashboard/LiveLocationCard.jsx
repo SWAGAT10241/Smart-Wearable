@@ -71,7 +71,7 @@ export default function LiveLocationCard({
         className={
           isExpanded
             ? "fixed inset-3 sm:inset-6 z-[110] flex flex-col rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-[var(--card-padding)] shadow-2xl"
-            : "flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-all"
+            : "flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-colors"
         }
       >
         {/* Header with GNSS Status & Expand Control */}

@@ -1024,7 +1024,7 @@ export default function Landing() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+    <div className="relative min-h-svh bg-[var(--surface-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       {/* Full-Width Sticky Navigation Bar */}
       <header className="sticky top-0 z-50 border-b border-[var(--border-default)] bg-[var(--surface-canvas)]/90 text-[var(--text-primary)] backdrop-blur-md transition-colors duration-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1115,7 +1115,7 @@ export default function Landing() {
 
               <button
                 type="button"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                 aria-expanded={menuOpen}
                 aria-controls="landing-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
