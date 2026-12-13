@@ -203,7 +203,7 @@ export default function ActiveRescueQueueModal({
               disabled={loading}
               aria-label="Refresh active incidents"
               title="Refresh queue"
-              className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
               <TbRefresh
                 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -215,7 +215,7 @@ export default function ActiveRescueQueueModal({
               onClick={onClose}
               aria-label="Close rescue modal"
               title="Close modal"
-              className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
             >
               <TbX className="h-4 w-4" strokeWidth={1.85} />
             </button>
