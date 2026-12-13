@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { TbArrowRight, TbWalk } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
 import SensorDetailModal from "../components/dashboard/SensorDetailModal";
+import ActivityDetailModal from "../components/dashboard/ActivityDetailModal";
 import {
   QuickStatsGridSkeleton,
   LiveMapSkeleton,
   RecentEventsSkeleton,
+  ActivityStripSkeleton,
 } from "../components/common/Skeleton";
+import ErrorMessage from "../components/common/ErrorMessage";
 import LiveLocationCard from "../components/dashboard/LiveLocationCard";
 import RecentEventsCard from "../components/dashboard/RecentEventsCard";
 import { SENSOR_STYLES } from "../components/StatCard";
@@ -30,6 +32,7 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { selectedDeviceId, selectedDevice } = useDevices();
   const [activeSensorIndex, setActiveSensorIndex] = useState(null);
+  const [isActivityOpen, setIsActivityOpen] = useState(false);
 
   const {
     hr,
@@ -55,6 +58,8 @@ export default function Dashboard() {
     notifications,
     lastSeen,
     loading,
+    error,
+    refreshDashboard,
   } = useDashboardData(selectedDeviceId);
 
   // Dynamic physiological & environmental status evaluators
@@ -304,6 +309,15 @@ export default function Dashboard() {
           notifications={notifications}
         />
 
+        {error && (
+          <ErrorMessage
+            title="Telemetry sync unavailable"
+            message={error}
+            onRetry={refreshDashboard}
+            retrying={loading}
+          />
+        )}
+
         {/* High Priority: Live Field Location & Incident Monitor */}
         {loading ? (
           <section className="grid min-h-0 flex-1 gap-[var(--page-section-gap)] xl:grid-cols-[1.45fr_minmax(var(--dash-events-col-min-width),0.8fr)]">
@@ -340,48 +354,53 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Low Priority: Slim Activity Summary Link Strip -> /activity */}
+        {/* Low Priority: Slim Click-to-Open Activity Summary Strip */}
         <section className="shrink-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] px-4 py-3 shadow-[var(--shadow-card)]">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono">
-              <span className="inline-flex items-center gap-2 font-bold text-[var(--color-text)]">
-                <TbWalk className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
-                Today&apos;s Activity
-              </span>
-              <span className="text-[var(--color-text-secondary)]">
-                Distance:{" "}
-                <strong className="text-[var(--color-text)] tabular-nums">
-                  {activity.distance != null ? `${Number(activity.distance).toFixed(1)} km` : "--"}
-                </strong>
-              </span>
-              <span className="text-[var(--color-text-secondary)]">
-                Duration:{" "}
-                <strong className="text-[var(--color-text)] tabular-nums">
-                  {activity.duration ?? "--"}
-                </strong>
-              </span>
-              <span className="hidden sm:inline text-[var(--color-text-secondary)]">
-                Elevation:{" "}
-                <strong className="text-[var(--color-text)] tabular-nums">
-                  {activity.elevationGain != null ? `${Math.round(activity.elevationGain)} m` : "--"}
-                </strong>
-              </span>
-              <span className="hidden md:inline text-[var(--color-text-secondary)]">
-                Calories:{" "}
-                <strong className="text-[var(--color-text)] tabular-nums">
-                  {calories != null ? `${Math.round(calories)} kcal` : "--"}
-                </strong>
-              </span>
-            </div>
+          {loading ? (
+            <ActivityStripSkeleton />
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] px-4 py-3 shadow-[var(--shadow-card)]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono">
+                <span className="inline-flex items-center gap-2 font-bold text-[var(--color-text)]">
+                  <TbWalk className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
+                  Today&apos;s Activity
+                </span>
+                <span className="text-[var(--color-text-secondary)]">
+                  Distance:{" "}
+                  <strong className="text-[var(--color-text)] tabular-nums">
+                    {activity.distance != null ? `${Number(activity.distance).toFixed(1)} km` : "--"}
+                  </strong>
+                </span>
+                <span className="text-[var(--color-text-secondary)]">
+                  Duration:{" "}
+                  <strong className="text-[var(--color-text)] tabular-nums">
+                    {activity.duration ?? "--"}
+                  </strong>
+                </span>
+                <span className="hidden sm:inline text-[var(--color-text-secondary)]">
+                  Elevation:{" "}
+                  <strong className="text-[var(--color-text)] tabular-nums">
+                    {activity.elevationGain != null ? `${Math.round(activity.elevationGain)} m` : "--"}
+                  </strong>
+                </span>
+                <span className="hidden md:inline text-[var(--color-text-secondary)]">
+                  Calories:{" "}
+                  <strong className="text-[var(--color-text)] tabular-nums">
+                    {calories != null ? `${Math.round(calories)} kcal` : "--"}
+                  </strong>
+                </span>
+              </div>
 
-            <Link
-              to="/activity"
-              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)]"
-            >
-              <span>Open Activity</span>
-              <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
-            </Link>
-          </div>
+              <button
+                type="button"
+                onClick={() => setIsActivityOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+              >
+                <span>Activity Details</span>
+                <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+              </button>
+            </div>
+          )}
         </section>
       </div>
 
@@ -391,6 +410,15 @@ export default function Dashboard() {
         activeIndex={activeSensorIndex}
         onSelectIndex={setActiveSensorIndex}
         onClose={() => setActiveSensorIndex(null)}
+      />
+
+      {/* Focused Trail Activity Modal */}
+      <ActivityDetailModal
+        isOpen={isActivityOpen}
+        onClose={() => setIsActivityOpen(false)}
+        activity={activity}
+        calories={calories}
+        trail={trail}
       />
     </AppLayout>
   );

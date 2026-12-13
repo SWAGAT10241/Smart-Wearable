@@ -1,46 +1,66 @@
-import { useState } from "react";
-import { TbAlertTriangle, TbBell } from "react-icons/tb";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { TbAlertTriangle, TbArrowRight, TbBell } from "react-icons/tb";
 
 export default function NotificationBell({ notifications = [] }) {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
   const hasNotifications = notifications.length > 0;
 
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       <button
         type="button"
         aria-label="Notifications"
+        aria-expanded={open}
+        aria-haspopup="menu"
         onClick={() => setOpen((prev) => !prev)}
-        className="
-          relative flex h-10 w-10 items-center justify-center
-          rounded-lg border border-transparent bg-transparent text-[var(--color-text-secondary)]
-          transition-colors duration-120 hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)]
-        "
+        className="relative flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-colors duration-120 hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
       >
         <TbBell size={20} strokeWidth={1.85} />
 
         {hasNotifications && (
-          <span className="absolute right-[7px] top-[6px] inline-flex h-2.5 w-2.5 rounded-full border-2 border-[var(--color-bg)] bg-red-500" />
+          <span className="absolute right-[7px] top-[6px] inline-flex h-2.5 w-2.5 rounded-full border-2 border-[var(--color-bg)] bg-[var(--action-destructive)]" />
         )}
       </button>
 
       {open && (
         <div
-          className="
-            absolute right-0 top-12 z-50 w-[340px]
-            overflow-hidden rounded-[var(--popover-radius)]
-            border border-[var(--color-border)]
-            bg-[var(--color-surface)]
-            shadow-xl
-          "
+          role="region"
+          aria-label="Recent alert notifications"
+          className="absolute right-0 top-12 z-50 w-[320px] sm:w-[340px] overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-xl"
         >
-          <div className="flex items-center justify-between border-b border-[var(--color-border)] px-[var(--popover-padding)] py-[var(--space-3)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-default)] px-4 py-3">
             <h3 className="text-sm font-semibold text-[var(--color-text)]">
               Notifications
             </h3>
 
             {hasNotifications && (
-              <span className="rounded-full bg-red-50 px-2 py-1 text-[var(--font-size-3xs)] font-semibold text-red-600">
+              <span className="rounded-[var(--radius-sm)] border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-700 dark:text-rose-400">
                 {notifications.length} new
               </span>
             )}
@@ -48,7 +68,7 @@ export default function NotificationBell({ notifications = [] }) {
 
           {notifications.length === 0 ? (
             <div className="px-4 py-8 text-center">
-              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-alt)]">
+              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)]">
                 <TbBell
                   size={20}
                   strokeWidth={1.85}
@@ -57,7 +77,7 @@ export default function NotificationBell({ notifications = [] }) {
               </div>
 
               <p className="text-sm font-medium text-[var(--color-text)]">
-                You're all caught up
+                You&apos;re all caught up
               </p>
 
               <p className="mt-1 text-xs text-[var(--color-text-muted)]">
@@ -65,39 +85,52 @@ export default function NotificationBell({ notifications = [] }) {
               </p>
             </div>
           ) : (
-            <div className="max-h-[360px] overflow-y-auto">
+            <div className="max-h-[340px] overflow-y-auto divide-y divide-[var(--border-default)]">
               {notifications.map((notification) => (
-                <div
+                <Link
                   key={notification.id}
-                  className="
-                    border-b border-[var(--color-border)]
-                    px-[var(--space-4)] py-[var(--space-3)] transition
-                    hover:bg-[var(--color-surface-alt)]
-                  "
+                  to="/history"
+                  onClick={() => setOpen(false)}
+                  className="flex gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
                 >
-                  <div className="flex gap-[var(--space-3)]">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-red-500/10 text-red-500">
-                      <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--color-text)]">
-                        {notification.title}
-                      </p>
-
-                      <p className="mt-1 text-xs leading-5 text-[var(--color-text-secondary)]">
-                        {notification.message}
-                      </p>
-
-                      {notification.time && (
-                        <p className="mt-1 text-[var(--font-size-3xs)] text-[var(--color-text-muted)]">
-                          {notification.time}
-                        </p>
-                      )}
-                    </div>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                    <TbAlertTriangle
+                      className="h-4.5 w-4.5"
+                      strokeWidth={1.85}
+                      aria-hidden="true"
+                    />
                   </div>
-                </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--color-text)] truncate">
+                      {notification.title}
+                    </p>
+
+                    <p className="mt-0.5 text-xs leading-snug text-[var(--color-text-secondary)]">
+                      {notification.message}
+                    </p>
+
+                    {notification.time && (
+                      <p className="mt-1 font-mono text-[10px] text-[var(--color-text-muted)]">
+                        {notification.time}
+                      </p>
+                    )}
+                  </div>
+                </Link>
               ))}
+            </div>
+          )}
+
+          {hasNotifications && (
+            <div className="border-t border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-2.5 text-right">
+              <Link
+                to="/history"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+              >
+                <span>View Incident History</span>
+                <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+              </Link>
             </div>
           )}
         </div>

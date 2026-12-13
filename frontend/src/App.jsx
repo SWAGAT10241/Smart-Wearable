@@ -54,11 +54,18 @@ registerRouteLoaders({
 
 function RouteLoadingFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-[#070D1B]">
-      <div className="flex flex-col items-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent" />
-        <span className="font-mono text-[11px] tracking-widest text-slate-500 dark:text-slate-400">
-          INITIALIZING MODULE…
+    <div
+      role="status"
+      aria-label="Loading TrailGuard module"
+      className="relative flex min-h-screen items-center justify-center bg-[var(--color-bg)] text-[var(--color-text)]"
+    >
+      <div className="fixed inset-x-0 top-0 h-0.5 overflow-hidden bg-[var(--color-border)]">
+        <div className="h-full w-1/2 animate-shimmer bg-[var(--action-primary)]" />
+      </div>
+      <div className="flex flex-col items-center gap-3 px-4 text-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--action-primary)] border-t-transparent" />
+        <span className="font-mono text-[11px] font-semibold tracking-widest text-[var(--color-text-secondary)]">
+          LOADING TRAILGUARD WORKSPACE…
         </span>
       </div>
     </div>

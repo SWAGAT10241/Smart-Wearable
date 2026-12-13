@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { historyRequestsApi } from "../../lib/apiClient";
 import {
-  PiCalendarBlank,
-  PiCheckCircle,
-  PiClock,
-  PiCloudArrowDown,
-  PiXCircle,
-} from "react-icons/pi";
+  TbCalendar,
+  TbCircleCheck,
+  TbCircleX,
+  TbClock,
+  TbCloudDownload,
+} from "react-icons/tb";
 
 function toDateInputValue(date) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -162,13 +162,13 @@ export default function HistorySharePanel({
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
+    <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-          <PiCalendarBlank className="h-4 w-4 text-teal-400" />
+          <TbCalendar className="h-4 w-4 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
           <span>Custom Date Range & Consent Pull (7-Day Max)</span>
           {customWindow?.from && (
-            <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[10px] text-teal-400">
+            <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-700 dark:text-teal-400">
               Custom Window Active
             </span>
           )}
@@ -189,10 +189,10 @@ export default function HistorySharePanel({
           {feedback && (
             <div
               role="status"
-              className={`rounded-md border px-3 py-2 text-xs font-medium ${
+              className={`rounded-[var(--radius-md)] border px-3 py-2 text-xs font-medium ${
                 feedback.type === "error"
-                  ? "border-red-500/30 bg-red-500/10 text-red-400"
-                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
               }`}
             >
               {feedback.text}
@@ -206,7 +206,7 @@ export default function HistorySharePanel({
                 type="datetime-local"
                 value={fromInput}
                 onChange={(e) => setFromInput(e.target.value)}
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
               />
             </label>
 
@@ -216,7 +216,7 @@ export default function HistorySharePanel({
                 type="datetime-local"
                 value={toInput}
                 onChange={(e) => setToInput(e.target.value)}
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
               />
             </label>
 
@@ -228,7 +228,7 @@ export default function HistorySharePanel({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g. Pre-incident trail review"
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/50 focus:outline-none"
               />
             </label>
 
@@ -243,9 +243,9 @@ export default function HistorySharePanel({
                 type="button"
                 disabled={busy || !deviceId}
                 onClick={handleRequestFromUser}
-                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-transparent hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
               >
-                <PiCloudArrowDown className="h-3.5 w-3.5" />
+                <TbCloudDownload className="h-3.5 w-3.5" strokeWidth={1.85} />
                 <span>Request From User</span>
               </button>
             </div>
@@ -253,14 +253,14 @@ export default function HistorySharePanel({
 
           {/* Pending Requests for Device Owner */}
           {pending.length > 0 && (
-            <div className="space-y-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            <div className="space-y-1.5 rounded-[var(--radius-md)] border border-amber-500/30 bg-amber-500/10 p-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Pending Consent Requests ({pending.length})
               </div>
               {pending.map((reqItem) => (
                 <div
                   key={reqItem.requestId}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-[var(--text-primary)]">
@@ -276,18 +276,18 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "approve")}
-                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-500 bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-transparent hover:text-emerald-400 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer"
                     >
-                      <PiCheckCircle className="h-3.5 w-3.5" />
+                      <TbCircleCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
                       <span>Approve</span>
                     </button>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "reject")}
-                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer"
                     >
-                      <PiXCircle className="h-3.5 w-3.5" />
+                      <TbCircleX className="h-3.5 w-3.5" strokeWidth={1.85} />
                       <span>Decline</span>
                     </button>
                   </div>
@@ -306,11 +306,11 @@ export default function HistorySharePanel({
                 {outgoing.slice(0, 4).map((item) => (
                   <div
                     key={item.requestId}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                        <PiClock className="h-3.5 w-3.5 text-teal-400 shrink-0" />
+                        <TbClock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
                         <span className="truncate">
                           {new Date(item.windowStart).toLocaleDateString()} –{" "}
                           {new Date(item.windowEnd).toLocaleDateString()}
@@ -326,12 +326,12 @@ export default function HistorySharePanel({
                         type="button"
                         disabled={busy}
                         onClick={() => handleViewSnapshot(item.requestId)}
-                        className="shrink-0 rounded-lg border border-teal-500/35 bg-teal-500/15 px-2.5 py-1 text-[11px] font-semibold text-teal-400 hover:bg-teal-500/25 cursor-pointer"
+                        className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/35 bg-teal-500/15 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/25 cursor-pointer"
                       >
                         Load Snapshot
                       </button>
                     ) : (
-                      <span className="shrink-0 rounded-md border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                      <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                         {item.status}
                       </span>
                     )}

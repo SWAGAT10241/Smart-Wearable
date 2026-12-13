@@ -46,9 +46,15 @@
           var prefersDark =
             window.matchMedia &&
             window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "dark";
-          document.documentElement.classList.add(theme);
-          document.documentElement.style.backgroundColor = theme === "dark" ? "#070D1B" : "#F8FAFC";
+          var resolved =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(resolved);
+          document.documentElement.style.backgroundColor = resolved === "dark" ? "#070D1B" : "#F8FAFC";
         } catch (e) {}
       })();
     </script>

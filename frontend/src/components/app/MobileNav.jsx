@@ -1,10 +1,9 @@
-import { TbActivityHeartbeat, TbClock, TbSettings, TbWalk } from "react-icons/tb";
+import { TbActivityHeartbeat, TbClock, TbSettings } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
 import { prefetchRoute } from "../../utils/prefetch";
 
 const items = [
   { to: "/dashboard", label: "Dashboard", Icon: TbActivityHeartbeat },
-  { to: "/activity", label: "Activity", Icon: TbWalk },
   { to: "/history", label: "History", Icon: TbClock },
   { to: "/settings", label: "Settings", Icon: TbSettings },
 ];

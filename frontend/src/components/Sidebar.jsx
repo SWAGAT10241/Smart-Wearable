@@ -16,7 +16,6 @@ import {
   TbMoon,
   TbSettings,
   TbSun,
-  TbWalk,
 } from "react-icons/tb";
 import { triggerOnboardingTour } from "../lib/onboardingTour";
 
@@ -34,12 +33,6 @@ const OPERATIONS_NAV_ITEMS = [
     label: "Dashboard",
     icon: TbLayoutDashboard,
     hasAlertBadge: true,
-  },
-  {
-    to: "/activity",
-    label: "Activity",
-    icon: TbWalk,
-    hasAlertBadge: false,
   },
   {
     to: "/history",
