@@ -37,3 +37,12 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) an
 ### 5. Single Source of Truth
 - **Primitives & Semantics:** All tokens must be declared in `frontend/src/index.css` under Layer 1 (Primitives) and Layer 2 (Semantics).
 - **Never inline hardcoded ad-hoc color strings** into components when an existing CSS custom property (`var(--color-primary-500)`, `var(--surface-card)`) or semantic OKLCH token exists.
+
+---
+
+### 6. Visual Hierarchy & 60-30-10 Color Proportion Budget
+- **Rule:** All application surfaces, dashboards, modals, and coachmarks must maintain a strict **60-30-10 perceptual visual balance** across Light and Dark modes:
+  - **60% Neutral Canvas & Legible Copy (`--surface-canvas`, `--surface-card`, `--text-primary`):** Uncluttered matte workspace background and primary text so telemetry and routes breathe without color fatigue.
+  - **30% Structural Surfaces & Framing (`--surface-elevated`, `--border-default`, `--text-secondary`):** Card headers, muted metadata, dividers, input wells, and subtle inactive segments.
+  - **10% High-Signal Accents & Alerts (`--action-primary`, `--status-optimal`, `--status-warning`, `--action-destructive`):** Reserved strictly for primary CTAs, active route/tab indicators, active focus rings, and genuine safety/incident alerts.
+- **Prohibition:** Never wrap entire sections, secondary labels, decorative hints, or coachmark cards in saturated cyan/teal fills, glow shadows, or competing borders. If an element is informational rather than primary or critical, style it inside the 60% / 30% matte neutral tier.

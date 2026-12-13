@@ -1,55 +1,98 @@
 import { createContext, useContext, useEffect, useState } from "react";
+
 const ThemeContext = createContext();
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    // 1. User's manual selection in localStorage takes top priority
+
+const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
+
+function getSystemPrefersDark() {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia(DARK_MEDIA_QUERY).matches;
+  }
+  return true;
+}
+
+function getInitialTheme() {
+  try {
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
+    if (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system") {
       return savedTheme;
     }
-    // 2. If no saved choice, automatically match user's OS / device theme
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+  } catch {
+    // Ignore storage access errors
+  }
+  return "system";
+}
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [systemPrefersDark, setSystemPrefersDark] = useState(getSystemPrefersDark);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return undefined;
     }
-    // 3. Safe fallback
-    return "dark";
-  });
+    const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY);
+    setSystemPrefersDark(mediaQuery.matches);
+
+    const handleChange = (event) => {
+      setSystemPrefersDark(event.matches);
+    };
+
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", handleChange);
+      return () => mediaQuery.removeEventListener("change", handleChange);
+    }
+    if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(handleChange);
+      return () => mediaQuery.removeListener(handleChange);
+    }
+    return undefined;
+  }, []);
+
+  const resolvedTheme =
+    theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme;
+  const isDark = resolvedTheme === "dark";
+
   useEffect(() => {
     const root = document.documentElement;
-    // Remove previous theme
     root.classList.remove("light", "dark");
-    // Add current theme
-    root.classList.add(theme);
-    // Save preference
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    root.classList.add(resolvedTheme);
+    root.style.backgroundColor = "";
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme, resolvedTheme]);
+
   const toggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+    setTheme(isDark ? "light" : "dark");
   };
-  const setLightTheme = () => {
-    setTheme("light");
-  };
-  const setDarkTheme = () => {
-    setTheme("dark");
-  };
+
+  const setLightTheme = () => setTheme("light");
+  const setDarkTheme = () => setTheme("dark");
+  const setSystemTheme = () => setTheme("system");
+
   return (
     <ThemeContext.Provider
       value={{
         theme,
         themeMode: theme,
+        resolvedTheme,
+        systemTheme: systemPrefersDark ? "dark" : "light",
         setTheme,
         toggleTheme,
         setLightTheme,
         setDarkTheme,
-        isDark: theme === "dark",
+        setSystemTheme,
+        isDark,
       }}
     >
       {children}
     </ThemeContext.Provider>
   );
 }
+
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
