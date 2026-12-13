@@ -32,7 +32,10 @@ export default function CompleteProfile() {
     setError('');
     setBusy(true);
     try {
-      await completeProfile(form);
+      await completeProfile({
+        ...form,
+        emergencyContactName: String(form.emergencyContactName || '').trim(),
+      });
       setCompleted(true);
     } catch (err) {
       setError(err.message || 'Something went wrong');
@@ -43,7 +46,7 @@ export default function CompleteProfile() {
 
   if (completed) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-5 py-10">
+      <div className="flex min-h-svh items-center justify-center px-5 py-10">
         <div className="tg-formcard tg-formcard--card text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-500">
             <TbShieldCheck className="h-6 w-6" strokeWidth={1.85} />
@@ -70,7 +73,7 @@ export default function CompleteProfile() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-5 py-10">
+    <div className="flex min-h-svh items-center justify-center px-5 py-10">
       <form className="tg-formcard tg-formcard--card" onSubmit={onSubmit}>
         <div className="flex items-center justify-between gap-2">
           <span className="tg-badge-pill">ONE LAST STEP</span>
@@ -82,7 +85,7 @@ export default function CompleteProfile() {
         {/* Goal-Gradient Progress Meter */}
         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
           <div
-            className="h-full rounded-full bg-[var(--action-primary)] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--action-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ width: `${Math.max(8, completionPct)}%` }}
           />
         </div>

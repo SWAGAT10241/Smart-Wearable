@@ -17,6 +17,7 @@ import { Badge } from "../components/ui/badge";
 import { useAuth } from "../context/AuthContext";
 import { authApi } from "../lib/apiClient";
 import { isProfileComplete } from "../lib/profileCompletion";
+import { cleanEmail } from "../utils/sanitizeEmail";
 
 export default function Login() {
   const { login } = useAuth();
@@ -35,7 +36,7 @@ export default function Login() {
     setBusy(true);
 
     try {
-      const user = await login(form.email, form.password);
+      const user = await login(cleanEmail(form.email), form.password);
       navigate(isProfileComplete(user) ? "/dashboard" : "/complete-profile");
     } catch (err) {
       setError(err.message || "Invalid email or password");

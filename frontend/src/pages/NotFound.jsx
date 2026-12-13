@@ -40,7 +40,7 @@ export default function NotFound() {
   ];
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-4 py-12 text-[var(--color-text)] transition-colors duration-200">
+    <main className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-[var(--color-bg)] px-4 py-12 text-[var(--color-text)] transition-colors duration-200">
       <div
         className="pointer-events-none fixed inset-0 z-0 tg-topographic-mesh"
         aria-hidden="true"

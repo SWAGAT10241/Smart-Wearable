@@ -206,7 +206,7 @@ export default function HistorySharePanel({
                 type="datetime-local"
                 value={fromInput}
                 onChange={(e) => setFromInput(e.target.value)}
-                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]/50"
               />
             </label>
 
@@ -216,7 +216,7 @@ export default function HistorySharePanel({
                 type="datetime-local"
                 value={toInput}
                 onChange={(e) => setToInput(e.target.value)}
-                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]/50"
               />
             </label>
 
@@ -228,14 +228,14 @@ export default function HistorySharePanel({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g. Pre-incident trail review"
-                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/50 focus:outline-none"
+                className="rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]/50"
               />
             </label>
 
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="submit"
-                className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
+                className="whitespace-nowrap rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] cursor-pointer"
               >
                 Apply Range
               </button>
@@ -243,7 +243,7 @@ export default function HistorySharePanel({
                 type="button"
                 disabled={busy || !deviceId}
                 onClick={handleRequestFromUser}
-                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
+                className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
               >
                 <TbCloudDownload className="h-3.5 w-3.5" strokeWidth={1.85} />
                 <span>Request From User</span>

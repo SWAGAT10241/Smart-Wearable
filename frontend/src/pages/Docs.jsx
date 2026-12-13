@@ -100,7 +100,7 @@ export default function Docs() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
+      className={`min-h-svh transition-colors duration-300 ${
         isDark ? "bg-[#070D1B] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
       }`}
     >

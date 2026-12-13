@@ -317,7 +317,7 @@ export default function OnboardingTour() {
             type="button"
             onClick={() => handleClose("dismiss")}
             aria-label="Close guided tour"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
+            className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
           >
             <TbX className="h-4 w-4" strokeWidth={1.85} />
           </button>
@@ -327,24 +327,28 @@ export default function OnboardingTour() {
         <div className="mt-3 flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-elevated)]">
             <div
-              className="h-full rounded-full bg-[var(--action-primary)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              className="h-full rounded-full bg-[var(--action-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          <div className="flex items-center gap-1" aria-label="Jump to guide step">
+          <div className="flex items-center" aria-label="Jump to guide step">
             {ONBOARDING_STEPS.map((step, idx) => (
               <button
                 key={step.id}
                 type="button"
                 onClick={() => setStepIndex(idx)}
                 aria-label={`Go to step ${idx + 1}: ${step.title}`}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === stepIndex
-                    ? "w-4 bg-[var(--action-primary)]"
-                    : "w-1.5 bg-[var(--border-strong)] hover:bg-[var(--color-text-muted)]"
-                }`}
-              />
+                className="group flex h-8 items-center justify-center px-1 cursor-pointer rounded-[var(--btn-radius)]"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-[width,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    idx === stepIndex
+                      ? "w-4 bg-[var(--action-primary)]"
+                      : "w-1.5 bg-[var(--border-strong)] group-hover:bg-[var(--color-text-muted)]"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

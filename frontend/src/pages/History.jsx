@@ -601,7 +601,7 @@ export default function History() {
                         setCurrentPage(1);
                       }}
                       placeholder="Search time, severity, status..."
-                      className="w-full lg:w-52 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] py-1.5 pl-8 pr-7 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/50 focus:outline-none"
+                      className="w-full lg:w-52 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] py-1.5 pl-8 pr-8 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]/50"
                     />
                     {fallSearchQuery && (
                       <button
@@ -611,7 +611,7 @@ export default function History() {
                           setFallSearchQuery("");
                           setCurrentPage(1);
                         }}
-                        className="absolute right-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                       >
                         <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
                       </button>
@@ -854,7 +854,7 @@ export default function History() {
                         aria-label="Previous incidents page"
                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                         disabled={safeCurrentPage <= 1}
-                        className="flex h-7 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                        className="flex h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-3 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                       >
                         <TbChevronLeft className="h-3.5 w-3.5" strokeWidth={1.85} />
                         <span>Prev</span>
@@ -870,7 +870,7 @@ export default function History() {
                         aria-label="Next incidents page"
                         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                         disabled={safeCurrentPage >= totalPages}
-                        className="flex h-7 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                        className="flex h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-3 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                       >
                         <span>Next</span>
                         <TbChevronRight className="h-3.5 w-3.5" strokeWidth={1.85} />

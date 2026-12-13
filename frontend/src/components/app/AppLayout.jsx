@@ -5,7 +5,7 @@ import OnboardingTour from "../common/OnboardingTour";
 
 export default function AppLayout({ children }) {
   return (
-    <div className="relative flex min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-200">
+    <div className="relative flex min-h-svh bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-200">
       {/* Topographic Elevation Mesh Canvas */}
       <div
         className="pointer-events-none fixed inset-0 z-0 tg-topographic-mesh"

@@ -349,7 +349,7 @@ export default function PairDevicePanel({
       {/* Goal-Gradient Pairing Bar */}
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
         <div
-          className="h-full rounded-full bg-teal-500 transition-all duration-300"
+          className="h-full rounded-full bg-teal-500 transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{ width: `${stepPct}%` }}
         />
       </div>
@@ -393,7 +393,7 @@ export default function PairDevicePanel({
           <button
             type="button"
             onClick={cancelScan}
-            className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors cursor-pointer"
+            className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors cursor-pointer"
           >
             Cancel scan
           </button>
@@ -424,7 +424,7 @@ export default function PairDevicePanel({
           </div>
           <Link
             to="/dashboard"
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--btn-radius)] border border-emerald-600 bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+            className="inline-flex whitespace-nowrap shrink-0 items-center justify-center gap-1.5 rounded-[var(--btn-radius)] border border-emerald-600 bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
           >
             <span>Open Dashboard</span>
             <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
@@ -449,7 +449,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={scanQrCode}
           disabled={busy || cameraOpen}
-          className="rounded-lg border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
+          className="whitespace-nowrap rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
         >
           Scan pairing QR
         </button>
@@ -457,7 +457,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={connectAndPair}
           disabled={busy || !qrData || Boolean(bluetoothError)}
-          className="rounded-lg border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-on-action)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
+          className="whitespace-nowrap rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-on-action)] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] transition-colors disabled:opacity-50 cursor-pointer"
         >
           {busy ? "Pairing…" : "Connect and pair"}
         </button>

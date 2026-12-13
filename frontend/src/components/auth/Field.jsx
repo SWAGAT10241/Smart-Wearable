@@ -68,7 +68,7 @@ export default function Field({
           className={`
             h-[var(--input-height)] w-full rounded-[var(--input-radius)] border border-[var(--color-border)]
             bg-[var(--color-surface)] px-[var(--input-padding-x)] text-[15px] text-[var(--color-text)] outline-none
-            transition-all placeholder:text-[var(--color-text-muted)]
+            transition-colors placeholder:text-[var(--color-text-muted)]
             focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/15
             disabled:cursor-not-allowed disabled:opacity-60
             ${isEmail || isPassword ? "pl-10" : ""}
@@ -80,10 +80,9 @@ export default function Field({
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center text-[20px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)] focus:outline-none focus:text-[var(--color-accent)]"
+            className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[var(--btn-radius)] text-[20px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:text-[var(--color-accent)] cursor-pointer"
             aria-label={showPassword ? "Hide password" : "Show password"}
             title={showPassword ? "Hide password" : "Show password"}
-            tabIndex={-1}
           >
             {showPassword ? <PiEyeSlash /> : <PiEye />}
           </button>

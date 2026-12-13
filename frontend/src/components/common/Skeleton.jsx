@@ -125,9 +125,9 @@ export function LiveMapSkeleton() {
    ========================================================================= */
 export function DeviceCardSkeleton() {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+    <div className="flex items-center justify-between rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
       <div className="flex items-center gap-3">
-        <Skeleton className="h-10 w-10" rounded="rounded-xl" />
+        <Skeleton className="h-10 w-10" rounded="rounded-[var(--radius-md)]" />
         <div className="space-y-1.5">
           <Skeleton className="h-4 w-32" rounded="rounded-md" />
           <Skeleton className="h-3 w-44" rounded="rounded-md" />
@@ -135,8 +135,8 @@ export function DeviceCardSkeleton() {
       </div>
 
       <div className="flex items-center gap-2">
-        <Skeleton className="h-7 w-16" rounded="rounded-lg" />
-        <Skeleton className="h-7 w-8" rounded="rounded-lg" />
+        <Skeleton className="h-7 w-16" rounded="rounded-[var(--btn-radius)]" />
+        <Skeleton className="h-7 w-8" rounded="rounded-[var(--btn-radius)]" />
       </div>
     </div>
   );
@@ -275,7 +275,7 @@ export function IncidentTimelineSkeleton({ rows = 3 }) {
       {Array.from({ length: rows }).map((_, idx) => (
         <div
           key={idx}
-          className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -287,7 +287,7 @@ export function IncidentTimelineSkeleton({ rows = 3 }) {
           <div className="flex items-center gap-2">
             <Skeleton className="h-5 w-20" rounded="rounded-md" />
             <Skeleton className="h-5 w-16" rounded="rounded-md" />
-            <Skeleton className="h-6 w-20" rounded="rounded-lg" />
+            <Skeleton className="h-6 w-20" rounded="rounded-[var(--btn-radius)]" />
           </div>
         </div>
       ))}
