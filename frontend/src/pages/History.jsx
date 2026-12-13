@@ -343,7 +343,7 @@ export default function History() {
                     key={item.label}
                     type="button"
                     onClick={() => handleRangeChange(item.hours)}
-                    className={`rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`min-h-[38px] rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                       isActive
                         ? "border border-teal-500/30 bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -360,7 +360,7 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh telemetry and incident history"
-              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <TbRefresh
                 className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-600 dark:text-teal-400" : ""}`}

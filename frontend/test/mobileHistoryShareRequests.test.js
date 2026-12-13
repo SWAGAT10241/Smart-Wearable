@@ -81,9 +81,11 @@ it("discards a stale loadPending result started before respond succeeds", async 
 });
 
 it("records local 7-day samples and sends bounded window slice on approval", async () => {
-  const inWindowTs = "2026-11-29T12:00:00.000Z";
-  const outOfWindowTs = "2026-11-26T00:00:00.000Z";
-  const nowMs = new Date("2026-12-01T12:00:00.000Z").getTime();
+  const nowMs = Date.now();
+  const inWindowTs = new Date(nowMs - 2 * 24 * 60 * 60 * 1000).toISOString();
+  const outOfWindowTs = new Date(nowMs - 5 * 24 * 60 * 60 * 1000).toISOString();
+  const windowStart = new Date(nowMs - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const windowEnd = new Date(nowMs - 1 * 24 * 60 * 60 * 1000).toISOString();
 
   recordTelemetrySample(
     "TG-200",
@@ -98,19 +100,15 @@ it("records local 7-day samples and sends bounded window slice on approval", asy
     nowMs,
   );
 
-  const slice = getWindowSlice(
-    "TG-200",
-    "2026-11-28T00:00:00.000Z",
-    "2026-11-30T00:00:00.000Z",
-  );
+  const slice = getWindowSlice("TG-200", windowStart, windowEnd);
   expect(slice.vitals).toHaveLength(1);
   expect(slice.vitals[0].heartRate).toBe(76);
 
   const req = {
     requestId: "req-approve",
     deviceId: "TG-200",
-    windowStart: "2026-11-28T00:00:00.000Z",
-    windowEnd: "2026-11-30T00:00:00.000Z",
+    windowStart,
+    windowEnd,
   };
   historyRequestsApi.pending.mockResolvedValueOnce([req]);
   historyRequestsApi.respond.mockResolvedValueOnce({
