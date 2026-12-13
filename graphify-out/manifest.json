@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
-    "mtime": 1796837937.611085,
-    "seen": 1796838540.2306051,
-    "ast_hash": "529b1fe01bac4bb31d34f148b384a3ad",
+    "mtime": 1797187398.5637085,
+    "seen": 1797187559.0457458,
+    "ast_hash": "a9bc1a0e293bb7e8a09c50dfb70a8c81",
     "semantic_hash": ""
   },
   "frontend/src/components/ActivitySummary.jsx": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/ProtectedRoute.jsx": {
-    "mtime": 1796240421.2371554,
-    "seen": 1796240490.285673,
-    "ast_hash": "ebdb67bc6b4171d532ba4aa3dcd11598",
+    "mtime": 1797187398.669737,
+    "seen": 1797187559.0457542,
+    "ast_hash": "193bbcbd0d6655cff326b5d376884347",
     "semantic_hash": ""
   },
   "frontend/src/components/Sidebar.jsx": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/ErrorMessage.jsx": {
-    "mtime": 1796562985.6283576,
-    "seen": 1796562987.003747,
-    "ast_hash": "c653bf413e917746ab6359ec8b24efbe",
+    "mtime": 1797187358.1816022,
+    "seen": 1797187559.0457752,
+    "ast_hash": "f551d525210df00646eb19ebe49fad7c",
     "semantic_hash": ""
   },
   "frontend/src/components/common/InfoRow.jsx": {
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "frontend/src/hooks/useDashboardData.js": {
-    "mtime": 1796147292.5413394,
-    "seen": 1796239309.742702,
-    "ast_hash": "b88f410840121581eab9c71d5235673c",
+    "mtime": 1797187340.7497904,
+    "seen": 1797187559.045813,
+    "ast_hash": "1d2b8a4677fd2b24f9dd1e0cb19436ac",
     "semantic_hash": ""
   },
   "frontend/src/hooks/useTelemetryHistory.js": {
@@ -588,15 +588,15 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Dashboard.jsx": {
-    "mtime": 1796839804.0400252,
-    "seen": 1796839920.611548,
-    "ast_hash": "f15d37994315af3715257f539a779b6d",
+    "mtime": 1797187358.2610362,
+    "seen": 1797187559.0458372,
+    "ast_hash": "3b7312b5cd61259dcc98948e1c72b4ee",
     "semantic_hash": ""
   },
   "frontend/src/pages/History.jsx": {
-    "mtime": 1796840559.6556485,
-    "seen": 1796840640.0578098,
-    "ast_hash": "402f44877753ea4966fcfbbd91452c87",
+    "mtime": 1797187399.0195992,
+    "seen": 1797187559.045839,
+    "ast_hash": "d78f407c2b9d451798ea16b4d260530a",
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/OAuthSuccess.jsx": {
-    "mtime": 1795136275.9883652,
-    "seen": 1795277841.760585,
-    "ast_hash": "ac670de9dc88dda2bc089570bd03f2d7",
+    "mtime": 1797187398.74795,
+    "seen": 1797187559.045844,
+    "ast_hash": "690bff80af5479c1933d38300de143fe",
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Settings.jsx": {
-    "mtime": 1796841952.9515352,
-    "seen": 1797184681.528502,
-    "ast_hash": "8f6820059b31c9d419abfe2ee7f1f856",
+    "mtime": 1797187398.9395123,
+    "seen": 1797187559.04585,
+    "ast_hash": "540109003f960e045d56aac3ecb7448e",
     "semantic_hash": ""
   },
   "frontend/src/utils/errors.js": {
@@ -2082,9 +2082,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/rescue/ActiveRescueQueueModal.jsx": {
-    "mtime": 1796838300.690233,
-    "seen": 1796838540.230658,
-    "ast_hash": "3dcc0d201ceb440afd4997f9ce949e34",
+    "mtime": 1797187398.8387196,
+    "seen": 1797187559.0458,
+    "ast_hash": "4bacd4abf121eb3f4154d367fdafe572",
     "semantic_hash": ""
   },
   "frontend/src/components/rescue/KinematicRiskBreakdown.jsx": {
@@ -2262,9 +2262,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/common/Skeleton.jsx": {
-    "mtime": 1796837924.564676,
-    "seen": 1796838540.230645,
-    "ast_hash": "78f9a94bbccf334921986dd5ab54111c",
+    "mtime": 1797187340.6455798,
+    "seen": 1797187559.0457861,
+    "ast_hash": "39348b2f128f6b5cb8d816b6852658ef",
     "semantic_hash": ""
   },
   "frontend/src/components/history/HistorySharePanel.jsx": {
@@ -2568,9 +2568,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Activity.jsx": {
-    "mtime": 1796839824.565587,
-    "seen": 1796839920.611543,
-    "ast_hash": "e9a2b4226f64745438088076cad87f87",
+    "mtime": 1797187358.3494642,
+    "seen": 1797187559.045832,
+    "ast_hash": "290c1436b4303e50f18d7e8f597c851b",
     "semantic_hash": ""
   },
   "frontend/test/dashboardHierarchy.test.jsx": {
@@ -2589,6 +2589,12 @@
     "mtime": 1797184594.0776186,
     "seen": 1797184681.5285351,
     "ast_hash": "41bfaf688a22062866f8e98d2dee0793",
+    "semantic_hash": ""
+  },
+  "frontend/test/loadingStates.test.jsx": {
+    "mtime": 1797187412.067336,
+    "seen": 1797187559.0458748,
+    "ast_hash": "cffbc5ef40fe8f524e7f8e430e5b27aa",
     "semantic_hash": ""
   },
   "backend/pnpm-lock.yaml": {
