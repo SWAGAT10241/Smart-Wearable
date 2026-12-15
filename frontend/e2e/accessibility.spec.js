@@ -4,6 +4,11 @@ import AxeBuilder from "@axe-core/playwright";
 test.describe("Safari/WebKit WCAG Accessibility Audits", () => {
   const routes = [
     { name: "Landing", path: "/" },
+    { name: "Docs", path: "/docs" },
+    { name: "Pricing", path: "/pricing" },
+    { name: "Pilot", path: "/pilot" },
+    { name: "Contact", path: "/contact" },
+    { name: "Compliance", path: "/compliance" },
     { name: "About", path: "/about" },
     { name: "Login", path: "/login" },
     { name: "Register", path: "/register" },
