@@ -226,3 +226,53 @@ Regardless of execution mode (interactive, auto, or background subagents), all A
 9. **Programmatic Enforcement & Audit Logging:** All write, edit, and execution actions are actively gated by `.agents/scripts/critical-section-guard.js`. Any violation is automatically aborted and logged to `.agents/logs/guardrail-audit.log`.
 10. **Atomic Small PR Workflow (No Mega-PRs):** Follow [.agents/rules/pr-workflow.md](.agents/rules/pr-workflow.md). Every task or feature must be broken down into small, isolated, atomic PRs (under 300 lines of functional diff) rather than bulk-merging massive changes at once.
 
+---
+
+## 9. Software Engineering Standards (SOLID, OOP & Clean Modularity)
+
+Every new module, service, driver, and React component must adhere to these design principles:
+
+- **Single Responsibility (SRP):** Keep Express routes (`routes/*`) limited to middleware & request wiring, controllers (`controllers/*`) to request/response orchestration, services (`services/*`) to domain logic, and utilities (`utils/*`) as pure leaf helpers (`no-circular-dependencies.md`).
+- **Open/Closed (OCP):** Extend variants via lookup tables, policy maps, and composable React primitives (`Button`, `Field`, `PublicPageLayout`, `ChartCard`) instead of branching `if/else` chains.
+- **Liskov Substitution (LSP):** Keep service adapters (notification channels, telemetry ingestors, storage codecs) drop-in compatible with explicit input/output contracts and `AppError`/`ApiError` failures.
+- **Interface Segregation (ISP):** Expose focused context hooks (`useAuth`, `useDevices`, `useLiveData`, `useTheme`) and narrow helper APIs rather than bloated god props.
+- **Dependency Inversion (DIP):** Depend on abstractions/configuration contracts rather than hardcoding concrete transports; `utils/*` must never import from `pages/*`, `components/*`, or `context/*`.
+- **OOP & State Encapsulation:** Classes and stateful modules (e.g., `AppError`, `ApiError`, `GPSKalmanFilter`, `KinematicFallDetector`, `BiometricAnalyzer`, hardware drivers) must encapsulate internal state invariants behind explicit methods and validate inputs at boundaries.
+
+---
+
+## 10. Accessibility (WCAG 2.1 AA) & Production-Readiness Standards
+
+- **Accessibility (WCAG 2.1 AA):**
+  - Full keyboard operability (`Tab`, `Enter`, `Space`, `Escape` for modals/popovers) with visible focus rings (`focus-visible:ring-2`).
+  - Proper landmarks, heading order (`h1` → `h2` → `h3`), `aria-pressed`, `aria-expanded`, `role="dialog"`, `role="tablist"`, and descriptive labels/alt text.
+  - Matte OKLCH contrast (`>= 4.5:1` for body text, `>= 3:1` for large text and interactive controls) verified across Light, Dark, and System themes and `390x844` / `1440x900` viewports with zero horizontal overflow.
+  - Automated validation via `@axe-core/playwright` (`frontend/e2e/accessibility.spec.js`).
+- **Production Readiness:**
+  - Validated environment variables via `backend/config/env.js` (never hardcode secrets or URLs).
+  - Fail-closed audit logging (`AUDIT_FAILURE` HTTP 500), cryptographic Ed25519 device verification, rate limiters intact, and redacted structured logging.
+  - Zero `rgba()` / `hsla()` / unscoped hex regressions in `frontend/src`, zero `dependency-cruiser` cycles, and passing tier builds/tests before merge (`./scripts/check-all.sh`).
+
+---
+
+## 11. 5-Role Agent Pipeline & Tool Configuration (Design to Deployment)
+
+All multi-step work routes cleanly across 5 operational roles using the repository's configured skills and MCP servers:
+
+| Role | Ownership & Scope | Primary Skills & Rules | Connected MCP Tools | Verification Gate |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. UI/UX & Accessibility Designer** | Design tokens, 60-30-10 OKLCH balance, layout hierarchy, Figma/Mobbin specs, WCAG AA | `ponytail`, `impeccable`, `ux-heuristics`, `design-everyday-things`, `refactoring-ui`, `web-typography`, `figma-designer`, `color-standards.md`, `anti-slop-ui.md` | `figma_figma`, `mobbin_mobbin`, `21st`, `paper`, `stitch` | 0 contrast/overflow defects; Light/Dark/System parity |
+| **2. Frontend & Mobile Engineer** | `frontend/src/*`, `mobile/src/*`, local SQLite buffer, BLE pairing, responsive UI | `ponytail`, `karpathy-simplicity`, `modern-web-guidance`, `matt-pocock-ts`, `no-circular-dependencies.md` | `context7_context7`, `playwright` | `vitest run`, `vite build`, OKLCH grep, `mobile` syntax & `node --test` |
+| **3. Backend, Polyglot & Hardware Architect** | `backend/*`, `services/*` (Go/Rust/Py), `hardware/*`, RBAC, Ed25519, fail-closed `AuditLog` | `harvey`, `compound-engineering`, `anthropic-patterns`, `security-audit` | `context7_context7` | `jest`, `go vet`/`go test`, `cargo test`/`clippy`, `unittest`, `compileall` |
+| **4. QA, Security & Verification Sentinel** | `frontend/e2e/*`, `frontend/test/*`, `backend/tests/*`, `dependency-cruiser`, security triage | `playwright`, `security-audit`, `superpowers`, `pre-deployment-security.md`, `ralph-loop.md` | `playwright` | 0 failed specs, 0 circular deps, 0 critical security issues |
+| **5. Deployment & DevOps Engineer** | `.github/workflows/*`, `vercel.json`, `docker-compose.yml`, `ecosystem.config.cjs`, runbooks | `pre-deployment-security.md`, `pr-workflow.md`, `docs/DEPLOYMENT_RUNBOOK.md` | `GitKraken` | Valid workflow YAML, CI all-green, secrets & branch protection verified |
+
+---
+
+## 12. Persistent Context & Reference Files
+
+- `MEMORIES.md` — Persistent workspace context, branch/privacy setup, and verified platform caveats.
+- `DECISIONS.md` — Technical decision log (ADRs + UI/CI iteration records).
+- `WORKFLOWS.md` — Development, testing, debugging, and deployment workflows.
+- `references/` — Verified technical reference index and domain checklists (`architecture-and-api.md`, `ui-accessibility-oklch.md`, `security-and-deployment.md`).
+

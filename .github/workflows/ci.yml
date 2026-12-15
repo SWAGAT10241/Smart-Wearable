@@ -130,6 +130,12 @@ jobs:
             exit 1
           fi
 
+      - name: Run frontend ESLint & accessibility lint
+        run: pnpm run lint
+
+      - name: Run TypeScript/JSConfig type check
+        run: pnpm run typecheck
+
       - name: Run frontend tests
         run: pnpm run test:run
 
