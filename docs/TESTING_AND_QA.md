@@ -32,7 +32,7 @@ This executes:
   ./node_modules/.bin/jest tests/securityHardening.test.js tests/deviceAuth.test.js
   ./node_modules/.bin/jest tests/socketManager.test.js tests/emergencyModels.test.js tests/webSocketTicketService.test.js tests/phase1Integration.test.js
   ```
-- **Available test suites in `backend/tests/` (19 suites):** `auth`, `concurrencyGuard`, `deviceAuth`, `deviceProvisioning`, `emergencyModels`, `emergencySessionApi`, `googleOneTapService`, `historyRequest`, `injectionGuard`, `nativeCryptoService`, `phase1Integration`, `rateLimiter`, `redisPubSub`, `resilienceHardening`, `sanitizeEmail`, `securityHardening`, `server`, `socketManager`, `webSocketTicketService`.
+- **Available test suites in `backend/tests/` (20 suites):** `auth`, `concurrencyGuard`, `deviceAuth`, `deviceProvisioning`, `emergencyModels`, `emergencySessionApi`, `googleOneTapService`, `historyRequest`, `injectionGuard`, `nativeCryptoService`, `outboxEventService`, `phase1Integration`, `rateLimiter`, `redisPubSub`, `resilienceHardening`, `sanitizeEmail`, `securityHardening`, `server`, `socketManager`, `webSocketTicketService`.
 
 ### Frontend (`frontend/`)
 - **OKLCH & Lint/Type checks:** `cd frontend && pnpm run lint && pnpm run typecheck`

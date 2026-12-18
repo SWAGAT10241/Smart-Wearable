@@ -7,7 +7,7 @@
 ## ⚡ Core Architecture
 
 - **Local-First Privacy:** One-minute summaries of phone motion, vitals, environment, and location are retained for six hours in a SQLCipher-encrypted SQLite database. Its key is stored in the platform secure store.
-- **On-Device Edge Risk Engine:** A phone accelerometer detects freefall below 0.5g for at least 80ms, an impact above 3g within 1.5 seconds, then a posture change of at least 60 degrees followed by three seconds of stillness.
+- **On-Device Edge Risk Engine:** A phone accelerometer detects freefall below 0.5g for at least 80ms, an impact above 3g within 1.5 seconds, then a posture change of at least 60 degrees followed by three seconds of stillness. Native dev/production builds can run this natively via the local Expo Module `mobile/modules/trailguard-fall-detector/` (**Swift / CoreMotion** on iOS, **Kotlin / SensorManager** on Android), falling back automatically to `src/lib/fallDetection.js` in Expo Go and Node tests.
 - **Authenticated Hardware Link:** Pairs with the ESP32-S3 wearable over BLE using LE Secure Connections (ECDH P-256).
 - **Emergency Incident Dispatch:** Transmits emergency packages to the cloud backend only upon confirmed SOS or uncancelled fall countdowns.
 - **Encrypted Incident Dossier:** The 30-second haptic and audible cancellation alert packages the six-hour local summaries using AES-256-GCM; its AES key is wrapped with the authenticated server RSA public key.
