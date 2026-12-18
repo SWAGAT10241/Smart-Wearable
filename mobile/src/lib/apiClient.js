@@ -1,9 +1,22 @@
 import { getToken } from "./storage";
 import { API_URL, WS_URL } from "../config/env";
+import {
+  enqueueOfflineEmergencyAction,
+  flushOfflineEmergencyQueue,
+} from "./offlineEmergencyQueue";
 
 export { WS_URL };
 
-async function request(path, { method = "GET", body, auth = false } = {}) {
+const DEFAULT_TIMEOUT_MS = 12000;
+const GET_RETRY_DELAYS_MS = [350, 900];
+const RETRYABLE_STATUS_CODES = new Set([502, 503, 504]);
+
+function waitMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function request(path, { method = "GET", body, auth = false, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+  const normalizedMethod = String(method || "GET").toUpperCase();
   const headers = {
     "Content-Type": "application/json",
   };
@@ -18,27 +31,61 @@ async function request(path, { method = "GET", body, auth = false } = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  let response;
+  const maxAttempts = normalizedMethod === "GET" ? GET_RETRY_DELAYS_MS.length + 1 : 1;
 
-  try {
-    response = await fetch(`${API_URL}${path}`, {
-      method,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
-  } catch (error) {
-    throw new Error(
-      "Could not connect to TrailGuard server. Make sure your Mac and device are on the same Wi-Fi network and the backend is running.",
-    );
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const controller =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId =
+      controller && Number.isFinite(timeoutMs) && timeoutMs > 0
+        ? setTimeout(() => controller.abort(), timeoutMs)
+        : null;
+
+    let response;
+    try {
+      response = await fetch(`${API_URL}${path}`, {
+        method: normalizedMethod,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+    } catch {
+      if (attempt < maxAttempts - 1) {
+        await waitMs(GET_RETRY_DELAYS_MS[attempt] ?? 350);
+        continue;
+      }
+      const err = new Error(
+        "TrailGuard server is temporarily unreachable. Offline safety protections remain active.",
+      );
+      err.retryable = true;
+      throw err;
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
+
+    if (RETRYABLE_STATUS_CODES.has(response.status) && attempt < maxAttempts - 1) {
+      await waitMs(GET_RETRY_DELAYS_MS[attempt] ?? 350);
+      continue;
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const isServerError = response.status >= 500;
+      const err = new Error(
+        isServerError
+          ? "Service temporarily busy. Your data is safe — retrying shortly."
+          : data.error || `Request failed (${response.status})`,
+      );
+      err.status = response.status;
+      err.retryable = isServerError;
+      throw err;
+    }
+
+    return data;
   }
 
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.error || `Request failed (${response.status})`);
-  }
-
-  return data;
+  throw new Error("Service temporarily busy. Please try again.");
 }
 
 export const authApi = {
@@ -155,12 +202,37 @@ export const emergencyApi = {
       auth: true,
     }),
 
-  createSession: (payload) =>
-    request("/emergency/sessions", {
-      method: "POST",
-      body: payload,
-      auth: true,
-    }),
+  createSession: async (payload) => {
+    try {
+      return await request("/emergency/sessions", {
+        method: "POST",
+        body: payload,
+        auth: true,
+      });
+    } catch (error) {
+      if (error?.retryable !== false) {
+        const queued = await enqueueOfflineEmergencyAction({
+          path: "/emergency/sessions",
+          method: "POST",
+          body: payload,
+        });
+        return {
+          queuedOffline: true,
+          offlineActionId: queued.id,
+        };
+      }
+      throw error;
+    }
+  },
+
+  flushOfflineActions: () =>
+    flushOfflineEmergencyQueue((action) =>
+      request(action.path, {
+        method: action.method,
+        body: action.body,
+        auth: true,
+      }),
+    ),
 };
 
 export const devicesApi = {
@@ -205,14 +277,6 @@ export const historyRequestsApi = {
     request(`/history-requests/${encodeURIComponent(requestId)}/respond`, {
       method: "POST",
       body: { decision, payload },
-      auth: true,
-    }),
-};
-
-export const emergencyApi = {
-  getWsTicket: () =>
-    request("/emergency/ws-ticket", {
-      method: "POST",
       auth: true,
     }),
 };

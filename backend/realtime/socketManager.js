@@ -1,10 +1,14 @@
+const crypto = require("crypto");
 const { WebSocketServer } = require("ws");
 const jwt = require("jsonwebtoken");
 const config = require("../config/env");
 const webSocketTicketService = require("../services/webSocketTicketService");
 const EmergencySession = require("../models/EmergencySession");
+const { createRedisPubSubBridge } = require("./redisPubSub");
 
 const clients = new Set();
+const INSTANCE_ID = crypto.randomUUID();
+let clusterBridge = null;
 
 /**
  * Authorize whether a user has permission to subscribe to a specific emergency session.
@@ -54,7 +58,7 @@ async function authorizeSessionSubscription(userId, role, sessionId) {
  * @param {string} type
  * @param {object} data
  */
-function broadcastEmergencyEvent(sessionId, type, data) {
+function deliverEmergencyEventLocal(sessionId, type, data) {
   const payload = JSON.stringify({ type, sessionId, data });
 
   for (const client of clients) {
@@ -73,16 +77,18 @@ function broadcastEmergencyEvent(sessionId, type, data) {
   }
 }
 
-/**
- * Broadcast telemetry strictly to the authenticated device owner.
- *
- * @param {object} param0
- * @param {string} param0.type
- * @param {string} param0.userId
- * @param {string} param0.deviceId
- * @param {object} param0.data
- */
-function broadcastTelemetry({ type, userId, deviceId, data }) {
+function broadcastEmergencyEvent(sessionId, type, data) {
+  deliverEmergencyEventLocal(sessionId, type, data);
+  clusterBridge?.publish({
+    instanceId: INSTANCE_ID,
+    kind: "emergency",
+    sessionId,
+    type,
+    data,
+  });
+}
+
+function deliverTelemetryLocal({ type, userId, deviceId, data }) {
   if (!userId) {
     return;
   }
@@ -115,6 +121,64 @@ function broadcastTelemetry({ type, userId, deviceId, data }) {
       // client send error handled silently
     }
   }
+}
+
+function broadcastTelemetry({ type, userId, deviceId, data }) {
+  if (!userId) {
+    return;
+  }
+  const sourceData =
+    data && typeof data.toObject === "function" ? data.toObject() : data;
+  deliverTelemetryLocal({ type, userId, deviceId, data: sourceData });
+  clusterBridge?.publish({
+    instanceId: INSTANCE_ID,
+    kind: "telemetry",
+    type,
+    userId: String(userId),
+    deviceId,
+    data: sourceData,
+  });
+}
+
+function handleClusterMessage(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.instanceId === INSTANCE_ID) {
+      return;
+    }
+    if (parsed.kind === "telemetry") {
+      deliverTelemetryLocal(parsed);
+    } else if (parsed.kind === "emergency") {
+      deliverEmergencyEventLocal(parsed.sessionId, parsed.type, parsed.data);
+    }
+  } catch {
+    // Ignore malformed pub/sub frames
+  }
+}
+
+function initClusterPubSub(redisConfig = config.redis, customBridgeFactory = createRedisPubSubBridge) {
+  if (clusterBridge || !redisConfig?.host) {
+    return clusterBridge;
+  }
+  clusterBridge = customBridgeFactory({
+    host: redisConfig.host,
+    port: redisConfig.port || 6379,
+    password: redisConfig.password || "",
+    onMessage: handleClusterMessage,
+  });
+  return clusterBridge;
+}
+
+function closeClusterPubSub() {
+  clusterBridge?.close?.();
+  clusterBridge = null;
+}
+
+function getClusterPubSubStatus() {
+  if (!config.redis?.host && !clusterBridge) {
+    return "unconfigured";
+  }
+  return clusterBridge?.isConnected?.() ? "connected" : "reconnecting";
 }
 
 /**
@@ -261,4 +325,8 @@ module.exports = {
   broadcastTelemetry,
   authorizeSessionSubscription,
   initWebSocket,
+  initClusterPubSub,
+  closeClusterPubSub,
+  getClusterPubSubStatus,
+  handleClusterMessage,
 };
