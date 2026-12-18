@@ -8,12 +8,17 @@ const mongoose = require("mongoose");
 const config = require("./config/env");
 const connectDB = require("./config/db");
 const { app } = require("./app");
-const { initWebSocket } = require("./realtime/socketManager");
+const {
+  initWebSocket,
+  initClusterPubSub,
+  closeClusterPubSub,
+} = require("./realtime/socketManager");
 
 const server = http.createServer(app);
 
-// Attach WebSocket live broadcast server
+// Attach WebSocket live broadcast server and cross-instance Redis Pub/Sub bridge
 initWebSocket(server);
+initClusterPubSub(config.redis);
 
 // Handle server-level errors such as port collisions
 server.on("error", (err) => {
@@ -49,6 +54,7 @@ connectDB()
 // Graceful shutdown to release port 3000 and database connections immediately
 const gracefulShutdown = (signal) => {
   console.info("server_shutdown_started", { signal });
+  closeClusterPubSub();
   server.close(async () => {
     console.info("server_listeners_closed");
     try {

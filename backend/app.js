@@ -7,7 +7,11 @@ const mongoose = require("mongoose");
 const config = require("./config/env");
 require("./config/passport");
 
-const { clients, broadcast } = require("./realtime/socketManager");
+const {
+  clients,
+  broadcast,
+  getClusterPubSubStatus,
+} = require("./realtime/socketManager");
 const { createApiRouter } = require("./routes");
 const notFoundHandler = require("./middleware/notFoundHandler");
 const errorHandler = require("./middleware/errorHandler");
@@ -94,7 +98,10 @@ app.get("/readyz", (req, res) => {
   const isMongoReady = mongoose.connection.readyState === 1;
   res.status(isMongoReady ? 200 : 503).json({
     status: isMongoReady ? "ready" : "not_ready",
-    dependencies: { mongodb: isMongoReady ? "available" : "unavailable" },
+    dependencies: {
+      mongodb: isMongoReady ? "available" : "unavailable",
+      redisPubSub: getClusterPubSubStatus(),
+    },
   });
 });
 
