@@ -275,7 +275,10 @@ describe("TrailGuard Backend API", () => {
       expect(response.statusCode).toBe(503);
       expect(response.body).toEqual({
         status: "not_ready",
-        dependencies: { mongodb: "unavailable" },
+        dependencies: {
+          mongodb: "unavailable",
+          redisPubSub: "unconfigured",
+        },
       });
     });
   });
