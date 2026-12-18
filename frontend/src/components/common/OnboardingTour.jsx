@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   TbActivityHeartbeat,
@@ -8,21 +8,33 @@ import {
   TbCircleCheck,
   TbCompass,
   TbDeviceWatch,
+  TbFlame,
   TbLayoutDashboard,
   TbNavigation,
   TbRefresh,
   TbSearch,
+  TbShieldCheck,
   TbX,
 } from "react-icons/tb";
 import { useAuth } from "../../context/AuthContext";
+import { useDevices } from "../../context/DeviceContext";
 import {
   ONBOARDING_STEPS,
   TOUR_OPEN_EVENT,
   completeTour,
   dismissTour,
+  getInactivityDays,
+  getTourResumeStep,
   markTourActivity,
+  pauseTourAtStep,
   shouldAutoStartTour,
 } from "../../lib/onboardingTour";
+import {
+  READINESS_UPDATED_EVENT,
+  dismissReturningRecheck,
+  evaluateSafetyReadiness,
+  recordSafetyCheckIn,
+} from "../../lib/safetyReadiness";
 
 const SPOTLIGHT_PADDING = 8;
 
@@ -112,10 +124,15 @@ export default function OnboardingTour() {
 
   const auth = useAuth({ optional: true }) || {};
   const user = auth.user;
+  const deviceCtx = useDevices({ optional: true }) || {};
+  const devices = useMemo(() => deviceCtx.devices || [], [deviceCtx.devices]);
+  const selectedDevice = deviceCtx.selectedDevice || null;
 
   const [isOpen, setIsOpen] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [triggerReason, setTriggerReason] = useState("first_visit");
+  const [viewMode, setViewMode] = useState("tour"); // "tour" | "recheck"
+  const [readinessVersion, setReadinessVersion] = useState(0);
   const [targetRect, setTargetRect] = useState(null);
   const hasAutoEvaluatedRef = useRef(false);
 
@@ -123,15 +140,48 @@ export default function OnboardingTour() {
   const currentStep = ONBOARDING_STEPS[stepIndex] || ONBOARDING_STEPS[0];
   const StepIcon = STEP_ICONS[currentStep.target] || TbDeviceWatch;
 
-  const handleClose = useCallback((mode) => {
+  useEffect(() => {
+    const onUpdated = () => setReadinessVersion((v) => v + 1);
+    window.addEventListener(READINESS_UPDATED_EVENT, onUpdated);
+    return () => window.removeEventListener(READINESS_UPDATED_EVENT, onUpdated);
+  }, []);
+
+  const readiness = useMemo(() => {
+    void readinessVersion;
+    return evaluateSafetyReadiness({
+      user,
+      devices,
+      selectedDevice,
+    });
+  }, [user, devices, selectedDevice, readinessVersion]);
+
+  const awayDays = Math.max(
+    readiness.daysAway || 0,
+    getInactivityDays({ user }),
+  );
+
+  const handleClose = useCallback(
+    (mode) => {
+      setIsOpen(false);
+      setTargetRect(null);
+      if (triggerReason === "returning_inactive" && mode === "dismiss") {
+        dismissReturningRecheck({ user });
+      }
+      if (mode === "complete") {
+        completeTour(Date.now(), undefined, userId);
+      } else {
+        dismissTour(Date.now(), undefined, userId);
+      }
+    },
+    [userId, triggerReason, user],
+  );
+
+  const handleConfirmReturningRecheck = useCallback(() => {
+    recordSafetyCheckIn({ user });
     setIsOpen(false);
     setTargetRect(null);
-    if (mode === "complete") {
-      completeTour();
-    } else {
-      dismissTour();
-    }
-  }, []);
+    completeTour(Date.now(), undefined, userId);
+  }, [user, userId]);
 
   const handleNext = useCallback(() => {
     if (stepIndex >= ONBOARDING_STEPS.length - 1) {
@@ -150,16 +200,27 @@ export default function OnboardingTour() {
       hasAutoEvaluatedRef.current = false;
       return;
     }
-    if (location.pathname !== "/dashboard") return;
+    if (location.pathname !== "/dashboard") {
+      // Allow clean resume when navigating back from Settings or History
+      hasAutoEvaluatedRef.current = false;
+      return;
+    }
     if (hasAutoEvaluatedRef.current) return;
     hasAutoEvaluatedRef.current = true;
     const { shouldStart, reason } = shouldAutoStartTour({ user: { id: userId } });
     if (shouldStart) {
-      setTriggerReason(reason || "first_visit");
-      setStepIndex(0);
+      const nextReason = reason || "first_visit";
+      setTriggerReason(nextReason);
+      if (nextReason === "returning_inactive") {
+        setViewMode("recheck");
+        setStepIndex(0);
+      } else {
+        setViewMode("tour");
+        setStepIndex(getTourResumeStep({ user: { id: userId } }));
+      }
       setIsOpen(true);
     } else {
-      markTourActivity();
+      markTourActivity(Date.now(), undefined, userId);
     }
   }, [userId, location.pathname]);
 
@@ -170,6 +231,7 @@ export default function OnboardingTour() {
         navigate("/dashboard");
       }
       setTriggerReason(reason);
+      setViewMode("tour");
       setStepIndex(0);
       setIsOpen(true);
     };
@@ -178,7 +240,10 @@ export default function OnboardingTour() {
   }, [location.pathname, navigate]);
 
   const syncTargetPosition = useCallback(() => {
-    if (!isOpen) return;
+    if (!isOpen || viewMode !== "tour") {
+      setTargetRect(null);
+      return;
+    }
     const measured = computeTargetRect(currentStep.target);
     if (measured?.el && typeof measured.el.scrollIntoView === "function") {
       try {
@@ -201,10 +266,13 @@ export default function OnboardingTour() {
           }
         : null,
     );
-  }, [isOpen, currentStep.target]);
+  }, [isOpen, viewMode, currentStep.target]);
 
   useLayoutEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || viewMode !== "tour") {
+      setTargetRect(null);
+      return;
+    }
     syncTargetPosition();
     const timer = setTimeout(syncTargetPosition, 220);
     window.addEventListener("resize", syncTargetPosition);
@@ -214,7 +282,7 @@ export default function OnboardingTour() {
       window.removeEventListener("resize", syncTargetPosition);
       window.removeEventListener("scroll", syncTargetPosition, true);
     };
-  }, [isOpen, stepIndex, syncTargetPosition]);
+  }, [isOpen, viewMode, stepIndex, syncTargetPosition]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -222,35 +290,157 @@ export default function OnboardingTour() {
       if (e.key === "Escape") {
         e.preventDefault();
         handleClose("dismiss");
-      } else if (e.key === "ArrowRight") {
+      } else if (viewMode === "tour" && e.key === "ArrowRight") {
         e.preventDefault();
         handleNext();
-      } else if (e.key === "ArrowLeft") {
+      } else if (viewMode === "tour" && e.key === "ArrowLeft") {
         e.preventDefault();
         handlePrev();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, handleClose, handleNext, handlePrev]);
+  }, [isOpen, viewMode, handleClose, handleNext, handlePrev]);
 
   if (!isOpen) return null;
 
   const progressPct = Math.round(((stepIndex + 1) / ONBOARDING_STEPS.length) * 100);
   const isLastStep = stepIndex === ONBOARDING_STEPS.length - 1;
-  const popoverStyle = computePopoverStyle(targetRect);
+  const popoverStyle = viewMode === "recheck" ? computePopoverStyle(null) : computePopoverStyle(targetRect);
+  const hasWearable = Boolean(selectedDevice || devices.some((d) => d?.status === "active"));
 
   const handleInteractiveAction = () => {
     if (currentStep.actionEvent) {
-      handleClose("complete");
+      // Advance cleanly instead of closing/completing the rest of the guide
+      setStepIndex((idx) => Math.min(idx + 1, ONBOARDING_STEPS.length - 1));
       window.dispatchEvent(new CustomEvent(currentStep.actionEvent));
       return;
     }
     if (currentStep.actionRoute) {
-      handleClose("complete");
+      const nextStep = Math.min(stepIndex + 1, ONBOARDING_STEPS.length - 1);
+      pauseTourAtStep(nextStep, Date.now(), undefined, userId);
+      setIsOpen(false);
+      setTargetRect(null);
       navigate(currentStep.actionRoute);
     }
   };
+
+  if (viewMode === "recheck") {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="TrailGuard Returning Operator Safety Check"
+        className="fixed inset-0 z-[130] pointer-events-auto"
+      >
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Dismiss returning safety check"
+          className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity duration-200 cursor-default"
+          onClick={() => handleClose("dismiss")}
+        />
+
+        <div
+          style={popoverStyle}
+          className="fixed z-[135] w-[min(430px,calc(100vw-24px))] max-h-[85vh] overflow-y-auto rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 text-[var(--color-text)] shadow-2xl animate-card-entrance motion-reduce:animate-none"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-400">
+                <TbRefresh className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden="true" />
+                <span>WELCOME BACK{awayDays > 0 ? ` · ${awayDays}D AWAY` : ""}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)]">
+                <TbFlame className="h-3 w-3 text-teal-600 dark:text-teal-400" strokeWidth={1.85} aria-hidden="true" />
+                <span>
+                  {readiness.bestStreak > 0 ? `Best ${readiness.bestStreak}d streak` : "New streak"}
+                </span>
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleClose("dismiss")}
+              aria-label="Close returning check"
+              className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
+            >
+              <TbX className="h-4 w-4" strokeWidth={1.85} />
+            </button>
+          </div>
+
+          <h2 className="mt-3 text-base font-bold tracking-tight text-[var(--color-text)]">
+            Pre-Trail Safety Re-Check
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+            Quick readiness verification before heading back out — confirm your emergency contact, paired wearable, and check-in status.
+          </p>
+
+          <div className="mt-3.5 space-y-2">
+            {readiness.quests.map((quest) => (
+              <div
+                key={quest.id}
+                className="flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-2"
+              >
+                <div className="flex min-w-0 items-start gap-2">
+                  {quest.completed ? (
+                    <TbCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.9} />
+                  ) : (
+                    <TbShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" strokeWidth={1.9} />
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-[var(--color-text)]">
+                      {quest.label}
+                    </p>
+                    <p className="text-[11px] leading-snug text-[var(--color-text-secondary)]">
+                      {quest.detail}
+                    </p>
+                  </div>
+                </div>
+
+                {quest.actionRoute && !quest.completed && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setTargetRect(null);
+                      navigate(quest.actionRoute);
+                    }}
+                    className="min-h-9 shrink-0 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                  >
+                    {quest.actionLabel}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3.5">
+            <button
+              type="button"
+              onClick={() => {
+                setViewMode("tour");
+                setStepIndex(0);
+              }}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+            >
+              <TbCompass className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
+              <span>Replay 6-Step Guide</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleConfirmReturningRecheck}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--action-primary)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] cursor-pointer"
+            >
+              <TbCircleCheck className="h-4 w-4" strokeWidth={1.85} />
+              <span>Confirm Ready &amp; Check In</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -307,6 +497,18 @@ export default function OnboardingTour() {
               <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400">
                 <TbRefresh className="h-3 w-3" strokeWidth={1.85} aria-hidden="true" />
                 <span>Welcome back</span>
+              </span>
+            )}
+
+            {currentStep.id === "wearable-status" && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                  hasWearable
+                    ? "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-400"
+                    : "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                }`}
+              >
+                <span>{hasWearable ? "Wearable Paired" : "Setup Pending"}</span>
               </span>
             )}
           </div>

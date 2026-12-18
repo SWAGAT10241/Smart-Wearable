@@ -1,16 +1,28 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import OnboardingTour from "../src/components/common/OnboardingTour";
 import DashboardHeader from "../src/components/dashboard/DashboardHeader";
+import TrailReadinessStrip from "../src/components/dashboard/TrailReadinessStrip";
 import {
+  DAY_MS,
   INACTIVITY_RETRIGGER_MS,
   TOUR_STORAGE_KEY,
   completeTour,
   dismissTour,
+  getTourResumeStep,
+  getTourStorageKey,
+  pauseTourAtStep,
   shouldAutoStartTour,
   triggerOnboardingTour,
 } from "../src/lib/onboardingTour";
+import {
+  READINESS_STORAGE_KEY,
+  evaluateSafetyReadiness,
+  getReadinessStorageKey,
+  recordSafetyCheckIn,
+  recordSessionPresence,
+} from "../src/lib/safetyReadiness";
 import { ThemeProvider } from "../src/context/ThemeContext";
 
 vi.mock("../src/context/AuthContext", () => ({
@@ -22,6 +34,13 @@ vi.mock("../src/context/AuthContext", () => ({
 describe("onboardingTour logic & interactive spotlight component", () => {
   beforeEach(() => {
     localStorage.removeItem(TOUR_STORAGE_KEY);
+    localStorage.removeItem(getTourStorageKey("user-1"));
+    localStorage.removeItem(getTourStorageKey("user-a"));
+    localStorage.removeItem(getTourStorageKey("user-b"));
+    localStorage.removeItem(READINESS_STORAGE_KEY);
+    localStorage.removeItem(getReadinessStorageKey("user-1"));
+    localStorage.removeItem(getReadinessStorageKey("user-a"));
+    localStorage.removeItem(getReadinessStorageKey("user-b"));
   });
 
   it("auto-starts on first visit, suppresses within 30 days, and retriggers after 1-3+ months (30+ days) inactivity", () => {
@@ -82,12 +101,12 @@ describe("onboardingTour logic & interactive spotlight component", () => {
     expect(screen.getByText(/Real-Time Vitals & Environment Grid/i)).toBeTruthy();
     expect(screen.getByText("3/6")).toBeTruthy();
 
-    // Skip closes tour and persists dismissal
+    // Skip closes tour and persists dismissal under scoped user key
     fireEvent.click(screen.getByRole("button", { name: /Skip tour/i }));
     expect(
       screen.queryByRole("dialog", { name: /TrailGuard Interactive Control Tour/i })
     ).toBeNull();
-    expect(localStorage.getItem(TOUR_STORAGE_KEY)).toBeTruthy();
+    expect(localStorage.getItem(getTourStorageKey("user-1"))).toBeTruthy();
 
     // Replay anytime using the DashboardHeader Guide button
     fireEvent.click(screen.getByRole("button", { name: /Start Guided Control Tour/i }));
@@ -101,6 +120,106 @@ describe("onboardingTour logic & interactive spotlight component", () => {
     expect(
       screen.queryByRole("dialog", { name: /TrailGuard Interactive Control Tour/i })
     ).toBeNull();
-    triggerOnboardingTour("manual");
+    act(() => {
+      triggerOnboardingTour("manual");
+    });
+    expect(
+      screen.getByRole("dialog", { name: /TrailGuard Interactive Control Tour/i })
+    ).toBeTruthy();
+  });
+
+  it("isolates onboarding state per userId and preserves resume step when paused on CTA", () => {
+    const t0 = 1_700_000_000_000;
+    completeTour(t0, undefined, "user-a");
+
+    expect(shouldAutoStartTour({ user: { id: "user-a" }, now: t0 + DAY_MS })).toEqual({
+      shouldStart: false,
+      reason: null,
+    });
+    expect(shouldAutoStartTour({ user: { id: "user-b" }, now: t0 + DAY_MS })).toEqual({
+      shouldStart: true,
+      reason: "first_visit",
+    });
+
+    pauseTourAtStep(2, t0 + 1000, undefined, "user-b");
+    expect(getTourResumeStep({ user: { id: "user-b" } })).toBe(2);
+    expect(shouldAutoStartTour({ user: { id: "user-b" }, now: t0 + 2000 })).toEqual({
+      shouldStart: true,
+      reason: "first_visit",
+    });
+
+    completeTour(t0 + 3000, undefined, "user-b");
+    expect(getTourResumeStep({ user: { id: "user-b" } })).toBe(0);
+  });
+
+  it("tracks consecutive daily safety check-in streaks, 7-29d re-checks, and 30d+ returning operator dialog", () => {
+    const day1 = new Date(2026, 11, 1, 9, 0, 0).getTime();
+    const day2 = new Date(2026, 11, 2, 10, 0, 0).getTime();
+    const day12 = new Date(2026, 11, 12, 10, 0, 0).getTime();
+    const day45 = day12 + 33 * DAY_MS;
+    const user = {
+      id: "user-1",
+      phoneNumber: "+919876543210",
+      emergencyContactName: "Riya",
+      emergencyContactPhone: "+919811112222",
+      height: 175,
+      weight: 70,
+    };
+
+    recordSafetyCheckIn({ user, now: day1 });
+    let state = evaluateSafetyReadiness({
+      user,
+      selectedDevice: { deviceId: "TG-01", deviceName: "Alpha" },
+      now: day1,
+    });
+    expect(state.currentStreak).toBe(1);
+    expect(state.readinessScore).toBe(100);
+    expect(state.milestones.find((m) => m.id === "first_checkin")?.unlocked).toBe(true);
+
+    // Consecutive day extends streak to 2
+    recordSafetyCheckIn({ user, now: day2 });
+    state = evaluateSafetyReadiness({
+      user,
+      selectedDevice: { deviceId: "TG-01", deviceName: "Alpha" },
+      now: day2,
+    });
+    expect(state.currentStreak).toBe(2);
+    expect(state.bestStreak).toBe(2);
+
+    // Returning 10 days later triggers compact returning_recheck without losing bestStreak
+    recordSessionPresence({ user, now: day12 });
+    state = evaluateSafetyReadiness({ user, now: day12 });
+    expect(state.returningTier).toBe("returning_recheck");
+    expect(state.needsRecheck).toBe(true);
+    expect(state.brokenFromStreak).toBe(2);
+
+    // Returning after 33 days opens Pre-Trail Safety Re-Check dialog instead of beginner tour
+    completeTour(day12, undefined, "user-1");
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(day45);
+      render(
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/dashboard"]}>
+            <TrailReadinessStrip user={user} selectedDevice={{ deviceId: "TG-01" }} />
+            <OnboardingTour />
+          </MemoryRouter>
+        </ThemeProvider>
+      );
+
+      const recheckDialog = screen.getByRole("dialog", {
+        name: /TrailGuard Returning Operator Safety Check/i,
+      });
+      expect(recheckDialog).toBeTruthy();
+      expect(screen.getByText(/Pre-Trail Safety Re-Check/i)).toBeTruthy();
+
+      fireEvent.click(screen.getByRole("button", { name: /Confirm Ready & Check In/i }));
+      expect(
+        screen.queryByRole("dialog", { name: /TrailGuard Returning Operator Safety Check/i })
+      ).toBeNull();
+      expect(screen.getByText(/Checked in today/i)).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
