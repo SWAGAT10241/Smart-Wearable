@@ -1,0 +1,164 @@
+const crypto = require("crypto");
+
+const ALLOWED_STATUSES = new Set(["pending", "published", "failed"]);
+const RETRY_BASE_MS = 1000;
+const RETRY_MAX_MS = 30_000;
+
+/**
+ * Create a validated, idempotent Transactional Outbox event envelope
+ * for safe asynchronous propagation across MongoDB, TimescaleDB, and Redis.
+ *
+ * @param {object} input
+ * @returns {object}
+ */
+function createOutboxEvent({
+  eventId,
+  aggregateType,
+  aggregateId,
+  eventType,
+  payload = {},
+  now = Date.now(),
+} = {}) {
+  if (!aggregateType || typeof aggregateType !== "string") {
+    throw new Error("outbox aggregateType is required");
+  }
+  if (!aggregateId || typeof aggregateId !== "string") {
+    throw new Error("outbox aggregateId is required");
+  }
+  if (!eventType || typeof eventType !== "string") {
+    throw new Error("outbox eventType is required");
+  }
+  if (payload === null || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("outbox payload must be a plain object");
+  }
+
+  return {
+    eventId: typeof eventId === "string" && eventId.trim() ? eventId.trim() : crypto.randomUUID(),
+    aggregateType: aggregateType.trim(),
+    aggregateId: aggregateId.trim(),
+    eventType: eventType.trim(),
+    payload,
+    status: "pending",
+    retryCount: 0,
+    lastError: null,
+    availableAt: new Date(now).toISOString(),
+    publishedAt: null,
+    createdAt: new Date(now).toISOString(),
+  };
+}
+
+/**
+ * Compute capped exponential backoff for failed outbox deliveries.
+ *
+ * @param {number} retryCount
+ * @returns {number}
+ */
+function computeRetryDelayMs(retryCount = 0) {
+  const safeCount = Math.max(0, Number(retryCount) || 0);
+  return Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** safeCount);
+}
+
+/**
+ * In-process idempotent outbox relay adapter.
+ * Accepts any backing store implementing { listPending(now), markPublished(eventId, now), markRetry(eventId, error, nextAt) }
+ * or defaults to an in-memory store for unit tests and local dry runs.
+ */
+class OutboxRelay {
+  constructor({ store = null, maxRetries = 5 } = {}) {
+    this.maxRetries = maxRetries;
+    this.publishedIds = new Set();
+    this.store = store || this.#createMemoryStore();
+  }
+
+  #createMemoryStore() {
+    const records = new Map();
+    return {
+      enqueue(event) {
+        if (!records.has(event.eventId)) {
+          records.set(event.eventId, { ...event });
+        }
+        return records.get(event.eventId);
+      },
+      listPending(nowMs) {
+        return Array.from(records.values()).filter(
+          (evt) =>
+            ALLOWED_STATUSES.has(evt.status) &&
+            evt.status === "pending" &&
+            new Date(evt.availableAt).getTime() <= nowMs,
+        );
+      },
+      markPublished(eventId, nowMs) {
+        const evt = records.get(eventId);
+        if (!evt) return;
+        evt.status = "published";
+        evt.publishedAt = new Date(nowMs).toISOString();
+        evt.lastError = null;
+      },
+      markRetry(eventId, errMessage, nextAvailableMs, failedPermanently) {
+        const evt = records.get(eventId);
+        if (!evt) return;
+        evt.retryCount += 1;
+        evt.lastError = String(errMessage || "delivery_failed").slice(0, 240);
+        evt.availableAt = new Date(nextAvailableMs).toISOString();
+        if (failedPermanently) {
+          evt.status = "failed";
+        }
+      },
+      getAll() {
+        return Array.from(records.values());
+      },
+    };
+  }
+
+  enqueue(input) {
+    const event = input?.eventId && input?.status === "pending" ? input : createOutboxEvent(input);
+    return this.store.enqueue(event);
+  }
+
+  async flush(publishFn, { now = Date.now() } = {}) {
+    if (typeof publishFn !== "function") {
+      throw new Error("publishFn must be a function");
+    }
+
+    const pending = await this.store.listPending(now);
+    let published = 0;
+    let retried = 0;
+    let skipped = 0;
+
+    for (const event of pending) {
+      if (this.publishedIds.has(event.eventId)) {
+        await this.store.markPublished(event.eventId, now);
+        skipped += 1;
+        continue;
+      }
+
+      try {
+        await publishFn(event);
+        this.publishedIds.add(event.eventId);
+        await this.store.markPublished(event.eventId, now);
+        published += 1;
+      } catch (err) {
+        const nextRetryCount = (event.retryCount || 0) + 1;
+        const failedPermanently = nextRetryCount >= this.maxRetries;
+        const delayMs = computeRetryDelayMs(event.retryCount || 0);
+        await this.store.markRetry(
+          event.eventId,
+          err?.message || "publish_error",
+          now + delayMs,
+          failedPermanently,
+        );
+        retried += 1;
+      }
+    }
+
+    return { published, retried, skipped };
+  }
+}
+
+module.exports = {
+  createOutboxEvent,
+  computeRetryDelayMs,
+  OutboxRelay,
+  RETRY_BASE_MS,
+  RETRY_MAX_MS,
+};
