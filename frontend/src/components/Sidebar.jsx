@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { NavLink, useNavigate, Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { prefetchRoute } from "../utils/prefetch";
 import {
   TbAlertTriangle,
@@ -23,7 +23,6 @@ import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
-import useUpdatedTime from "../hooks/useUpdatedTime";
 import loginBackground from "../assets/images/login-background.webp";
 import SearchModal from "./common/SearchModal";
 
@@ -59,7 +58,6 @@ const CONFIGURATION_NAV_ITEMS = [
 
 export default function Sidebar() {
   const { selectedDevice } = useDevices();
-  const navigate = useNavigate();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -113,30 +111,14 @@ export default function Sidebar() {
   }, [toggleCollapse]);
 
   // Safe Context Access (Zero throw when rendered in test environments without all providers)
-  let auth = {};
-  try {
-    auth = useAuth() || {};
-  } catch {
-    auth = {};
-  }
+  const auth = useAuth({ optional: true }) || {};
   const user = auth.user;
   const logout = auth.logout || (() => {});
 
-  let themeState = { isDark: true, toggleTheme: () => {} };
-  try {
-    const t = useTheme();
-    if (t) themeState = t;
-  } catch {
-    themeState = { isDark: true, toggleTheme: () => {} };
-  }
+  const themeState = useTheme({ optional: true }) || { isDark: true, toggleTheme: () => {} };
   const { isDark, toggleTheme } = themeState;
 
-  let liveData = {};
-  try {
-    liveData = useLiveData() || {};
-  } catch {
-    liveData = {};
-  }
+  const liveData = useLiveData({ optional: true }) || {};
   const connected = !!liveData.connected;
   const bleConnected = !!liveData.bleConnected;
   const activeFall = liveData.activeFall;

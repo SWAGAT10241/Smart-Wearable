@@ -32,7 +32,7 @@ function HeroTelemetryConsole({ isDark = true }) {
   // Subtle real-time heartbeat oscillation (72-76 bpm)
   useEffect(() => {
     const interval = setInterval(() => {
-      setPulse((prev) => 72 + Math.floor(Math.sin(Date.now() / 1500) * 4));
+      setPulse(72 + Math.floor(Math.sin(Date.now() / 1500) * 4));
     }, 1200);
     return () => clearInterval(interval);
   }, []);
@@ -304,7 +304,7 @@ function HeroTelemetryConsole({ isDark = true }) {
 /* =========================================================================
    1C. HOW IT WORKS 3-STEP VISUAL TIMELINE SECTION
    ========================================================================= */
-function HowItWorksSection({ isDark = true }) {
+function HowItWorksSection() {
   const steps = [
     {
       number: "01",
@@ -946,7 +946,7 @@ function SarAirborneExtractionSection() {
    9. MAIN LANDING COMPONENT (FULL-PAGE LIVING ATMOSPHERE & SEAMLESS 60FPS)
    ========================================================================= */
 export default function Landing() {
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { toggleTheme, isDark } = useTheme();
   const [faqOpenIndex, setFaqOpenIndex] = useState(0);
   const [activeSection, setActiveSection] = useState("overview");
   const [menuOpen, setMenuOpen] = useState(false);

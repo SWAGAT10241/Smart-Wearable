@@ -7,7 +7,7 @@ import React, { useId } from "react";
 export default function LineTrace({
   color,
   samples = [],
-  emptyText = "Waiting for data...",
+  emptyText: _emptyText = "Waiting for data...",
   sensorType = "generic",
 }) {
   const gradientId = useId();

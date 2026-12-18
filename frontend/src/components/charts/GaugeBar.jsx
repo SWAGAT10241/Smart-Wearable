@@ -7,7 +7,7 @@ import React from "react";
  * dedicated 95% target threshold guide, distinct resting Standby presentation with glass badge,
  * and high-contrast WCAG 2.2 AA compliant zone legends.
  */
-export default function GaugeBar({ pct = 0, color }) {
+export default function GaugeBar({ pct = 0, color: _color }) {
   const numericVal = Number(pct);
   const isStandby = !Number.isFinite(numericVal) || numericVal <= 0;
   const value = isStandby ? 0 : Math.min(Math.max(numericVal, 0), 100);
@@ -18,25 +18,21 @@ export default function GaugeBar({ pct = 0, color }) {
   const MAX_SPO2 = 100;
 
   // Determine overall health tier for active reading
-  const isOptimal = value >= 95;
   const isWarning = value >= 90 && value < 95;
   const isCritical = value > 0 && value < 90;
 
   let activeColor = "oklch(0.62 0.19 155)"; // Optimal Emerald
   let activeGlow = "oklch(0.62 0.19 155 / 0.40)";
   let statusBadgeText = "95–100% Optimal";
-  let statusBadgeColor = "text-emerald-600 dark:text-emerald-400";
 
   if (isWarning) {
     activeColor = "oklch(0.68 0.18 58)"; // Warning Amber
     activeGlow = "oklch(0.68 0.18 58 / 0.40)";
     statusBadgeText = "90–94% Warning";
-    statusBadgeColor = "text-amber-600 dark:text-amber-400";
   } else if (isCritical) {
     activeColor = "oklch(0.65 0.24 16)"; // Critical Red
     activeGlow = "oklch(0.65 0.24 16 / 0.40)";
     statusBadgeText = "<90% Critical Low";
-    statusBadgeColor = "text-rose-600 dark:text-rose-400";
   }
 
   // Calculate segment state

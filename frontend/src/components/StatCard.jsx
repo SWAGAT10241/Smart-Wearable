@@ -227,7 +227,7 @@ export default function StatCard({
   value,
   unit,
   status,
-  statusColor = "var(--status-optimal)",
+  statusColor: _statusColor = "var(--status-optimal)",
   variant = "plain",
   gaugePct = 0,
   miniStats = [],
@@ -241,15 +241,11 @@ export default function StatCard({
   const updatedText = useUpdatedTime(updatedAt);
   const displayStatus = status || (value !== "--" ? "Nominal" : "Standby");
 
-  let isDark = false;
-  try {
-    const themeContext = useTheme();
-    isDark = themeContext ? themeContext.isDark : false;
-  } catch {
-    isDark =
-      typeof document !== "undefined" &&
+  const themeContext = useTheme({ optional: true });
+  const isDark = themeContext
+    ? themeContext.isDark
+    : typeof document !== "undefined" &&
       document.documentElement.classList.contains("dark");
-  }
 
   const statusThemeKey = isDark ? "dark" : "light";
   const statusKey = String(displayStatus || "").toLowerCase();

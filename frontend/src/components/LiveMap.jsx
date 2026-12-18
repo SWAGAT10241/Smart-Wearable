@@ -199,20 +199,37 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
     applyMapStyle(resolvedStyleKey);
   }, [resolvedStyleKey, applyMapStyle]);
 
+  const mountSnapshotRef = useRef({
+    position,
+    hasLocation,
+    resolvedStyleKey,
+  });
+  mountSnapshotRef.current = {
+    position,
+    hasLocation,
+    resolvedStyleKey,
+  };
+
   // Initialize MapLibre instance
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) {
       return;
     }
 
-    const initialStyle = MAP_STYLES[resolvedStyleKey] || MAP_STYLES.bright;
+    const {
+      position: initPos,
+      hasLocation: initHasLocation,
+      resolvedStyleKey: initStyleKey,
+    } = mountSnapshotRef.current;
+
+    const initialStyle = MAP_STYLES[initStyleKey] || MAP_STYLES.bright;
     activeStyleUrlRef.current = initialStyle.url;
 
     const map = new maplibregl.Map({
       container: mapContainer.current,
       style: initialStyle.url,
-      center: position,
-      zoom: hasLocation ? 14 : 11,
+      center: initPos,
+      zoom: initHasLocation ? 14 : 11,
       attributionControl: false,
     });
 
@@ -238,12 +255,12 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
       ensureTrailLayer(map, trailRef.current);
       trailSourceReady.current = true;
 
-      if (hasLocation && position) {
+      if (initHasLocation && initPos) {
         markerRef.current = new maplibregl.Marker({
           element: createMarkerElement(),
           anchor: "center",
         })
-          .setLngLat(position)
+          .setLngLat(initPos)
           .addTo(map);
       }
 

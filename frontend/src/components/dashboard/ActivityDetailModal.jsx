@@ -67,12 +67,17 @@ export default function ActivityDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label="Today's Trail Activity Details"
-      onClick={onClose}
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
     >
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close activity details"
+        onClick={onClose}
+        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm cursor-default"
+      />
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
+        className="relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border-default)] px-5 py-4">

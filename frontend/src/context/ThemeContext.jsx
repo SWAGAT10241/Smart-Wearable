@@ -93,9 +93,9 @@ export function ThemeProvider({ children }) {
   );
 }
 
-export function useTheme() {
+export function useTheme({ optional = false } = {}) {
   const context = useContext(ThemeContext);
-  if (!context) {
+  if (!context && !optional) {
     throw new Error("useTheme must be used inside a ThemeProvider");
   }
   return context;

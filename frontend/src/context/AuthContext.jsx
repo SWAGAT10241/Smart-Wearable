@@ -41,6 +41,13 @@ export function AuthProvider({ children }) {
     return user;
   };
 
+  const loginWithGoogleOneTap = async (credential) => {
+    const { token, user } = await authApi.googleOneTap({ credential });
+    saveToken(token);
+    setUser(user);
+    return user;
+  };
+
   const register = async (payload) => {
     const { token, user } = await authApi.register(payload);
     saveToken(token);
@@ -59,12 +66,21 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const value = { user, loading, login, register, completeProfile, logout, refreshUser: loadUser };
+  const value = {
+    user,
+    loading,
+    login,
+    loginWithGoogleOneTap,
+    register,
+    completeProfile,
+    logout,
+    refreshUser: loadUser,
+  };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
+export function useAuth({ optional = false } = {}) {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside an AuthProvider');
+  if (!ctx && !optional) throw new Error('useAuth must be used inside an AuthProvider');
   return ctx;
 }

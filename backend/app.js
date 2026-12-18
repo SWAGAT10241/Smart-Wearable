@@ -11,6 +11,7 @@ const { clients, broadcast } = require("./realtime/socketManager");
 const { createApiRouter } = require("./routes");
 const notFoundHandler = require("./middleware/notFoundHandler");
 const errorHandler = require("./middleware/errorHandler");
+const requestContextMiddleware = require("./middleware/requestContextMiddleware");
 const { apiLimiter, authLimiter } = require("./middleware/rateLimiter");
 
 const app = express();
@@ -44,9 +45,12 @@ app.use(
     },
     credentials: true,
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Request-ID"],
+    exposedHeaders: ["X-Request-ID"],
   }),
 );
+
+app.use(requestContextMiddleware);
 
 // JSON body parser with strict size limit and raw body capture for device signatures
 app.use(

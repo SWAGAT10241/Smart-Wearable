@@ -1,0 +1,56 @@
+import { describe, expect, test, vi, afterEach } from "vitest";
+import { request } from "../src/lib/apiClient";
+
+describe("apiClient resilience", () => {
+  const originalFetch = globalThis.fetch;
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    vi.restoreAllMocks();
+  });
+
+  test("silently retries transient 503 responses on idempotent GET requests", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: "DB reconnecting" }), { status: 503 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ status: "ok" }), { status: 200 }),
+      );
+
+    globalThis.fetch = fetchMock;
+
+    const result = await request("/health", {
+      method: "GET",
+      retryDelaysMs: [1, 1],
+    });
+
+    expect(result).toEqual({ status: "ok" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  test("masks raw 500 messages while capturing x-request-id for diagnostics", async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          error: "Mongoose internal ECONNREFUSED 10.0.1.5",
+          code: "INTERNAL_ERROR",
+        }),
+        {
+          status: 500,
+          headers: { "x-request-id": "req-prod-9988" },
+        },
+      ),
+    );
+
+    await expect(
+      request("/emergency/sessions", { method: "POST", body: {} }),
+    ).rejects.toMatchObject({
+      message: "Service is temporarily busy. Please try again in a moment.",
+      status: 500,
+      code: "INTERNAL_ERROR",
+      details: { requestId: "req-prod-9988" },
+    });
+  });
+});

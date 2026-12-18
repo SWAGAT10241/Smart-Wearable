@@ -14,6 +14,11 @@ router.post("/register", authLimiter, authController.register);
 // POST /api/auth/login — local login
 router.post("/login", authLimiter, authController.login);
 
+// GET /api/auth/google/config — public GIS One Tap client configuration
+router.get("/google/config", authController.getGoogleConfig);
+
+// POST /api/auth/google/one-tap — verify Google One Tap ID token
+router.post("/google/one-tap", authLimiter, authController.googleOneTap);
 
 // GET /api/auth/google — start Google OAuth
 router.get(

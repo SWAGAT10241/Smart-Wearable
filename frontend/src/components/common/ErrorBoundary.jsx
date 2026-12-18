@@ -34,10 +34,12 @@ export class ErrorBoundary extends React.Component {
             <PiWarning className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="mt-4 text-lg font-semibold text-[var(--color-text)]">
-            Something went wrong
+            Panel temporarily unavailable
           </h3>
           <p className="mt-2 max-w-md text-sm text-[var(--color-text-muted)]">
-            {this.state.error?.message || "An unexpected error occurred while rendering this component."}
+            {import.meta.env.DEV && this.state.error?.message
+              ? this.state.error.message
+              : "We ran into a temporary display issue. Your active session and telemetry remain safe."}
           </p>
           <div className="mt-6 flex gap-3">
             <button

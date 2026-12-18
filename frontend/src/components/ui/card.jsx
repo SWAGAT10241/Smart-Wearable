@@ -13,12 +13,14 @@ export function CardHeader({ className = "", ...props }) {
   return <div className={`flex flex-col space-y-1.5 p-6 ${className}`} {...props} />;
 }
 
-export function CardTitle({ className = "", ...props }) {
+export function CardTitle({ className = "", children, ...props }) {
   return (
     <h3
       className={`text-xl font-bold leading-none tracking-tight text-[var(--text-primary)] ${className}`}
       {...props}
-    />
+    >
+      {children}
+    </h3>
   );
 }
 

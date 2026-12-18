@@ -13,7 +13,9 @@ import {
 import Field from "../components/auth/Field";
 import PhoneField from "../components/auth/PhoneField";
 import Button from "../components/auth/Button";
+import GoogleOneTap from "../components/auth/GoogleOneTap";
 import { useAuth } from "../context/AuthContext";
+import { isProfileComplete } from "../lib/profileCompletion";
 import { cleanEmail } from "../utils/sanitizeEmail";
 
 const EMPTY = {
@@ -56,6 +58,22 @@ export default function Register() {
   return (
     <AuthLayout headline="Set up your safety profile.">
       <Card className="w-full max-w-[var(--auth-card-max-width-wide)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl">
+        <GoogleOneTap
+          context="signup"
+          disabled={busy}
+          onStart={() => {
+            setError("");
+            setBusy(true);
+          }}
+          onSuccess={(user) => {
+            setBusy(false);
+            navigate(isProfileComplete(user) ? "/dashboard" : "/complete-profile");
+          }}
+          onError={(message) => {
+            setBusy(false);
+            setError(message);
+          }}
+        />
         <CardHeader className="pb-4">
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">

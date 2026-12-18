@@ -167,13 +167,19 @@ export default function ActiveRescueQueueModal({
       aria-modal="true"
       aria-label="Rescue Dispatch and Triage"
       data-lenis-prevent="true"
-      onClick={onClose}
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
     >
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close rescue dispatch modal"
+        data-lenis-prevent="true"
+        onClick={onClose}
+        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm cursor-default"
+      />
       <div
         data-lenis-prevent="true"
-        onClick={(e) => e.stopPropagation()}
-        className="relative flex w-[880px] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
+        className="relative z-10 flex w-[880px] max-w-[96vw] max-h-[90vh] flex-col overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
       >
         {/* Modal Header */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-default)] px-5 py-4">

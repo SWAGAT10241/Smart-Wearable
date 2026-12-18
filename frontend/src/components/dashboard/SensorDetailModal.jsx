@@ -27,15 +27,11 @@ export default function SensorDetailModal({
     activeIndex < sensors.length;
   const sensor = isOpen ? sensors[activeIndex] : null;
 
-  let isDark = false;
-  try {
-    const themeContext = useTheme();
-    isDark = themeContext ? themeContext.isDark : false;
-  } catch {
-    isDark =
-      typeof document !== "undefined" &&
+  const themeContext = useTheme({ optional: true });
+  const isDark = themeContext
+    ? themeContext.isDark
+    : typeof document !== "undefined" &&
       document.documentElement.classList.contains("dark");
-  }
 
   const updatedText = useUpdatedTime(sensor?.updatedAt);
 
@@ -84,18 +80,19 @@ export default function SensorDetailModal({
       aria-modal="true"
       aria-label={`${sensor.label} Telemetry Details`}
       className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
-      onClick={onClose}
     >
       {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm"
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close sensor details"
+        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm cursor-default"
         onClick={onClose}
       />
 
       {/* Modal Panel */}
       <div
         className="relative z-10 w-full max-w-lg overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border-default)] px-5 py-4">
