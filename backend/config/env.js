@@ -39,6 +39,9 @@ const config = {
     port: parseInt(process.env.REDIS_PORT || "6379", 10),
     password: process.env.REDIS_PASSWORD || "",
   },
+  postgres: {
+    uri: process.env.POSTGRES_URI || "",
+  },
   twilio: {
     accountSid: process.env.TWILIO_SID || "",
     authToken: process.env.TWILIO_AUTH_TOKEN || "",
