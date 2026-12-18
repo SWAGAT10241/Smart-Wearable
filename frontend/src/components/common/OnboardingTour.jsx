@@ -110,12 +110,7 @@ export default function OnboardingTour() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  let auth = {};
-  try {
-    auth = useAuth() || {};
-  } catch {
-    auth = {};
-  }
+  const auth = useAuth({ optional: true }) || {};
   const user = auth.user;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -266,8 +261,11 @@ export default function OnboardingTour() {
     >
       {/* Dimmed Backdrop (when target isn't spotlighted) */}
       {!targetRect && (
-        <div
-          className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity duration-200"
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Dismiss guided tour"
+          className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity duration-200 cursor-default"
           onClick={() => handleClose("dismiss")}
         />
       )}

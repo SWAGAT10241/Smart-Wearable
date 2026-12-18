@@ -1,25 +1,39 @@
 /**
  * Centralized Express Error Handling Middleware.
  */
-const errorHandler = (err, req, res, next) => {
-  const statusCode = err.statusCode || (err.status ? err.status : 500);
-  const message = err.message || "Internal server error";
-  const code = err.code || "INTERNAL_ERROR";
+const PUBLIC_SERVER_ERROR_MESSAGE =
+  "Service is temporarily unavailable. Please try again shortly.";
 
-  if (statusCode >= 500 && process.env.NODE_ENV !== "test") {
+const errorHandler = (err, req, res, _next) => {
+  const statusCode = err.statusCode || (err.status ? err.status : 500);
+  const code = err.code || "INTERNAL_ERROR";
+  const isServerError = statusCode >= 500;
+  const message = isServerError
+    ? PUBLIC_SERVER_ERROR_MESSAGE
+    : err.message || "Request failed";
+
+  if (isServerError && process.env.NODE_ENV !== "test") {
     const sanitizedMethod = String(req.method || "").replace(/\n|\r/g, "").slice(0, 10);
     const route = typeof req.route?.path === "string" ? req.route.path : "unmatched";
-    console.error("request_failed", {
+    const meta = {
       method: sanitizedMethod,
       route,
       statusCode,
       errorType: err.name || "Error",
-    });
+    };
+    if (req.requestId) {
+      meta.requestId = req.requestId;
+    }
+    if (err.code) {
+      meta.code = err.code;
+    }
+    console.error("request_failed", meta);
   }
 
   res.status(statusCode).json({
     error: message,
     ...(code ? { code } : {}),
+    ...(req.requestId ? { requestId: req.requestId } : {}),
   });
 };
 

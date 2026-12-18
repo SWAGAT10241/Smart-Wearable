@@ -20,13 +20,13 @@ export function cleanEmail(rawEmail) {
   email = email.replace(/[\u200B-\u200D\uFEFF]/g, "");
 
   // Strip surrounding quotes or brackets
-  email = email.replace(/^["'<(\[]+|["'>)\]]+$/g, "");
+  email = email.replace(/^["'<([]+|["'>)\]]+$/g, "");
 
   // Strip leading mailto: (case-insensitive)
   email = email.replace(/^mailto:\s*/i, "");
 
   // Strip surrounding quotes again if wrapped inside mailto
-  email = email.replace(/^["'<(\[]+|["'>)\]]+$/g, "");
+  email = email.replace(/^["'<([]+|["'>)\]]+$/g, "");
 
   // Strip trailing punctuation often caught in copy-paste
   email = email.replace(/[.,;:]+$/, "");

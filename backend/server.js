@@ -34,33 +34,36 @@ server.on("error", (err) => {
 connectDB()
   .then(() => {
     server.listen(config.port, () => {
-      console.log(`TrailGuard backend listening on port ${config.port} (${config.env})`);
-      console.log(`WebSocket live channel active at /live`);
+      console.info("server_started", { port: config.port, env: config.env });
+      console.info("websocket_ready", { path: "/live" });
     });
   })
   .catch((error) => {
-    console.error("Failed to connect to MongoDB:", error);
+    console.error("server_startup_aborted", {
+      reason: "mongodb_unavailable",
+      errorType: error?.name || "Error",
+    });
     process.exit(1);
   });
 
 // Graceful shutdown to release port 3000 and database connections immediately
 const gracefulShutdown = (signal) => {
-  console.log(`\n[TrailGuard] Received ${signal}. Shutting down gracefully...`);
+  console.info("server_shutdown_started", { signal });
   server.close(async () => {
-    console.log("[TrailGuard] HTTP and WebSocket listeners closed.");
+    console.info("server_listeners_closed");
     try {
       if (mongoose.connection.readyState !== 0) {
         await mongoose.connection.close(false);
-        console.log("[TrailGuard] MongoDB connection closed.");
+        console.info("mongodb_closed");
       }
     } catch (err) {
-      console.error("[TrailGuard] Error during database shutdown:", err.message);
+      console.error("mongodb_shutdown_error", { errorType: err?.name || "Error" });
     }
     process.exit(0);
   });
 
   setTimeout(() => {
-    console.error("[TrailGuard] Forcefully terminating lingering connections.");
+    console.error("server_force_exit");
     process.exit(1);
   }, 3000).unref();
 };
@@ -68,3 +71,16 @@ const gracefulShutdown = (signal) => {
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 process.once("SIGUSR2", () => gracefulShutdown("SIGUSR2"));
+
+process.on("unhandledRejection", (reason) => {
+  console.error("unhandled_promise_rejection", {
+    errorType: reason?.name || typeof reason,
+  });
+});
+
+process.on("uncaughtException", (error) => {
+  console.error("uncaught_exception", {
+    errorType: error?.name || "Error",
+  });
+  gracefulShutdown("uncaughtException");
+});

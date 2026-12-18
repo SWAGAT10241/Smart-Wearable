@@ -1,4 +1,6 @@
 const authService = require("../services/authService");
+const googleOneTapService = require("../services/googleOneTapService");
+const config = require("../config/env");
 const asyncHandler = require("../utils/asyncHandler");
 
 /**
@@ -14,6 +16,27 @@ const register = asyncHandler(async (req, res) => {
  */
 const login = asyncHandler(async (req, res) => {
   const result = await authService.loginUser(req.body);
+  res.json(result);
+});
+
+/**
+ * Expose non-secret public Google OAuth client configuration for GIS One Tap.
+ */
+const getGoogleConfig = asyncHandler(async (_req, res) => {
+  const clientId = config.google.clientId || null;
+  res.json({
+    enabled: Boolean(clientId),
+    clientId,
+  });
+});
+
+/**
+ * Verify a Google One Tap ID credential token and return session JWT + user.
+ */
+const googleOneTap = asyncHandler(async (req, res) => {
+  const result = await googleOneTapService.authenticateGoogleOneTap(
+    req.body?.credential,
+  );
   res.json(result);
 });
 
@@ -36,6 +59,8 @@ const getMe = asyncHandler(async (req, res) => {
 module.exports = {
   register,
   login,
+  getGoogleConfig,
+  googleOneTap,
   completeProfile,
   getMe,
 };

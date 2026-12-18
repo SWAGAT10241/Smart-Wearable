@@ -33,7 +33,25 @@ export function clearToken() {
 // GENERIC REQUEST WITH ERROR HANDLING
 // ------------------------------------------------------------
 
-export async function request(path, { method = "GET", body, auth = false } = {}) {
+const DEFAULT_TIMEOUT_MS = 12000;
+const DEFAULT_GET_RETRY_DELAYS_MS = [300, 800];
+const RETRYABLE_STATUS_CODES = new Set([502, 503, 504]);
+
+function waitMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function request(
+  path,
+  {
+    method = "GET",
+    body,
+    auth = false,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    retryDelaysMs = DEFAULT_GET_RETRY_DELAYS_MS,
+  } = {},
+) {
+  const normalizedMethod = String(method || "GET").toUpperCase();
   const headers = {
     "Content-Type": "application/json",
   };
@@ -46,34 +64,83 @@ export async function request(path, { method = "GET", body, auth = false } = {})
     headers.Authorization = `Bearer ${token}`;
   }
 
-  let response;
-  try {
-    response = await fetch(`${API_URL}${path}`, {
-      method,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
-  } catch (networkError) {
-    throw new ApiError(
-      networkError.message || "Network error. Please check your internet connection.",
-      0,
-      "NETWORK_ERROR",
-    );
+  const maxAttempts = normalizedMethod === "GET" ? retryDelaysMs.length + 1 : 1;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const controller =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId =
+      controller && Number.isFinite(timeoutMs) && timeoutMs > 0
+        ? setTimeout(() => controller.abort(), timeoutMs)
+        : null;
+
+    let response;
+    try {
+      response = await fetch(`${API_URL}${path}`, {
+        method: normalizedMethod,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+    } catch (networkError) {
+      if (attempt < maxAttempts - 1) {
+        await waitMs(retryDelaysMs[attempt] ?? 300);
+        continue;
+      }
+      const isAbort = networkError?.name === "AbortError";
+      throw new ApiError(
+        isAbort
+          ? "Request timed out. Please try again shortly."
+          : "Network unavailable. Please check your connection.",
+        0,
+        isAbort ? "REQUEST_TIMEOUT" : "NETWORK_ERROR",
+      );
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
+
+    if (
+      RETRYABLE_STATUS_CODES.has(response.status) &&
+      attempt < maxAttempts - 1
+    ) {
+      await waitMs(retryDelaysMs[attempt] ?? 300);
+      continue;
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
+
+    if (!response.ok) {
+      const requestId =
+        response.headers?.get?.("x-request-id") || data.requestId || null;
+      const isServerError = response.status >= 500;
+      const message = isServerError
+        ? "Service is temporarily busy. Please try again in a moment."
+        : data.error || data.message || `Request failed (${response.status})`;
+      const details = requestId
+        ? { ...(data.details && typeof data.details === "object" ? data.details : {}), requestId }
+        : data.details;
+
+      throw new ApiError(
+        message,
+        response.status,
+        data.code || "REQUEST_FAILED",
+        details,
+      );
+    }
+
+    return data;
   }
 
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    data = {};
-  }
-
-  if (!response.ok) {
-    const message = data.error || data.message || `Request failed (${response.status})`;
-    throw new ApiError(message, response.status, data.code || "REQUEST_FAILED", data.details);
-  }
-
-  return data;
+  throw new ApiError(
+    "Service is temporarily busy. Please try again in a moment.",
+    503,
+    "SERVICE_UNAVAILABLE",
+  );
 }
 
 // ------------------------------------------------------------
@@ -100,6 +167,12 @@ export const authApi = {
   me: () =>
     request("/auth/me", {
       auth: true,
+    }),
+  googleConfig: () => request("/auth/google/config"),
+  googleOneTap: (payload) =>
+    request("/auth/google/one-tap", {
+      method: "POST",
+      body: payload,
     }),
   googleLoginUrl: () => `${API_URL}/auth/google`,
 };

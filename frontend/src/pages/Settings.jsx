@@ -312,7 +312,7 @@ export default function Settings() {
         )}
 
         {/* Tab Navigation with WAI-ARIA and Keyboard Arrow support */}
-        <nav
+        <div
           className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2 overflow-x-auto"
           role="tablist"
           aria-label="Settings sections"
@@ -353,7 +353,7 @@ export default function Settings() {
               </button>
             );
           })}
-        </nav>
+        </div>
 
         {/* TAB 1: Account & Safety Information */}
         {activeTab === "account" && (
@@ -757,15 +757,21 @@ export default function Settings() {
 
       {pendingDeviceConfirm && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="device-confirm-title"
-          onClick={() => !confirmBusy && setPendingDeviceConfirm(null)}
         >
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label="Close confirmation dialog backdrop"
+            disabled={confirmBusy}
+            onClick={() => !confirmBusy && setPendingDeviceConfirm(null)}
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
+          />
           <div
-            className="w-full max-w-md rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
-            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 w-full max-w-md rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">

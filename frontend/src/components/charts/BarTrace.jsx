@@ -7,7 +7,7 @@ import React from "react";
 export default function BarTrace({
   color = "oklch(0.68 0.16 230)",
   samples = [],
-  emptyText = "Waiting for data...",
+  emptyText: _emptyText = "Waiting for data...",
 }) {
   const values = Array.isArray(samples)
     ? samples

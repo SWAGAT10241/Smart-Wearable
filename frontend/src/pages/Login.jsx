@@ -5,6 +5,7 @@ import { PiShieldCheck } from "react-icons/pi";
 import AuthLayout from "../components/auth/AuthLayout";
 import Field from "../components/auth/Field";
 import Button from "../components/auth/Button";
+import GoogleOneTap from "../components/auth/GoogleOneTap";
 import {
   Card,
   CardHeader,
@@ -56,6 +57,22 @@ export default function Login() {
       }
     >
       <Card className="w-full max-w-[var(--auth-card-max-width)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl">
+        <GoogleOneTap
+          context="signin"
+          disabled={busy}
+          onStart={() => {
+            setError("");
+            setBusy(true);
+          }}
+          onSuccess={(user) => {
+            setBusy(false);
+            navigate(isProfileComplete(user) ? "/dashboard" : "/complete-profile");
+          }}
+          onError={(message) => {
+            setBusy(false);
+            setError(message);
+          }}
+        />
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">

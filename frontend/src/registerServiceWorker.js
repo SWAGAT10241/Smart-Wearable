@@ -26,7 +26,7 @@ export function registerServiceWorker() {
                 installingWorker.state === "installed" &&
                 navigator.serviceWorker.controller
               ) {
-                console.info("[PWA] New version of TrailGuard available.");
+                // New service worker installed; ready on next navigation.
               }
             });
           }

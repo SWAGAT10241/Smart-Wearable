@@ -31,41 +31,50 @@ export default function Motion3DCard({
     return () => media.removeEventListener?.("change", syncMotionPreference);
   }, []);
 
-  const handleMouseMove = (e) => {
-    if (prefersReducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node || prefersReducedMotion) return undefined;
 
-    const rotateX = ((y - centerY) / centerY) * -maxTilt;
-    const rotateY = ((x - centerX) / centerX) * maxTilt;
+    const onMove = (e) => {
+      const rect = node.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
 
-    setCoords({
-      rotateX: Number(rotateX.toFixed(2)),
-      rotateY: Number(rotateY.toFixed(2)),
-      glareX: Number(((x / rect.width) * 100).toFixed(1)),
-      glareY: Number(((y / rect.height) * 100).toFixed(1)),
-      active: true,
-    });
-  };
+      const rotateX = ((y - centerY) / centerY) * -maxTilt;
+      const rotateY = ((x - centerX) / centerX) * maxTilt;
 
-  const handleMouseLeave = () => {
-    setCoords({
-      rotateX: 0,
-      rotateY: 0,
-      glareX: 50,
-      glareY: 50,
-      active: false,
-    });
-  };
+      setCoords({
+        rotateX: Number(rotateX.toFixed(2)),
+        rotateY: Number(rotateY.toFixed(2)),
+        glareX: Number(((x / rect.width) * 100).toFixed(1)),
+        glareY: Number(((y / rect.height) * 100).toFixed(1)),
+        active: true,
+      });
+    };
+
+    const onLeave = () => {
+      setCoords({
+        rotateX: 0,
+        rotateY: 0,
+        glareX: 50,
+        glareY: 50,
+        active: false,
+      });
+    };
+
+    node.addEventListener("mousemove", onMove);
+    node.addEventListener("mouseleave", onLeave);
+    return () => {
+      node.removeEventListener("mousemove", onMove);
+      node.removeEventListener("mouseleave", onLeave);
+    };
+  }, [prefersReducedMotion, maxTilt]);
 
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       style={{
         perspective: "1200px",
       }}

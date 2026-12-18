@@ -3,7 +3,7 @@ import { useId } from "react";
 export default function Sparkline({
   points = [],
   color = "var(--action-primary)",
-  unit = "",
+  unit: _unit = "",
   sensorType = "generic",
 }) {
   const reactId = useId();

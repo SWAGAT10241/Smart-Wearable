@@ -36,28 +36,13 @@ export default function SearchModal({ isOpen, onClose }) {
   const itemRefs = useRef([]);
 
   // Safe context access for isolated test environments
-  let liveData = {};
-  try {
-    liveData = useLiveData() || {};
-  } catch {
-    liveData = {};
-  }
+  const liveData = useLiveData({ optional: true }) || {};
   const activeFall = liveData.activeFall;
 
-  let deviceState = {};
-  try {
-    deviceState = useDevices() || {};
-  } catch {
-    deviceState = {};
-  }
+  const deviceState = useDevices({ optional: true }) || {};
   const selectedDevice = deviceState.selectedDevice;
 
-  let themeState = {};
-  try {
-    themeState = useTheme() || {};
-  } catch {
-    themeState = {};
-  }
+  const themeState = useTheme({ optional: true }) || {};
   const isDark = themeState.isDark ?? false;
   const toggleTheme = themeState.toggleTheme;
 
@@ -266,12 +251,14 @@ export default function SearchModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-label="Incident Search & Command Palette"
       className="fixed inset-0 z-[120] flex items-start justify-center p-4 pt-16 sm:pt-24 animate-fadeIn"
-      onClick={onClose}
     >
       {/* Backdrop */}
-      <div
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close search modal"
         data-lenis-prevent="true"
-        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity cursor-default"
         onClick={onClose}
       />
 
@@ -279,7 +266,6 @@ export default function SearchModal({ isOpen, onClose }) {
       <div
         data-lenis-prevent="true"
         className="relative z-10 w-full max-w-lg overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Row */}
         <div className="flex items-center gap-3 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-3.5 focus-within:ring-2 focus-within:ring-[var(--border-focus)]/50 focus-within:ring-inset">

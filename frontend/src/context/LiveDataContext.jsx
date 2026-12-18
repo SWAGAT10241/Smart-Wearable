@@ -58,11 +58,16 @@ export function LiveDataProvider({ children }) {
   const reconnectAttemptsRef = useRef(0);
   const stoppedRef = useRef(false);
   const selectedDeviceIdRef = useRef(selectedDeviceId);
+  const updateDeviceHeartbeatRef = useRef(updateDeviceHeartbeat);
   const onMessageRef = useRef(null);
 
   useEffect(() => {
     selectedDeviceIdRef.current = selectedDeviceId;
   }, [selectedDeviceId]);
+
+  useEffect(() => {
+    updateDeviceHeartbeatRef.current = updateDeviceHeartbeat;
+  }, [updateDeviceHeartbeat]);
 
   /*
    * ----------------------------------------------------------
@@ -149,8 +154,8 @@ export function LiveDataProvider({ children }) {
       // Fall status timestamps describe the original fall, not fresh device contact.
       if (msg.type !== "fall_status_update") {
         setLastSeen(messageTimestamp);
-        if (updateDeviceHeartbeat) {
-          updateDeviceHeartbeat(messageDeviceId || currentSelectedId, messageTimestamp);
+        if (updateDeviceHeartbeatRef.current) {
+          updateDeviceHeartbeatRef.current(messageDeviceId || currentSelectedId, messageTimestamp);
         }
       }
 
@@ -162,8 +167,8 @@ export function LiveDataProvider({ children }) {
         case "device_heartbeat": {
           const timestamp = msg.data?.lastSeen || messageTimestamp;
           setLastSeen(timestamp);
-          if (updateDeviceHeartbeat) {
-            updateDeviceHeartbeat(messageDeviceId || currentSelectedId, timestamp);
+          if (updateDeviceHeartbeatRef.current) {
+            updateDeviceHeartbeatRef.current(messageDeviceId || currentSelectedId, timestamp);
           }
           break;
         }
@@ -279,7 +284,6 @@ export function LiveDataProvider({ children }) {
     ) {
       return;
     }
-    console.log("[LiveData] Connecting:", WS_URL);
     let ws;
     try {
       const { ticket } = await emergencyApi.getWsTicket();
@@ -305,7 +309,6 @@ export function LiveDataProvider({ children }) {
         return;
       }
 
-      console.log("[LiveData] WebSocket connected");
       reconnectAttemptsRef.current = 0;
       setConnected(true);
     };
@@ -343,15 +346,10 @@ export function LiveDataProvider({ children }) {
         connect();
       }, delay);
     };
-  }, [onMessage]);
+  }, []);
 
-  let authUserKey = null;
-  try {
-    const auth = useAuth();
-    authUserKey = auth?.user?.id || auth?.user?._id || null;
-  } catch {
-    // Allow isolated test rendering without AuthProvider
-  }
+  const auth = useAuth({ optional: true });
+  const authUserKey = auth?.user?.id || auth?.user?._id || null;
 
   /*
    * ----------------------------------------------------------
@@ -751,9 +749,9 @@ export function LiveDataProvider({ children }) {
   );
 }
 
-export function useLiveData() {
+export function useLiveData({ optional = false } = {}) {
   const context = useContext(LiveDataContext);
-  if (!context) {
+  if (!context && !optional) {
     throw new Error("useLiveData must be used inside a LiveDataProvider");
   }
 
