@@ -9,9 +9,9 @@ node_modules/
 dist/
 web-build/
 
-# Native build folders
-android/
-ios/
+# Native build folders (anchored to mobile/ root so Expo module sources in modules/*/ios & modules/*/android stay tracked)
+/android/
+/ios/
 
 # Environment files
 .env
