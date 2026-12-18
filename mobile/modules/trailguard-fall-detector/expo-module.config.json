@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["TrailGuardFallDetectorModule"]
+  },
+  "android": {
+    "modules": ["com.trailguard.falldetector.TrailGuardFallDetectorModule"]
+  }
+}
