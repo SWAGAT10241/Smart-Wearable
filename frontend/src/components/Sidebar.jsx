@@ -161,7 +161,7 @@ export default function Sidebar() {
     <aside
       role="navigation"
       aria-label="Main Navigation"
-      className={`sticky top-0 h-screen shrink-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-white/[0.08] bg-gradient-to-b from-[var(--brand-navy-deep)] via-[var(--brand-navy)] to-[var(--brand-navy-deep)] shadow-[4px_0_24px_oklch(0_0_0/0.4)] z-30 hidden lg:flex lg:flex-col ${
+      className={`sticky top-0 h-svh shrink-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-white/[0.08] bg-gradient-to-b from-[var(--brand-navy-deep)] via-[var(--brand-navy)] to-[var(--brand-navy-deep)] shadow-[4px_0_24px_oklch(0_0_0/0.4)] z-30 hidden lg:flex lg:flex-col ${
         isCollapsed ? "w-[72px]" : "w-[268px]"
       }`}
     >

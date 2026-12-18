@@ -43,14 +43,16 @@ export class ErrorBoundary extends React.Component {
           </p>
           <div className="mt-6 flex gap-3">
             <button
+              type="button"
               onClick={this.handleReset}
-              className="rounded-[var(--btn-radius)] border-[1.5px] border-teal-500 bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
+              className="rounded-[var(--btn-radius)] border-[1.5px] border-teal-500 bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors cursor-pointer"
             >
               Try again
             </button>
             <button
+              type="button"
               onClick={() => window.location.reload()}
-              className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
+              className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors cursor-pointer"
             >
               Reload page
             </button>

@@ -120,7 +120,7 @@ export default function LiveLocationCard({
               onClick={() => setIsExpanded((prev) => !prev)}
               aria-label={isExpanded ? "Collapse map view" : "Expand map view"}
               title={isExpanded ? "Collapse map (Esc)" : "Expand map"}
-              className="flex h-8 w-8 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--color-text)] cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--color-text)] cursor-pointer"
             >
               {isExpanded ? (
                 <TbMinimize className="h-4 w-4" strokeWidth={1.85} />
