@@ -175,6 +175,50 @@ describe("socketManager", () => {
 
       expect(otherClient.send).not.toHaveBeenCalled();
     });
+
+    test("legacy broadcast fails closed without userId and matches ObjectId userId safely", () => {
+      const ownerClient = {
+        OPEN: 1,
+        readyState: 1,
+        userId: "507f1f77bcf86cd799439011",
+        send: jest.fn(),
+      };
+      const strangerClient = {
+        OPEN: 1,
+        readyState: 1,
+        userId: "user-other",
+        send: jest.fn(),
+      };
+
+      socketManager.clients.add(ownerClient);
+      socketManager.clients.add(strangerClient);
+
+      // Unscoped broadcast without userId must never leak across accounts
+      socketManager.broadcast({
+        type: "vitals",
+        deviceId: "TG-123",
+        data: { heartRate: 90 },
+      });
+      expect(ownerClient.send).not.toHaveBeenCalled();
+      expect(strangerClient.send).not.toHaveBeenCalled();
+
+      // ObjectId-like userId + Mongoose toObject() document routes strictly to owner
+      const objectIdLike = { toString: () => "507f1f77bcf86cd799439011" };
+      socketManager.broadcast({
+        type: "fall_detected",
+        userId: objectIdLike,
+        deviceId: "TG-123",
+        data: {
+          toObject: () => ({ _id: "fall-1", status: "detected", __v: 0 }),
+        },
+      });
+
+      expect(ownerClient.send).toHaveBeenCalledTimes(1);
+      expect(strangerClient.send).not.toHaveBeenCalled();
+      const parsed = JSON.parse(ownerClient.send.mock.calls[0][0]);
+      expect(parsed.data._id).toBe("fall-1");
+      expect(parsed.data.__v).toBeUndefined();
+    });
   });
 
   describe("initWebSocket upgrade authentication", () => {

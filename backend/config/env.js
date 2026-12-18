@@ -3,6 +3,15 @@ require("dotenv").config();
 const isProduction = process.env.NODE_ENV === "production";
 const isTest = process.env.NODE_ENV === "test";
 
+if (
+  isProduction &&
+  (!process.env.JWT_SECRET ||
+    process.env.JWT_SECRET.trim().length < 16 ||
+    process.env.JWT_SECRET.includes("default-dev-secret"))
+) {
+  throw new Error("A strong JWT_SECRET (min 16 chars) must be configured in production");
+}
+
 const clientUrls = (process.env.CLIENT_URLS || process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim())

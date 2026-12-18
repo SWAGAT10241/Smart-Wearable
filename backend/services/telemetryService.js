@@ -96,6 +96,7 @@ async function processReadings(
 
     broadcast({
       type: "vitals",
+      userId: device.userId,
       deviceId: normalizedDeviceId,
       data: reading,
     });
@@ -124,6 +125,7 @@ async function processReadings(
 
     broadcast({
       type: "environment",
+      userId: device.userId,
       deviceId: normalizedDeviceId,
       data: reading,
     });
@@ -155,6 +157,7 @@ async function processReadings(
 
     broadcast({
       type: "location",
+      userId: device.userId,
       deviceId: normalizedDeviceId,
       data: reading,
     });
@@ -199,6 +202,7 @@ async function processReadings(
 
     broadcast({
       type: "fall_detected",
+      userId: device.userId,
       deviceId: normalizedDeviceId,
       data: fallEvent,
     });
@@ -210,6 +214,7 @@ async function processReadings(
 
   broadcast({
     type: "device_heartbeat",
+    userId: device.userId,
     deviceId: normalizedDeviceId,
     data: {
       deviceId: normalizedDeviceId,

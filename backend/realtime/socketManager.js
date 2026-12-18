@@ -83,10 +83,17 @@ function broadcastEmergencyEvent(sessionId, type, data) {
  * @param {object} param0.data
  */
 function broadcastTelemetry({ type, userId, deviceId, data }) {
+  if (!userId) {
+    return;
+  }
+
+  const targetUserId = String(userId);
+  const sourceData =
+    data && typeof data.toObject === "function" ? data.toObject() : data;
   const cleanData = {};
-  if (data && typeof data === "object") {
-    for (const [key, value] of Object.entries(data)) {
-      if (key !== "secretInternalField" && !key.startsWith("_")) {
+  if (sourceData && typeof sourceData === "object") {
+    for (const [key, value] of Object.entries(sourceData)) {
+      if (key !== "secretInternalField" && (key === "_id" || !key.startsWith("_"))) {
         cleanData[key] = value;
       }
     }
@@ -96,7 +103,12 @@ function broadcastTelemetry({ type, userId, deviceId, data }) {
 
   for (const client of clients) {
     try {
-      if (client && client.readyState === client.OPEN && client.userId === userId) {
+      if (
+        client &&
+        client.readyState === client.OPEN &&
+        client.userId != null &&
+        String(client.userId) === targetUserId
+      ) {
         client.send(payload);
       }
     } catch (error) {
@@ -106,21 +118,16 @@ function broadcastTelemetry({ type, userId, deviceId, data }) {
 }
 
 /**
- * Legacy broadcast to all connected clients (kept for backwards compatibility).
+ * Legacy broadcast callback wrapper: fails closed unless a target userId is supplied,
+ * forwarding strictly to user-scoped broadcastTelemetry delivery (Invariant 6).
  *
  * @param {object} message
  */
 function broadcast(message) {
-  const payload = JSON.stringify(message);
-  for (const client of clients) {
-    try {
-      if (client && client.readyState === client.OPEN) {
-        client.send(payload);
-      }
-    } catch (error) {
-      // client send error handled silently
-    }
+  if (!message || !message.userId) {
+    return;
   }
+  broadcastTelemetry(message);
 }
 
 /**

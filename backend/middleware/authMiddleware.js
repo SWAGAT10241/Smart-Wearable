@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const config = require('../config/env');
 const User = require('../models/User');
 
 // Verifies the JWT and attaches the authenticated user to the request
@@ -14,7 +15,7 @@ async function protect(req, res, next) {
   let decoded;
 
   try {
-    decoded = jwt.verify(token, process.env.JWT_SECRET);
+    decoded = jwt.verify(token, config.jwtSecret);
   } catch (err) {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
