@@ -68,6 +68,8 @@ async function updateFallStatus(userId, fallId, status, broadcast = () => {}) {
 
   broadcast({
     type: "fall_status_update",
+    userId: event.userId || userId,
+    deviceId: event.deviceId,
     data: event,
   });
 

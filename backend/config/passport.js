@@ -20,10 +20,17 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
       },
       async (accessToken, refreshToken, profile, done) => {
         try {
-          const email = profile.emails?.[0]?.value?.toLowerCase();
+          const primaryEmail = profile.emails?.[0];
+          const email = primaryEmail?.value?.toLowerCase();
+          const emailVerified =
+            primaryEmail?.verified === true || profile._json?.email_verified === true;
 
-          if (!email)
+          if (!email) {
             return done(new Error("Google account did not provide an email address"));
+          }
+          if (!emailVerified) {
+            return done(new Error("Google account email address is not verified"));
+          }
 
           let user = await User.findOne({
             $or: [{ googleId: profile.id }, { email }],
