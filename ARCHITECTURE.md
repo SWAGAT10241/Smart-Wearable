@@ -26,8 +26,8 @@ flowchart TD
     end
 
     subgraph Tier2["Tier 2: Mobile Companion Tier (Local-First)"]
-        M["React Native / Expo 57 Companion"]
-        LDB[("Encrypted Local SQLite Store<br/>7-Day Rolling Telemetry Buffer")]
+        M["React Native / Expo 58 Companion"]
+        LDB[("Encrypted Local SQLite Store<br/>7-Day Rolling Telemetry + Offline SOS Queue")]
         RE["On-Device Edge Risk Engine<br/>(Freefall + Shock + Repose Heuristic)"]
         M --- LDB
         M --- RE
@@ -36,10 +36,12 @@ flowchart TD
     subgraph Tier3["Tier 3: Cloud Coordinator & Polyglot Realtime Tier"]
         B["Express 5 / Node.js Coordinator"]
         GO["Go Ingestion Gateway<br/>(High-Concurrency Stream Parser)"]
+        RD[("Redis RESP2 Pub/Sub<br/>Cross-Host WS Failover")]
         DB[("MongoDB Database<br/>(Ephemeral 48h TTL Collections)")]
         WS["Session-Scoped WebSocket (/live)<br/>(Single-Use 60s Tickets)"]
         B --- DB
         B --- WS
+        B --- RD
         GO --- DB
         GO --- WS
     end
