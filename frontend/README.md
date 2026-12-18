@@ -1,6 +1,6 @@
 # 🖥️ TrailGuard Rescue Web Dashboard
 
-> React 19 / Vite 6 monitoring and rescue dashboard providing real-time MapLibre GL mapping, Lenis inertial smooth scrolling, Raycast-style command palette (`⌘K`), and session-scoped WebSocket emergency coordination for TrailGuard.
+> React 19 / Vite 8 monitoring and rescue dashboard providing real-time MapLibre GL mapping, Lenis inertial smooth scrolling, Raycast-style command palette (`⌘K`), Google One Tap authentication, safety readiness check-in streaks, and session-scoped WebSocket emergency coordination for TrailGuard.
 
 ---
 
@@ -19,7 +19,7 @@
   - `TemperatureGauge.jsx`: Thermal spectrum gradient gauge.
 - **🛡️ Active Incident Monitoring:** Live radar pulse ring indicating continuous 50Hz 3-axis IMU sampling with high-contrast OKLCH severity flags.
 - **📱 Web Bluetooth (BLE) Diagnostics:** Direct browser-to-wearable diagnostic pairing via Web Bluetooth API.
-- **🎫 Secure Real-Time Feed:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` to establish session-scoped WebSocket feeds over `/live`.
+- **🎫 Secure Real-Time Feed & Readiness UX:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` over `/live`, supports Google Identity Services One Tap login, and guides operators via per-user onboarding, tiered returning re-checks, and safety check-in streaks (`TrailReadinessStrip.jsx`).
 
 ---
 
@@ -33,17 +33,18 @@ frontend/
 │   │   ├── app/             # Application shell, navigation, & layout
 │   │   ├── auth/            # AuthCard, PhoneField, login/register forms
 │   │   ├── charts/          # Modular SVG trace charts (LineTrace, GaugeBar, etc.)
-│   │   ├── common/          # SmoothScrollProvider, SearchModal, MiniStats, ErrorBoundary
-│   │   ├── dashboard/       # QuickStatsGrid, LiveLocationCard, RecentEventsCard
+│   │   ├── common/          # OnboardingTour, SearchModal, MiniStats, ErrorBoundary
+│   │   ├── dashboard/       # DashboardHeader, TrailReadinessStrip, QuickStatsGrid, LiveLocationCard, RecentEventsCard
 │   │   ├── devices/         # Device inventory & pairing panels
 │   │   └── ui/              # Motion3DCard and tactile container widgets
 │   ├── context/             # React Contexts (AuthContext, DeviceContext, LiveDataContext, ThemeContext)
 │   ├── hooks/               # Custom hooks (useDashboardData, useTelemetryHistory, useUpdatedTime)
-│   ├── lib/                 # REST apiClient, Web BLE clients, protocol decoders
+│   ├── lib/                 # REST apiClient, onboardingTour, safetyReadiness, Web BLE clients
 │   ├── pages/               # Route views (Landing, Dashboard, History, Settings, About)
 │   └── utils/               # Formatting, normalization, and metrics calculation
-├── test/                    # Vitest & React Testing Library test suites (11 suites, 45 tests)
-├── vite.config.js           # Vite 6 configuration with Rollup optimizations
+├── test/                    # Vitest & React Testing Library test suites (24 suites, 87 tests)
+├── e2e/                     # Playwright accessibility (@axe-core/playwright) & E2E specs
+├── vite.config.js           # Vite 8 configuration with Rollup/Rolldown optimizations
 └── package.json
 ```
 
@@ -56,12 +57,16 @@ Create a local `frontend/.env` file from `.env.example`:
 ```env
 VITE_API_URL=http://localhost:3000/api
 VITE_WS_URL=ws://localhost:3000/live
+VITE_APP_NAME=TrailGuard
+VITE_GOOGLE_CLIENT_ID=
 ```
 
 | Variable | Description | Example |
 | :--- | :--- | :--- |
 | `VITE_API_URL` | Backend REST API base URL | `http://localhost:3000/api` |
 | `VITE_WS_URL` | Backend session-scoped WebSocket endpoint | `ws://localhost:3000/live` |
+| `VITE_APP_NAME` | Application branding title | `TrailGuard` |
+| `VITE_GOOGLE_CLIENT_ID` | Optional Google One Tap OAuth client ID | `<client-id>.apps.googleusercontent.com` |
 
 ---
 
@@ -93,9 +98,12 @@ Generates production-optimized static assets in `dist/`.
 ## 🧪 Testing & Verification
 
 ```bash
-# Run Vitest test suites
-cd frontend && pnpm run test:run
+# Run lint, typecheck, and Vitest test suites
+cd frontend && pnpm run lint && pnpm run typecheck && pnpm run test:run
 
 # Verify production build compilation
 cd frontend && pnpm run build
+
+# Run Playwright E2E & WCAG AA accessibility specs
+cd frontend && pnpm run test:e2e
 ```

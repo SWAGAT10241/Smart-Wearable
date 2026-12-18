@@ -209,7 +209,7 @@ frontend/src/
 
 ### 2.3 Mobile Companion App (`mobile/`)
 
-The cross-platform Expo 57 application mirrors the web architecture with native adaptations:
+The cross-platform Expo 58 application mirrors the web architecture with native adaptations:
 
 ```text
 mobile/src/

@@ -26,7 +26,7 @@ backend/
 ├── services/            # Pure business logic & cryptography (devicePairingService, emergencySessionService)
 ├── routes/              # Thin Express route definitions with rate limiters (authLimiter, telemetryLimiter)
 ├── models/              # Mongoose schemas with automated TTL purge indexes (EmergencySession, WebSocketTicket)
-├── realtime/            # Session-scoped WebSocket manager (socketManager.js)
+├── realtime/            # Session-scoped WebSockets (socketManager.js) & Redis RESP2 Pub/Sub (redisPubSub.js)
 ├── middleware/          # Security (deviceAuthMiddleware, authMiddleware, rateLimiter)
 ├── scripts/             # Authority key generation & device provisioning CLIs
 ├── tests/               # In-memory Jest & security regression test suites
@@ -43,11 +43,14 @@ Create a local `backend/.env` file from `.env.example`:
 | :--- | :---: | :--- |
 | `PORT` | No | `3000` — HTTP server port |
 | `NODE_ENV` | Yes | `development` / `production` / `test` |
-| `MONGO_URI` | Yes | MongoDB connection string (e.g. `mongodb://127.0.0.1:27017/trailguard`) |
-| `JWT_SECRET` | Yes | Strong secret for signing user tokens ($\ge 32$ chars) |
-| `JWT_EXPIRES_IN`| No | Token validity duration (e.g. `7d`) |
-| `CORS_ORIGIN` | Yes | Allowed frontend origins (e.g. `http://localhost:5173`) |
-| `DEVICE_AUTHORITY_PUBLIC_KEY` | Yes | Base64URL-encoded Ed25519 public authority key |
+| `MONGODB_URI` | Yes | MongoDB connection string (e.g. `mongodb://127.0.0.1:27017/trailguard`) |
+| `CLIENT_URLS` | Yes | Comma-separated allowed CORS origins (e.g. `http://localhost:5173`) |
+| `JWT_SECRET` | Yes | Strong secret for signing user tokens ($\ge 16$ chars required in production; $\ge 32$ recommended) |
+| `SESSION_SECRET` | Yes | Express session signing secret |
+| `DEVICE_AUTHORITY_PRIVATE_KEY` | Recommended | Ed25519 PEM private key for signing BLE telemetry receipts |
+| `EMERGENCY_DOSSIER_RSA_PRIVATE_KEY` | Optional | RSA private key ($\ge 2048$-bit) for decrypting mobile emergency dossiers |
+| `GOOGLE_CLIENT_ID` | Optional | Google OAuth 2.0 & GIS One Tap client ID |
+| `REDIS_HOST` | Optional | Redis host for cross-instance WebSocket RESP2 Pub/Sub failover (`REDIS_PORT` `6379`, `REDIS_PASSWORD`) |
 
 ---
 
@@ -95,12 +98,12 @@ pnpm provision-device -- \
 
 ## 📡 API Endpoint Overview
 
-All API endpoints follow standardized REST design and error responses (`{ "success": false, "message": "...", "code": "..." }`).
+All API endpoints include an `X-Request-ID` correlation header and standardized error responses (`{ "error": "...", "code": "...", "requestId": "..." }`).
 
 | Route Group | Path | Key Capabilities |
 | :--- | :--- | :--- |
-| **Auth** | `/api/auth` | User registration, login, Google OAuth profile completion, `GET /me` |
-| **Device Pairing** | `/api/devices/register` | 3-Way Ed25519 challenge-response handshake (`initiate`, `complete`) |
+| **Auth** | `/api/auth` | Local registration/login, Google OAuth & One Tap (`/google/config`, `/google/one-tap`), `complete-profile`, `GET /me` |
+| **Device Pairing** | `/api/devices/pairing-challenges` | Ed25519 challenge-response pairing + BLE telemetry receipts (`/telemetry-receipts`) |
 | **Device Inventory**| `/api/devices` | User device listing, renaming, status updates |
 | **Emergency** | `/api/emergency` | Active sessions, 60s WS tickets (`/ws-ticket`), 6h historical replay |
 | **Telemetry** | `/api/vitals`, `/api/location` | Ephemeral sensor ingestion during active emergency sessions |
