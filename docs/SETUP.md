@@ -120,4 +120,8 @@ To run MongoDB, Redis, Node backend, Go WebSocket/LoRa gateway, and Nginx fronte
 ```bash
 docker compose up -d --build
 ```
+To include the optional **Phase 1 PostgreSQL + TimescaleDB** polyglot store (`backend/database/postgres/001_polyglot_schema.sql` with hypertables, immutable `audit_logs`, and `outbox_events` for `backend/services/outboxEventService.js`):
+```bash
+docker compose --profile polyglot up -d
+```
 Check health via `GET http://127.0.0.1:8080/health` (gateway) or `GET http://127.0.0.1/readyz`.

@@ -123,7 +123,7 @@ cd services/gateway-go && go run cmd/server/main.go
 TrailGuard/
 ├── backend/            # Express 5 REST APIs, WebSocket Manager, Ed25519 device auth
 ├── frontend/           # React 19 / Vite rescue dashboard, MapLibre GL, Command Palette, Readiness Streaks
-├── mobile/             # React Native / Expo 58 companion app (Local SQLite & BLE, Offline SOS Queue)
+├── mobile/             # React Native / Expo 58 companion app (SQLite, BLE, Offline SOS Queue, Swift/Kotlin fall module)
 ├── hardware/           # ESP32-S3 FreeRTOS C firmware, sensor drivers, & LoRa beacon
 ├── services/           # Polyglot services (services/gateway-go ingestion gateway)
 ├── docs/               # Architecture decision records & polyglot roadmap blueprints
