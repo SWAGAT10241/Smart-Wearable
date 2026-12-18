@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { TbArrowRight, TbWalk } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
+import TrailReadinessStrip from "../components/dashboard/TrailReadinessStrip";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
 import SensorDetailModal from "../components/dashboard/SensorDetailModal";
 import ActivityDetailModal from "../components/dashboard/ActivityDetailModal";
@@ -30,7 +31,7 @@ import { useDashboardData } from "../hooks/useDashboardData";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { selectedDeviceId, selectedDevice } = useDevices();
+  const { selectedDeviceId, selectedDevice, devices = [] } = useDevices();
   const [activeSensorIndex, setActiveSensorIndex] = useState(null);
   const [isActivityOpen, setIsActivityOpen] = useState(false);
 
@@ -307,6 +308,13 @@ export default function Dashboard() {
           selectedDevice={selectedDevice}
           lastSeen={lastSeen}
           notifications={notifications}
+        />
+
+        <TrailReadinessStrip
+          user={user}
+          devices={devices}
+          selectedDevice={selectedDevice}
+          lastSeen={lastSeen}
         />
 
         {error && (
