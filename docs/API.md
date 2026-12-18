@@ -35,10 +35,12 @@ v1\n<METHOD>\n<originalUrl>\n<DEVICE_ID>\n<timestamp>\n<nonce>\n<sha256_hex(rawB
 ## 2. Error Format & Rate Limits
 
 ### Standard Error Response (`errorHandler.js`)
+Every response carries an `X-Request-ID` header for structured log correlation; unexpected `5xx` errors mask internal details while returning a safe `requestId` for diagnostics:
 ```json
 {
   "error": "Human-readable error message",
-  "code": "ERROR_CODE"
+  "code": "ERROR_CODE",
+  "requestId": "req_..."
 }
 ```
 Common codes include `AUDIT_FAILURE` (500), `INVALID_PAYLOAD` (400), and `INTERNAL_ERROR` (500).
@@ -74,6 +76,8 @@ Common codes include `AUDIT_FAILURE` (500), `INVALID_PAYLOAD` (400), and `INTERN
 | :--- | :--- | :--- | :--- | :--- |
 | `POST` | `/api/auth/register` | Public | `authLimiter` | Register local user account (`201`) |
 | `POST` | `/api/auth/login` | Public | `authLimiter` | Login with credentials, returns JWT |
+| `GET` | `/api/auth/google/config` | Public | `apiLimiter` | Return Google Identity Services One Tap client config |
+| `POST` | `/api/auth/google/one-tap` | Public | `authLimiter` | Verify Google One Tap RS256 ID token & return JWT |
 | `GET` | `/api/auth/google` | Public | `apiLimiter` | Initiate Google OAuth 2.0 (`profile`, `email`) |
 | `GET` | `/api/auth/google/callback` | OAuth | `apiLimiter` | OAuth callback; redirects to `/oauth-success?token=...` |
 | `PATCH` | `/api/auth/complete-profile` | JWT | `apiLimiter` | Complete onboarding profile details |
@@ -145,7 +149,7 @@ All require `JWT` + `queryLimiter`:
 
 ## 8. WebSocket Protocol (`/live`)
 
-Implemented in [backend/realtime/socketManager.js](../backend/realtime/socketManager.js).
+Implemented in [backend/realtime/socketManager.js](../backend/realtime/socketManager.js), with optional cross-instance Redis RESP2 Pub/Sub synchronization via [backend/realtime/redisPubSub.js](../backend/realtime/redisPubSub.js) when `REDIS_HOST` is configured.
 
 ### Connection Handshake
 1. Obtain a single-use ticket: `POST /api/emergency/ws-ticket` -> `{ ticket, expiresAt }`.

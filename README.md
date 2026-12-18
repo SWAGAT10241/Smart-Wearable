@@ -2,8 +2,8 @@
 
 > **Smart Wearable Assistance & Alert System** — A safety-critical, local-first IoT ecosystem protecting hikers, alpine lone workers, and vulnerable individuals with biometric tracking, on-device edge fall detection, and real-time emergency dispatch.
 
-[![Smart-Wearable CI](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/ci.yml/badge.svg)](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/ci.yml)
-[![Security Scan](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/security.yml/badge.svg)](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/security.yml)
+[![Smart-Wearable CI](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/ci.yml/badge.svg?branch=SWAAS)](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/ci.yml?query=branch%3ASWAAS)
+[![Security Scan](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/security.yml/badge.svg?branch=SWAAS)](https://github.com/SWAGAT10241/Smart-Wearable/actions/workflows/security.yml?query=branch%3ASWAAS)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
@@ -21,8 +21,8 @@ flowchart TD
     end
 
     subgraph Tier2["2. Mobile Companion Tier (Local-First)"]
-        M["React Native / Expo 57 Companion App"]
-        LDB[("Encrypted Local SQLite Store<br/>7-Day Rolling Telemetry Buffer")]
+        M["React Native / Expo 58 Companion App"]
+        LDB[("Encrypted Local SQLite Store<br/>7-Day Rolling Telemetry + Offline SOS Queue")]
         RE["On-Device Edge Risk Engine<br/>(Freefall + Shock + Repose)"]
         M --- LDB
         M --- RE
@@ -31,10 +31,12 @@ flowchart TD
     subgraph Tier3["3. Cloud Backend & Polyglot Realtime Tier"]
         B["Express 5 / Node.js Coordinator"]
         GO["Go Ingestion Gateway (services/gateway-go)"]
+        RD[("Redis RESP2 Pub/Sub<br/>Cross-Host WS Failover")]
         DB[("MongoDB Database (Ephemeral 48h TTL)")]
         WS["Session-Scoped WebSocket (/live)"]
         B --- DB
         B --- WS
+        B --- RD
         GO --- DB
         GO --- WS
     end
@@ -64,8 +66,9 @@ flowchart TD
 - **📍 Emergency Location & LoRa:** Dual-path GPS coordinate relay with long-range 15km sub-GHz LoRa beacon fallback.
 - **🔒 Local-First Privacy (Invariant 1):** Continuous telemetry stays in a 7-day rolling on-device SQLite buffer; cloud upload occurs **only** during active emergencies ($\le 6$ hours historical bound).
 - **🛡️ Cryptographic Device Identity (Invariant 4):** Pre-provisioned Ed25519 asymmetric signatures (`X-Device-Signature`) with anti-replay nonces and SHA-256 payload digests.
-- **🎫 Ephemeral Single-Use WebSockets (Invariant 5 & 6):** 60-second tickets consumed via subprotocol handshake (`trailguard, ticket.<ticket>`). No credentials in URL query strings.
-- **🏃 Modern Tactical Web Experience:** Lenis inertial smooth scrolling, Raycast-style command palette (`⌘K`), strict OKLCH design tokens with 3D tactile dew drops, and gradient area-fill SVG sparklines.
+- **🎫 Ephemeral Single-Use WebSockets (Invariant 5 & 6):** 60-second tickets consumed via subprotocol handshake (`trailguard, ticket.<ticket>`), backed by optional Redis RESP2 Pub/Sub cross-host failover (`backend/realtime/redisPubSub.js`). No credentials in URL query strings.
+- **🔐 Seamless Auth & Resilience:** Google Identity Services One Tap (`POST /api/auth/google/one-tap`) alongside OAuth 2.0, `X-Request-ID` request correlation, MongoDB startup retry, and safe 5xx error masking.
+- **🏃 Modern Tactical Web Experience:** Lenis inertial smooth scrolling, Raycast-style command palette (`⌘K`), per-user guided onboarding with tiered returning-operator pre-trail re-checks & safety check-in streaks (`TrailReadinessStrip`), strict OKLCH design tokens, and gradient area-fill SVG sparklines.
 - **⚖️ Fail-Closed Security Audit Logging (Invariant 3):** Pre-read immutable write to `AuditLog`. If the audit write fails, operation immediately throws `AUDIT_FAILURE` (HTTP 500) and zero health data is returned.
 
 ---
@@ -74,23 +77,24 @@ flowchart TD
 
 ### Prerequisites
 - **Node.js:** `v22.13.0+`
-- **pnpm:** `v10+` / `v11+`
+- **pnpm:** `v11+` / `v12+` (managed per tier via `packageManager` / `corepack enable`)
 - **MongoDB:** `v6.0+` (local instance or MongoDB Atlas)
 
-### 1. Clone & Install Dependencies
+### 1. Clone & Install Dependencies (Per Tier)
+Each JavaScript/TypeScript tier manages its own isolated `pnpm-lock.yaml` and `pnpm-workspace.yaml` (there is no root `package.json`):
 ```bash
 git clone https://github.com/SWAGAT10241/Smart-Wearable.git
 cd Smart-Wearable
 corepack enable
-pnpm install
+(cd backend && pnpm install)
+(cd frontend && pnpm install)
+(cd mobile && pnpm install)
 ```
 
 ### 2. Configure Environment Files
-Copy the provided `.env.example` templates across each subsystem:
+Initialize `.env` templates across subsystems using the helper script (or copy manually):
 ```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-cp mobile/.env.example mobile/.env
+bash scripts/setup-env.sh
 ```
 
 ### 3. Start the Subsystems
@@ -118,8 +122,8 @@ cd services/gateway-go && go run cmd/server/main.go
 ```text
 TrailGuard/
 ├── backend/            # Express 5 REST APIs, WebSocket Manager, Ed25519 device auth
-├── frontend/           # React 19 / Vite rescue dashboard, Lenis, MapLibre GL, Command Palette
-├── mobile/             # React Native / Expo 57 companion app (Local SQLite & BLE)
+├── frontend/           # React 19 / Vite rescue dashboard, MapLibre GL, Command Palette, Readiness Streaks
+├── mobile/             # React Native / Expo 58 companion app (Local SQLite & BLE, Offline SOS Queue)
 ├── hardware/           # ESP32-S3 FreeRTOS C firmware, sensor drivers, & LoRa beacon
 ├── services/           # Polyglot services (services/gateway-go ingestion gateway)
 ├── docs/               # Architecture decision records & polyglot roadmap blueprints
@@ -134,17 +138,20 @@ TrailGuard/
 
 ## 🧪 Testing & Verification
 
-Multi-tier regression suites run automatically on every Pull Request:
+Multi-tier regression suites run automatically on every Pull Request (or locally via `bash scripts/check-all.sh`):
 
 ```bash
+# Run all tier checks (Backend, Frontend, Mobile, Hardware, Analytics, Depcruise)
+bash scripts/check-all.sh
+
 # Backend in-memory unit & security suites
 cd backend && pnpm test
 
-# Frontend component & client tests (Vitest) + Production build
-cd frontend && pnpm run test:run && pnpm run build
+# Frontend lint, typecheck, Vitest, and production build
+cd frontend && pnpm run lint && pnpm run typecheck && pnpm run test:run && pnpm run build
 
-# Mobile companion syntax & project health
-cd mobile && node scripts/check-syntax.js && pnpm exec expo-doctor
+# Mobile companion syntax & unit tests
+cd mobile && node scripts/check-syntax.js && pnpm test
 
 # Hardware Python toolchain checks
 python3 -m compileall -q hardware

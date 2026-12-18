@@ -45,7 +45,8 @@ cp .env.example .env
 - `MONGODB_URI` (default `mongodb://localhost:27017/trailguard`)
 - `CLIENT_URLS` / `CLIENT_URL` (default `http://localhost:5173`)
 - `JWT_SECRET`, `SESSION_SECRET`, `EMERGENCY_DOSSIER_RSA_PRIVATE_KEY`
-- Optional Google OAuth: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`
+- Optional Google OAuth & One Tap: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`
+- Optional Multi-Host WebSocket Pub/Sub Failover: `REDIS_HOST`, `REDIS_PORT` (default `6379`), `REDIS_PASSWORD`
 - Optional Twilio alerts: `TWILIO_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `TWILIO_WHATSAPP_FROM`
 
 ### Frontend Variables ([frontend/.env.example](../frontend/.env.example))
@@ -53,6 +54,7 @@ cp .env.example .env
 VITE_API_URL=http://localhost:3000/api
 VITE_WS_URL=ws://localhost:3000/live
 VITE_APP_NAME=TrailGuard
+VITE_GOOGLE_CLIENT_ID=
 ```
 
 ---
@@ -105,6 +107,10 @@ idf.py build
 idf.py -p <SERIAL_PORT> flash monitor
 ```
 *(Production devices require Secure Boot V2 and Flash Encryption enabled before key generation; see [hardware/firmware/README.md](../hardware/firmware/README.md).)*
+
+### E. Unified Verification & Backup Scripts (`scripts/`)
+- Full multi-tier verification gate: `bash scripts/check-all.sh`
+- MongoDB backup utility: `bash scripts/backup-mongodb.sh`
 
 ---
 
