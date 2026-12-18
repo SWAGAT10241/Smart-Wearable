@@ -179,6 +179,28 @@ services:
       - ingress
     logging: *default-logging
 
+  timescaledb:
+    profiles: ["polyglot"]
+    image: timescale/timescaledb:latest-pg16
+    container_name: trailguard-timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trailguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-with-strong-password}
+      POSTGRES_DB: ${POSTGRES_DB:-trailguard_telemetry}
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./backend/database/postgres:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend-private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-trailguard} -d $${POSTGRES_DB:-trailguard_telemetry}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+
 networks:
   backend-private:
     driver: bridge
@@ -190,4 +212,6 @@ volumes:
   mongo_data:
     driver: local
   redis_data:
+    driver: local
+  timescale_data:
     driver: local
