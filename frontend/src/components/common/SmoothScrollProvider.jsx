@@ -9,15 +9,32 @@ export function useLenis() {
 
 /**
  * SmoothScrollProvider
- * Provides buttery-smooth inertial scrolling across all pages (Linear/Stripe standard).
- * Gracefully degrades if Lenis package is not yet installed or if reduced motion is preferred.
+ * Provides buttery-smooth inertial scrolling on public marketing routes only.
+ * Dashboard, History, Settings, and Auth routes use native browser scrolling
+ * to eliminate unnecessary Lenis bundle loading and RAF loop overhead.
+ * Gracefully degrades if Lenis is unavailable or reduced motion is preferred.
  */
+const SMOOTH_SCROLL_ROUTES = new Set([
+  "/",
+  "/landing",
+  "/about",
+  "/pricing",
+  "/docs",
+  "/pilot",
+  "/compliance",
+]);
+
 export default function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
   const location = useLocation();
+  const isSmoothRoute = SMOOTH_SCROLL_ROUTES.has(location.pathname);
 
   useEffect(() => {
-    // Respect user's accessibility preference safely in all environments
+    // Only enable Lenis on public marketing routes and respect reduced motion
+    if (!isSmoothRoute) {
+      return;
+    }
+
     const prefersReducedMotion =
       typeof window !== "undefined" && typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -80,7 +97,7 @@ export default function SmoothScrollProvider({ children }) {
         lenisRef.current = null;
       }
     };
-  }, []);
+  }, [isSmoothRoute]);
 
   // Smooth scroll reset on route changes
   useEffect(() => {

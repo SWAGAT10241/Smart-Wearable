@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TbArrowLeft, TbCompass, TbMapPin } from "react-icons/tb";
 import { useAuth } from "../context/AuthContext";
-import ghostImg from "../assets/images/ghost-404.png";
+import ghostImg from "../assets/images/ghost-404.webp";
 
 function GhostIllustration() {
   return (
