@@ -194,6 +194,9 @@ export default function Sidebar() {
         <div className="mb-3 flex items-center justify-between gap-1 px-1 pt-1">
           <Link
             to="/"
+            onMouseEnter={() => prefetchRoute("/")}
+            onFocus={() => prefetchRoute("/")}
+            onTouchStart={() => prefetchRoute("/")}
             title="TrailGuard Safety System"
             className="flex items-center gap-2 group overflow-hidden"
           >
@@ -250,6 +253,9 @@ export default function Sidebar() {
               {isCollapsed ? (
                 <Link
                   to="/settings"
+                  onMouseEnter={() => prefetchRoute("/settings")}
+                  onFocus={() => prefetchRoute("/settings")}
+                  onTouchStart={() => prefetchRoute("/settings")}
                   title={`Paired Wearable: ${rawDeviceName} | Status: ${connectionLabel} | Battery: ${
                     batteryPercent != null ? `${batteryPercent}%` : "N/A"
                   }`}
@@ -308,6 +314,9 @@ export default function Sidebar() {
               {isCollapsed ? (
                 <Link
                   to="/settings"
+                  onMouseEnter={() => prefetchRoute("/settings")}
+                  onFocus={() => prefetchRoute("/settings")}
+                  onTouchStart={() => prefetchRoute("/settings")}
                   title="Pair ESP32-S3 Wearable Sensor"
                   className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] text-slate-400 hover:text-[var(--brand-teal)] transition"
                 >
@@ -325,6 +334,9 @@ export default function Sidebar() {
                   </div>
                   <Link
                     to="/settings"
+                    onMouseEnter={() => prefetchRoute("/settings")}
+                    onFocus={() => prefetchRoute("/settings")}
+                    onTouchStart={() => prefetchRoute("/settings")}
                     className="shrink-0 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-on-action)] transition-colors hover:border-white hover:bg-white hover:text-slate-950"
                   >
                     Pair
@@ -341,6 +353,9 @@ export default function Sidebar() {
         {activeFall && (
           <Link
             to="/dashboard"
+            onMouseEnter={() => prefetchRoute("/dashboard")}
+            onFocus={() => prefetchRoute("/dashboard")}
+            onTouchStart={() => prefetchRoute("/dashboard")}
             title="Active Emergency Fall Detected - Click for live rescue triage"
             className={`mb-3 block rounded-[var(--radius-lg)] border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_oklch(0.65_0.24_25/0.3)] transition hover:border-rose-400 animate-pulse ${
               isCollapsed ? "text-center" : ""
@@ -374,6 +389,7 @@ export default function Sidebar() {
               viewTransition
               onMouseEnter={() => prefetchRoute(to)}
               onFocus={() => prefetchRoute(to)}
+              onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
                 `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
@@ -423,6 +439,7 @@ export default function Sidebar() {
               viewTransition
               onMouseEnter={() => prefetchRoute(to)}
               onFocus={() => prefetchRoute(to)}
+              onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
