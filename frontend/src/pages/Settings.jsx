@@ -400,8 +400,13 @@ export default function Settings() {
           <div
             role="alert"
             aria-live="polite"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300"
+            className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300 animate-undo-enter motion-reduce:animate-none"
           >
+            <div
+              aria-hidden="true"
+              className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-amber-500"
+              style={{ "--undo-duration": "6s" }}
+            />
             <div className="flex items-center gap-2">
               <TbAlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" strokeWidth={1.85} />
               <span className="tabular-nums">
@@ -423,12 +428,19 @@ export default function Settings() {
         {feedback && (
           <div
             role="alert"
-            className={`flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
+            className={`relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
               feedback.type === "success"
                 ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
             }`}
           >
+            {feedback.onUndo && (
+              <div
+                aria-hidden="true"
+                className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--action-primary)]"
+                style={{ "--undo-duration": "10s" }}
+              />
+            )}
             <div className="flex items-center gap-2">
               {feedback.type === "success" ? (
                 <TbCircleCheck className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />

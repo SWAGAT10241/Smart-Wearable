@@ -531,12 +531,19 @@ export default function History() {
               {actionFeedback && (
                 <div
                   role="status"
-                  className={`mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border px-3 py-2 text-xs font-medium ${
+                  className={`relative mb-3 flex flex-wrap items-center justify-between gap-2 overflow-hidden rounded-[var(--radius-md)] border px-3 py-2 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
                     actionFeedback.type === "error"
                       ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400"
                       : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                   }`}
                 >
+                  {actionFeedback.onUndo && (
+                    <div
+                      aria-hidden="true"
+                      className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-emerald-500"
+                      style={{ "--undo-duration": "10s" }}
+                    />
+                  )}
                   <span>{actionFeedback.text}</span>
                   <div className="flex items-center gap-2">
                     {actionFeedback.onUndo && (

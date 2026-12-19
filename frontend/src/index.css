@@ -1341,3 +1341,42 @@ html.dark,
   --dew-ripple-2-opacity: 0.60;
   --dew-gleam-opacity: 0.98;
 }
+
+/* =========================================================================
+   UNDO TOAST ENTRANCE & COUNTDOWN PROGRESS BAR (GPU-ONLY, REDUCED-MOTION SAFE)
+   ========================================================================= */
+@keyframes undo-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes undo-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-undo-enter {
+  animation: undo-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-undo-drain {
+  transform-origin: left center;
+  animation: undo-drain var(--undo-duration, 10s) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-undo-enter,
+  .animate-undo-drain {
+    animation: none;
+  }
+}

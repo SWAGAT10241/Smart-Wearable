@@ -117,8 +117,13 @@ export default function DeviceCard({
               {undoRename && (
                 <div
                   role="status"
-                  className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 dark:text-teal-300"
+                  className="relative mt-2 inline-flex flex-wrap items-center gap-2 overflow-hidden rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 dark:text-teal-300 animate-undo-enter motion-reduce:animate-none"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--action-primary)]"
+                    style={{ "--undo-duration": "10s" }}
+                  />
                   <span>Renamed to &ldquo;{undoRename.nextName}&rdquo;</span>
                   <button
                     type="button"
