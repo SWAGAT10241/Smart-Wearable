@@ -1,5 +1,13 @@
+const mongoose = require("mongoose");
 const FallEvent = require("../models/FallEvent");
 const AppError = require("../utils/appError");
+
+const ALLOWED_FALL_STATUSES = new Set([
+  "detected",
+  "confirmed_false_alarm",
+  "sos_triggered",
+  "resolved",
+]);
 
 /**
  * Get fall events belonging to the authenticated user.
@@ -44,8 +52,16 @@ async function getLatestFall(userId, deviceId) {
  * @returns {Promise<object>}
  */
 async function updateFallStatus(userId, fallId, status, broadcast = () => {}) {
-  if (!status) {
-    throw new AppError("status is required", 400, "VALIDATION_ERROR");
+  if (typeof status !== "string" || !ALLOWED_FALL_STATUSES.has(status)) {
+    throw new AppError(
+      `status must be one of: ${Array.from(ALLOWED_FALL_STATUSES).join(", ")}`,
+      400,
+      "VALIDATION_ERROR",
+    );
+  }
+
+  if (!fallId || !mongoose.Types.ObjectId.isValid(fallId)) {
+    throw new AppError("Invalid fall event ID", 400, "INVALID_FALL_ID");
   }
 
   const event = await FallEvent.findOneAndUpdate(
