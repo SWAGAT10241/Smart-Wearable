@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { TbArrowBackUp } from "react-icons/tb";
 import Field from "../auth/Field";
 import Button from "../auth/Button";
 
@@ -13,10 +14,17 @@ export default function DeviceCard({
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(device.deviceName || device.name || "TrailGuard Wearable");
   const [busy, setBusy] = useState(false);
+  const [undoRename, setUndoRename] = useState(null);
 
   useEffect(() => {
     setName(device.deviceName || device.name || "TrailGuard Wearable");
   }, [device.deviceName, device.name]);
+
+  useEffect(() => {
+    if (!undoRename) return undefined;
+    const timer = setTimeout(() => setUndoRename(null), 10000);
+    return () => clearTimeout(timer);
+  }, [undoRename]);
 
   const deviceName = device.deviceName || device.name || "TrailGuard Wearable";
   const isActive = device.status === "active";
@@ -24,10 +32,29 @@ export default function DeviceCard({
   const saveName = async () => {
     const value = name.trim();
     if (!value) return;
+    if (value === deviceName) {
+      setEditing(false);
+      return;
+    }
+    const previousName = deviceName;
     setBusy(true);
     try {
       await onRename(device.deviceId, value);
+      setUndoRename({ previousName, nextName: value });
       setEditing(false);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleUndoRename = async () => {
+    if (!undoRename || busy) return;
+    const { previousName } = undoRename;
+    setBusy(true);
+    try {
+      await onRename(device.deviceId, previousName);
+      setName(previousName);
+      setUndoRename(null);
     } finally {
       setBusy(false);
     }
@@ -86,6 +113,24 @@ export default function DeviceCard({
               <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
                 {device.deviceId}
               </p>
+
+              {undoRename && (
+                <div
+                  role="status"
+                  className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 dark:text-teal-300"
+                >
+                  <span>Renamed to &ldquo;{undoRename.nextName}&rdquo;</span>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handleUndoRename}
+                    className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                  >
+                    <TbArrowBackUp className="h-3 w-3" strokeWidth={1.9} />
+                    <span>Undo</span>
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>

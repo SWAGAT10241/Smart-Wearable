@@ -1,0 +1,142 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import Settings from "../src/pages/Settings";
+import { ThemeProvider } from "../src/context/ThemeContext";
+
+const mockUpdateDeviceStatus = vi.fn();
+const mockRemoveDevice = vi.fn();
+const mockCompleteProfile = vi.fn();
+const mockRefreshUser = vi.fn();
+
+vi.mock("../src/lib/apiClient", () => ({
+  authApi: {
+    completeProfile: (...args) => mockCompleteProfile(...args),
+  },
+  emergencyApi: {
+    activeSessions: vi.fn().mockResolvedValue({ sessions: [] }),
+    joinSession: vi.fn().mockResolvedValue({}),
+    updateStatus: vi.fn().mockResolvedValue({}),
+  },
+}));
+
+const MOCK_USER = {
+  id: "user-1",
+  username: "alpine_op",
+  email: "op@trailguard.test",
+  phoneNumber: "+919876543210",
+  emergencyContactName: "Riya",
+  emergencyContactPhone: "+919811112222",
+  height: 175,
+  weight: 70,
+};
+
+const MOCK_DEVICES = [
+  {
+    deviceId: "TG-01",
+    deviceName: "Alpha Node",
+    status: "active",
+  },
+];
+
+vi.mock("../src/context/AuthContext", () => ({
+  useAuth: () => ({
+    user: MOCK_USER,
+    logout: vi.fn(),
+    refreshUser: mockRefreshUser,
+  }),
+}));
+
+vi.mock("../src/context/DeviceContext", () => ({
+  useDevices: () => ({
+    devices: MOCK_DEVICES,
+    selectedDevice: MOCK_DEVICES[0],
+    selectedDeviceId: "TG-01",
+    selectDevice: vi.fn(),
+    renameDevice: vi.fn(),
+    updateDeviceStatus: mockUpdateDeviceStatus,
+    removeDevice: mockRemoveDevice,
+    refreshDevices: vi.fn(),
+    loading: false,
+  }),
+}));
+
+vi.mock("../src/context/LiveDataContext", () => ({
+  useLiveData: () => ({
+    activeFall: null,
+    bleConnectionState: "disconnected",
+    bleError: null,
+    connectBleDevice: vi.fn(),
+    disconnectBleDevice: vi.fn(),
+  }),
+}));
+
+describe("Settings Undo & Delayed Unpair flows", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockUpdateDeviceStatus.mockResolvedValue({});
+    mockRemoveDevice.mockResolvedValue({});
+    mockCompleteProfile.mockResolvedValue({});
+    mockRefreshUser.mockResolvedValue({});
+  });
+
+  it("offers instant Undo after deactivating a wearable device", async () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={["/settings?tab=wearables"]}>
+          <Settings />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /^Deactivate$/i }));
+    const confirmDialog = screen.getByRole("dialog");
+    fireEvent.click(within(confirmDialog).getByRole("button", { name: /^Deactivate$/i }));
+
+    await waitFor(() => {
+      expect(mockUpdateDeviceStatus).toHaveBeenCalledWith("TG-01", "inactive");
+    });
+
+    const undoBtn = await screen.findByRole("button", { name: /^Undo$/i });
+    fireEvent.click(undoBtn);
+
+    await waitFor(() => {
+      expect(mockUpdateDeviceStatus).toHaveBeenCalledWith("TG-01", "active");
+    });
+  });
+
+  it("delays device unpair for 6 seconds and cancels safely when Undo Unpair is clicked", async () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/settings?tab=wearables"]}>
+            <Settings />
+          </MemoryRouter>
+        </ThemeProvider>,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: /^Unpair$/i }));
+      fireEvent.click(screen.getByRole("button", { name: /^Unpair Device$/i }));
+
+      expect(mockRemoveDevice).not.toHaveBeenCalled();
+      expect(screen.getByText(/Unpairing/i)).toBeTruthy();
+
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(mockRemoveDevice).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole("button", { name: /Undo Unpair/i }));
+      expect(screen.getByText(/Unpair cancelled/i)).toBeTruthy();
+
+      act(() => {
+        vi.advanceTimersByTime(10000);
+      });
+
+      expect(mockRemoveDevice).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
