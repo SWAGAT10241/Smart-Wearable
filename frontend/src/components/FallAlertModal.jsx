@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import {
   TbAlertTriangle,
+  TbArrowBackUp,
   TbCircleCheck,
   TbGauge,
   TbMapPin,
   TbPhone,
   TbUrgent,
+  TbX,
 } from "react-icons/tb";
 import { fallsApi } from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
@@ -14,11 +16,13 @@ import { useLiveData } from "../context/LiveDataContext";
 // Per design.md §4.6 — full-screen emergency modal, cannot be dismissed by clicking outside,
 // auto-escalates to SOS if the wearer doesn't respond in time.
 export default function FallAlertModal() {
-  const { activeFall, dismissFall } = useLiveData();
+  const { activeFall, dismissFall, restoreFall } = useLiveData();
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [undoBusy, setUndoBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const [error, setError] = useState("");
+  const [undoEntry, setUndoEntry] = useState(null);
 
   const activeFallId = activeFall?._id || activeFall?.id || null;
 
@@ -26,6 +30,12 @@ export default function FallAlertModal() {
     setError("");
     setPendingAction(null);
   }, [activeFallId]);
+
+  useEffect(() => {
+    if (!undoEntry) return undefined;
+    const timer = setTimeout(() => setUndoEntry(null), 10000);
+    return () => clearTimeout(timer);
+  }, [undoEntry]);
 
   useEffect(() => {
     if (!activeFall) return;
@@ -44,14 +54,72 @@ export default function FallAlertModal() {
     };
   }, [activeFall]);
 
-  if (!activeFall) return null;
+  async function handleUndoDismiss() {
+    if (!undoEntry || undoBusy) return;
+    setUndoBusy(true);
+    setError("");
+    try {
+      const { fall, previousStatus } = undoEntry;
+      await fallsApi.updateStatus(fall._id, previousStatus);
+      setUndoEntry(null);
+      if (typeof restoreFall === "function") {
+        restoreFall({ ...fall, status: previousStatus });
+      }
+    } catch (err) {
+      setError(err?.message || "Could not undo fall alert dismissal.");
+    } finally {
+      setUndoBusy(false);
+    }
+  }
+
+  if (!activeFall) {
+    if (!undoEntry) return null;
+    const label =
+      undoEntry.nextStatus === "confirmed_false_alarm"
+        ? "Fall alert marked false alarm."
+        : "Fall alert marked resolved.";
+
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed bottom-4 right-4 z-[950] flex max-w-[calc(100vw-32px)] flex-wrap items-center gap-3 rounded-[var(--card-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 py-3 text-xs font-medium text-[var(--color-text)] shadow-2xl"
+      >
+        <TbCircleCheck className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.9} />
+        <span>{error || label}</span>
+        <button
+          type="button"
+          disabled={undoBusy}
+          onClick={handleUndoDismiss}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] disabled:opacity-60 cursor-pointer"
+        >
+          <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+          <span>{undoBusy ? "Restoring…" : "Undo"}</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Dismiss undo notice"
+          onClick={() => {
+            setError("");
+            setUndoEntry(null);
+          }}
+          className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
+        >
+          <TbX className="h-4 w-4" strokeWidth={1.85} />
+        </button>
+      </div>
+    );
+  }
 
   async function handleStatus(status) {
+    const fallSnapshot = activeFall;
+    const previousStatus = activeFall.status || "detected";
     setBusy(true);
     setPendingAction(status);
     setError("");
     try {
       await fallsApi.updateStatus(activeFall._id, status);
+      setUndoEntry({ fall: fallSnapshot, previousStatus, nextStatus: status });
       dismissFall();
     } catch (err) {
       setError(

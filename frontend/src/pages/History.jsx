@@ -1,6 +1,7 @@
-import { useState, useMemo, useRef } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import {
   TbAlertTriangle,
+  TbArrowBackUp,
   TbChevronLeft,
   TbChevronRight,
   TbCircleCheck,
@@ -192,8 +193,15 @@ export default function History() {
     setIsTriageOpen(true);
   };
 
+  useEffect(() => {
+    if (!actionFeedback?.onUndo) return undefined;
+    const timer = setTimeout(() => setActionFeedback(null), 10000);
+    return () => clearTimeout(timer);
+  }, [actionFeedback]);
+
   const handleUpdateFallStatus = async (fall, nextStatus) => {
     if (!fall?._id || updatingFallId) return;
+    const previousStatus = fall.status || "detected";
     setUpdatingFallId(fall._id);
     setActionFeedback(null);
 
@@ -203,6 +211,14 @@ export default function History() {
       setActionFeedback({
         type: "success",
         text: `Incident marked as ${nextStatus.replace(/_/g, " ")}.`,
+        onUndo: async () => {
+          const reverted = await fallsApi.updateStatus(fall._id, previousStatus);
+          updateFallLocally(fall._id, { status: reverted?.status || previousStatus });
+          setActionFeedback({
+            type: "success",
+            text: `Incident restored to ${previousStatus.replace(/_/g, " ")}.`,
+          });
+        },
       });
     } catch (err) {
       setActionFeedback({
@@ -211,6 +227,18 @@ export default function History() {
       });
     } finally {
       setUpdatingFallId(null);
+    }
+  };
+
+  const handleUndoFeedback = async () => {
+    if (!actionFeedback?.onUndo || updatingFallId) return;
+    try {
+      await actionFeedback.onUndo();
+    } catch (err) {
+      setActionFeedback({
+        type: "error",
+        text: err.message || "Could not undo incident status change.",
+      });
     }
   };
 
@@ -503,21 +531,33 @@ export default function History() {
               {actionFeedback && (
                 <div
                   role="status"
-                  className={`mb-3 flex items-center justify-between rounded-[var(--radius-md)] border px-3 py-2 text-xs font-medium ${
+                  className={`mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border px-3 py-2 text-xs font-medium ${
                     actionFeedback.type === "error"
                       ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400"
                       : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                   }`}
                 >
                   <span>{actionFeedback.text}</span>
-                  <button
-                    type="button"
-                    onClick={() => setActionFeedback(null)}
-                    aria-label="Dismiss notification"
-                    className="opacity-70 hover:opacity-100 cursor-pointer"
-                  >
-                    <TbX className="h-4 w-4" strokeWidth={1.85} />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    {actionFeedback.onUndo && (
+                      <button
+                        type="button"
+                        onClick={handleUndoFeedback}
+                        className="inline-flex min-h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                      >
+                        <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+                        <span>Undo</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setActionFeedback(null)}
+                      aria-label="Dismiss notification"
+                      className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] opacity-70 hover:bg-[var(--surface-hover)] hover:opacity-100 cursor-pointer"
+                    >
+                      <TbX className="h-4 w-4" strokeWidth={1.85} />
+                    </button>
+                  </div>
                 </div>
               )}
 

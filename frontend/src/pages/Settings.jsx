@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import AppLayout from "../components/app/AppLayout";
@@ -14,6 +14,7 @@ import { DeviceCardSkeleton, PairScannerSkeleton } from "../components/common/Sk
 import Row from "../components/common/InfoRow";
 import {
   TbAlertTriangle,
+  TbArrowBackUp,
   TbCircleCheck,
   TbDeviceDesktop,
   TbDeviceWatch,
@@ -68,6 +69,9 @@ export default function Settings() {
   const [feedback, setFeedback] = useState(null);
   const [pendingDeviceConfirm, setPendingDeviceConfirm] = useState(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
+  const [pendingUnpair, setPendingUnpair] = useState(null);
+  const [undoBusy, setUndoBusy] = useState(false);
+  const unpairTimerRef = useRef(null);
 
   const [form, setForm] = useState({
     phoneNumber: "",
@@ -89,12 +93,23 @@ export default function Settings() {
     });
   }, [user]);
 
-  // Auto-dismiss feedback message after 5 seconds
+  // Auto-dismiss feedback message (longer window when an Undo action is offered)
   useEffect(() => {
     if (!feedback) return;
-    const timer = setTimeout(() => setFeedback(null), 5000);
+    const timeoutMs = feedback.onUndo ? 10000 : 5000;
+    const timer = setTimeout(() => setFeedback(null), timeoutMs);
     return () => clearTimeout(timer);
   }, [feedback]);
+
+  // Clear pending delayed-unpair countdown on unmount so no unexpected delete fires off-page
+  useEffect(() => {
+    return () => {
+      if (unpairTimerRef.current) {
+        clearInterval(unpairTimerRef.current);
+        unpairTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!pendingDeviceConfirm) return undefined;
@@ -110,7 +125,43 @@ export default function Settings() {
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
+  const handleUndoFeedback = async () => {
+    if (!feedback?.onUndo || undoBusy) return;
+    setUndoBusy(true);
+    try {
+      await feedback.onUndo();
+    } catch (e) {
+      setFeedback({
+        type: "error",
+        message: e?.response?.data?.message || "Could not undo the previous change.",
+      });
+    } finally {
+      setUndoBusy(false);
+    }
+  };
+
+  const cancelPendingUnpair = () => {
+    if (unpairTimerRef.current) {
+      clearInterval(unpairTimerRef.current);
+      unpairTimerRef.current = null;
+    }
+    const name = pendingUnpair?.name || "Device";
+    setPendingUnpair(null);
+    setFeedback({
+      type: "success",
+      message: `Unpair cancelled — ${name} remains paired.`,
+    });
+  };
+
   const saveSafety = async () => {
+    const previousSafety = {
+      phoneNumber: user?.phoneNumber || "",
+      emergencyContactName: user?.emergencyContactName || "",
+      emergencyContactPhone: user?.emergencyContactPhone || "",
+      height: user?.height ?? "",
+      weight: user?.weight ?? "",
+    };
+
     setBusy(true);
     setFeedback(null);
 
@@ -127,6 +178,20 @@ export default function Settings() {
       setFeedback({
         type: "success",
         message: "Safety parameters and emergency contacts updated successfully.",
+        undoLabel: "Undo",
+        onUndo: async () => {
+          await authApi.completeProfile({
+            ...previousSafety,
+            height: previousSafety.height === "" ? "" : Number(previousSafety.height),
+            weight: previousSafety.weight === "" ? "" : Number(previousSafety.weight),
+          });
+          await refreshUser();
+          setForm(previousSafety);
+          setFeedback({
+            type: "success",
+            message: "Previous safety profile restored.",
+          });
+        },
       });
     } catch (e) {
       console.error("Failed to update safety information:", e);
@@ -171,11 +236,59 @@ export default function Settings() {
     setConfirmBusy(true);
     try {
       if (pendingDeviceConfirm.kind === "status") {
-        await updateDeviceStatus(pendingDeviceConfirm.deviceId, pendingDeviceConfirm.nextStatus);
+        const { deviceId, name, nextStatus } = pendingDeviceConfirm;
+        const previousStatus = nextStatus === "active" ? "inactive" : "active";
+        await updateDeviceStatus(deviceId, nextStatus);
+        setPendingDeviceConfirm(null);
+        setFeedback({
+          type: "success",
+          message: `${name} ${nextStatus === "inactive" ? "deactivated" : "activated"}.`,
+          undoLabel: "Undo",
+          onUndo: async () => {
+            await updateDeviceStatus(deviceId, previousStatus);
+            setFeedback({
+              type: "success",
+              message: `${name} restored to ${previousStatus}.`,
+            });
+          },
+        });
       } else {
-        await removeDevice(pendingDeviceConfirm.deviceId);
+        const { deviceId, name } = pendingDeviceConfirm;
+        setPendingDeviceConfirm(null);
+
+        if (unpairTimerRef.current) {
+          clearInterval(unpairTimerRef.current);
+          unpairTimerRef.current = null;
+        }
+
+        const UNPAIR_GRACE_SECONDS = 6;
+        let remaining = UNPAIR_GRACE_SECONDS;
+        setPendingUnpair({ deviceId, name, secondsLeft: remaining });
+
+        unpairTimerRef.current = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(unpairTimerRef.current);
+            unpairTimerRef.current = null;
+            setPendingUnpair(null);
+            Promise.resolve(removeDevice(deviceId))
+              .then(() => {
+                setFeedback({
+                  type: "success",
+                  message: `${name} unpaired from your account.`,
+                });
+              })
+              .catch((e) => {
+                setFeedback({
+                  type: "error",
+                  message: e?.response?.data?.message || `Failed to unpair ${name}.`,
+                });
+              });
+          } else {
+            setPendingUnpair({ deviceId, name, secondsLeft: remaining });
+          }
+        }, 1000);
       }
-      setPendingDeviceConfirm(null);
     } catch (e) {
       setFeedback({
         type: "error",
@@ -282,11 +395,35 @@ export default function Settings() {
           </div>
         </header>
 
-        {/* Dynamic Toast / Feedback Alert */}
+        {/* Delayed Unpair Undo Countdown */}
+        {pendingUnpair && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300"
+          >
+            <div className="flex items-center gap-2">
+              <TbAlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" strokeWidth={1.85} />
+              <span className="tabular-nums">
+                Unpairing <strong>{pendingUnpair.name}</strong> in {pendingUnpair.secondsLeft}s…
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={cancelPendingUnpair}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-amber-600/40 bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+            >
+              <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+              <span>Undo Unpair</span>
+            </button>
+          </div>
+        )}
+
+        {/* Dynamic Toast / Feedback Alert with Optional Undo */}
         {feedback && (
           <div
             role="alert"
-            className={`flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-in fade-in duration-150 ${
               feedback.type === "success"
                 ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
@@ -300,14 +437,27 @@ export default function Settings() {
               )}
               <span>{feedback.message}</span>
             </div>
-            <button
-              type="button"
-              onClick={() => setFeedback(null)}
-              className="text-[var(--color-text-secondary)] hover:text-[var(--color-text)] cursor-pointer text-sm font-bold"
-              aria-label="Dismiss message"
-            >
-              ×
-            </button>
+            <div className="flex items-center gap-2">
+              {feedback.onUndo && (
+                <button
+                  type="button"
+                  disabled={undoBusy}
+                  onClick={handleUndoFeedback}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] disabled:opacity-60 cursor-pointer"
+                >
+                  <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <span>{undoBusy ? "Undoing…" : feedback.undoLabel || "Undo"}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setFeedback(null)}
+                className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer text-sm font-bold"
+                aria-label="Dismiss message"
+              >
+                ×
+              </button>
+            </div>
           </div>
         )}
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  TbArrowBackUp,
   TbAward,
   TbChevronDown,
   TbChevronUp,
@@ -15,6 +16,7 @@ import {
   evaluateSafetyReadiness,
   recordSafetyCheckIn,
   recordSessionPresence,
+  restoreReturningRecheck,
 } from "../../lib/safetyReadiness";
 
 /**
@@ -29,8 +31,15 @@ export default function TrailReadinessStrip({
 }) {
   const [version, setVersion] = useState(0);
   const [manualExpanded, setManualExpanded] = useState(null);
+  const [dismissUndoState, setDismissUndoState] = useState(null);
 
   const userId = user?.id || user?._id || null;
+
+  useEffect(() => {
+    if (!dismissUndoState) return undefined;
+    const timer = setTimeout(() => setDismissUndoState(null), 10000);
+    return () => clearTimeout(timer);
+  }, [dismissUndoState]);
 
   useEffect(() => {
     if (!userId) return;
@@ -64,8 +73,17 @@ export default function TrailReadinessStrip({
   };
 
   const handleDismissRecheck = () => {
-    dismissReturningRecheck({ user });
+    const prevSnapshot = dismissReturningRecheck({ user });
+    setDismissUndoState(prevSnapshot);
     setManualExpanded(false);
+    setVersion((v) => v + 1);
+  };
+
+  const handleUndoDismissRecheck = () => {
+    if (!dismissUndoState) return;
+    restoreReturningRecheck({ user, previousState: dismissUndoState });
+    setDismissUndoState(null);
+    setManualExpanded(true);
     setVersion((v) => v + 1);
   };
 
@@ -143,6 +161,17 @@ export default function TrailReadinessStrip({
               className="inline-flex min-h-9 items-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-transparent px-2.5 py-1 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
             >
               Dismiss
+            </button>
+          )}
+
+          {!readiness.needsRecheck && dismissUndoState && (
+            <button
+              type="button"
+              onClick={handleUndoDismissRecheck}
+              className="inline-flex min-h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+            >
+              <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+              <span>Undo Dismiss</span>
             </button>
           )}
 

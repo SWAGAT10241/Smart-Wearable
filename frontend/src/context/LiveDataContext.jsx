@@ -407,6 +407,11 @@ export function LiveDataProvider({ children }) {
     setActiveFall(null);
   }, []);
 
+  const restoreFall = useCallback((fall) => {
+    if (!fall) return;
+    setActiveFall(fall);
+  }, []);
+
   const ingestTelemetryFrame = useCallback((frame) => {
     const { payload } = frame;
     setVitals({
@@ -738,6 +743,7 @@ export function LiveDataProvider({ children }) {
     locationUpdatedAt,
     subscribe,
     dismissFall,
+    restoreFall,
     ingestTelemetryFrame,
     attachBleTelemetrySession,
   };

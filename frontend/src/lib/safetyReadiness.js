@@ -351,5 +351,16 @@ export function dismissReturningRecheck({ user, now = Date.now(), storage } = {}
   };
   writeReadinessState(next, storage, userId);
   emitReadinessUpdated();
-  return next;
+  return prev;
+}
+
+/**
+ * Restore a previously dismissed returning-operator re-check state (Undo action).
+ */
+export function restoreReturningRecheck({ user, previousState, storage } = {}) {
+  const userId = resolveUserId(user);
+  if (!previousState || typeof previousState !== "object") return null;
+  writeReadinessState({ ...previousState, userId }, storage, userId);
+  emitReadinessUpdated();
+  return previousState;
 }
