@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { ThemeProvider } from "./context/ThemeContext";
@@ -9,7 +9,7 @@ import { LiveDataProvider } from "./context/LiveDataContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
-import { registerRouteLoaders } from "./utils/prefetch";
+import { registerRouteLoaders, prefetchRoutes } from "./utils/prefetch";
 
 const FallAlertModal = lazy(() => import("./components/FallAlertModal"));
 
@@ -36,6 +36,7 @@ const Compliance = lazy(() => import("./pages/Compliance"));
 
 // Register route prefetch loaders at application root to avoid circular dependencies
 registerRouteLoaders({
+  "/": () => import("./pages/Landing"),
   "/dashboard": () => import("./pages/Dashboard"),
   "/activity": () => import("./pages/Activity"),
   "/history": () => import("./pages/History"),
@@ -73,6 +74,16 @@ function RouteLoadingFallback() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const path = typeof window !== "undefined" ? window.location.pathname : "/";
+    const likelyNext =
+      path === "/" || path === "/landing"
+        ? ["/login", "/register", "/docs"]
+        : ["/dashboard", "/history", "/settings"];
+    const timer = setTimeout(() => prefetchRoutes(likelyNext), 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider>

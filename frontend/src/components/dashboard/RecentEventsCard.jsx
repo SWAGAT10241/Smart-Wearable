@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TbArrowRight, TbGauge, TbShieldCheck } from "react-icons/tb";
 import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
+import { prefetchRoute } from "../../utils/prefetch";
 
 export default function RecentEventsCard({ recentFalls = [] }) {
   const [selectedIncident, setSelectedIncident] = useState(null);
@@ -38,6 +39,9 @@ export default function RecentEventsCard({ recentFalls = [] }) {
 
             <Link
               to="/history"
+              onMouseEnter={() => prefetchRoute("/history")}
+              onFocus={() => prefetchRoute("/history")}
+              onTouchStart={() => prefetchRoute("/history")}
               className="flex items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
             >
               <span>History</span>

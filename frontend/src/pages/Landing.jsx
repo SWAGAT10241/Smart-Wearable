@@ -1071,6 +1071,8 @@ export default function Landing() {
               <Link
                 to="/docs"
                 onMouseEnter={() => prefetchRoute("/docs")}
+                onFocus={() => prefetchRoute("/docs")}
+                onTouchStart={() => prefetchRoute("/docs")}
                 className="rounded-[var(--btn-radius)] px-3 py-1.5 transition-colors whitespace-nowrap hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 Docs
@@ -1098,6 +1100,7 @@ export default function Landing() {
                 to="/login"
                 onMouseEnter={() => prefetchRoute("/login")}
                 onFocus={() => prefetchRoute("/login")}
+                onTouchStart={() => prefetchRoute("/login")}
                 className="hidden rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 Login
@@ -1107,6 +1110,7 @@ export default function Landing() {
                 to="/dashboard"
                 onMouseEnter={() => prefetchRoute("/dashboard")}
                 onFocus={() => prefetchRoute("/dashboard")}
+                onTouchStart={() => prefetchRoute("/dashboard")}
                 className="hidden items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 <span className="xl:hidden">Dashboard</span>
@@ -1215,6 +1219,7 @@ export default function Landing() {
                   to="/register"
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
+                  onTouchStart={() => prefetchRoute("/register")}
                   className="group inline-flex min-h-[var(--btn-height)] items-center gap-3 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-6 py-2.5 text-sm sm:text-base font-bold text-[var(--text-on-action)] transition-colors duration-120 hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
                 >
                   <span>Create Operator Account</span>
