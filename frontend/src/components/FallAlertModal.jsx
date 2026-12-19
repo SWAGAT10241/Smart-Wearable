@@ -83,8 +83,13 @@ export default function FallAlertModal() {
       <div
         role="status"
         aria-live="polite"
-        className="fixed bottom-4 right-4 z-[950] flex max-w-[calc(100vw-32px)] flex-wrap items-center gap-3 rounded-[var(--card-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 py-3 text-xs font-medium text-[var(--color-text)] shadow-2xl"
+        className="fixed bottom-4 right-4 z-[950] flex max-w-[calc(100vw-32px)] flex-wrap items-center gap-3 overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 py-3 text-xs font-medium text-[var(--color-text)] shadow-2xl animate-undo-enter motion-reduce:animate-none"
       >
+        <div
+          aria-hidden="true"
+          className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--action-primary)]"
+          style={{ "--undo-duration": "10s" }}
+        />
         <TbCircleCheck className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.9} />
         <span>{error || label}</span>
         <button

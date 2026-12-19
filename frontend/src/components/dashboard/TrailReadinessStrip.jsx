@@ -168,8 +168,13 @@ export default function TrailReadinessStrip({
             <button
               type="button"
               onClick={handleUndoDismissRecheck}
-              className="inline-flex min-h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+              className="relative inline-flex min-h-9 items-center gap-1 overflow-hidden rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] cursor-pointer animate-undo-enter motion-reduce:animate-none"
             >
+              <span
+                aria-hidden="true"
+                className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--action-primary)]"
+                style={{ "--undo-duration": "10s" }}
+              />
               <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Undo Dismiss</span>
             </button>
