@@ -113,8 +113,11 @@ export default function DashboardHeader({
 
         <p className="mt-[var(--space-0-5)] text-sm text-[var(--color-text-secondary)] font-medium">
           {selectedDevice
-            ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · Live vitals & trail status.`
-            : "No device selected · Pair your wearable in Settings."}
+            ? selectedDevice.deviceName ||
+              selectedDevice.name ||
+              selectedDevice.deviceId ||
+              "Paired device"
+            : "No device selected"}
         </p>
       </div>
 

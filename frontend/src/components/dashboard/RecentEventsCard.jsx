@@ -72,7 +72,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               </div>
 
               <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-[230px] mx-auto">
-                50Hz impact monitoring is running. Alerts will appear here if triggered.
+                Fall alerts will appear here when triggered.
               </p>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                       </div>
 
                       <div className="mt-[var(--space-0-5)] text-xs capitalize text-[var(--color-text-secondary)] font-medium">
-                        {fall.severity} impact event · Click for Risk Engine
+                        {fall.severity ? `${fall.severity} impact` : "Impact event"}
                       </div>
                     </div>
 
@@ -126,7 +126,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                             }
                       }
                     >
-                      {fall.status?.replace(/_/g, " ") || "DETECTED"}
+                      {fall.status ? fall.status.replace(/_/g, " ") : "--"}
                     </span>
                   </div>
                 </div>

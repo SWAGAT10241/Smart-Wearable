@@ -142,15 +142,18 @@ export default function Sidebar() {
     : "Standby";
 
   const rawDeviceName =
-    selectedDevice?.deviceName || selectedDevice?.name || "TrailGuard Wearable";
+    selectedDevice?.deviceName ||
+    selectedDevice?.name ||
+    selectedDevice?.deviceId ||
+    "";
   const deviceName =
     rawDeviceName.length > 15 ? `${rawDeviceName.slice(0, 15)}...` : rawDeviceName;
 
-  // Derive user initials & info without fake demo fallbacks
-  const userName = user?.name || user?.fullName || user?.username || "Operator";
+  // Derive user initials & info from authenticated user only
+  const userName = user?.name || user?.fullName || user?.username || user?.email || "";
   const userEmail = user?.email || "";
   const userInitials = userName
-    .split(/[\s_]+/)
+    .split(/[\s_@.-]+/)
     .filter(Boolean)
     .map((n) => n[0])
     .join("")
@@ -468,10 +471,10 @@ export default function Sidebar() {
               }`}
             >
               <div
-                title={`${userName}`}
+                title={userName || undefined}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-teal-500/30 bg-teal-500/20 font-mono text-xs font-bold text-teal-300 shadow-sm cursor-default"
               >
-                {userInitials || "OP"}
+                {userInitials || "--"}
               </div>
 
               {!isCollapsed && (
