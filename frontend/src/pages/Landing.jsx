@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { prefetchRoute } from "../utils/prefetch";
+import InstallAppButton from "../components/common/InstallAppButton";
 import Motion3DCard from "../components/ui/Motion3DCard";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
@@ -1235,6 +1236,8 @@ export default function Landing() {
                   <span>Launch Live Simulator</span>
                 </a>
               </div>
+
+              <InstallAppButton className="mt-4" />
 
               {/* Floating Indicators */}
               <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--border-default)] pt-7 sm:grid-cols-4 font-mono tabular-nums">
