@@ -344,7 +344,10 @@ export default function Dashboard() {
               locationUpdatedText={locationUpdatedText}
             />
 
-            <RecentEventsCard recentFalls={recentFalls} />
+            <RecentEventsCard
+              recentFalls={recentFalls}
+              onIncidentUpdated={refreshDashboard}
+            />
           </section>
         )}
 
