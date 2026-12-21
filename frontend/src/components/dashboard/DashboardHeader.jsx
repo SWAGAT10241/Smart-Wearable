@@ -1,9 +1,12 @@
 import { TbCompass, TbSearch } from "react-icons/tb";
 import NotificationBell from "../app/NotificationBell";
+import ReadinessMenu from "./ReadinessMenu";
 import useUpdatedTime from "../../hooks/useUpdatedTime";
 import { triggerOnboardingTour } from "../../lib/onboardingTour";
 
 export default function DashboardHeader({
+  user,
+  devices = [],
   selectedDevice,
   lastSeen,
   notifications = [],
@@ -85,6 +88,13 @@ export default function DashboardHeader({
           <TbCompass className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
           <span className="hidden sm:inline">Guide</span>
         </button>
+
+        <ReadinessMenu
+          user={user}
+          devices={devices}
+          selectedDevice={selectedDevice}
+          lastSeen={lastSeen}
+        />
 
         <NotificationBell notifications={notifications} />
       </div>
