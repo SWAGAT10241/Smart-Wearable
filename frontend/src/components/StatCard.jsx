@@ -284,13 +284,13 @@ export default function StatCard({
             >
               {icon}
             </div>
-            <span className="truncate text-[11px] font-bold tracking-wider text-[var(--color-text)] uppercase font-mono">
+            <span className="truncate text-xs font-bold tracking-wider text-[var(--color-text)] uppercase font-mono">
               {label}
             </span>
           </div>
 
           <span
-            className="shrink-0 flex items-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono border"
+            className="shrink-0 flex items-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider font-mono border"
             style={{
               background: statusStyle.bg,
               borderColor: statusStyle.border,
@@ -319,7 +319,7 @@ export default function StatCard({
           )}
         </div>
 
-        <div className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-default)] pt-2 text-[11px] font-medium text-[var(--color-text-muted)] font-mono">
+        <div className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-default)] pt-2 text-xs font-medium text-[var(--color-text-muted)] font-mono">
           <span className="truncate">
             {updatedText ? `Updated ${updatedText}` : "Live telemetry"}
           </span>
@@ -363,7 +363,7 @@ export default function StatCard({
 
           {/* Status Tag */}
           <span
-            className="shrink-0 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono border"
+            className="shrink-0 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider font-mono border"
             style={{
               background: statusStyle.bg,
               borderColor: statusStyle.border,
@@ -441,7 +441,7 @@ export default function StatCard({
 
         {/* Normal Range Reference Caption */}
         {normalRange && (
-          <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] font-mono">
+          <div className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)] font-mono">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-optimal)]" />
 
             <span className="truncate">{normalRange}</span>
@@ -457,7 +457,7 @@ export default function StatCard({
 
         {/* Relative Updated Timestamp */}
         {updatedText && (
-          <div className="mt-2 flex items-center gap-1.5 border-t border-[var(--border-default)] pt-2 text-[11px] font-medium text-[var(--color-text-muted)] font-mono">
+          <div className="mt-2 flex items-center gap-1.5 border-t border-[var(--border-default)] pt-2 text-xs font-medium text-[var(--color-text-muted)] font-mono">
             <TbClock className="text-xs" strokeWidth={1.85} />
             <span>Last seen {updatedText}</span>
           </div>

@@ -92,7 +92,7 @@ export default function OAuthSuccess() {
                 style={{ width: `${currentStep.pct}%` }}
               />
             </div>
-            <div className="flex justify-between font-mono text-[10px] text-[var(--color-text-muted)]">
+            <div className="flex justify-between font-mono text-xs text-[var(--color-text-muted)]">
               <span>Step {stepIndex + 1} of {OAUTH_STEPS.length}</span>
               <span>{currentStep.pct}%</span>
             </div>

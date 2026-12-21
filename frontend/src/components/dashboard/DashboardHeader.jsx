@@ -105,7 +105,7 @@ export default function DashboardHeader({
               <span>{status.label}</span>
             </div>
 
-            <span className="hidden sm:inline-flex items-center text-[var(--font-size-xs)] font-mono text-[var(--color-text-muted)]">
+            <span className="hidden sm:inline-flex items-center text-[var(--font-size-sm-alt)] font-mono text-[var(--color-text-secondary)]">
               {status.syncText}
             </span>
           </div>
@@ -128,11 +128,11 @@ export default function DashboardHeader({
           onClick={openGlobalSearch}
           title="Search incidents, actions, navigation (⌘K)"
           aria-label="Search incidents, actions, and navigation"
-          className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-xs font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer md:h-auto md:w-auto md:px-3 md:py-2"
+          className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-120 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer md:h-auto md:w-auto md:px-3 md:py-1.5"
         >
           <TbSearch className="h-4 w-4 md:h-3.5 md:w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
           <span className="hidden md:inline">Search…</span>
-          <kbd className="hidden md:inline ml-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-text-muted)]">
+          <kbd className="hidden md:inline ml-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-text-muted)]">
             ⌘K
           </kbd>
         </button>

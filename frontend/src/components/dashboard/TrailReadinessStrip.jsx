@@ -108,7 +108,7 @@ export default function TrailReadinessStrip({
           </span>
 
           {/* Safety Check-in Streak Pill */}
-          <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)] tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] tabular-nums">
             <TbFlame
               className={`h-3.5 w-3.5 shrink-0 ${
                 readiness.currentStreak > 0
@@ -128,7 +128,7 @@ export default function TrailReadinessStrip({
 
           {/* Returning after 7+ days prompt */}
           {readiness.needsRecheck && (
-            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
               <TbRefresh className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
               <span>
                 Welcome back ({readiness.daysAway}d away) — confirm contact &amp; wearable before heading out
@@ -148,7 +148,7 @@ export default function TrailReadinessStrip({
               <span>Verify Check-In</span>
             </button>
           ) : (
-            <span className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+            <span className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
               <TbCircleCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.9} />
               <span>Checked in today</span>
             </span>
@@ -216,7 +216,7 @@ export default function TrailReadinessStrip({
                   )}
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[var(--color-text)]">{quest.label}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-[var(--color-text-secondary)]">
+                    <p className="mt-0.5 text-xs leading-snug text-[var(--color-text-secondary)]">
                       {quest.detail}
                     </p>
                   </div>
@@ -225,14 +225,14 @@ export default function TrailReadinessStrip({
                 <div className="flex justify-end">
                   {quest.actionType === "checkin" ? (
                     quest.completed ? (
-                      <span className="font-mono text-[10px] font-semibold text-teal-700 dark:text-teal-400">
+                      <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">
                         VERIFIED
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={handleCheckIn}
-                        className="inline-flex min-h-9 items-center rounded-[var(--btn-radius)] border border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] cursor-pointer"
+                        className="inline-flex min-h-9 items-center rounded-[var(--btn-radius)] border border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] cursor-pointer"
                       >
                         {quest.actionLabel}
                       </button>
@@ -240,7 +240,7 @@ export default function TrailReadinessStrip({
                   ) : (
                     <Link
                       to={quest.actionRoute}
-                      className="inline-flex min-h-9 items-center rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)]"
+                      className="inline-flex min-h-9 items-center rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)]"
                     >
                       {quest.actionLabel}
                     </Link>
@@ -250,7 +250,7 @@ export default function TrailReadinessStrip({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1 font-mono font-semibold text-[var(--color-text-secondary)]">
               <TbAward className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
               <span>Milestones:</span>
@@ -258,7 +258,7 @@ export default function TrailReadinessStrip({
             {readiness.milestones.map((m) => (
               <span
                 key={m.id}
-                className={`rounded-[var(--radius-sm)] border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                className={`rounded-[var(--radius-sm)] border px-2 py-0.5 font-mono text-xs font-semibold ${
                   m.unlocked
                     ? "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-400"
                     : "border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-muted)]"

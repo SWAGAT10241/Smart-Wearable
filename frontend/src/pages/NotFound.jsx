@@ -123,7 +123,7 @@ export default function NotFound() {
           )}
         </div>
 
-        <div className="mt-8 flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+        <div className="mt-8 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
           <TbCompass className="h-3.5 w-3.5 text-[var(--action-primary)]" strokeWidth={1.85} />
           <span>TrailGuard · Smart Wearable Assistance &amp; Alert System</span>
         </div>

@@ -192,7 +192,7 @@ export default function ActiveRescueQueueModal({
                 <h2 className="font-sans text-base font-bold tracking-tight text-[var(--color-text)]">
                   Rescue Dispatch & Triage
                 </h2>
-                <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
                   {activeCount} ACTIVE
                 </span>
               </div>
@@ -247,7 +247,7 @@ export default function ActiveRescueQueueModal({
           <div className="flex min-h-0 flex-1 flex-col md:flex-row overflow-hidden">
             {/* Left Queue Column (only shown when inspecting a queue or multi-session list) */}
             <div className="w-full md:w-[270px] shrink-0 border-b md:border-b-0 md:border-r border-[var(--border-default)] bg-[var(--surface-elevated)]/30 p-3.5 overflow-y-auto space-y-2">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-1">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-1">
                 Incident Queue ({sessionList.length})
               </div>
 
@@ -280,7 +280,7 @@ export default function ActiveRescueQueueModal({
                         {s?.userId?.username || fallbackOperator.username}
                       </span>
                       <span
-                        className="shrink-0 rounded-[var(--radius-sm)] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase border"
+                        className="shrink-0 rounded-[var(--radius-sm)] px-1.5 py-0.5 font-mono text-xs font-bold uppercase border"
                         style={{
                           color: badgeStyle.color,
                           borderColor: badgeStyle.border,
@@ -291,7 +291,7 @@ export default function ActiveRescueQueueModal({
                       </span>
                     </div>
 
-                    <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-text-secondary)]">
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-secondary)]">
                       <TbMapPin
                         className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0"
                         strokeWidth={1.85}
@@ -299,7 +299,7 @@ export default function ActiveRescueQueueModal({
                       <span className="truncate">{itemCoords}</span>
                     </div>
 
-                    <div className="mt-1 text-[10px] font-mono text-[var(--color-text-muted)] uppercase">
+                    <div className="mt-1 text-xs font-mono text-[var(--color-text-muted)] uppercase">
                       {s?.triggerType?.replace(/_/g, " ") || "Fall Detected"}
                     </div>
                   </button>

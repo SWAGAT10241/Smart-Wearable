@@ -280,7 +280,7 @@ export default function Docs() {
                         {doc.id} &middot; {doc.kind}
                       </span>
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClass(
+                        className={`rounded-md border px-2 py-0.5 text-xs font-medium ${getStatusBadgeClass(
                           doc.status,
                           isDark
                         )}`}
@@ -291,7 +291,7 @@ export default function Docs() {
                     <h3 className="mt-1.5 text-sm font-semibold leading-snug text-[var(--text-primary)]">
                       {doc.title}
                     </h3>
-                    <div className="mt-2 text-[11px] font-medium text-[var(--text-muted)]">
+                    <div className="mt-2 text-xs font-medium text-[var(--text-muted)]">
                       Domain: {doc.domain}
                     </div>
                   </button>
@@ -391,7 +391,7 @@ export default function Docs() {
                   <span>Production Bottleneck Mitigated</span>
                 </h3>
                 <span
-                  className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums ${
+                  className={`rounded-md border px-2 py-0.5 font-mono text-xs font-medium tabular-nums ${
                     isDark
                       ? "border-amber-500/40 bg-[var(--surface-canvas)] text-amber-200"
                       : "border-amber-600/30 bg-[var(--surface-card)] text-amber-900"
@@ -461,7 +461,7 @@ export default function Docs() {
                   <span className="font-mono text-xs font-semibold text-[var(--action-primary)]">
                     {item.id}
                   </span>
-                  <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                  <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
                     {item.status}
                   </span>
                 </div>

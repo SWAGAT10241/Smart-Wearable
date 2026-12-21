@@ -341,7 +341,7 @@ export default function PairDevicePanel({
         <h4 className="text-sm font-semibold text-[var(--color-text)]">
           Pair TrailGuard Wearable
         </h4>
-        <span className="font-mono text-[11px] font-semibold text-teal-600 dark:text-teal-400">
+        <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">
           {pairedDeviceId ? "3/3 Complete" : `Step ${currentStep + 1} of 3`}
         </span>
       </div>
@@ -373,7 +373,7 @@ export default function PairDevicePanel({
                     : "text-[var(--color-text-muted)]"
               }`}
             >
-              <span className="font-mono text-[10px] font-bold">
+              <span className="font-mono text-xs font-bold">
                 {isDone ? "✓" : `${idx + 1}.`}
               </span>
               <span>{stepLabel}</span>

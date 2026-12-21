@@ -275,7 +275,7 @@ export default function History() {
                 <button
                   type="button"
                   onClick={() => setFocusedFall(null)}
-                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] cursor-pointer"
                 >
                   <span>Focused Incident</span>
                   <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
@@ -329,7 +329,7 @@ export default function History() {
                     setActiveView("incidents");
                     incidentsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] cursor-pointer"
                 >
                   <TbAlertTriangle className="h-3.5 w-3.5" strokeWidth={1.85} />
                   <span>
@@ -477,7 +477,7 @@ export default function History() {
             })}
           </div>
 
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+          <span className="font-mono text-xs text-[var(--text-muted)]">
             {showIncidents
               ? `${filteredFalls.length} incidents · ${trail.length} waypoints`
               : showLocationOnly
@@ -510,7 +510,7 @@ export default function History() {
                 </div>
 
                 {fallStats.all > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
                     <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[var(--text-secondary)]">
                       Total: <strong className="text-[var(--text-primary)]">{fallStats.all}</strong>
                     </span>
@@ -711,10 +711,10 @@ export default function History() {
                         {/* Time Category Header */}
                         <div className="sticky top-0 z-10 flex items-center gap-2 bg-[var(--surface-elevated)] py-1">
                           <TbClock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                             {groupTitle}
                           </span>
-                          <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                          <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)]">
                             {items.length} {items.length === 1 ? "incident" : "incidents"}
                           </span>
                           <div className="flex-1 border-t border-[var(--border-default)] opacity-50" />
@@ -760,11 +760,11 @@ export default function History() {
                                     <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
                                       {item.timeLabel}
                                     </span>
-                                    <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                                    <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 text-xs text-[var(--text-muted)]">
                                       {item.relativeTime}
                                     </span>
                                     <span
-                                      className={`rounded-[var(--radius-sm)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border ${
+                                      className={`rounded-[var(--radius-sm)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider border ${
                                         isSevere
                                           ? "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30"
                                           : isMinor
@@ -775,24 +775,24 @@ export default function History() {
                                       {fall.severity || "Moderate"}
                                     </span>
                                     <span
-                                      className={`rounded-[var(--radius-sm)] border px-2 py-0.5 text-[10px] font-semibold capitalize ${statusClass}`}
+                                      className={`rounded-[var(--radius-sm)] border px-2 py-0.5 text-xs font-semibold capitalize ${statusClass}`}
                                     >
                                       {item.statusLabel}
                                     </span>
                                   </div>
 
-                                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-                                    <span className="inline-flex items-center gap-1 font-mono text-[10px]">
+                                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+                                    <span className="inline-flex items-center gap-1 font-mono text-xs">
                                       <TbMapPin className="h-3 w-3 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
                                       {item.coordText}
                                     </span>
                                     {isValidCoordinate(fall.totalAcceleration) && (
-                                      <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                                      <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
                                         Impact: <strong>{Number(fall.totalAcceleration).toFixed(1)}g</strong>
                                       </span>
                                     )}
                                     {isValidCoordinate(fall.tiltAngle) && (
-                                      <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                                      <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
                                         Tilt: <strong>{Number(fall.tiltAngle).toFixed(0)}°</strong>
                                       </span>
                                     )}
@@ -805,7 +805,7 @@ export default function History() {
                                     <button
                                       type="button"
                                       onClick={() => handleLocateFall(fall)}
-                                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+                                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
                                       title="Focus coordinates on GPS map"
                                     >
                                       <TbNavigation className="h-3 w-3" strokeWidth={1.85} />
@@ -816,7 +816,7 @@ export default function History() {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenTriage(fall)}
-                                    className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 transition-colors hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-[var(--text-on-action)] cursor-pointer"
+                                    className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 transition-colors hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-[var(--text-on-action)] cursor-pointer"
                                     title="Inspect kinematic risk breakdown and rescue triage"
                                   >
                                     <TbGauge className="h-3 w-3" strokeWidth={1.85} />
@@ -829,7 +829,7 @@ export default function History() {
                                         type="button"
                                         disabled={isUpdating}
                                         onClick={() => handleUpdateFallStatus(fall, "confirmed_false_alarm")}
-                                        className="rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                                        className="rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
                                       >
                                         False Alarm
                                       </button>
@@ -837,7 +837,7 @@ export default function History() {
                                         type="button"
                                         disabled={isUpdating}
                                         onClick={() => handleUpdateFallStatus(fall, "resolved")}
-                                        className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
+                                        className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
                                       >
                                         Resolve
                                       </button>
@@ -864,7 +864,7 @@ export default function History() {
                     </span>
 
                     {pageTimelineSpan && (
-                      <div className="flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/25 bg-teal-500/10 px-2 py-0.5 text-[11px] font-medium text-teal-700 dark:text-teal-400">
+                      <div className="flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/25 bg-teal-500/10 px-2 py-0.5 text-xs font-medium text-teal-700 dark:text-teal-400">
                         <TbClock className="h-3 w-3" strokeWidth={1.85} />
                         <span>Timeline: {pageTimelineSpan}</span>
                       </div>
@@ -873,7 +873,7 @@ export default function History() {
 
                   <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
                     <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                      <span className="text-[11px]">Show:</span>
+                      <span className="text-xs">Show:</span>
                       <div className="flex rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-0.5">
                         {[10, 20, 50].map((size) => (
                           <button
@@ -883,7 +883,7 @@ export default function History() {
                               setPageSize(size);
                               setCurrentPage(1);
                             }}
-                            className={`rounded-[var(--radius-xs)] px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                            className={`rounded-[var(--radius-xs)] px-2 py-0.5 text-xs font-semibold transition cursor-pointer ${
                               pageSize === size
                                 ? "bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 border border-teal-500/30"
                                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -907,7 +907,7 @@ export default function History() {
                         <span>Prev</span>
                       </button>
 
-                      <span className="px-2 font-mono text-[11px] text-[var(--text-secondary)]">
+                      <span className="px-2 font-mono text-xs text-[var(--text-secondary)]">
                         Page <strong className="text-[var(--text-primary)]">{safeCurrentPage}</strong> of{" "}
                         <strong className="text-[var(--text-primary)]">{totalPages}</strong>
                       </span>

@@ -60,7 +60,7 @@ export default function NotificationBell({ notifications = [] }) {
             </h3>
 
             {hasNotifications && (
-              <span className="rounded-[var(--radius-sm)] border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-700 dark:text-rose-400">
+              <span className="rounded-[var(--radius-sm)] border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-rose-700 dark:text-rose-400">
                 {notifications.length} new
               </span>
             )}
@@ -111,7 +111,7 @@ export default function NotificationBell({ notifications = [] }) {
                     </p>
 
                     {notification.time && (
-                      <p className="mt-1 font-mono text-[10px] text-[var(--color-text-muted)]">
+                      <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
                         {notification.time}
                       </p>
                     )}

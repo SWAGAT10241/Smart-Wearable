@@ -134,7 +134,7 @@ export default function GaugeBar({ pct = 0, color: _color }) {
       </div>
 
       {/* Clinical Range Guide Bar & Status Readout */}
-      <div className="flex items-center justify-between font-mono text-[9px] font-semibold text-[var(--color-text-secondary)] px-0.5 pt-1 border-t border-[var(--border-default)]/60 dark:border-white/[0.06]">
+      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[var(--color-text-secondary)] px-0.5 pt-1 border-t border-[var(--border-default)]/60 dark:border-white/[0.06]">
         {/* Low Zone Legend */}
         <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-medium">
           <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />

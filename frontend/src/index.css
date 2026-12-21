@@ -239,21 +239,21 @@
      CORE TYPOGRAPHY SCALE (7-Step Industry Standard: Modular 1.25 Major Third)
      Clean, fatigue-free hierarchy eliminating random 1px step fragmentation.
      ========================================================================= */
-  --font-size-xs: 12px;                      /* Micro: Captions, status badges, timestamps */
-  --font-size-sm: 14px;                      /* Secondary: Field labels, helper copy */
-  --font-size-base: 16px;                    /* Base: Primary body text, inputs, buttons */
-  --font-size-lg: 18px;                      /* Subheading: Card titles, interactive icons */
-  --font-size-xl: 20px;                      /* Section: Subsection titles, modal headers */
-  --font-size-2xl: 24px;                     /* Page Title: Main headers, auth titles */
-  --font-size-3xl: 32px;                     /* Hero Metric: Big telemetry numbers, stats */
+  --font-size-xs: 0.75rem;                   /* 12px default, scales with OS/browser font size */
+  --font-size-sm: 0.875rem;                  /* 14px default: Field labels, helper copy */
+  --font-size-base: 1rem;                    /* 16px default: Primary body text, inputs, buttons */
+  --font-size-lg: 1.125rem;                  /* 18px default: Card titles, interactive icons */
+  --font-size-xl: 1.25rem;                   /* 20px default: Subsection titles, modal headers */
+  --font-size-2xl: 1.5rem;                   /* 24px default: Page Title: Main headers, auth titles */
+  --font-size-3xl: 2rem;                     /* 32px default: Hero Metric: Big telemetry numbers */
 
-  /* Backward-Compatible Typographic Aliases (Zero Broken References) */
-  --font-size-3xs: 10px;
-  --font-size-2xs: 11px;
-  --font-size-sm-alt: 13px;
-  --font-size-md: 17px;
-  --font-size-stat: 28px;
-  --font-size-4xl: 36px;
+  /* Backward-Compatible Typographic Aliases (min 0.75rem floor for readability) */
+  --font-size-3xs: 0.75rem;
+  --font-size-2xs: 0.75rem;
+  --font-size-sm-alt: 0.8125rem;
+  --font-size-md: 1.0625rem;
+  --font-size-stat: 1.75rem;
+  --font-size-4xl: 2.25rem;
 
   /* =========================================================================
      LAYER 4: SEMANTIC COMPONENT & LAYOUT TOKENS (Single Source of Truth)
@@ -537,6 +537,10 @@ html.dark {
     width: 100%;
     height: 100%;
     min-height: 100%;
+  }
+
+  html {
+    font-size: 100%;
   }
 
   html,
