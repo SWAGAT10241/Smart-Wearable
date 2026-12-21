@@ -1,105 +1,105 @@
-# Graph Report - TrailGuard  (2026-12-19)
+# Graph Report - TrailGuard  (2026-12-21)
 
 ## Corpus Check
-- 426 files · ~214,613 words
+- 442 files · ~225,460 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 36 file(s) not represented in the graph (top: (none) 26, .example 2, .toml 1)
+- Unclassified: 48 file(s) not represented in the graph (top: (none) 26, .example 4, .lock 3)
 
 ## Summary
-- 3215 nodes · 5827 edges · 236 communities (191 shown, 45 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 218 edges (avg confidence: 0.87)
+- 3366 nodes · 6207 edges · 224 communities (180 shown, 44 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 227 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d1b947a8`
+- Built from commit: `da3ce2bf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- react-icons
+- History.jsx
 - SWAAS / TrailGuard — Unified AI Agent Directives & Architecture
-- Settings.jsx
+- OnboardingTour.jsx
 - telemetryService.js
+- rateLimiter.js
 - dependencies
-- dependencies
-- steps
+- ci.yml
 - backend/package.json
-- Dashboard.jsx
-- mongoose
+- MAX30100
+- vitest
 - mongoose
 - socketManager.js
-- Landing.jsx
+- User.js
 - Settings.jsx
-- compilerOptions
-- lib/telemetryProtocol.js
-- 🛡️ TrailGuard / SWAAS
-- Hub
+- LiveDataContext.jsx
+- LiveDataContext.jsx
+- TrailGuardFallDetectorModule.kt
+- App.jsx
 - Dashboard.jsx
 - server.test.js
 - deviceController.js
 - socketManager.js
 - Display
 - MAX30100
-- Contributor Covenant Code of Conduct
+- SX1278
 - Security Policy
-- socketManager.js
+- simulate-esp32.js
 - vitest
-- deviceController.js
+- steps
 - SWAAS / TrailGuard — Unified AI Agent Directives & Architecture
-- react-router-dom
+- asyncHandler.js
 - MPU6050
-- Day 3 — Device and API Architecture
+- environmentController.js
 - socketManager.js
 - App.jsx
 - SWAAS / TrailGuard Security Audit & Vulnerability Assessment
 - rateLimiter.js
-- machine
-- AppError
+- Hub
+- frontend/src/hooks/useDashboardData.js
 - XglcdFont
-- EdgeRiskContext.js
-- Device.js
-- react-icons
+- overrides
+- gateway/main.go
+- About.jsx
 - vitest
-- StatCard.jsx
-- ref_react
+- Dashboard.jsx
+- mongoose
 - deviceProvisioning.test.js
+- machine
+- phase1Integration.test.js
+- locationController.js
+- server/main.go
 - ili9341.py
-- ci.yml
-- run
+- steps
 - telemetry_test.go
 - Unified AI Agent Guardrails & Zero-Tolerance Policies
-- Login.jsx
-- with
-- TrailGuard Website Gaps — Resolution & Verification Status
-- Unified AI Agent Guardrails & Zero-Tolerance Policies
-- server.js
+- run
+- auth.test.js
 - Contributing to SWAAS / TrailGuard
-- ble/telemetryProtocol.js
-- Client
-- sanitizeObject
-- jobs
-- Hub
-- steps
-- ref_react
-- react-router-dom
-- security-triage.agent.md
-- expo
-- GitHub Copilot & Codex Instructions — TrailGuard / SWAAS
-- CI Failure Debugging
-- securityHardening.test.js
-- googleOneTapService.js
-- TrailGuard / SWAAS — Security Requirements
-- allowBuilds
-- _twos_complement
-- TrailGuard / SWAAS — Visual Design System & UI Architecture
-- ErrorMessage.jsx
-- backend
-- github.com/SWAGAT10241/Smart-Wearable/services/gateway-go
-- authService.js
-- SettingsScreen
-- server.js
 - BleContext.js
+- steps
+- telemetry.go
+- 🦫 SWAAS / TrailGuard — Go Real-Time Ingestion Gateway
+- vercel.json
+- Client
+- ref_react
+- Day 6 — Privacy, Security, Authorization & Audit Logging
+- Hub
+- expo
+- SWAAS / TrailGuard Codebase Architecture & Modular Organization
+- TrailGuard / SWAAS — Claude Assistant Directives
+- MAX30100
+- googleOneTapService.js
+- pr-preflight.agent.md
+- allowBuilds
+- GitHub Copilot & Codex Instructions — TrailGuard / SWAAS
 - scripts
+- CI Failure Debugging
+- backend
+- backend
+- analytics
+- Security Alert Triage
+- max30100.py
+- SettingsScreen
+- github.com/SWAGAT10241/Smart-Wearable/services/gateway-go
 - jobs
 - context
 - build
@@ -110,7 +110,7 @@
 - env
 - MCP_CONNECTION.md
 - Copilot CLI Workflow
-- Icons.js
+- AppNavigator.js
 - ci-failure-fixer.agent.md
 - pr-preflight.agent.md
 - security-triage.agent.md
@@ -119,171 +119,157 @@
 - tests/sanitizeEmail.test.js
 - Security Alert Triage
 - dependencies
-- OnboardingTour.jsx
-- createRedisPubSubBridge
-- TestAnalytics
+- Sidebar.jsx
+- Dashboard.jsx
+- TrailGuard / SWAAS — Application Threat Model
 - Icons.js
 - ApiError
-- deviceProvisioning.test.js
+- generate-device-authority-keys.js
 - check-all.sh
 - setup-env.sh
 - Color Space & Token Standards (OKLCH & Hex Exclusivity)
 - load-test-k6.js
-- nativeCryptoService.js
-- jobs
-- BleContext.js
+- ref_crypto
+- run
+- securityHardening.test.js
 - TrailGuard deployment runbook
-- Docs.jsx
+- overrides
 - lib.rs
 - telemetry_test.go
 - with
 - options
-- ble/telemetryProtocol.js
+- FallDetectionEngine
 - NonceTracker
 - gateway/main.go
 - telemetry.go
 - 🦫 SWAAS / TrailGuard — Go Real-Time Ingestion Gateway
 - vercel.json
-- Activity.jsx
+- 9. Security controls and threat model
 - config.go
 - CryptoError
 - System Architecture & Component Topology
-- loadingStates.test.jsx
+- 1. Pre-Deployment 20-Point Application Gate
 - verifier.rs
 - Client
-- PairDevicePanel.jsx
 - 10. Architecture diagrams
 - verify_canonical_request
-- ref_playwright_test
+- @playwright/test
 - frontend/package.json
 - redis
-- About.jsx
-- frontend/src/hooks/useDashboardData.js
+- Strict No-Circular-Dependencies & Architectural Layering Rule
+- ref_crypto
 - github.com/SWAGAT10241/Smart-Wearable/services/gateway-go
 - trailguard-crypto
 - test_analytics.py
 - telemetryService.js
-- parseHistoryWindow
+- TrailGuard / SWAAS — MongoDB to PostgreSQL / Supabase Migration Plan
 - authorizeRole.js
-- Activity.jsx
-- HistoryScreen.js
+- Motion & Kinetic Choreography Standards (10 Principles)
+- Icons.js
 - Anti-Slop UI & Industrial Design Invariants
 - 3. Device identity, lifecycle, and ownership
 - createRedisPubSubBridge
-- analytics
+- timescaledb
 - mobile/src/lib/apiClient.js
-- securityHeaders.test.js
-- 6. Emergency session and rescue authorization
+- device
+- 7. REST API contract
 - Small Atomic PR & Branching Workflow Rule
-- emergencySessionController.js
+- deviceAuthMiddleware.js
 - sync-skills.sh
-- authorization.test.js
+- db.js
 - googleOneTapService.js
-- worker.py
-- express
-- TrailGuard deployment runbook
-- LiveDataContext.jsx
+- .process_telemetry
+- rateLimiter.js
+- TrailGuard / SWAAS — Application Threat Model
+- 4. BLE protocol and connection behavior
 - Day 4 — Risk & Emergency Models
 - emergencySessionController.js
-- mobile/package.json
 - scripts
-- socketManager.test.js
+- encryptDossier.js
+- 3. Policies by Table (Aligned with `AGENTS.md` RBAC Matrix)
 - The 4 Core Design Rules
-- MAX30100
+- historyRequestService.js
 - TrailGuard / SWAAS — Security Architecture
-- scripts
-- locationRoutes.js
-- AuthContext.js
+- SWAAS / TrailGuard — PostgreSQL / Supabase SQL Schema
+- TrailGuard / SWAAS — Product Requirements Document (PRD)
+- App.js
 - ci.yml
-- TelemetrySequenceTracker
-- 6. Emergency session and rescue authorization
-- gateway-go
+- withBleForegroundService.js
+- SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies
+- TrailGuard / SWAAS — Feature Development Guide
 - expo
-- LoadingSpinner.jsx
-- frontend/src/config/env.js
-- TrailGuard / SWAAS — Security Architecture
+- gateway-go
+- overrides
+- overrides
 - expo-linking@~58.0.17
-- authMiddleware.js
-- expo-notifications@~58.1.9
 - expo-sensors
-- expo-sqlite
+- expo-location
+- expo-speech
 - compilerOptions
 - frontend/src/lib/apiClient.js
-- react-native-maps
-- react-native-screens@~4.30.1
-- @react-navigation/native
-- dependency-cruiser
+- expo-sqlite
+- @notifee/react-native
+- react-native-ble-manager
+- Ralph Loop Autonomous Problem Resolution & Rate-Limiting Protocol
 - 2. Per-Tier Test & Build Commands
 - status
 - @react-navigation/bottom-tabs
 - sanitizeObject
 - devDependencies
-- backend/config/env.js
-- authorization.test.js
-- securityHeaders.test.js
+- TrailGuard / SWAAS — Hardware & External Integrations
 - compilerOptions
-- offlineEmergencyQueue.js
 - eslint.config.js
 - scripts
 - vite.config.js
-- subscribeToTelemetry
-- useAuth
-- vitalsRoutes.js
-- SWAAS / TrailGuard — PostgreSQL & Supabase Data Model
-- SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies
-- Hub
-- authRoutes.js
-- 6. Emergency session and rescue authorization
 - frontend-e2e
-- @testing-library/jest-dom
 - backup-mongodb.sh
 
 ## God Nodes (most connected - your core abstractions)
 1. `AppError` - 51 edges
-2. `react-router-dom` - 41 edges
-3. `Display` - 41 edges
-4. `react-icons` - 39 edges
-5. `useAppTheme()` - 33 edges
-6. `mongoose` - 31 edges
-7. `useAuth()` - 31 edges
-8. `App()` - 30 edges
-9. `vitest` - 26 edges
+2. `react-router-dom` - 43 edges
+3. `react-icons` - 42 edges
+4. `Display` - 41 edges
+5. `mongoose` - 33 edges
+6. `useAppTheme()` - 33 edges
+7. `App()` - 31 edges
+8. `useAuth()` - 31 edges
+9. `vitest` - 28 edges
 10. `react-native` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Physical Device / Gateway Authentication (Ed25519)` --references--> `deviceAuthMiddleware()`  [INFERRED]
   docs/API.md → backend/middleware/deviceAuthMiddleware.js
-- `4. Legacy TrailGuard → SWAAS Migration Verification` --references--> `deviceAuthMiddleware()`  [INFERRED]
-  docs/architecture/day-7-integration-testing-and-documentation.md → backend/middleware/deviceAuthMiddleware.js
 - `3. Mandatory Architectural Invariant Compliance Review` --references--> `getHistoricalData()`  [INFERRED]
   docs/architecture/day-7-integration-testing-and-documentation.md → backend/services/emergencySessionService.js
 - `Journey 4: Fail-Closed Security Audit Logging & Historical Telemetry Window` --references--> `getHistoricalData()`  [INFERRED]
   docs/architecture/day-7-integration-testing-and-documentation.md → backend/services/emergencySessionService.js
 - `2. Naming Conventions & Code Style Standards` --references--> `AppError`  [INFERRED]
   AGENTS.md → backend/utils/appError.js
+- `📐 Code Style & Conventions` --references--> `AppError`  [INFERRED]
+  CLAUDE.md → backend/utils/appError.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (236 total, 45 thin omitted)
+## Communities (224 total, 44 thin omitted)
 
-### Community 0 - "react-icons"
+### Community 0 - "History.jsx"
 Cohesion: 0.12
-Nodes (29): ChartCardSkeleton(), DeviceCardSkeleton(), IncidentTimelineSkeleton(), LiveMapSkeleton(), PairScannerSkeleton(), RescueQueueSkeleton(), Skeleton(), StatCardSkeleton() (+21 more)
+Nodes (27): ChartCard(), Sparkline(), HistorySharePanel(), toDateInputValue(), createMarkerElement(), DEFAULT_COORDS, ensureTrailLayer(), LiveMap() (+19 more)
 
 ### Community 1 - "SWAAS / TrailGuard — Unified AI Agent Directives & Architecture"
 Cohesion: 0.08
 Nodes (24): 10. Accessibility (WCAG 2.1 AA) & Production-Readiness Standards, 11. 5-Role Agent Pipeline & Tool Configuration (Design to Deployment), 12. Persistent Context & Reference Files, 1. System Mission & 4-Tier Architecture, 2. Naming Conventions & Code Style Standards, 3. The 6 Specialized AI Agent Personas, 4. Mandatory Architectural Invariants (Zero-Tolerance Rules), 5. Role-Based Access Control (RBAC) Matrix (+16 more)
 
-### Community 2 - "Settings.jsx"
-Cohesion: 0.13
-Nodes (26): 9. Software Engineering Standards (SOLID, OOP & Clean Modularity), 7. Component Reference Catalog, Button(), SIZE_CLASSES, Field(), PhoneField(), InfoRow(), CATEGORY_ORDER (+18 more)
+### Community 2 - "OnboardingTour.jsx"
+Cohesion: 0.10
+Nodes (56): computePopoverStyle(), computeTargetRect(), OnboardingTour(), STEP_ICONS, TrailReadinessStrip(), completeTour(), DAY_MS, dismissTour() (+48 more)
 
 ### Community 3 - "telemetryService.js"
-Cohesion: 0.13
-Nodes (23): completePairingChallenge, getTelemetryReceipt, startPairingChallenge, getDeviceById(), registerDevice(), renameDevice(), unpairDevice(), updateDeviceStatus() (+15 more)
+Cohesion: 0.16
+Nodes (20): completePairingChallenge, getTelemetryReceipt, startPairingChallenge, assignOrJoinResponder(), createSession(), crypto, decryptEncryptedDossier(), getDossierPublicKey() (+12 more)
 
-### Community 4 - "dependencies"
+### Community 4 - "rateLimiter.js"
 Cohesion: 0.15
 Nodes (13): dependencies, expo-device@~58.0.5, expo-notifications@~58.1.9, expo-status-bar@~58.0.5, react-native@0.88.1, react-native-maps@1.29.11, react-native-safe-area-context@5.11.1, @react-navigation/native@^7.5.2 (+5 more)
 
@@ -291,52 +277,48 @@ Nodes (13): dependencies, expo-device@~58.0.5, expo-notifications@~58.1.9, expo-
 Cohesion: 0.15
 Nodes (12): expo-secure-store@~58.0.3, react@19.3.1, react-native-screens@~4.30.1, @react-navigation/native-stack@^7.21.1, react, main, name, packageManager (+4 more)
 
-### Community 6 - "steps"
+### Community 6 - "ci.yml"
 Cohesion: 0.23
 Nodes (20): steps, steps, steps, steps, steps, COREPACK_ENABLE_STRICT, pnpm_config_manage_package_manager_versions, steps (+12 more)
 
 ### Community 7 - "backend/package.json"
 Cohesion: 0.07
-Nodes (37): passport, dependencies, bcrypt@^6.0.0, connect-mongo@^6.0.0, cors@^2.8.5, dotenv@^18.0.10, express-rate-limit@^8.7.4, express-session@^1.18.0 (+29 more)
+Nodes (38): passport, dependencies, bcrypt@^6.0.0, connect-mongo@^6.0.0, cors@^2.8.5, dotenv@^18.0.10, express-rate-limit@^8.7.4, express-session@^1.18.0 (+30 more)
 
-### Community 8 - "Dashboard.jsx"
-Cohesion: 0.25
-Nodes (10): ErrorMessage(), AuthContext, AuthProvider(), clearToken(), getToken(), saveToken(), OAUTH_STEPS, OAuthSuccess() (+2 more)
-
-### Community 9 - "mongoose"
-Cohesion: 0.15
-Nodes (12): bcrypt, mongoose, userSchema, crypto, mongoose, webSocketTicketSchema, consumeTicket(), createTicket() (+4 more)
+### Community 9 - "vitest"
+Cohesion: 0.14
+Nodes (13): bcrypt, mongoose, userSchema, crypto, mongoose, webSocketTicketSchema, consumeTicket(), createTicket() (+5 more)
 
 ### Community 10 - "mongoose"
 Cohesion: 0.06
 Nodes (46): defaults, name, runs-on, steps, concurrency, cancel-in-progress, group, run (+38 more)
 
 ### Community 11 - "socketManager.js"
-Cohesion: 0.11
-Nodes (20): cors, express, helmet, mongoose, passport, authorizeSessionSubscription(), broadcast(), broadcastEmergencyEvent() (+12 more)
+Cohesion: 0.09
+Nodes (26): app, cors, express, helmet, mongoose, passport, authorizeSessionSubscription(), broadcast() (+18 more)
 
-### Community 12 - "Landing.jsx"
-Cohesion: 0.08
-Nodes (29): About, Activity, App(), CompleteProfile, Compliance, Contact, Dashboard, Docs (+21 more)
+### Community 12 - "User.js"
+Cohesion: 0.07
+Nodes (30): react-dom@^19.3.0, About, Activity, App(), CompleteProfile, Compliance, Contact, Dashboard (+22 more)
 
 ### Community 13 - "Settings.jsx"
 Cohesion: 0.06
 Nodes (31): name, runs-on, steps, strategy, concurrency, cancel-in-progress, group, jobs (+23 more)
 
-### Community 14 - "compilerOptions"
+### Community 14 - "LiveDataContext.jsx"
 Cohesion: 0.35
 Nodes (8): useHistoryShareRequests(), historyRequestsApi, deviceBuffers, ensureDeviceBuffer(), getBufferStats(), getWindowSlice(), pruneOlderThanSevenDays(), recordTelemetrySample()
 
-### Community 15 - "lib/telemetryProtocol.js"
-Cohesion: 0.13
-Nodes (20): ENVELOPE_KEYS, hasExactKeys(), parseTelemetryFrame(), PAYLOAD_KEYS, reject(), RISK_STATES, SENSOR_HEALTH_KEYS, SENSOR_STATES (+12 more)
+### Community 15 - "LiveDataContext.jsx"
+Cohesion: 0.07
+Nodes (53): PairDevicePanel(), WS_URL, LiveDataContext, LiveDataProvider(), devicePairingApi, emergencyApi, BLE_AUTHENTICATION_TIMEOUT_MS, BLE_CONNECT_TIMEOUT_MS (+45 more)
 
-### Community 16 - "🛡️ TrailGuard / SWAAS"
-Cohesion: 0.15
-Nodes (13): 1. Clone & Install Dependencies, 2. Configure Environment Files, 3. Start the Subsystems, 🧭 4-Tier Zero-Tolerance Architecture, 🚀 Active Roadmap & Architectural Proposals, ⚡ Core Capabilities, 📖 In-Depth Documentation, 📄 License & Safety Notice (+5 more)
+### Community 16 - "TrailGuardFallDetectorModule.kt"
+Cohesion: 0.08
+Nodes (10): CoreMotion, ExpoModulesCore, Foundation, NativeFallEngine, TrailGuardFallDetectorModule, Vec3, NativeFallEngine, TrailGuardFallDetectorModule (+2 more)
 
-### Community 17 - "Hub"
-Cohesion: 0.05
+### Community 17 - "App.jsx"
+Cohesion: 0.06
 Nodes (30): app_main(), append_authorization_challenge(), authority_public_key_available(), build_device_info(), build_telemetry_frame(), format_uuid(), gap_event(), gatt_access() (+22 more)
 
 ### Community 18 - "Dashboard.jsx"
@@ -352,8 +334,8 @@ Cohesion: 0.15
 Nodes (12): 1. Correction, 2. Warning, 3. Temporary Ban, 4. Permanent Ban, Attribution, Contributor Covenant Code of Conduct, Enforcement, Enforcement Guidelines (+4 more)
 
 ### Community 21 - "socketManager.js"
-Cohesion: 0.18
-Nodes (11): 1. Install Dependencies, 2. Verify Server Syntax, 3. Run Development Server, 📡 API Endpoint Overview, 🏗️ Architecture & Core Responsibilities, 🛠️ CLI Utilities & Device Provisioning, 🔐 Environment Configuration, 🚀 Getting Started (+3 more)
+Cohesion: 0.10
+Nodes (16): 1. Install Dependencies, 2. Verify Server Syntax, 3. Run Development Server, 📡 API Endpoint Overview, 🏗️ Architecture & Core Responsibilities, 🛠️ CLI Utilities & Device Provisioning, 🔐 Environment Configuration, 🚀 Getting Started (+8 more)
 
 ### Community 24 - "MAX30100"
 Cohesion: 0.10
@@ -363,15 +345,15 @@ Nodes (3): _get_valid(), MAX30100, _twos_complement()
 Cohesion: 0.11
 Nodes (18): Authentication, Authorization, CI/CD Security, Data Security, Device Security, Emergency and Safety Workflows, Infrastructure and CI/CD, Out of Scope (+10 more)
 
-### Community 27 - "socketManager.js"
+### Community 27 - "simulate-esp32.js"
 Cohesion: 0.21
 Nodes (18): buildTelemetryPacket(), clamp(), createSignature(), crypto, fs, generateEnvironment(), generateLocation(), generateMotion() (+10 more)
 
 ### Community 28 - "vitest"
-Cohesion: 0.08
-Nodes (18): About(), CreditsTab(), HardwareTab(), HowItWorksTab(), OverviewTab(), PrivacyTab(), SECTIONS, GhostIllustration() (+10 more)
+Cohesion: 0.06
+Nodes (24): __resetGoogleOneTapCacheForTests(), InstallAppButton(), FallAlertModal(), detectIos(), detectStandalone(), usePwaInstall(), GhostIllustration(), NotFound() (+16 more)
 
-### Community 29 - "deviceController.js"
+### Community 29 - "steps"
 Cohesion: 0.11
 Nodes (19): 10. How is horizontal privilege escalation prevented?, 11. How are API requests authenticated?, 13. Day 3 exit criteria and concrete architectural answers, 13. How are pairing and replay attacks prevented?, 14. How are sensitive operations audited?, 15. How is sensitive data prevented from appearing in logs?, 16. What happens when the network is unavailable?, 17. What happens when BLE disconnects? (+11 more)
 
@@ -379,17 +361,21 @@ Nodes (19): 10. How is horizontal privilege escalation prevented?, 11. How are A
 Cohesion: 0.10
 Nodes (20): patterns, patterns, patterns, patterns, actions-dependencies, backend-dependencies, frontend-dependencies, gateway-dependencies (+12 more)
 
-### Community 31 - "react-router-dom"
+### Community 31 - "asyncHandler.js"
 Cohesion: 0.12
-Nodes (26): ADR-0001, ADR-0002, items, PublicPageLayout(), DOMAINS, EngineeringRfcSection(), usePageMeta(), ENGINEERING_DOCS (+18 more)
+Nodes (28): ADR-0001, ADR-0002, items, PublicPageLayout(), DOMAINS, EngineeringRfcSection(), usePageMeta(), ENGINEERING_DOCS (+20 more)
 
-### Community 33 - "Day 3 — Device and API Architecture"
-Cohesion: 0.17
-Nodes (12): 11. Verification plan, 12. Current implementation gaps and rollout gates, 1. Goals and non-goals, 2. System components and trust boundaries, 5. Local-first storage and privacy, 8. Backend models and indexes, Boundary rules, Day 3 — Device and API Architecture (+4 more)
+### Community 32 - "MPU6050"
+Cohesion: 0.13
+Nodes (6): 1. Domain Overview & Tier Placement, 2. Entity-Relationship Diagram (PostgreSQL Target), 3. MongoDB Model to PostgreSQL Table Mapping, 4. Architectural & Security Invariants in PostgreSQL, SWAAS / TrailGuard — PostgreSQL & Supabase Data Model, MPU6050
+
+### Community 33 - "environmentController.js"
+Cohesion: 0.12
+Nodes (16): 11. Verification plan, 12. Current implementation gaps and rollout gates, 1. Goals and non-goals, 2. System components and trust boundaries, 5. Local-first storage and privacy, 6. Emergency session and rescue authorization, 8. Backend models and indexes, Access, expiry, and deletion (+8 more)
 
 ### Community 34 - "socketManager.js"
-Cohesion: 0.14
-Nodes (13): allowBuilds, bcrypt, mongodb-memory-server, @parcel/watcher, unrs-resolver, overrides, body-parser, brace-expansion (+5 more)
+Cohesion: 0.12
+Nodes (15): allowBuilds, bcrypt, mongodb-memory-server, @parcel/watcher, unrs-resolver, overrides, body-parser, brace-expansion (+7 more)
 
 ### Community 35 - "App.jsx"
 Cohesion: 0.14
@@ -403,115 +389,115 @@ Nodes (13): description, label, placeholder, value, body, attributes, id, type (
 Cohesion: 0.09
 Nodes (21): concurrency, cancel-in-progress, group, name, runs-on, steps, jobs, dependency-review (+13 more)
 
-### Community 38 - "machine"
+### Community 38 - "Hub"
 Cohesion: 0.05
 Nodes (38): 10.1 The 60-30-10 Interior Design Rule, 10.2 Dark Mode Surface Elevation Physics, 10. Professional Design System Rules for Digital UI, 11.1 WCAG 2.2 Luminance Contrast Ratios, 11.2 The "Never Rely on Color Alone" Invariant, 11. Accessibility, Vision Deficiencies & Contrast Standards, 12. Quick Reference Cheat Sheet, 1.1 The Nature of Light (+30 more)
 
-### Community 39 - "AppError"
-Cohesion: 0.15
-Nodes (19): getEnvironmentHistory(), getEnvironmentStats(), getLatestEnvironment(), createHistoryRequest(), crypto, getHistoryRequestSnapshot(), listOutgoingRequests(), listPendingRequestsForUser() (+11 more)
+### Community 39 - "frontend/src/hooks/useDashboardData.js"
+Cohesion: 0.14
+Nodes (20): crypto, historyShareRequestSchema, mongoose, getEnvironmentHistory(), getEnvironmentStats(), createHistoryRequest(), crypto, getHistoryRequestSnapshot() (+12 more)
 
-### Community 41 - "EdgeRiskContext.js"
+### Community 41 - "overrides"
 Cohesion: 0.13
 Nodes (21): EdgeRiskContext, EdgeRiskProvider(), queueBucket(), startSensor(), getEmergencyLocation(), numberOrNull(), styles, appendTelemetryMinute() (+13 more)
 
-### Community 42 - "Device.js"
+### Community 42 - "gateway/main.go"
 Cohesion: 0.10
-Nodes (19): 1. Authentication & Security Headers, 2. Error Format & Rate Limits, 3. System Health Endpoints, 4. Auth Endpoints (`/api/auth`), 5. Device Provisioning, Pairing & Telemetry (`/api/devices`, `/api/device`), 6. Emergency Sessions & Rescue Coordination (`/api/emergency`), 7. Telemetry Queries & Consent History Requests, 8. WebSocket Protocol (`/live`) (+11 more)
+Nodes (20): 1. Authentication & Security Headers, 2. Error Format & Rate Limits, 3. System Health Endpoints, 4. Auth Endpoints (`/api/auth`), 5. Device Provisioning, Pairing & Telemetry (`/api/devices`, `/api/device`), 6. Emergency Sessions & Rescue Coordination (`/api/emergency`), 7. Telemetry Queries & Consent History Requests, 8. WebSocket Protocol (`/live`) (+12 more)
 
-### Community 44 - "react-icons"
-Cohesion: 0.18
-Nodes (14): NotificationBell(), DashboardHeader(), Motion3DCard(), getInitialTheme(), getSystemPrefersDark(), ThemeContext, ThemeProvider(), HeroTelemetryConsole() (+6 more)
+### Community 44 - "About.jsx"
+Cohesion: 0.23
+Nodes (12): Layer Constraints:, AppLayout(), MobileNav(), OfflineBanner(), About(), CreditsTab(), HardwareTab(), HowItWorksTab() (+4 more)
 
 ### Community 45 - "vitest"
 Cohesion: 0.22
 Nodes (8): 1. Install Dependencies, 2. Build the Native Development App, ⚡ Core Architecture, 🔐 Environment Configuration, 🚀 Getting Started, 📂 Subsystem Structure, 📱 TrailGuard Mobile Companion, 🧪 Verification & CI Checks
 
-### Community 46 - "StatCard.jsx"
-Cohesion: 0.25
-Nodes (10): BarTrace(), GaugeBar(), LineTrace(), TemperatureGauge(), MiniStats(), QuickStatsGrid(), SensorDetailModal(), StatCard() (+2 more)
+### Community 46 - "Dashboard.jsx"
+Cohesion: 0.17
+Nodes (16): BarTrace(), GaugeBar(), LineTrace(), TemperatureGauge(), MiniStats(), SensorDetailModal(), StatCard(), STATUS_COLORS (+8 more)
 
-### Community 47 - "ref_react"
-Cohesion: 0.10
-Nodes (17): validate(), auditLogSchema, crypto, mongoose, crypto, emergencySessionSchema, mongoose, crypto (+9 more)
+### Community 47 - "mongoose"
+Cohesion: 0.07
+Nodes (22): validate(), auditLogSchema, crypto, mongoose, devicePairingSchema, mongoose, crypto, emergencySessionSchema (+14 more)
 
 ### Community 48 - "deviceProvisioning.test.js"
 Cohesion: 0.33
 Nodes (5): blank_issues_enabled, contact_links, about, name, url
 
-### Community 49 - "ili9341.py"
+### Community 49 - "machine"
 Cohesion: 0.07
 Nodes (27): concurrency, cancel-in-progress, group, GITHUB_TOKEN, jobs, sync-wiki, name, on (+19 more)
 
-### Community 51 - "ci.yml"
+### Community 51 - "phase1Integration.test.js"
 Cohesion: 0.07
 Nodes (24): crypto, jwt, mockAuditCreate, mockAuditFind, mockBroadcastEmergencyEvent, mockDeviceCreate, mockDeviceFind, mockDeviceFindOne (+16 more)
 
-### Community 52 - "run"
-Cohesion: 0.16
-Nodes (15): devicePairingSchema, mongoose, assertDeviceAuthorizationConfigured(), canonicalReceiptPayload(), crypto, getAuthorityPrivateKey(), issueDeviceAuthorizationReceipt(), verifyDeviceAuthorizationReceipt() (+7 more)
+### Community 52 - "locationController.js"
+Cohesion: 0.21
+Nodes (13): assertDeviceAuthorizationConfigured(), canonicalReceiptPayload(), crypto, getAuthorityPrivateKey(), issueDeviceAuthorizationReceipt(), verifyDeviceAuthorizationReceipt(), completePairingChallenge(), createPairingChallenge() (+5 more)
 
-### Community 53 - "telemetry_test.go"
+### Community 53 - "server/main.go"
 Cohesion: 0.05
 Nodes (39): command, mode, timeoutSeconds, circuitBreaker, action, haltTag, logPath, triggerCondition (+31 more)
 
-### Community 54 - "Unified AI Agent Guardrails & Zero-Tolerance Policies"
-Cohesion: 0.15
-Nodes (12): 1. Executive Summary & Objective, 2. Final Phase 1 4-Tier Architecture, 3. Mandatory Architectural Invariant Compliance Review, 4. Legacy TrailGuard → SWAAS Migration Verification, 5. End-to-End Integration Test Suite, 6. Comprehensive Multi-Tier Verification Results, 7. Phase 1 Completion & Readiness Sign-Off, Day 7 — Integration Testing, Architecture Compliance Review & Phase 1 Sign-Off (+4 more)
-
-### Community 55 - "Login.jsx"
+### Community 54 - "ili9341.py"
 Cohesion: 0.17
-Nodes (22): AuthLayout(), FEATURES, GoogleOneTap(), loadGoogleIdentityScript(), __resetGoogleOneTapCacheForTests(), resolveGoogleClientId(), Badge(), Card() (+14 more)
+Nodes (11): 1. Executive Summary & Objective, 2. Final Phase 1 4-Tier Architecture, 3. Mandatory Architectural Invariant Compliance Review, 5. End-to-End Integration Test Suite, 6. Comprehensive Multi-Tier Verification Results, 7. Phase 1 Completion & Readiness Sign-Off, Day 7 — Integration Testing, Architecture Compliance Review & Phase 1 Sign-Off, Journey 1: Citizen Registration, Login & Profile Retrieval (+3 more)
 
-### Community 56 - "with"
-Cohesion: 0.16
-Nodes (19): qrcode@1.5.4, createPairingQrPayload(), fs, main(), mongoose, parseArguments(), path, printHelp() (+11 more)
+### Community 55 - "steps"
+Cohesion: 0.13
+Nodes (31): AuthLayout(), FEATURES, Button(), SIZE_CLASSES, Field(), GoogleOneTap(), loadGoogleIdentityScript(), resolveGoogleClientId() (+23 more)
 
-### Community 57 - "TrailGuard Website Gaps — Resolution & Verification Status"
+### Community 56 - "telemetry_test.go"
+Cohesion: 0.17
+Nodes (18): createPairingQrPayload(), fs, main(), mongoose, parseArguments(), path, printHelp(), QRCode (+10 more)
+
+### Community 57 - "Unified AI Agent Guardrails & Zero-Tolerance Policies"
 Cohesion: 0.10
 Nodes (18): crypto, mockAuditLogCreate, mockAuditLogFind, mockBroadcastEmergencyEvent, mockCurrentUser, mockDeviceFindOne, mockEmergencySessionCreate, mockEmergencySessionFind (+10 more)
 
-### Community 58 - "Unified AI Agent Guardrails & Zero-Tolerance Policies"
+### Community 58 - "run"
 Cohesion: 0.20
 Nodes (10): 1. Mandatory Approval Gate (No Blind Execution), 2. Zero Git Commands (Human-Operated Only), 3. Outbound Network & External Communication Lock, 4. Package Installation & Hardhat Guard, 5. Docker & Container Command Block, 6. Database Protection (Zero Direct Deletions), 7. Zero File Deletion, 8. Strict Workspace Boundary (+2 more)
 
-### Community 60 - "server.js"
-Cohesion: 0.14
-Nodes (12): app, closeClusterPubSub(), gracefulShutdown(), http, mongoose, server, jwt, mockUserCreate (+4 more)
+### Community 60 - "auth.test.js"
+Cohesion: 0.29
+Nodes (6): jwt, mockUserCreate, mockUserFindById, mockUserFindByIdAndUpdate, mockUserFindOne, request
 
 ### Community 61 - "Contributing to SWAAS / TrailGuard"
 Cohesion: 0.22
 Nodes (9): 1. Clone the Repository, 2. Configure Environment Files, 3. Run Subsystems Locally, 🏗️ 4-Tier Zero-Tolerance Architecture, 🌿 Branching & Atomic PR Workflow (Rule 10), Contributing to SWAAS / TrailGuard, 🛠️ Development Setup & Prerequisites, 🔒 Mandatory Architectural Invariants (+1 more)
 
-### Community 62 - "ble/telemetryProtocol.js"
-Cohesion: 0.16
-Nodes (19): decodeUtf8Bytes(), ENVELOPE_KEYS, hasExactKeys(), parseTelemetryFrame(), PAYLOAD_KEYS, reject(), RISK_STATES, SENSOR_HEALTH_KEYS (+11 more)
+### Community 62 - "BleContext.js"
+Cohesion: 0.06
+Nodes (51): BleContext, BleProvider(), restoreConnection(), errorMessage(), normalizeDeviceId(), requestBluetoothPermissions(), encodeAsciiBytes(), parseAuthorizationChallenge() (+43 more)
 
-### Community 64 - "Client"
+### Community 64 - "steps"
 Cohesion: 0.20
 Nodes (10): 1. Executive Summary & Vision, 🦀 1. Rust: Cryptographic Verification & Binary Unpacking, 🦫 2. Go (Golang): Real-Time Network & Ingestion Gateway, 2. The 4-Language Division of Responsibilities, 3. Inter-Service Communication Contracts, 🟩 3. Node.js (Express 5 / TypeScript): Application Orchestration Hub, 4. Preservation of Core Safety Invariants, 🐍 4. Python (FastAPI / PyTorch): AI & Biometric Anomaly Detection (+2 more)
 
-### Community 65 - "sanitizeObject"
+### Community 65 - "telemetry.go"
 Cohesion: 0.18
 Nodes (10): auditLogPath, BLOCKED_COMMAND_RULES, deny(), fs, inputRaw, logBlockEvent(), logDir, path (+2 more)
 
-### Community 66 - "jobs"
+### Community 66 - "🦫 SWAAS / TrailGuard — Go Real-Time Ingestion Gateway"
 Cohesion: 0.15
 Nodes (12): base_branches, drafts, enabled, chat, auto_reply, language, reviews, auto_review (+4 more)
 
-### Community 68 - "steps"
-Cohesion: 0.43
-Nodes (7): AlertIcon(), HistoryIcon(), HomeIcon(), MapIcon(), SettingsIcon(), styles, TabIcon()
+### Community 68 - "Client"
+Cohesion: 0.24
+Nodes (11): BottomTabBar(), styles, tabs, AlertIcon(), HistoryIcon(), HomeIcon(), MapIcon(), SettingsIcon() (+3 more)
 
 ### Community 69 - "ref_react"
-Cohesion: 0.14
-Nodes (25): AlertCard(), styles, AppHeader(), styles, styles, tabs, DeviceCard(), styles (+17 more)
-
-### Community 70 - "react-router-dom"
 Cohesion: 0.17
+Nodes (20): AlertCard(), styles, AppHeader(), styles, BellIcon(), SectionCard(), styles, styles (+12 more)
+
+### Community 70 - "Day 6 — Privacy, Security, Authorization & Audit Logging"
+Cohesion: 0.15
 Nodes (12): 1. Objective and Invariants, 2. Security & Trust Architecture, 3.1 Historical Replay Authorization Matrix, 3.2 Ephemeral Data Retention Rules, 3. Data Protection Specification, 4. Structured Redacted Logging, 5. Security Verification & Test Results, 6. Day 6 Exit Criteria Checklist (+4 more)
 
-### Community 71 - "security-triage.agent.md"
+### Community 71 - "Hub"
 Cohesion: 0.20
 Nodes (10): MONGO_INITDB_DATABASE, MONGO_INITDB_ROOT_PASSWORD, MONGO_INITDB_ROOT_USERNAME, container_name, environment, image, networks, restart (+2 more)
 
@@ -519,67 +505,67 @@ Nodes (10): MONGO_INITDB_DATABASE, MONGO_INITDB_ROOT_PASSWORD, MONGO_INITDB_ROOT
 Cohesion: 0.08
 Nodes (24): backgroundColor, foregroundImage, adaptiveIcon, package, permissions, expo, android, icon (+16 more)
 
-### Community 74 - "GitHub Copilot & Codex Instructions — TrailGuard / SWAAS"
-Cohesion: 0.17
+### Community 74 - "SWAAS / TrailGuard Codebase Architecture & Modular Organization"
+Cohesion: 0.18
 Nodes (11): 1. Architectural Philosophy & Layered Separation, 2.1 Backend (`backend/`), 2.2 Frontend Web Dashboard (`frontend/`), 2.3 Mobile Companion App (`mobile/`), 2. Directory Structure Across All Tiers, 3.1 Backend: `AppError` & Centralized Middleware, 3.2 Frontend & Mobile: Standardized `ApiError`, 3. Standardized Error Handling Architecture (+3 more)
 
-### Community 75 - "CI Failure Debugging"
+### Community 75 - "TrailGuard / SWAAS — Claude Assistant Directives"
 Cohesion: 0.17
 Nodes (11): 1. Objective and Invariants, 2. Target Architecture, 3.1 Connection Handshake, 3.2 Client-to-Server Actions, 3.3 Server-to-Client Broadcast Events, 3. Real-Time Protocol Specification, 4. Emergency REST API Specification, 5. Security and Privacy Guarantees (+3 more)
 
-### Community 76 - "securityHardening.test.js"
-Cohesion: 0.19
+### Community 76 - "MAX30100"
+Cohesion: 0.20
 Nodes (14): AUTH_PARAM, AUTH_TOKEN, AUTH_TOKEN68, formatLog(), installRedactedConsole(), keyPrefix(), logger, QUOTED_VALUE (+6 more)
 
 ### Community 77 - "googleOneTapService.js"
-Cohesion: 0.15
-Nodes (13): completeProfile, getGoogleConfig, getMe, googleOneTap, login, register, completeProfile(), getCurrentUser() (+5 more)
+Cohesion: 0.32
+Nodes (7): completeProfile(), getCurrentUser(), jwt, loginUser(), mongoose, registerUser(), signToken()
 
-### Community 78 - "TrailGuard / SWAAS — Security Requirements"
+### Community 78 - "pr-preflight.agent.md"
 Cohesion: 0.33
 Nodes (6): 1. Purpose & Compliance Scope, 2. Authentication & Identity Requirements, 3. Authorization & Access Control (RBAC / BOLA), 4. Privacy, Retention & Auditability Requirements, 5. Transport, Input & Infrastructure Requirements, TrailGuard / SWAAS — Security Requirements
 
 ### Community 79 - "allowBuilds"
-Cohesion: 0.33
-Nodes (5): allowBuilds, esbuild, maplibre-gl, overrides, source-map-js
+Cohesion: 0.29
+Nodes (6): allowBuilds, esbuild, maplibre-gl, overrides, source-map-js, terser
 
-### Community 81 - "_twos_complement"
+### Community 81 - "GitHub Copilot & Codex Instructions — TrailGuard / SWAAS"
 Cohesion: 0.15
 Nodes (7): trailguard_free_string(), trailguard_unpack_telemetry_packet(), trailguard_verify_canonical_signature(), build_canonical_message(), compute_body_sha256(), test_c_abi_foreign_function_interface(), test_ed25519_canonical_verification_success_and_tamper()
 
-### Community 83 - "TrailGuard / SWAAS — Visual Design System & UI Architecture"
+### Community 83 - "scripts"
 Cohesion: 0.10
 Nodes (20): 1. System Overview & Philosophy, 2. The Concentric Corner Radius System (Nested Corners), 3. Color Space Architecture (OKLCH & Hex Exclusivity), 4. Typography & Telemetry Data Presentation, 5. Spacing, Rhythm & Layout Grid, 6. Anti-Slop Industrial Design Invariants, 8. Verification & Maintenance, Forbidden Formats (+12 more)
 
-### Community 84 - "ErrorMessage.jsx"
-Cohesion: 0.13
-Nodes (14): driver, internal, driver, driver, networks, backend-private, ingress, driver (+6 more)
+### Community 84 - "CI Failure Debugging"
+Cohesion: 0.12
+Nodes (16): driver, internal, driver, driver, networks, backend-private, ingress, driver (+8 more)
 
 ### Community 85 - "backend"
 Cohesion: 0.40
 Nodes (4): 📝 Description, 🔐 Security & Privacy Verification, 🧪 Testing Checklist, 🔍 Type of Change
 
-### Community 86 - "github.com/SWAGAT10241/Smart-Wearable/services/gateway-go"
+### Community 86 - "backend"
 Cohesion: 0.14
 Nodes (14): condition, backend, container_name, depends_on, networks, ports, restart, container_name (+6 more)
 
-### Community 87 - "authService.js"
-Cohesion: 0.29
-Nodes (7): container_name, depends_on, networks, restart, mongodb, condition, backend
+### Community 87 - "analytics"
+Cohesion: 0.14
+Nodes (14): container_name, depends_on, networks, restart, container_name, depends_on, networks, restart (+6 more)
 
-### Community 88 - "SettingsScreen"
-Cohesion: 0.55
-Nodes (11): healthcheck, healthcheck, healthcheck, healthcheck, interval, retries, start_period, test (+3 more)
+### Community 88 - "Security Alert Triage"
+Cohesion: 0.53
+Nodes (12): healthcheck, healthcheck, healthcheck, healthcheck, interval, retries, start_period, test (+4 more)
 
-### Community 89 - "server.js"
+### Community 89 - "max30100.py"
 Cohesion: 0.13
-Nodes (9): main(), Validator, NewValidator(), EventBus, NewEventBus(), NewLoRaListener(), Hub, NewHub() (+1 more)
+Nodes (10): main(), AuthenticatedSession, Validator, NewValidator(), EventBus, NewEventBus(), NewLoRaListener(), Hub (+2 more)
 
-### Community 90 - "BleContext.js"
-Cohesion: 0.12
-Nodes (16): BottomTabBar(), CheckIcon(), UserIcon(), useBle(), hasText(), isProfileComplete(), AppNavigator(), AuthenticatedStack() (+8 more)
+### Community 90 - "SettingsScreen"
+Cohesion: 0.18
+Nodes (4): CheckIcon(), useBle(), SettingsScreen(), pair()
 
-### Community 91 - "scripts"
+### Community 91 - "github.com/SWAGAT10241/Smart-Wearable/services/gateway-go"
 Cohesion: 0.15
 Nodes (13): scripts, dev, generate-device-authority-keys, pm2:logs, pm2:restart, pm2:start, pm2:stop, provision-device (+5 more)
 
@@ -600,8 +586,8 @@ Cohesion: 0.12
 Nodes (19): environment, environment, ANALYTICS_MONGODB_URI, APP_ENV, CLIENT_URLS, GATEWAY_PORT, JWT_SECRET, LORA_UDP_PORT (+11 more)
 
 ### Community 97 - "asyncHandler.js"
-Cohesion: 0.10
-Nodes (16): getDevice, getUserDevices, registerDevice(), renameDevice, unpairDevice, updateStatus, getHistory, getLatest (+8 more)
+Cohesion: 0.09
+Nodes (19): getDevice, getUserDevices, registerDevice(), renameDevice, unpairDevice, updateStatus, getHistory, getLatest (+11 more)
 
 ### Community 98 - "2. 4-Tier Strategic Roadmap Matrix"
 Cohesion: 0.22
@@ -619,9 +605,9 @@ Nodes (13): 📐 Code Style & Conventions, 🔒 Mandatory Architectural Invarian
 Cohesion: 0.50
 Nodes (3): Copilot CLI Workflow, Prompt template, Recommended flow
 
-### Community 104 - "Icons.js"
-Cohesion: 0.16
-Nodes (16): ActivityCard(), Item(), styles, BootIcon(), ClockIcon(), EyeIcon(), EyeOffIcon(), FireIcon() (+8 more)
+### Community 104 - "AppNavigator.js"
+Cohesion: 0.17
+Nodes (17): EyeIcon(), EyeOffIcon(), ShieldIcon(), useAuth(), hasText(), isProfileComplete(), AppNavigator(), AuthenticatedStack() (+9 more)
 
 ### Community 105 - "ci-failure-fixer.agent.md"
 Cohesion: 0.50
@@ -643,19 +629,19 @@ Nodes (5): 1. Input Validation & Injection Defense, 2. Authentication, Authoriza
 Cohesion: 0.50
 Nodes (3): CI Failure Debugging, Procedure, Repository gates
 
-### Community 113 - "OnboardingTour.jsx"
-Cohesion: 0.18
-Nodes (21): Layer Constraints:, AppLayout(), MobileNav(), OfflineBanner(), computePopoverStyle(), computeTargetRect(), OnboardingTour(), STEP_ICONS (+13 more)
-
-### Community 114 - "createRedisPubSubBridge"
+### Community 113 - "Sidebar.jsx"
 Cohesion: 0.12
-Nodes (22): Pre-Calculated Concentric Pairs, Standard Token Radius Matrix, ActivityStripSkeleton(), QuickStatsGridSkeleton(), RecentEventsSkeleton(), LiveLocationCard(), LiveMap, MapLoadingFallback() (+14 more)
+Nodes (25): NotificationBell(), CATEGORY_ORDER, SearchModal(), DashboardHeader(), CONFIGURATION_NAV_ITEMS, OPERATIONS_NAV_ITEMS, Sidebar(), Motion3DCard() (+17 more)
 
-### Community 115 - "TestAnalytics"
-Cohesion: 0.12
+### Community 114 - "Dashboard.jsx"
+Cohesion: 0.08
+Nodes (46): 7. Component Reference Catalog, Pre-Calculated Concentric Pairs, Standard Token Radius Matrix, ActivitySummary(), METRIC_PALETTES, MiniGraph(), SummaryItem(), ErrorMessage() (+38 more)
+
+### Community 115 - "TrailGuard / SWAAS — Application Threat Model"
+Cohesion: 0.15
 Nodes (5): analyze_emergency_payload(), _normalize_telemetry(), TestAnalytics, analyze(), analyze()
 
-### Community 118 - "deviceProvisioning.test.js"
+### Community 118 - "generate-device-authority-keys.js"
 Cohesion: 0.22
 Nodes (7): checkDir(), checkSymbols, { execSync }, fs, path, rootDir, total
 
@@ -667,32 +653,32 @@ Nodes (7): 1. Primary Standard: OKLCH for All Theme & Component Tokens, 2. Base 
 Cohesion: 0.20
 Nodes (5): options, ticketFetchDuration, wsConnectionSuccess, wsMessagesReceived, options
 
-### Community 124 - "nativeCryptoService.js"
+### Community 124 - "ref_crypto"
 Cohesion: 0.23
 Nodes (10): checkNativeAvailability(), crypto, { execFileSync }, fs, getEngineStatus(), path, RUST_BIN_PATH, unpackTelemetryPacket() (+2 more)
 
-### Community 125 - "jobs"
+### Community 125 - "run"
 Cohesion: 0.13
 Nodes (15): defaults, name, runs-on, defaults, name, runs-on, run, defaults (+7 more)
 
-### Community 126 - "BleContext.js"
-Cohesion: 0.24
-Nodes (13): BleContext, BleProvider(), restoreConnection(), errorMessage(), normalizeDeviceId(), requestBluetoothPermissions(), BleBackgroundPermissionError, startBleForegroundService() (+5 more)
+### Community 126 - "securityHardening.test.js"
+Cohesion: 0.19
+Nodes (8): errorHandler(), crypto, requestContextMiddleware(), resolveRequestId(), environmentReadingSchema, mongoose, mongoose, vitalsReadingSchema
 
 ### Community 127 - "TrailGuard deployment runbook"
-Cohesion: 0.17
-Nodes (12): 1. Prerequisites, 2. Environment Files, 3. Running Each Tier Locally, 4. Full-Stack Docker Compose (Optional), A. Backend API (`backend/`), B. Rescue Web Dashboard (`frontend/`), Backend Direct Variables ([backend/config/env.js](../backend/config/env.js)), C. Mobile Companion App (`mobile/`) (+4 more)
+Cohesion: 0.09
+Nodes (21): Environment boundaries, Local Compose stack, Production release, Required configuration, Rollback procedure, Rollback triggers, Staging release, TrailGuard deployment runbook (+13 more)
 
-### Community 128 - "Docs.jsx"
-Cohesion: 0.47
-Nodes (6): overrides, ip-address, minimatch, qs, pnpm, overrides
+### Community 128 - "overrides"
+Cohesion: 0.43
+Nodes (7): overrides, glob, ip-address, minimatch, qs, pnpm, overrides
 
 ### Community 129 - "lib.rs"
 Cohesion: 0.24
 Nodes (5): compute_crc16(), PACKET_MAGIC, PACKET_SIZE, PACKET_VERSION, TelemetryFrame
 
 ### Community 131 - "telemetry_test.go"
-Cohesion: 0.29
+Cohesion: 0.21
 Nodes (8): ExtractTicketFromProtocol(), TestExtractTicketFromProtocol_MalformedOrMissing(), TestExtractTicketFromProtocol_Valid(), TestTelemetryRedactedSummary(), TestTelemetryValidation_EmptyDeviceID(), TestTelemetryValidation_PhysiologicalBounds(), TestTelemetryValidation_TimestampSkew(), TestTelemetryValidation_Valid()
 
 ### Community 132 - "with"
@@ -700,20 +686,20 @@ Cohesion: 0.22
 Nodes (9): with, cache-dependency-path, components, go-version, node-version, python-version, run_install, toolchain (+1 more)
 
 ### Community 133 - "options"
-Cohesion: 0.29
-Nodes (11): logging, logging, logging, logging, driver, options, logging, max-file (+3 more)
+Cohesion: 0.27
+Nodes (12): logging, logging, logging, logging, driver, options, logging, max-file (+4 more)
 
-### Community 134 - "ble/telemetryProtocol.js"
-Cohesion: 0.18
-Nodes (9): angleBetween(), FallDetectionEngine, magnitude(), normalized(), assert, startFall(), test, tilted60 (+1 more)
+### Community 134 - "FallDetectionEngine"
+Cohesion: 0.15
+Nodes (11): createFallDetector(), isNativeAvailable(), angleBetween(), FallDetectionEngine, magnitude(), normalized(), assert, startFall() (+3 more)
 
 ### Community 136 - "gateway/main.go"
 Cohesion: 0.13
-Nodes (8): main(), NewHub(), TestHubRegistrationAndScopedDelivery(), ComputeCRC16(), TelemetryFrame, TestPacketChecksumMismatch(), TestPacketUnpackValid(), Unpack()
+Nodes (10): Client, Hub, main(), NewHub(), TestHubRegistrationAndScopedDelivery(), ComputeCRC16(), TelemetryFrame, TestPacketChecksumMismatch() (+2 more)
 
 ### Community 137 - "telemetry.go"
-Cohesion: 0.23
-Nodes (9): 4. BLE protocol and connection behavior, BLE security model, Connection state and retries, Telemetry envelope, TelemetryFrame, Battery, Location, Motion (+1 more)
+Cohesion: 0.33
+Nodes (6): BLE security model, TelemetryFrame, Battery, Location, Motion, Vitals
 
 ### Community 138 - "🦫 SWAAS / TrailGuard — Go Real-Time Ingestion Gateway"
 Cohesion: 0.25
@@ -723,12 +709,12 @@ Nodes (7): 🐳 Container Deployment, 🚀 Endpoints, 🔧 Environment Variables
 Cohesion: 0.22
 Nodes (8): buildCommand, cleanUrls, framework, headers, outputDirectory, rewrites, rootDirectory, $schema
 
-### Community 140 - "Activity.jsx"
+### Community 140 - "9. Security controls and threat model"
 Cohesion: 0.50
 Nodes (4): 9. Security controls and threat model, Security invariants (must always hold), Threats and mitigations, Transport, storage, secrets
 
 ### Community 141 - "config.go"
-Cohesion: 0.39
+Cohesion: 0.48
 Nodes (5): Config, getEnv(), getEnvInt(), getEnvInt64(), Load()
 
 ### Community 142 - "CryptoError"
@@ -739,17 +725,13 @@ Nodes (10): CryptoError, ChecksumMismatch, InvalidNonce, InvalidPacketHeader, In
 Cohesion: 0.25
 Nodes (8): 1. 4-Tier Zero-Tolerance System Architecture, 2. Cryptographic Device Ingestion & Authentication Sequence, 3. Fail-Closed Security Audit Logging Sequence, 4. Single-Use Ticket WebSocket Handshake Sequence, 5. The 10 Mandatory Architectural Invariants, 6. Role-Based Access Control (RBAC) Matrix, 7. Polyglot Scaling Architecture (Future Roadmap), System Architecture & Component Topology
 
-### Community 144 - "loadingStates.test.jsx"
+### Community 144 - "1. Pre-Deployment 20-Point Application Gate"
 Cohesion: 0.29
-Nodes (7): authorizeRole(), 12. How are API requests authorized?, 1. Pre-Deployment 20-Point Application Gate, Auth, Authorization & Access Control, Input Validation & Injection Defense, Secrets, Tokens & Cryptography, Transport, Privacy, Auditing & Hardening
+Nodes (7): 1. Pre-Deployment 20-Point Application Gate, 2. Open Audit Release Blockers (from [SECURITY_AUDIT.md](../../SECURITY_AUDIT.md)), 3. Automated Security Verification Commands, Input Validation & Injection Defense, Secrets, Tokens & Cryptography, TrailGuard / SWAAS — Pre-Launch Security Checklist, Transport, Privacy, Auditing & Hardening
 
 ### Community 145 - "verifier.rs"
 Cohesion: 0.31
 Nodes (5): b64_val(), decode_base64_or_hex(), ED25519_SPKI_PREFIX, parse_public_key(), parse_signature()
-
-### Community 147 - "PairDevicePanel.jsx"
-Cohesion: 0.27
-Nodes (15): PairDevicePanel(), AUTHORIZATION_CHARACTERISTIC_UUID, COMMAND_CHARACTERISTIC_UUID, createPairingChallengePayload(), DEVICE_INFORMATION_CHARACTERISTIC_UUID, DEVICE_PAIRING_SERVICE_UUID, DEVICE_STATUS_CHARACTERISTIC_UUID, getBluetoothSupport() (+7 more)
 
 ### Community 148 - "10. Architecture diagrams"
 Cohesion: 0.33
@@ -759,49 +741,49 @@ Nodes (6): 10. Architecture diagrams, API authentication and authorization flow,
 Cohesion: 0.48
 Nodes (4): main(), print_usage(), run_benchmark(), verify_canonical_request()
 
-### Community 150 - "ref_playwright_test"
+### Community 150 - "@playwright/test"
 Cohesion: 0.29
 Nodes (4): @axe-core/playwright@^4.14.1, @playwright/test@^1.66.0, @axe-core/playwright, @playwright/test
 
 ### Community 151 - "frontend/package.json"
-Cohesion: 0.11
-Nodes (22): dependencies, lenis@^1.3.29, maplibre-gl@^6.18.0, react@^19.3.0, react-dom@^19.3.0, react-icons@^5.7.0, react-phone-number-input@^3.4.18, react-router-dom@^7.18.5 (+14 more)
+Cohesion: 0.12
+Nodes (20): dependencies, lenis@^1.3.29, maplibre-gl@^6.18.0, react@^19.3.0, react-icons@^5.7.0, react-phone-number-input@^3.4.18, react-router-dom@^7.18.5, typewriter-effect@^3.3.0 (+12 more)
 
 ### Community 152 - "redis"
 Cohesion: 0.25
 Nodes (8): command, container_name, image, mem_limit, networks, restart, volumes, redis
 
-### Community 153 - "About.jsx"
-Cohesion: 0.40
+### Community 153 - "Strict No-Circular-Dependencies & Architectural Layering Rule"
+Cohesion: 0.33
 Nodes (5): 1. The Core Law: Strict Directed Acyclic Graph (DAG), 2. Frontend Strict Layering Hierarchy, 3. Inversion-of-Control Registry Pattern (Avoiding Cycles), 4. Verification Gate, Strict No-Circular-Dependencies & Architectural Layering Rule
 
-### Community 154 - "frontend/src/hooks/useDashboardData.js"
-Cohesion: 0.20
-Nodes (14): useDashboardData(), extractNumericSeries(), HISTORY_RANGES, isValidCoord(), useTelemetryHistory(), environmentApi, locationApi, vitalsApi (+6 more)
+### Community 154 - "ref_crypto"
+Cohesion: 0.23
+Nodes (5): ALLOWED_STATUSES, computeRetryDelayMs(), createOutboxEvent(), crypto, OutboxRelay
 
 ### Community 159 - "test_analytics.py"
-Cohesion: 0.13
-Nodes (4): BiometricAnalyzer, AnomalyEngine, GPSKalmanFilter, KinematicFallDetector
+Cohesion: 0.17
+Nodes (5): 9. Software Engineering Standards (SOLID, OOP & Clean Modularity), BiometricAnalyzer, AnomalyEngine, GPSKalmanFilter, KinematicFallDetector
 
 ### Community 160 - "telemetryService.js"
-Cohesion: 0.09
-Nodes (18): errorHandler(), environmentReadingSchema, mongoose, fallEventSchema, mongoose, locationReadingSchema, mongoose, mongoose (+10 more)
+Cohesion: 0.22
+Nodes (9): locationReadingSchema, mongoose, dispatchEmergencyAlerts(), sendEmergencySMS(), twilio, processReadings(), sendEmergencyWhatsApp(), twilio (+1 more)
 
-### Community 161 - "parseHistoryWindow"
+### Community 161 - "TrailGuard / SWAAS — MongoDB to PostgreSQL / Supabase Migration Plan"
 Cohesion: 0.17
 Nodes (12): 1. Migration Strategy Overview, 2. Phase 1 — Target Schema & Security Provisioning, 3. Phase 2 — Dual-Write Application Adapter, 4. Phase 3 — FK-Ordered Idempotent Backfill, 6. Phase 5 — Controlled Cutover & Non-Destructive Rollback, Cutover Sequence, Dual-Write Rules & Safety Invariants, Idempotent Backfill Pattern (Reference SQL) (+4 more)
 
 ### Community 162 - "authorizeRole.js"
-Cohesion: 0.60
-Nodes (3): hasPermission(), ROLE_PERMISSIONS, authorizePermission()
+Cohesion: 0.32
+Nodes (6): hasPermission(), ROLE_PERMISSIONS, authorizePermission(), authorizeRole(), 12. How are API requests authorized?, Auth, Authorization & Access Control
 
-### Community 163 - "Activity.jsx"
-Cohesion: 0.21
-Nodes (13): ActivitySummary(), METRIC_PALETTES, MiniGraph(), SummaryItem(), ChartCard(), Sparkline(), ActivitySummarySkeleton(), ActivityDetailModal() (+5 more)
+### Community 163 - "Motion & Kinetic Choreography Standards (10 Principles)"
+Cohesion: 0.17
+Nodes (11): 10. Exaggerated Feedback (Restrained & Purposeful), 1. Squash & Stretch (Tactile Compliance), 2. Anticipation / Wind-Up, 3. Staging the Focus, 4. Pose to Pose, 5. Follow Through & Overlapping Action, 6. Slow In, Slow Out (Asymmetric Easing), 7. Moving in Arcs (+3 more)
 
-### Community 164 - "HistoryScreen.js"
-Cohesion: 0.23
-Nodes (13): Invariant 1: Local-First Privacy (No Continuous Cloud Telemetry), DropletIcon(), HeartIcon(), OxygenIcon(), PressureIcon(), ThermometerIcon(), useDevices(), useHistoryData() (+5 more)
+### Community 164 - "Icons.js"
+Cohesion: 0.12
+Nodes (29): Invariant 1: Local-First Privacy (No Continuous Cloud Telemetry), ActivityCard(), Item(), styles, DeviceCard(), styles, BatteryIcon(), BootIcon() (+21 more)
 
 ### Community 165 - "Anti-Slop UI & Industrial Design Invariants"
 Cohesion: 0.22
@@ -815,19 +797,19 @@ Nodes (5): 3. Device identity, lifecycle, and ownership, Identity and credential
 Cohesion: 0.20
 Nodes (10): createRedisPubSubBridge(), connectPublisher(), connectSubscriber(), publish(), scheduleReconnect(), encodeRespCommand(), net, parseRespFrames() (+2 more)
 
-### Community 168 - "analytics"
-Cohesion: 0.29
-Nodes (7): container_name, depends_on, networks, restart, redis, condition, analytics
+### Community 168 - "timescaledb"
+Cohesion: 0.18
+Nodes (11): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, timescaledb, container_name, environment, image, networks (+3 more)
 
 ### Community 169 - "mobile/src/lib/apiClient.js"
 Cohesion: 0.12
-Nodes (21): deferred(), device, request(), API_URL, WS_URL, DeviceContext, DeviceProvider(), LiveDataContext (+13 more)
+Nodes (22): deferred(), request(), API_URL, WS_URL, DeviceContext, DeviceProvider(), useDevices(), LiveDataContext (+14 more)
 
-### Community 170 - "securityHeaders.test.js"
-Cohesion: 0.28
-Nodes (5): getReconnectDelay(), getSignalQuality(), RECONNECT_DELAYS_MS, assert, test
+### Community 170 - "device"
+Cohesion: 0.43
+Nodes (7): getDeviceById(), getUserDevices(), registerDevice(), renameDevice(), unpairDevice(), updateDeviceStatus(), device
 
-### Community 171 - "6. Emergency session and rescue authorization"
+### Community 171 - "7. REST API contract"
 Cohesion: 0.40
 Nodes (5): 7. REST API contract, Conventions and authentication, Initial endpoints, Request validation and examples, Response and error format
 
@@ -835,33 +817,33 @@ Nodes (5): 7. REST API contract, Conventions and authentication, Initial endpoin
 Cohesion: 0.40
 Nodes (5): 1. Atomic Scope (One Feature or Bugfix per PR), 2. Mandatory Verification Before Opening a PR, 3. Clear Branch Naming Convention, 4. Step-by-Step Cycle: Plan → Work → Review → PR, Small Atomic PR & Branching Workflow Rule
 
-### Community 173 - "emergencySessionController.js"
-Cohesion: 0.10
-Nodes (17): crypto, deviceAuthMiddleware(), reject(), sha256(), deviceSchema, mongoose, deviceAuthNonceSchema, mongoose (+9 more)
+### Community 173 - "deviceAuthMiddleware.js"
+Cohesion: 0.09
+Nodes (18): crypto, deviceAuthMiddleware(), reject(), sha256(), deviceSchema, mongoose, deviceAuthNonceSchema, mongoose (+10 more)
 
-### Community 175 - "authorization.test.js"
-Cohesion: 0.17
-Nodes (11): attachConnectionListeners(), connectDB(), mongoose, seedDevices(), mongoose, runSeeds(), SEED_USERS, seedUsers() (+3 more)
+### Community 175 - "db.js"
+Cohesion: 0.23
+Nodes (8): attachConnectionListeners(), connectDB(), mongoose, seedDevices(), mongoose, runSeeds(), SEED_USERS, seedUsers()
 
 ### Community 176 - "googleOneTapService.js"
-Cohesion: 0.20
-Nodes (12): authenticateGoogleOneTap(), crypto, fetchGoogleJwks(), GOOGLE_ISSUERS, jwksCache, jwt, parseMaxAgeMs(), resetJwksCache() (+4 more)
+Cohesion: 0.08
+Nodes (25): clientUrls, config, completeProfile, getGoogleConfig, getMe, googleOneTap, login, register (+17 more)
 
-### Community 177 - "worker.py"
-Cohesion: 0.24
+### Community 177 - ".process_telemetry"
+Cohesion: 0.22
 Nodes (6): main(), _log_event(), main(), make_mongo_session_validator(), validator(), PyMongoError
 
-### Community 178 - "express"
-Cohesion: 0.13
-Nodes (18): adminLimiter, apiLimiter, createLimiter(), deviceLimiter, queryLimiter, rateLimit, telemetryLimiter, express@^5.3.0 (+10 more)
+### Community 178 - "rateLimiter.js"
+Cohesion: 0.09
+Nodes (30): jwt, protect(), adminLimiter, apiLimiter, authLimiter, createLimiter(), deviceLimiter, queryLimiter (+22 more)
 
-### Community 179 - "TrailGuard deployment runbook"
-Cohesion: 0.11
-Nodes (13): Environment boundaries, Local Compose stack, Production release, Required configuration, Rollback procedure, Rollback triggers, Staging release, TrailGuard deployment runbook (+5 more)
+### Community 179 - "TrailGuard / SWAAS — Application Threat Model"
+Cohesion: 0.50
+Nodes (4): 1. Protected Assets, 2. Trust Boundaries & Data Flow, 3. Threat & Mitigation Matrix, TrailGuard / SWAAS — Application Threat Model
 
-### Community 180 - "LiveDataContext.jsx"
-Cohesion: 0.34
-Nodes (10): LiveDataContext, LiveDataProvider(), BLE_AUTHENTICATION_TIMEOUT_MS, BLE_CONNECT_TIMEOUT_MS, BLE_STALE_TIMEOUT_MS, BleAuthorizationError, getBleReconnectDelay(), isBleAuthorizationFailure() (+2 more)
+### Community 180 - "4. BLE protocol and connection behavior"
+Cohesion: 0.67
+Nodes (3): 4. BLE protocol and connection behavior, Connection state and retries, Telemetry envelope
 
 ### Community 181 - "Day 4 — Risk & Emergency Models"
 Cohesion: 0.20
@@ -871,15 +853,15 @@ Nodes (9): 1. Objective and Invariants, 2. Risk Engine Architecture, 3.1 `Emerge
 Cohesion: 0.24
 Nodes (12): assignOrJoinResponder, createSession, extractMeta(), generateWsTicket, getActiveSessions, getDossierPublicKey, getHistoricalData, getSessionAudit (+4 more)
 
-### Community 183 - "mobile/package.json"
+### Community 183 - "scripts"
 Cohesion: 0.22
 Nodes (9): scripts, android, check, check:syntax, doctor, export:check, ios, start (+1 more)
 
-### Community 184 - "scripts"
+### Community 184 - "encryptDossier.js"
 Cohesion: 0.32
 Nodes (7): expo-crypto@~58.0.9, node-forge@^1.4.4, binaryString(), encryptDossier(), utf8Bytes(), expo-crypto, node-forge
 
-### Community 185 - "socketManager.test.js"
+### Community 185 - "3. Policies by Table (Aligned with `AGENTS.md` RBAC Matrix)"
 Cohesion: 0.20
 Nodes (10): 3. Policies by Table (Aligned with `AGENTS.md` RBAC Matrix), A. `users`, B. `devices`, C. Service-Only Ephemeral & Cryptographic Tables (`default-deny` for Clients), D. `emergency_sessions`, E. `emergency_session_responders`, F. `risk_assessments`, G. `history_share_requests` (+2 more)
 
@@ -887,23 +869,23 @@ Nodes (10): 3. Policies by Table (Aligned with `AGENTS.md` RBAC Matrix), A. `use
 Cohesion: 0.29
 Nodes (6): Photo-Driven & Focused Hero Design System (Viral Design Framework), Rule 1: Negative Space as the Text Zone, Rule 2: Color Palette Extracted, Never Arbitrarily Invented, Rule 3: Navigation as Brand Identity (Not Just Hyperlinks), Rule 4: One Hero, One Focal Point (Cognitive Load Control), The 4 Core Design Rules
 
-### Community 187 - "MAX30100"
+### Community 187 - "historyRequestService.js"
 Cohesion: 0.43
 Nodes (6): createRequest, extractRequestMeta(), getOutgoingRequests, getPendingRequests, getRequestSnapshot, respondToRequest
 
 ### Community 188 - "TrailGuard / SWAAS — Security Architecture"
-Cohesion: 0.12
-Nodes (12): 1. Layered Defense-in-Depth Overview, 2. Cryptographic Device Lifecycle, 3. Session-Scoped Real-Time & Ephemeral Data Boundaries, 4. Network & Container Segmentation ([docker-compose.yml](../../docker-compose.yml)), TrailGuard / SWAAS — Security Architecture, 2. Open Audit Release Blockers (from [SECURITY_AUDIT.md](../../SECURITY_AUDIT.md)), 3. Automated Security Verification Commands, TrailGuard / SWAAS — Pre-Launch Security Checklist (+4 more)
+Cohesion: 0.40
+Nodes (5): 1. Layered Defense-in-Depth Overview, 2. Cryptographic Device Lifecycle, 3. Session-Scoped Real-Time & Ephemeral Data Boundaries, 4. Network & Container Segmentation ([docker-compose.yml](../../docker-compose.yml)), TrailGuard / SWAAS — Security Architecture
 
-### Community 189 - "scripts"
+### Community 189 - "SWAAS / TrailGuard — PostgreSQL / Supabase SQL Schema"
 Cohesion: 0.25
 Nodes (6): 1. Extensions & Custom Enum Types, 2. Core Identity, Auth & Hardware Registry Tables, 3. Emergency Coordination, Risk & Consent Sharing Tables, 4. Immutable Fail-Closed Audit Log & Bounded Telemetry Tables, 5. Automated TTL Cleanup Parity (`pg_cron`), SWAAS / TrailGuard — PostgreSQL / Supabase SQL Schema
 
-### Community 190 - "locationRoutes.js"
+### Community 190 - "TrailGuard / SWAAS — Product Requirements Document (PRD)"
 Cohesion: 0.18
 Nodes (11): 1. Problem Statement & Vision, 2. Target User Personas & Roles, 3. 4-Tier System Scope, 4. Core Functional Requirements, 5. Non-Functional & Safety Requirements, 6. Out of Scope (Current Version), Tier 1 — Wearable Sensing (`hardware/`), Tier 2 — Mobile Companion (`mobile/`) (+3 more)
 
-### Community 191 - "AuthContext.js"
+### Community 191 - "App.js"
 Cohesion: 0.15
 Nodes (17): App(), AppContent(), FallAlertModal(), styles, WarningIcon(), AuthContext, AuthProvider(), initialize() (+9 more)
 
@@ -911,11 +893,15 @@ Nodes (17): App(), AppContent(), FallAlertModal(), styles, WarningIcon(), AuthCo
 Cohesion: 0.17
 Nodes (11): concurrency, cancel-in-progress, group, name, on, pull_request, push, permissions (+3 more)
 
-### Community 193 - "TelemetrySequenceTracker"
+### Community 193 - "withBleForegroundService.js"
 Cohesion: 0.40
 Nodes (4): expo@~58.0.25, REQUIRED_PERMISSIONS, { withAndroidManifest }, expo
 
-### Community 195 - "gateway-go"
+### Community 194 - "SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies"
+Cohesion: 0.33
+Nodes (6): 1. Enable RLS & Column-Level Secret Isolation, 2. Security Helper Functions (`SECURITY DEFINER`), 4. Fail-Closed Audited Historical Access RPC (Invariant 2 + Invariant 3), 5. Verification Queries, Column-Level Security (Replacing Mongoose `select: false` & Anti-Escalation), SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies
+
+### Community 195 - "TrailGuard / SWAAS — Feature Development Guide"
 Cohesion: 0.25
 Nodes (8): 1. Before Starting Any Feature, 2. Mandatory Architectural Invariants, 3. Code Style & UI Standards, 4. Dependency Boundary Enforcement, 5. Pre-Merge Verification Checklist, Frontend UI & Color Rules, Naming Conventions, TrailGuard / SWAAS — Feature Development Guide
 
@@ -923,31 +909,27 @@ Nodes (8): 1. Before Starting Any Feature, 2. Mandatory Architectural Invariants
 Cohesion: 0.67
 Nodes (3): expo, install, exclude
 
-### Community 197 - "LoadingSpinner.jsx"
+### Community 197 - "gateway-go"
 Cohesion: 0.50
 Nodes (4): defaults, name, runs-on, gateway-go
 
-### Community 198 - "frontend/src/config/env.js"
-Cohesion: 0.17
-Nodes (11): API_URL, APP_NAME, config, GOOGLE_CLIENT_ID, IS_DEVELOPMENT, IS_PRODUCTION, normalizedApi, WS_URL (+3 more)
+### Community 198 - "overrides"
+Cohesion: 0.50
+Nodes (4): overrides, terser, pnpm, overrides
 
-### Community 199 - "TrailGuard / SWAAS — Security Architecture"
+### Community 199 - "overrides"
 Cohesion: 0.29
 Nodes (6): crypto, fs, generateAuthorityKeys(), parseArguments(), path, writeExclusive()
-
-### Community 201 - "authMiddleware.js"
-Cohesion: 0.24
-Nodes (8): jwt, protect(), emergencyRoutes(), express, express, historyRequestRoutes(), createApiRouter(), User JWT Authentication
 
 ### Community 205 - "compilerOptions"
 Cohesion: 0.18
 Nodes (10): compilerOptions, allowSyntheticDefaultImports, checkJs, jsx, module, moduleResolution, resolveJsonModule, target (+2 more)
 
 ### Community 206 - "frontend/src/lib/apiClient.js"
-Cohesion: 0.15
-Nodes (9): PRECACHE_ASSETS, FallAlertModal(), DEFAULT_GET_RETRY_DELAYS_MS, devicePairingApi, fallsApi, request(), RETRYABLE_STATUS_CODES, waitMs() (+1 more)
+Cohesion: 0.08
+Nodes (27): PRECACHE_ASSETS, API_URL, APP_NAME, config, GOOGLE_CLIENT_ID, IS_DEVELOPMENT, IS_PRODUCTION, normalizedApi (+19 more)
 
-### Community 210 - "dependency-cruiser"
+### Community 210 - "Ralph Loop Autonomous Problem Resolution & Rate-Limiting Protocol"
 Cohesion: 0.29
 Nodes (5): 1. Core Mechanics & Operating Philosophy, 2. Rate Limits, Timeouts & Circuit Breakers (Mandatory Guardrails), 3. Circuit Breaker Behavior (`[RALPH-HALT]`), Ralph Loop Autonomous Problem Resolution & Rate-Limiting Protocol, The 4 Foundational Pillars:
 
@@ -960,32 +942,20 @@ Cohesion: 0.29
 Nodes (7): 5. Parallel Sub-Agent Verification Architecture, Sub-Agent Operational Rules:, status(), 1. Structural & Count Parity Checks, 2. Shadow-Read Validation (`DB_READ_MODE=shadow`), 3. Security & Immutability Verification, 5. Phase 4 — Parity & Shadow-Read Verification
 
 ### Community 214 - "sanitizeObject"
-Cohesion: 0.53
+Cohesion: 0.60
 Nodes (3): FORBIDDEN_OPERATORS, injectionGuard(), sanitizeObject()
 
 ### Community 215 - "devDependencies"
-Cohesion: 0.18
-Nodes (11): devDependencies, eslint@^10.17.0, jsdom@^31.0.1, tailwindcss@^4.3.5, @testing-library/react@^16.3.3, typescript@^7.0.2, vitest@^5.1.0, eslint (+3 more)
+Cohesion: 0.14
+Nodes (13): devDependencies, eslint@^10.17.0, jsdom@^31.0.1, tailwindcss@^4.3.5, @testing-library/jest-dom@^7.0.1, @testing-library/react@^16.3.3, typescript@^7.0.2, vitest@^5.1.0 (+5 more)
 
-### Community 216 - "backend/config/env.js"
-Cohesion: 0.20
-Nodes (7): clientUrls, config, jsonwebtoken@^9.0.2, EventEmitter, jwt, { PassThrough }, jsonwebtoken
-
-### Community 217 - "authorization.test.js"
-Cohesion: 0.27
-Nodes (8): encodeAsciiBytes(), parseAuthorizationChallenge(), RECEIPT_KEYS, serializeAuthorizationReceipt(), assert, { describe, it }, nonce, receipt
-
-### Community 218 - "securityHeaders.test.js"
+### Community 218 - "TrailGuard / SWAAS — Hardware & External Integrations"
 Cohesion: 0.25
 Nodes (8): 1. Wearable Hardware & Sensor Integrations (`hardware/`), 2. Cloud & Third-Party Service Integrations (`backend/`), 3. Frontend & Deployment Integrations (`frontend/`, `vercel.json`), 4. Polyglot Infrastructure Services (`services/`, `docker-compose.yml`), Microcontroller & Firmware (`hardware/firmware/`), NimBLE GATT Contract (`hardware/firmware/README.md`), Peripheral Drivers (`hardware/Drivers/`), TrailGuard / SWAAS — Hardware & External Integrations
 
 ### Community 219 - "compilerOptions"
 Cohesion: 0.22
 Nodes (8): compilerOptions, checkJs, module, moduleResolution, resolveJsonModule, target, exclude, include
-
-### Community 220 - "offlineEmergencyQueue.js"
-Cohesion: 0.50
-Nodes (5): enqueueOfflineEmergencyAction(), flushOfflineEmergencyQueue(), getOfflineEmergencyQueue(), pruneQueue(), resolveDefaultStorage()
 
 ### Community 221 - "eslint.config.js"
 Cohesion: 0.22
@@ -999,57 +969,29 @@ Nodes (9): scripts, build, dev, lint, preview, test, test:e2e, test:run (+1 more
 Cohesion: 0.25
 Nodes (6): @tailwindcss/vite@^4.3.5, vite@^8.3.8, @vitejs/plugin-react@^6.3.0, @tailwindcss/vite, vite, @vitejs/plugin-react
 
-### Community 224 - "subscribeToTelemetry"
-Cohesion: 0.46
-Nodes (3): publishDiagnostic(), subscribeToTelemetry(), TelemetrySequenceTracker
-
-### Community 225 - "useAuth"
-Cohesion: 0.46
-Nodes (6): PinIcon(), useAuth(), useLiveData(), useDashboardData(), LiveMapScreen(), styles
-
-### Community 226 - "vitalsRoutes.js"
-Cohesion: 0.33
-Nodes (4): getHistory, getLatest, getStats, express
-
-### Community 227 - "SWAAS / TrailGuard — PostgreSQL & Supabase Data Model"
-Cohesion: 0.33
-Nodes (5): 1. Domain Overview & Tier Placement, 2. Entity-Relationship Diagram (PostgreSQL Target), 3. MongoDB Model to PostgreSQL Table Mapping, 4. Architectural & Security Invariants in PostgreSQL, SWAAS / TrailGuard — PostgreSQL & Supabase Data Model
-
-### Community 228 - "SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies"
-Cohesion: 0.33
-Nodes (6): 1. Enable RLS & Column-Level Secret Isolation, 2. Security Helper Functions (`SECURITY DEFINER`), 4. Fail-Closed Audited Historical Access RPC (Invariant 2 + Invariant 3), 5. Verification Queries, Column-Level Security (Replacing Mongoose `select: false` & Anti-Escalation), SWAAS / TrailGuard — PostgreSQL / Supabase Row-Level Security (RLS) Policies
-
-### Community 230 - "authRoutes.js"
-Cohesion: 0.40
-Nodes (4): authLimiter, express, passport, router
-
-### Community 231 - "6. Emergency session and rescue authorization"
-Cohesion: 0.50
-Nodes (4): 6. Emergency session and rescue authorization, Access, expiry, and deletion, Minimum emergency package, Trigger, states, and transitions
-
 ### Community 232 - "frontend-e2e"
 Cohesion: 0.50
 Nodes (4): name, needs, runs-on, frontend-e2e
 
 ## Knowledge Gaps
-- **13 isolated node(s):** `ADR-0001`, `ADR-0002`, `trailguard-crypto`, `InvalidPublicKey`, `InvalidSignature` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1465 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **17 isolated node(s):** `ADR-0001`, `ADR-0002`, `CoreMotion`, `ExpoModulesCore`, `Foundation` (+12 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1498 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `9. Software Engineering Standards (SOLID, OOP & Clean Modularity)` connect `Settings.jsx` to `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture`, `telemetryService.js`, `Activity.jsx`, `react-router-dom`, `test_analytics.py`?**
-  _High betweenness centrality (0.339) - this node is a cross-community bridge._
+- **Why does `9. Software Engineering Standards (SOLID, OOP & Clean Modularity)` connect `test_analytics.py` to `History.jsx`, `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture`, `telemetryService.js`, `Sidebar.jsx`, `steps`, `asyncHandler.js`?**
+  _High betweenness centrality (0.229) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `AppError` (e.g. with `2. Naming Conventions & Code Style Standards` and `9. Software Engineering Standards (SOLID, OOP & Clean Modularity)`) actually correct?**
   _`AppError` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ADR-0001`, `ADR-0002`, `trailguard-crypto` to the rest of the system?**
-  _13 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `react-icons` be split into smaller, more focused modules?**
-  _Cohesion score 0.11904761904761904 - nodes in this community are weakly interconnected._
-- **Why does `AppError` connect `telemetryService.js` to `telemetryService.js`, `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture`, `Settings.jsx`, `gateway-go`, `MCP_CONNECTION.md`, `AppError`, `GitHub Copilot & Codex Instructions — TrailGuard / SWAAS`, `googleOneTapService.js`, `googleOneTapService.js`, `run`?**
-  _High betweenness centrality (0.257) - this node is a cross-community bridge._
+- **What connects `ADR-0001`, `ADR-0002`, `CoreMotion` to the rest of the system?**
+  _17 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `History.jsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.11586452762923351 - nodes in this community are weakly interconnected._
+- **Why does `AppError` connect `telemetryService.js` to `telemetryService.js`, `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture`, `TrailGuard / SWAAS — Feature Development Guide`, `MCP_CONNECTION.md`, `frontend/src/hooks/useDashboardData.js`, `device`, `SWAAS / TrailGuard Codebase Architecture & Modular Organization`, `googleOneTapService.js`, `mongoose`, `googleOneTapService.js`, `locationController.js`, `test_analytics.py`?**
+  _High betweenness centrality (0.145) - this node is a cross-community bridge._
 - **Should `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` be split into smaller, more focused modules?**
   _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` connect `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` to `AGENTS.md`, `Settings.jsx`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
+- **Why does `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` connect `SWAAS / TrailGuard — Unified AI Agent Directives & Architecture` to `security-triage.agent.md`, `test_analytics.py`?**
+  _High betweenness centrality (0.140) - this node is a cross-community bridge._
