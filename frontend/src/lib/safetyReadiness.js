@@ -149,8 +149,11 @@ export function evaluateSafetyQuests({
     },
   ];
 
-  const completedCount = quests.filter((quest) => quest.completed).length;
-  const totalCount = quests.length;
+  // Score Trail Readiness strictly from the 3 permanent backend setup checks
+  // so daily localStorage check-ins never cause false "incomplete" amber scores.
+  const setupQuests = quests.filter((quest) => quest.id !== "safety_checkin");
+  const completedCount = setupQuests.filter((quest) => quest.completed).length;
+  const totalCount = setupQuests.length;
   const readinessScore = Math.round((completedCount / totalCount) * 100);
 
   return {
