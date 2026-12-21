@@ -16,6 +16,22 @@ function signToken(userId) {
   });
 }
 
+function serializeAuthUser(user) {
+  return {
+    id: user._id,
+    username: user.username,
+    email: user.email,
+    phoneNumber: user.phoneNumber,
+    emergencyContactName: user.emergencyContactName,
+    emergencyContactPhone: user.emergencyContactPhone,
+    height: user.height,
+    weight: user.weight,
+    profileComplete: user.profileComplete,
+    ...(user.authProvider ? { authProvider: user.authProvider } : {}),
+    ...(user.role ? { role: user.role } : {}),
+  };
+}
+
 /**
  * Register a new user with local credentials.
  *
@@ -77,12 +93,7 @@ async function registerUser(payload) {
 
   return {
     token,
-    user: {
-      id: user._id,
-      username: user.username,
-      email: user.email,
-      profileComplete: user.profileComplete,
-    },
+    user: serializeAuthUser(user),
   };
 }
 
@@ -121,12 +132,7 @@ async function loginUser({ email, password }) {
 
   return {
     token,
-    user: {
-      id: user._id,
-      username: user.username,
-      email: user.email,
-      profileComplete: user.profileComplete,
-    },
+    user: serializeAuthUser(user),
   };
 }
 
@@ -186,17 +192,7 @@ async function completeProfile(userId, payload) {
 
   return {
     message: "Profile completed successfully",
-    user: {
-      id: user._id,
-      username: user.username,
-      email: user.email,
-      phoneNumber: user.phoneNumber,
-      emergencyContactName: user.emergencyContactName,
-      emergencyContactPhone: user.emergencyContactPhone,
-      height: user.height,
-      weight: user.weight,
-      profileComplete: user.profileComplete,
-    },
+    user: serializeAuthUser(user),
   };
 }
 
