@@ -10,7 +10,7 @@ import {
   TbUserPlus,
   TbX,
 } from "react-icons/tb";
-import { emergencyApi } from "../../lib/apiClient";
+import { emergencyApi, fallsApi } from "../../lib/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import { RescueQueueSkeleton } from "../common/Skeleton";
 import KinematicRiskBreakdown from "./KinematicRiskBreakdown";
@@ -37,6 +37,7 @@ export default function ActiveRescueQueueModal({
   isOpen,
   onClose,
   initialIncident = null,
+  onIncidentUpdated = null,
 }) {
   const { user } = useAuth();
   const [sessions, setSessions] = useState([]);
@@ -44,6 +45,14 @@ export default function ActiveRescueQueueModal({
   const [selectedSessionId, setSelectedSessionId] = useState(null);
   const [actionBusy, setActionBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [successMsg, setSuccessMsg] = useState(null);
+  const [localFallStatus, setLocalFallStatus] = useState(null);
+
+  useEffect(() => {
+    setLocalFallStatus(initialIncident?.status || null);
+    setSuccessMsg(null);
+    setErrorMsg(null);
+  }, [initialIncident]);
 
   const fetchActiveSessions = useCallback(async () => {
     setLoading(true);
@@ -84,28 +93,51 @@ export default function ActiveRescueQueueModal({
     phoneNumber: user?.phoneNumber || "--",
   };
 
+  const isLiveSession = sessions.length > 0;
   const currentSession =
     sessions.find((s) => s.sessionId === selectedSessionId) ||
     sessions[0] ||
     (initialIncident
       ? {
           sessionId: initialIncident._id || "INCIDENT-REVIEW",
+          fallId: initialIncident._id || null,
+          isFallReview: true,
           triggerType:
             initialIncident.severity === "severe"
               ? "fall_confirmed"
               : "impact_detected",
-          status: initialIncident.status || "detected",
+          status: localFallStatus || initialIncident.status || "detected",
           location: initialIncident.location || null,
           deviceId: initialIncident.deviceId || "--",
           userId: fallbackOperator,
         }
       : null);
 
+  const canRespondRole = ["responder", "coordinator", "admin"].includes(
+    user?.role,
+  );
+  const canJoinSession =
+    isLiveSession && !currentSession?.isFallReview && canRespondRole;
+  const canEscalateLive =
+    isLiveSession && !currentSession?.isFallReview && canRespondRole;
+  const canTriggerFallSos =
+    Boolean(currentSession?.isFallReview && currentSession?.fallId);
+
   const handleJoin = async () => {
-    if (!currentSession?.sessionId) return;
+    if (!canJoinSession || !currentSession?.sessionId) {
+      setErrorMsg(
+        !isLiveSession
+          ? "Joining requires an active emergency session."
+          : "Responder role is required to join a rescue mission.",
+      );
+      return;
+    }
     setActionBusy(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
     try {
       await emergencyApi.joinSession(currentSession.sessionId);
+      setSuccessMsg("Joined rescue response mission.");
       await fetchActiveSessions();
     } catch (err) {
       setErrorMsg(err.message || "Failed to join mission");
@@ -117,13 +149,25 @@ export default function ActiveRescueQueueModal({
   const handleEscalate = async () => {
     if (!currentSession?.sessionId) return;
     setActionBusy(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
     try {
-      await emergencyApi.updateStatus(
-        currentSession.sessionId,
-        "escalated",
-        "SAR helicopter unit dispatched to GPS coordinates",
-      );
-      await fetchActiveSessions();
+      if (canTriggerFallSos) {
+        await fallsApi.updateStatus(currentSession.fallId, "sos_triggered");
+        setLocalFallStatus("sos_triggered");
+        setSuccessMsg("Incident escalated to SOS triggered.");
+        if (typeof onIncidentUpdated === "function") onIncidentUpdated();
+      } else if (canEscalateLive) {
+        await emergencyApi.updateStatus(
+          currentSession.sessionId,
+          "escalated",
+          "SAR helicopter unit dispatched to GPS coordinates",
+        );
+        setSuccessMsg("SAR dispatch requested.");
+        await fetchActiveSessions();
+      } else {
+        setErrorMsg("Responder role is required to dispatch SAR.");
+      }
     } catch (err) {
       setErrorMsg(err.message || "Failed to escalate incident");
     } finally {
@@ -134,13 +178,23 @@ export default function ActiveRescueQueueModal({
   const handleResolve = async () => {
     if (!currentSession?.sessionId) return;
     setActionBusy(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
     try {
-      await emergencyApi.updateStatus(
-        currentSession.sessionId,
-        "resolved",
-        "Hiker assisted and cleared by rescue responder",
-      );
-      await fetchActiveSessions();
+      if (currentSession.isFallReview && currentSession.fallId) {
+        await fallsApi.updateStatus(currentSession.fallId, "resolved");
+        setLocalFallStatus("resolved");
+        setSuccessMsg("Incident marked as resolved.");
+        if (typeof onIncidentUpdated === "function") onIncidentUpdated();
+      } else {
+        await emergencyApi.updateStatus(
+          currentSession.sessionId,
+          "resolved",
+          "Hiker assisted and cleared by rescue responder",
+        );
+        setSuccessMsg("Emergency session marked as resolved.");
+        await fetchActiveSessions();
+      }
     } catch (err) {
       setErrorMsg(err.message || "Failed to resolve incident");
     } finally {
@@ -342,12 +396,28 @@ export default function ActiveRescueQueueModal({
                 </div>
 
                 {/* Action Buttons (Unified --btn-radius geometry) */}
+                {successMsg && (
+                  <p
+                    role="status"
+                    className="rounded-[var(--radius-md)] border border-[var(--status-optimal)]/35 bg-[var(--status-optimal)]/10 px-3 py-1.5 text-xs font-medium text-[var(--status-optimal)]"
+                  >
+                    {successMsg}
+                  </p>
+                )}
+
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    disabled={actionBusy}
+                    disabled={actionBusy || !canJoinSession}
+                    title={
+                      canJoinSession
+                        ? "Join this active emergency response"
+                        : !isLiveSession
+                          ? "Only available during an active emergency session"
+                          : "Responder role required to join"
+                    }
                     onClick={handleJoin}
-                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <TbUserPlus className="h-3.5 w-3.5" strokeWidth={1.85} />
                     <span>Join as Responder</span>
@@ -355,22 +425,39 @@ export default function ActiveRescueQueueModal({
 
                   <button
                     type="button"
-                    disabled={actionBusy}
+                    disabled={
+                      actionBusy || (!canEscalateLive && !canTriggerFallSos)
+                    }
+                    title={
+                      canTriggerFallSos
+                        ? "Escalate this fall event to SOS triggered"
+                        : canEscalateLive
+                          ? "Dispatch SAR unit for this active session"
+                          : "Responder role required to dispatch SAR"
+                    }
                     onClick={handleEscalate}
-                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-destructive-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-destructive-hover)] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <TbUrgent className="h-3.5 w-3.5" strokeWidth={1.85} />
-                    <span>Dispatch SAR</span>
+                    <span>
+                      {canTriggerFallSos ? "Escalate SOS" : "Dispatch SAR"}
+                    </span>
                   </button>
 
                   <button
                     type="button"
-                    disabled={actionBusy}
+                    disabled={
+                      actionBusy || currentSession?.status === "resolved"
+                    }
                     onClick={handleResolve}
-                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <TbCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
-                    <span>Mark Resolved</span>
+                    <span>
+                      {currentSession?.status === "resolved"
+                        ? "Resolved"
+                        : "Mark Resolved"}
+                    </span>
                   </button>
                 </div>
               </div>

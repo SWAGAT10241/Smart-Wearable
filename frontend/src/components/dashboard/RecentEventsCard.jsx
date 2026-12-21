@@ -4,7 +4,7 @@ import { TbArrowRight, TbGauge, TbShieldCheck } from "react-icons/tb";
 import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
 import { prefetchRoute } from "../../utils/prefetch";
 
-export default function RecentEventsCard({ recentFalls = [] }) {
+export default function RecentEventsCard({ recentFalls = [], onIncidentUpdated = null }) {
   const [selectedIncident, setSelectedIncident] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -142,6 +142,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
       isOpen={isModalOpen}
       onClose={() => setIsModalOpen(false)}
       initialIncident={selectedIncident}
+      onIncidentUpdated={onIncidentUpdated}
     />
   </>
   );
