@@ -65,7 +65,7 @@ function RouteLoadingFallback() {
       </div>
       <div className="flex flex-col items-center gap-3 px-4 text-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--action-primary)] border-t-transparent" />
-        <span className="font-mono text-[11px] font-semibold tracking-widest text-[var(--color-text-secondary)]">
+        <span className="font-mono text-xs font-semibold tracking-widest text-[var(--color-text-secondary)]">
           LOADING TRAILGUARD WORKSPACE…
         </span>
       </div>

@@ -129,7 +129,7 @@ export default function LineTrace({
         {labels.map((label, index) => (
           <span
             key={`${label}-${index}`}
-            className="text-[9px] font-mono font-bold leading-none tabular-nums text-slate-600 dark:text-slate-300"
+            className="text-xs font-mono font-bold leading-none tabular-nums text-slate-600 dark:text-slate-300"
           >
             {label}
           </span>

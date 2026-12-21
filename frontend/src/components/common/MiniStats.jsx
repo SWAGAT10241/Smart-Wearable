@@ -23,7 +23,7 @@ export default function MiniStats({ items = [] }) {
             {value}
           </div>
 
-          <div className="mt-0.5 truncate font-mono text-[9px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
+          <div className="mt-0.5 truncate font-mono text-xs font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
             {label}
           </div>
         </div>

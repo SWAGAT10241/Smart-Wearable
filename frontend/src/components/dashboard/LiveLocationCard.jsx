@@ -14,7 +14,7 @@ function MapLoadingFallback() {
   return (
     <div className="flex h-full min-h-[220px] w-full flex-col items-center justify-center gap-2 bg-[var(--color-surface-alt)]">
       <div className="h-6 w-6 animate-spin rounded-full border-2 border-teal-500 border-t-transparent" />
-      <span className="font-mono text-[10px] tracking-wider text-[var(--color-text-muted)] uppercase font-semibold">
+      <span className="font-mono text-xs tracking-wider text-[var(--color-text-muted)] uppercase font-semibold">
         INITIALIZING MAP…
       </span>
     </div>
@@ -89,7 +89,7 @@ export default function LiveLocationCard({
           <div className="flex items-center gap-2 shrink-0">
             {hasLocation ? (
               <span
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase border"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase border"
                 style={{
                   background: "oklch(0.58 0.17 155 / 0.14)",
                   borderColor: "oklch(0.58 0.17 155 / 0.35)",
@@ -103,7 +103,7 @@ export default function LiveLocationCard({
                 <span>3D FIX</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-[10px] font-semibold border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-xs font-semibold border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-text-muted)]" />
                 <span>ACQUIRING GNSS</span>
               </span>

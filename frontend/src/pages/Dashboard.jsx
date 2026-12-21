@@ -322,7 +322,13 @@ export default function Dashboard() {
           user={user}
           devices={devices}
           selectedDevice={selectedDevice}
-          lastSeen={lastSeen}
+          lastSeen={
+            lastSeen ||
+            heartRateTimestamp ||
+            environmentTimestamp ||
+            loc?.timestamp ||
+            null
+          }
           notifications={notifications}
         />
 
@@ -338,7 +344,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={dismissUpgradeNotice}
-              className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/40 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 cursor-pointer"
+              className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/40 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 cursor-pointer"
             >
               Got it
             </button>

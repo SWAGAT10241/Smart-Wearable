@@ -364,7 +364,7 @@ export default function Settings() {
               <h1 className="text-2xl font-black tracking-tight text-[var(--color-text)] font-sans">
                 Settings
               </h1>
-              <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
+              <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
                 Operator Station
               </span>
             </div>
@@ -374,7 +374,7 @@ export default function Settings() {
           </div>
 
           {/* Safety Readiness Progress Pill */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)]">
+          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)]">
             <span
               className={`h-2 w-2 rounded-full ${
                 readinessPercent === 100 ? "bg-[var(--status-optimal)]" : "bg-amber-500"
@@ -503,7 +503,7 @@ export default function Settings() {
                 <span>{tab.label}</span>
                 {tab.badge != null && (
                   <span
-                    className={`ml-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[10px] font-mono font-bold ${
+                    className={`ml-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-xs font-mono font-bold ${
                       active
                         ? "bg-[oklch(1_0_0/0.2)] text-[var(--text-on-action)]"
                         : "bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
@@ -684,12 +684,12 @@ export default function Settings() {
                   </span>
                 </div>
                 {bleConnectionState === "STALE" && (
-                  <p className="mt-1 text-[11px] text-amber-400 font-medium">
+                  <p className="mt-1 text-xs text-amber-400 font-medium">
                     Warning: Telemetry stale for more than 60 seconds.
                   </p>
                 )}
                 {bleConnectionState === "UNAUTHORIZED" && (
-                  <p className="mt-1 text-[11px] text-rose-400 font-medium">
+                  <p className="mt-1 text-xs text-rose-400 font-medium">
                     Error: Device cryptographic authorization failed.
                   </p>
                 )}
@@ -709,7 +709,7 @@ export default function Settings() {
                     </p>
                   </div>
                   {deviceStatusUpdatedAt && (
-                    <span className="font-mono text-[10px] text-[var(--color-text-muted)]">
+                    <span className="font-mono text-xs text-[var(--color-text-muted)]">
                       Sync {new Date(deviceStatusUpdatedAt).toLocaleTimeString()}
                     </span>
                   )}
@@ -717,19 +717,19 @@ export default function Settings() {
 
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs pt-1">
                   <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Device State</dt>
+                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Device State</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.deviceState}
                     </dd>
                   </div>
                   <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Firmware</dt>
+                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Firmware</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.firmwareVersion}
                     </dd>
                   </div>
                   <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Battery Health</dt>
+                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Battery Health</dt>
                     <dd className="mt-1 font-bold text-sm text-teal-400">
                       {deviceStatus.batteryHealth === "not_integrated"
                         ? "N/A"
@@ -739,7 +739,7 @@ export default function Settings() {
                     </dd>
                   </div>
                   <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-[10px] uppercase font-bold tracking-wider">Edge Risk Engine</dt>
+                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Edge Risk Engine</dt>
                     <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
                       {deviceStatus.riskEngineStatus}
                     </dd>
@@ -774,7 +774,7 @@ export default function Settings() {
                   <div className="text-xs font-semibold text-[var(--color-text)]">
                     No wearables paired yet
                   </div>
-                  <p className="mt-1 text-[11px] text-[var(--color-text-secondary)]">
+                  <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
                     Scan a device above using Web Bluetooth or the QR pairing code to link your first wearable.
                   </p>
                 </div>
@@ -797,13 +797,13 @@ export default function Settings() {
               {/* Active Selected Device Pill */}
               {selectedDevice && (
                 <div className="mt-4 rounded-md border border-teal-400/30 bg-teal-400/5 px-4 py-3">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400">
+                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-teal-400">
                     Active Primary Sensor
                   </div>
                   <div className="mt-0.5 text-xs font-bold text-[var(--color-text)] truncate">
                     {selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[var(--color-text-muted)] truncate">
+                  <div className="mt-0.5 font-mono text-xs text-[var(--color-text-muted)] truncate">
                     {selectedDevice.deviceId}
                   </div>
                 </div>

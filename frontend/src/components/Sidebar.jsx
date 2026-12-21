@@ -138,7 +138,7 @@ export default function Sidebar() {
   const connectionLabel = bleConnected
     ? "BLE Connected"
     : connected
-    ? "Cloud Linked"
+    ? "Server Linked"
     : "Standby";
 
   const rawDeviceName =
@@ -273,7 +273,7 @@ export default function Sidebar() {
                       <p className="truncate text-xs font-semibold text-white leading-tight">
                         {deviceName}
                       </p>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
                         {isDeviceOnline ? (
                           <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                         ) : (
@@ -288,7 +288,7 @@ export default function Sidebar() {
 
                   {/* Battery Pill Badge */}
                   <div
-                    className="flex shrink-0 items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-300"
+                    className="flex shrink-0 items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-xs font-bold text-teal-300"
                     title={
                       batteryPercent != null
                         ? `Battery Level: ${batteryPercent}%${isCharging ? " (Charging)" : ""}`
@@ -328,7 +328,7 @@ export default function Sidebar() {
                     <span className="text-xs font-semibold text-slate-200 block truncate">
                       No Device Paired
                     </span>
-                    <span className="text-[10px] text-slate-400 block truncate">
+                    <span className="text-xs text-slate-400 block truncate">
                       Pair ESP32-S3 sensor
                     </span>
                   </div>
@@ -337,7 +337,7 @@ export default function Sidebar() {
                     onMouseEnter={() => prefetchRoute("/settings")}
                     onFocus={() => prefetchRoute("/settings")}
                     onTouchStart={() => prefetchRoute("/settings")}
-                    className="shrink-0 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-on-action)] transition-colors hover:border-white hover:bg-white hover:text-slate-950"
+                    className="shrink-0 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:border-white hover:bg-white hover:text-slate-950"
                   >
                     Pair
                   </Link>
@@ -366,7 +366,7 @@ export default function Sidebar() {
               {!isCollapsed && <span>ACTIVE INCIDENT DETECTED</span>}
             </div>
             {!isCollapsed && (
-              <p className="mt-1 text-[10px] text-slate-300 leading-tight">
+              <p className="mt-1 text-xs text-slate-300 leading-tight">
                 Kinematic shock recorded. Live triage active.
               </p>
             )}
@@ -377,7 +377,7 @@ export default function Sidebar() {
             SECTION: OPERATIONS
             ======================================================= */}
         {!isCollapsed && (
-          <div className="px-2 pt-1 pb-1.5 font-mono text-[10px] font-bold tracking-widest text-slate-400/80 uppercase">
+          <div className="px-2 pt-1 pb-1.5 font-mono text-xs font-bold tracking-widest text-slate-400/80 uppercase">
             OPERATIONS
           </div>
         )}
@@ -392,7 +392,7 @@ export default function Sidebar() {
               onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -412,7 +412,7 @@ export default function Sidebar() {
                 <div className="flex flex-1 items-center justify-between min-w-0">
                   <span className="truncate">{label}</span>
                   {badge && (
-                    <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-1.5 py-0.2 font-mono text-[8px] font-bold text-emerald-400">
+                    <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-1.5 py-0.2 font-mono text-xs font-bold text-emerald-400">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       {badge}
                     </span>
@@ -427,7 +427,7 @@ export default function Sidebar() {
             SECTION: CONFIGURATION
             ======================================================= */}
         {!isCollapsed && (
-          <div className="px-2 pt-3 pb-1.5 font-mono text-[10px] font-bold tracking-widest text-slate-400/80 uppercase">
+          <div className="px-2 pt-3 pb-1.5 font-mono text-xs font-bold tracking-widest text-slate-400/80 uppercase">
             CONFIGURATION
           </div>
         )}
@@ -442,7 +442,7 @@ export default function Sidebar() {
               onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -479,7 +479,7 @@ export default function Sidebar() {
                   <span className="truncate text-xs font-semibold text-white leading-tight">
                     {userName}
                   </span>
-                  <span className="truncate text-[10px] text-slate-400 font-mono leading-tight">
+                  <span className="truncate text-xs text-slate-400 font-mono leading-tight">
                     {userEmail}
                   </span>
                 </div>

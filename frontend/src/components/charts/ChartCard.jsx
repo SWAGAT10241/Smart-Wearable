@@ -41,12 +41,12 @@ export default function ChartCard({
               {title}
             </h3>
             {normalRange && (
-              <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2 py-0.5 font-mono text-xs sm:text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 {normalRange}
               </span>
             )}
           </div>
-          <p className="mt-1 font-mono text-[11px] text-[var(--color-text-muted)]">
+          <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
             {values.length > 0 ? `${values.length} readings` : "No readings"}
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function ChartCard({
             {latest != null ? formatValue(latest) : "--"}
           </div>
           {unit && (
-            <div className="mt-0.5 font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+            <div className="mt-0.5 font-mono text-xs font-medium text-[var(--color-text-muted)]">
               {unit}
             </div>
           )}
@@ -78,7 +78,7 @@ export default function ChartCard({
           <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {minimum != null ? formatValue(minimum) : "--"}
           </div>
-          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
             MIN
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function ChartCard({
           <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {average != null ? formatValue(average) : "--"}
           </div>
-          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
             AVG
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function ChartCard({
           <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {maximum != null ? formatValue(maximum) : "--"}
           </div>
-          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
             MAX
           </div>
         </div>
