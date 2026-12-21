@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { TbArrowRight, TbWalk } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
-import TrailReadinessStrip from "../components/dashboard/TrailReadinessStrip";
 import QuickStatsGrid from "../components/dashboard/QuickStatsGrid";
 import SensorDetailModal from "../components/dashboard/SensorDetailModal";
 import ActivityDetailModal from "../components/dashboard/ActivityDetailModal";
@@ -34,6 +33,22 @@ export default function Dashboard() {
   const { selectedDeviceId, selectedDevice, devices = [] } = useDevices();
   const [activeSensorIndex, setActiveSensorIndex] = useState(null);
   const [isActivityOpen, setIsActivityOpen] = useState(false);
+  const [upgradeNoticeDismissed, setUpgradeNoticeDismissed] = useState(() => {
+    try {
+      return localStorage.getItem("trailguard_dashboard_upgrade_v2") === "dismissed";
+    } catch {
+      return true;
+    }
+  });
+
+  const dismissUpgradeNotice = () => {
+    setUpgradeNoticeDismissed(true);
+    try {
+      localStorage.setItem("trailguard_dashboard_upgrade_v2", "dismissed");
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const {
     hr,
@@ -305,17 +320,44 @@ export default function Dashboard() {
         {/* Header */}
         <DashboardHeader
           user={user}
-          selectedDevice={selectedDevice}
-          lastSeen={lastSeen}
-          notifications={notifications}
-        />
-
-        <TrailReadinessStrip
-          user={user}
           devices={devices}
           selectedDevice={selectedDevice}
           lastSeen={lastSeen}
+          notifications={[
+            ...(upgradeNoticeDismissed
+              ? []
+              : [
+                  {
+                    id: "dashboard-upgrade-v2",
+                    title: "Dashboard Upgraded",
+                    message:
+                      "Live BLE/Cloud status, collapsible Readiness menu, and faster telemetry view are now active.",
+                    type: "info",
+                    timestamp: new Date().toISOString(),
+                  },
+                ]),
+            ...notifications,
+          ]}
         />
+
+        {!upgradeNoticeDismissed && (
+          <div
+            role="status"
+            className="flex items-center justify-between gap-3 rounded-[var(--card-radius)] border border-teal-500/30 bg-teal-500/10 px-4 py-2 text-xs text-[var(--color-text)]"
+          >
+            <span>
+              <strong>Dashboard upgraded:</strong> Real-time connection status (BLE/Cloud/Offline) and the collapsible{" "}
+              <strong>Readiness</strong> dropdown are now live in the header.
+            </span>
+            <button
+              type="button"
+              onClick={dismissUpgradeNotice}
+              className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/40 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 cursor-pointer"
+            >
+              Got it
+            </button>
+          </div>
+        )}
 
         {error && (
           <ErrorMessage

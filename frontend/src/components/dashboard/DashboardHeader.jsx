@@ -1,16 +1,87 @@
 import { TbCompass, TbSearch } from "react-icons/tb";
 import NotificationBell from "../app/NotificationBell";
+import ReadinessMenu from "./ReadinessMenu";
 import useUpdatedTime from "../../hooks/useUpdatedTime";
+import { useLiveData } from "../../context/LiveDataContext";
 import { triggerOnboardingTour } from "../../lib/onboardingTour";
 
+const STALE_TELEMETRY_MS = 5 * 60 * 1000;
+
+function resolveConnectionStatus({
+  selectedDevice,
+  connected,
+  bleConnected,
+  activeFall,
+  lastSeen,
+  lastSeenText,
+}) {
+  if (activeFall) {
+    return {
+      label: "ACTIVE ALERT",
+      syncText: "Emergency triage active",
+      badgeClass: "border-rose-500/40 bg-rose-500/15 text-rose-600 dark:text-rose-400",
+      dotClass: "bg-rose-500",
+    };
+  }
+
+  if (!selectedDevice) {
+    return {
+      label: "NO DEVICE",
+      syncText: "Pair wearable in Settings",
+      badgeClass: "border-[var(--status-warning)]/35 bg-[var(--status-warning)]/10 text-[var(--status-warning)]",
+      dotClass: "bg-[var(--status-warning)]",
+    };
+  }
+
+  const lastSeenMs = lastSeen ? new Date(lastSeen).getTime() : 0;
+  const isFresh = Number.isFinite(lastSeenMs) && lastSeenMs > 0 && Date.now() - lastSeenMs < STALE_TELEMETRY_MS;
+  const cleanSyncText = lastSeenText && lastSeenText !== "Waiting for data" ? lastSeenText : null;
+
+  if (bleConnected) {
+    return {
+      label: "LIVE · BLE",
+      syncText: cleanSyncText ? `Updated ${cleanSyncText}` : "Direct wearable link",
+      badgeClass: "border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 text-[var(--status-optimal)]",
+      dotClass: "bg-[var(--status-optimal)]",
+    };
+  }
+
+  if (connected && isFresh) {
+    return {
+      label: "LIVE · CLOUD",
+      syncText: cleanSyncText ? `Updated ${cleanSyncText}` : "Live stream active",
+      badgeClass: "border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 text-[var(--status-optimal)]",
+      dotClass: "bg-[var(--status-optimal)]",
+    };
+  }
+
+  return {
+    label: "OFFLINE",
+    syncText: cleanSyncText ? `Last seen ${cleanSyncText}` : "No telemetry yet",
+    badgeClass: "border-[var(--status-warning)]/35 bg-[var(--status-warning)]/10 text-[var(--status-warning)]",
+    dotClass: "bg-[var(--status-warning)]",
+  };
+}
+
 export default function DashboardHeader({
+  user,
+  devices = [],
   selectedDevice,
   lastSeen,
   notifications = [],
 }) {
-  const isArmed = Boolean(selectedDevice);
-  const effectiveLastSeen = lastSeen || selectedDevice?.lastSeen;
+  const liveData = useLiveData({ optional: true }) || {};
+  const effectiveLastSeen = lastSeen || liveData.lastSeen || selectedDevice?.lastSeen;
   const lastSeenText = useUpdatedTime(effectiveLastSeen);
+
+  const status = resolveConnectionStatus({
+    selectedDevice,
+    connected: Boolean(liveData.connected),
+    bleConnected: Boolean(liveData.bleConnected),
+    activeFall: liveData.activeFall,
+    lastSeen: effectiveLastSeen,
+    lastSeenText,
+  });
 
   const openGlobalSearch = () => {
     window.dispatchEvent(new CustomEvent("trailguard:open-search"));
@@ -26,25 +97,17 @@ export default function DashboardHeader({
 
           <div className="flex items-center gap-[var(--dash-status-group-gap)]">
             <div
-              className={`inline-flex items-center gap-[var(--space-1-5)] rounded-full border px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider ${
-                isArmed
-                  ? "border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 text-[var(--status-optimal)]"
-                  : "border-[var(--status-warning)]/35 bg-[var(--status-warning)]/10 text-[var(--status-warning)]"
-              }`}
+              className={`inline-flex items-center gap-[var(--space-1-5)] rounded-full border px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider ${status.badgeClass}`}
             >
               <span
-                className={`inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full ${
-                  isArmed ? "bg-[var(--status-optimal)]" : "bg-[var(--status-warning)]"
-                }`}
+                className={`inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full ${status.dotClass}`}
               />
-              <span>{isArmed ? "INCIDENT DETECTION ARMED" : "STANDBY"}</span>
+              <span>{status.label}</span>
             </div>
 
-            {isArmed && effectiveLastSeen && (
-              <span className="hidden sm:inline-flex items-center text-[var(--font-size-xs)] font-mono text-[var(--color-text-muted)]">
-                Last sync: {lastSeenText || "Just now"}
-              </span>
-            )}
+            <span className="hidden sm:inline-flex items-center text-[var(--font-size-xs)] font-mono text-[var(--color-text-muted)]">
+              {status.syncText}
+            </span>
           </div>
         </div>
 
@@ -85,6 +148,13 @@ export default function DashboardHeader({
           <TbCompass className="h-4 w-4 text-teal-500 shrink-0" strokeWidth={1.85} />
           <span className="hidden sm:inline">Guide</span>
         </button>
+
+        <ReadinessMenu
+          user={user}
+          devices={devices}
+          selectedDevice={selectedDevice}
+          lastSeen={effectiveLastSeen}
+        />
 
         <NotificationBell notifications={notifications} />
       </div>
