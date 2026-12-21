@@ -141,7 +141,7 @@ function SummaryItem({
 
       {/* Metric Content & Sparkline */}
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-black uppercase tracking-wider text-[var(--color-text-secondary)] font-mono">
+        <div className="text-xs font-black uppercase tracking-wider text-[var(--color-text-secondary)] font-mono">
           {label}
         </div>
 
@@ -157,7 +157,7 @@ function SummaryItem({
           )}
         </div>
 
-        <div className="mt-0.5 text-[11px] font-medium text-[var(--color-text-muted)] truncate">
+        <div className="mt-0.5 text-xs font-medium text-[var(--color-text-muted)] truncate">
           {sub}
         </div>
 
@@ -244,7 +244,7 @@ export default function ActivitySummary({
           </p>
         </div>
 
-        <span className="rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--status-optimal)]">
+        <span className="rounded-[var(--radius-sm)] border border-[var(--status-optimal)]/30 bg-[var(--status-optimal)]/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--status-optimal)]">
           TODAY
         </span>
       </div>

@@ -49,7 +49,7 @@ export default function About() {
         <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-all">
           <div className="relative z-10 flex flex-col gap-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
                 <PiShieldCheck className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
               </span>
@@ -159,7 +159,7 @@ function OverviewTab() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-teal-500/30 bg-teal-500/15 text-teal-400 group-hover:scale-105 transition-transform">
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2 py-0.5 font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider">
+                <span className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-2 py-0.5 font-mono text-xs font-bold text-teal-400 uppercase tracking-wider">
                   {spec}
                 </span>
               </div>
@@ -190,7 +190,7 @@ function OverviewTab() {
             <span className="font-mono text-2xl font-black text-teal-400">
               15 km
             </span>
-            <p className="mt-1 font-mono text-[11px] font-medium text-[var(--color-text-secondary)]">
+            <p className="mt-1 font-mono text-xs font-medium text-[var(--color-text-secondary)]">
               Off-Grid Radio Range
             </p>
           </div>
@@ -198,7 +198,7 @@ function OverviewTab() {
             <span className="font-mono text-2xl font-black text-emerald-400">
               IP67
             </span>
-            <p className="mt-1 font-mono text-[11px] font-medium text-[var(--color-text-secondary)]">
+            <p className="mt-1 font-mono text-xs font-medium text-[var(--color-text-secondary)]">
               Water & Dust Sealed
             </p>
           </div>
@@ -206,7 +206,7 @@ function OverviewTab() {
             <span className="font-mono text-2xl font-black text-amber-400">
               48 hrs
             </span>
-            <p className="mt-1 font-mono text-[11px] font-medium text-[var(--color-text-secondary)]">
+            <p className="mt-1 font-mono text-xs font-medium text-[var(--color-text-secondary)]">
               Expedition Battery Life
             </p>
           </div>
@@ -214,7 +214,7 @@ function OverviewTab() {
             <span className="font-mono text-2xl font-black text-teal-300">
               ±2.5 m
             </span>
-            <p className="mt-1 font-mono text-[11px] font-medium text-[var(--color-text-secondary)]">
+            <p className="mt-1 font-mono text-xs font-medium text-[var(--color-text-secondary)]">
               GPS Position Accuracy
             </p>
           </div>
@@ -286,7 +286,7 @@ function HowItWorksTab() {
               </p>
             </div>
 
-            <div className="mt-5 border-t border-[var(--color-border)] pt-3 font-mono text-[10px] text-teal-400 font-bold uppercase tracking-wider">
+            <div className="mt-5 border-t border-[var(--color-border)] pt-3 font-mono text-xs text-teal-400 font-bold uppercase tracking-wider">
               {tag}
             </div>
           </div>
@@ -344,7 +344,7 @@ function HardwareTab({ selectedDevice }) {
       {/* Paired Hardware Status Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)]">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
             Paired Hardware Station
           </span>
           <h3 className="mt-1 text-lg font-bold text-[var(--color-text)]">
@@ -387,7 +387,7 @@ function HardwareTab({ selectedDevice }) {
               </p>
             </div>
 
-            <div className="mt-4 border-t border-[var(--color-border)] pt-2.5 font-mono text-[10px] text-teal-400">
+            <div className="mt-4 border-t border-[var(--color-border)] pt-2.5 font-mono text-xs text-teal-400">
               {metric}
             </div>
           </div>
@@ -448,7 +448,7 @@ function PrivacyTab() {
             </div>
 
             <div className="mt-4 border-t border-[var(--color-border)] pt-2.5">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-400">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-teal-400">
                 {badge}
               </span>
             </div>
@@ -564,7 +564,7 @@ function CreditsTab() {
                     <h3 className="text-sm font-bold text-[var(--color-text)] leading-snug">
                       {item.name}
                     </h3>
-                    <p className="mt-1 font-mono text-[11px] font-semibold text-teal-400">
+                    <p className="mt-1 font-mono text-xs font-semibold text-teal-400">
                       {item.source}
                     </p>
                     <p className="mt-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">

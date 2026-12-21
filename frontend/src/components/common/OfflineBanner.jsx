@@ -29,7 +29,7 @@ export default function OfflineBanner() {
           Basecamp Offline Mode Active · Cached telemetry and local controls available
         </span>
       </div>
-      <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider">
+      <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 font-mono text-xs uppercase tracking-wider">
         PWA Cached
       </span>
     </div>

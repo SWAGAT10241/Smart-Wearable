@@ -170,7 +170,7 @@ describe("Dashboard priority hierarchy & click-to-open navigation", () => {
       </ThemeProvider>
     );
 
-    fireEvent.click(screen.getByText(/severe impact event/i));
+    fireEvent.click(screen.getByText(/severe impact/i));
     const dialog = await screen.findByRole("dialog", { name: /Rescue Dispatch and Triage/i });
     expect(dialog).toBeTruthy();
     expect(within(dialog).getByText("Kinematic Risk Breakdown")).toBeTruthy();

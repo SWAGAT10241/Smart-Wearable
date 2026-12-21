@@ -62,7 +62,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         </div>
 
         <span
-          className="rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider border"
+          className="rounded-[var(--radius-sm)] px-2 py-0.5 font-mono text-xs font-bold tracking-wider border"
           style={{
             color: badge.color,
             background: badge.bg,
@@ -96,7 +96,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
       {/* 3-Column Hairline Factor Strip */}
       <div className="grid grid-cols-3 border-t border-[var(--border-default)] pt-3 divide-x divide-[var(--border-default)]">
         <div className="px-2 text-center">
-          <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-[var(--color-text-secondary)]">
+          <div className="flex items-center justify-center gap-1 text-xs font-mono text-[var(--color-text-secondary)]">
             <TbAlertTriangle
               className="h-3.5 w-3.5 text-amber-500"
               strokeWidth={1.85}
@@ -104,15 +104,15 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
             <span>Peak Impact</span>
           </div>
           <div className="mt-1 font-mono text-sm font-bold text-[var(--color-text)] tabular-nums">
-            {peakG} <span className="text-[10px] font-normal text-[var(--color-text-muted)]">G</span>
+            {peakG} <span className="text-xs font-normal text-[var(--color-text-muted)]">G</span>
           </div>
-          <div className="mt-0.5 text-[10px] font-mono text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-mono text-[var(--color-text-muted)]">
             {peakG > 3.0 ? "High Vector" : "Moderate"}
           </div>
         </div>
 
         <div className="px-2 text-center">
-          <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-[var(--color-text-secondary)]">
+          <div className="flex items-center justify-center gap-1 text-xs font-mono text-[var(--color-text-secondary)]">
             <TbClock
               className="h-3.5 w-3.5 text-rose-500"
               strokeWidth={1.85}
@@ -121,17 +121,17 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
           </div>
           <div className="mt-1 font-mono text-sm font-bold text-[var(--color-text)] tabular-nums">
             {immobilitySec}{" "}
-            <span className="text-[10px] font-normal text-[var(--color-text-muted)]">
+            <span className="text-xs font-normal text-[var(--color-text-muted)]">
               sec
             </span>
           </div>
-          <div className="mt-0.5 text-[10px] font-mono text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-mono text-[var(--color-text-muted)]">
             {immobilitySec > 30 ? "Prolonged stillness" : "Transient"}
           </div>
         </div>
 
         <div className="px-2 text-center">
-          <div className="flex items-center justify-center gap-1 text-[10px] font-mono text-[var(--color-text-secondary)]">
+          <div className="flex items-center justify-center gap-1 text-xs font-mono text-[var(--color-text-secondary)]">
             <TbActivityHeartbeat
               className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
               strokeWidth={1.85}
@@ -140,11 +140,11 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
           </div>
           <div className="mt-1 font-mono text-sm font-bold text-[var(--color-text)] tabular-nums">
             {hrDelta}{" "}
-            <span className="text-[10px] font-normal text-[var(--color-text-muted)]">
+            <span className="text-xs font-normal text-[var(--color-text-muted)]">
               bpm
             </span>
           </div>
-          <div className="mt-0.5 text-[10px] font-mono text-[var(--color-text-muted)]">
+          <div className="mt-0.5 text-xs font-mono text-[var(--color-text-muted)]">
             Heart rate shift
           </div>
         </div>

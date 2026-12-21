@@ -39,7 +39,7 @@ export default function TemperatureGauge({ temperature }) {
       </div>
 
       {/* Calibrated Thermal Scale Labels */}
-      <div className="flex items-center justify-between font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
+      <div className="flex items-center justify-between font-mono text-xs font-bold text-slate-600 dark:text-slate-300">
         <span className="text-sky-600 dark:text-sky-400 font-bold">10°C Cool</span>
         <span className="text-emerald-600 dark:text-emerald-400 font-black">22°C Ideal</span>
         <span className="text-rose-600 dark:text-rose-400 font-bold">40°C High</span>

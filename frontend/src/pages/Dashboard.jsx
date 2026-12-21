@@ -306,7 +306,13 @@ export default function Dashboard() {
           user={user}
           devices={devices}
           selectedDevice={selectedDevice}
-          lastSeen={lastSeen}
+          lastSeen={
+            lastSeen ||
+            heartRateTimestamp ||
+            environmentTimestamp ||
+            loc?.timestamp ||
+            null
+          }
           notifications={notifications}
         />
 

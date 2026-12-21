@@ -168,7 +168,7 @@ export default function HistorySharePanel({
           <TbCalendar className="h-4 w-4 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
           <span>Custom Date Range & Consent Pull (7-Day Max)</span>
           {customWindow?.from && (
-            <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-700 dark:text-teal-400">
+            <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">
               Custom Window Active
             </span>
           )}
@@ -200,7 +200,7 @@ export default function HistorySharePanel({
           )}
 
           <form onSubmit={handleApplyWindow} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 items-end">
-            <label className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--text-secondary)]">
               <span>From</span>
               <input
                 type="datetime-local"
@@ -210,7 +210,7 @@ export default function HistorySharePanel({
               />
             </label>
 
-            <label className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--text-secondary)]">
               <span>To</span>
               <input
                 type="datetime-local"
@@ -220,7 +220,7 @@ export default function HistorySharePanel({
               />
             </label>
 
-            <label className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--text-secondary)]">
               <span>Request Note (Optional)</span>
               <input
                 type="text"
@@ -254,7 +254,7 @@ export default function HistorySharePanel({
           {/* Pending Requests for Device Owner */}
           {pending.length > 0 && (
             <div className="space-y-1.5 rounded-[var(--radius-md)] border border-amber-500/30 bg-amber-500/10 p-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Pending Consent Requests ({pending.length})
               </div>
               {pending.map((reqItem) => (
@@ -266,7 +266,7 @@ export default function HistorySharePanel({
                     <div className="font-semibold text-[var(--text-primary)]">
                       {reqItem.reason}
                     </div>
-                    <div className="font-mono text-[10px] text-[var(--text-muted)]">
+                    <div className="font-mono text-xs text-[var(--text-muted)]">
                       {new Date(reqItem.windowStart).toLocaleString()} –{" "}
                       {new Date(reqItem.windowEnd).toLocaleString()}
                     </div>
@@ -276,7 +276,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "approve")}
-                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-on-action)] hover:bg-[var(--action-primary-hover)] transition-colors cursor-pointer"
                     >
                       <TbCircleCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
                       <span>Approve</span>
@@ -285,7 +285,7 @@ export default function HistorySharePanel({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRespondPending(reqItem.requestId, "reject")}
-                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer"
                     >
                       <TbCircleX className="h-3.5 w-3.5" strokeWidth={1.85} />
                       <span>Decline</span>
@@ -299,7 +299,7 @@ export default function HistorySharePanel({
           {/* Outgoing Requests */}
           {outgoing.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Recent History Requests
               </div>
               <div className="grid gap-2 md:grid-cols-2">
@@ -309,14 +309,14 @@ export default function HistorySharePanel({
                     className="flex items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                      <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text-primary)]">
                         <TbClock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
                         <span className="truncate">
                           {new Date(item.windowStart).toLocaleDateString()} –{" "}
                           {new Date(item.windowEnd).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-[10px] capitalize text-[var(--text-muted)]">
+                      <div className="mt-0.5 text-xs capitalize text-[var(--text-muted)]">
                         Status: {item.status}
                       </div>
                     </div>
@@ -326,12 +326,12 @@ export default function HistorySharePanel({
                         type="button"
                         disabled={busy}
                         onClick={() => handleViewSnapshot(item.requestId)}
-                        className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/35 bg-teal-500/15 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/25 cursor-pointer"
+                        className="shrink-0 rounded-[var(--btn-radius)] border border-teal-500/35 bg-teal-500/15 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-500/25 cursor-pointer"
                       >
                         Load Snapshot
                       </button>
                     ) : (
-                      <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                      <span className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-xs uppercase text-[var(--text-muted)]">
                         {item.status}
                       </span>
                     )}

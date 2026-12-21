@@ -102,7 +102,7 @@ export default function Sparkline({
       <div className="flex h-full select-none flex-col justify-between py-1 text-right font-mono">
         {scaleLabels.map(({ label, yPct }) => (
           <div key={yPct} className="flex items-center justify-end gap-1">
-            <span className="text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)]">
+            <span className="text-xs font-semibold tabular-nums text-[var(--color-text-secondary)]">
               {label}
             </span>
           </div>

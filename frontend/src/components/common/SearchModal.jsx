@@ -299,7 +299,7 @@ export default function SearchModal({ isOpen, onClose }) {
               <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
             </button>
           )}
-          <kbd className="hidden sm:inline-block rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-card)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-text-muted)]">
+          <kbd className="hidden sm:inline-block rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-card)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-text-muted)]">
             ESC
           </kbd>
         </div>
@@ -325,7 +325,7 @@ export default function SearchModal({ isOpen, onClose }) {
           ) : (
             groupedSections.map((section) => (
               <div key={section.category}>
-                <div className="px-3 pb-1 pt-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                <div className="px-3 pb-1 pt-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
                   {section.category}
                 </div>
                 <div className="space-y-0.5">
@@ -378,14 +378,14 @@ export default function SearchModal({ isOpen, onClose }) {
                               </span>
                               {item.badge && (
                                 <span
-                                  className="rounded-[var(--radius-xs)] border px-1.5 py-0.5 font-mono text-[9px] font-bold"
+                                  className="rounded-[var(--radius-xs)] border px-1.5 py-0.5 font-mono text-xs font-bold"
                                   style={badgeStyle}
                                 >
                                   {item.badge}
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 truncate text-[11px] text-[var(--color-text-muted)]">
+                            <p className="mt-0.5 truncate text-xs text-[var(--color-text-muted)]">
                               {item.description}
                             </p>
                           </div>
@@ -409,7 +409,7 @@ export default function SearchModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer Shortcut Strip */}
-        <div className="flex items-center justify-between border-t border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-2 font-mono text-[10px] text-[var(--color-text-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-2 font-mono text-xs text-[var(--color-text-muted)]">
           <div className="flex items-center gap-3">
             <span>
               <kbd className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-card)] px-1 py-0.5 text-[var(--color-text-secondary)]">

@@ -171,7 +171,7 @@ export default function FallAlertModal() {
 
         {/* Severity Badge */}
         <span
-          className="rounded-full px-3 py-0.5 font-mono text-[10px] font-black uppercase tracking-widest border shadow-xs"
+          className="rounded-full px-3 py-0.5 font-mono text-xs font-black uppercase tracking-widest border shadow-xs"
           style={
             isSevere
               ? {
@@ -204,7 +204,7 @@ export default function FallAlertModal() {
           <div className="flex items-center gap-2 min-w-0">
             <TbMapPin className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
-              <div className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase">GPS Location</div>
+              <div className="text-xs font-bold text-[var(--color-text-muted)] uppercase">GPS Location</div>
               <div className="font-semibold text-[var(--color-text)] truncate">
                 {activeFall.latitude && activeFall.longitude
                   ? `${activeFall.latitude.toFixed(4)}, ${activeFall.longitude.toFixed(4)}`
@@ -216,7 +216,7 @@ export default function FallAlertModal() {
           <div className="flex items-center gap-2 min-w-0">
             <TbGauge className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" strokeWidth={1.85} />
             <div className="min-w-0">
-              <div className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase">Impact Vector</div>
+              <div className="text-xs font-bold text-[var(--color-text-muted)] uppercase">Impact Vector</div>
               <div className="font-semibold text-[var(--color-text)] truncate">
                 {activeFall.tiltAngle ? `${activeFall.tiltAngle}° Repose` : "High-G Shock"}
               </div>
@@ -266,7 +266,7 @@ export default function FallAlertModal() {
         </div>
 
         {/* Safety Protocol & Contact Information */}
-        <div className="flex items-center gap-2 text-[11px] font-medium text-[var(--color-text-muted)]">
+        <div className="flex items-center gap-2 text-xs font-medium text-[var(--color-text-muted)]">
           <TbPhone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
           <span>
             Designated contact{" "}

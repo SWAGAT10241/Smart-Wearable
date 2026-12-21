@@ -5,7 +5,7 @@ export default function InfoRow({ label, value, badge }) {
       <span className="flex items-center gap-2 text-right text-[var(--color-text)]">
         {value}
         {badge && (
-          <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-2 py-0.5 text-[10px] font-bold uppercase text-teal-400">
+          <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-2 py-0.5 text-xs font-bold uppercase text-teal-400">
             {badge}
           </span>
         )}

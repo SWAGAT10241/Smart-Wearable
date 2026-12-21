@@ -77,7 +77,7 @@ export default function CompleteProfile() {
       <form className="tg-formcard tg-formcard--card" onSubmit={onSubmit}>
         <div className="flex items-center justify-between gap-2">
           <span className="tg-badge-pill">ONE LAST STEP</span>
-          <span className="font-mono text-[11px] font-semibold text-[var(--color-text-muted)]">
+          <span className="font-mono text-xs font-semibold text-[var(--color-text-muted)]">
             {filledCount}/5 ready ({completionPct}%)
           </span>
         </div>
@@ -98,7 +98,7 @@ export default function CompleteProfile() {
         {error && <div className="tg-formcard__error">{error}</div>}
 
         <div className="mt-2 space-y-1">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
             1. Biometrics &amp; Operator Line
           </p>
           <div className="tg-formcard__row">
@@ -109,7 +109,7 @@ export default function CompleteProfile() {
         </div>
 
         <div className="mt-3 space-y-1 border-t border-[var(--color-border)] pt-3">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
             2. Emergency Response Contact
           </p>
           <Field label="Emergency contact name" name="emergencyContactName" placeholder="Priya Nair" value={form.emergencyContactName} onChange={onChange} required />

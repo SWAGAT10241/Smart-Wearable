@@ -105,7 +105,7 @@ export default function SensorDetailModal({
                 <h2 className="truncate font-mono text-sm font-bold uppercase tracking-wider text-[var(--color-text)]">
                   {sensor.label}
                 </h2>
-                <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                <span className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
                   {displayStatus}
                 </span>
               </div>

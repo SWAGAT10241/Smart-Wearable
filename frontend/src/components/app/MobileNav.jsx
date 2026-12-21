@@ -23,7 +23,7 @@ export default function MobileNav() {
           onTouchStart={() => prefetchRoute(to)}
           onFocus={() => prefetchRoute(to)}
           className={({ isActive }) =>
-            `relative flex min-h-[48px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-[var(--radius-lg)] px-3 py-1.5 text-[10px] font-bold transition-all duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-500/70 ${
+            `relative flex min-h-[48px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-[var(--radius-lg)] px-3 py-1.5 text-xs font-bold transition-all duration-200 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-teal-500/70 ${
               isActive
                 ? "text-teal-600 dark:text-teal-300 bg-teal-500/10 shadow-xs"
                 : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-slate-500/5"

@@ -118,12 +118,12 @@ export default function EngineeringRfcSection({ isDark = true }) {
                       : "border-[var(--border-default)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs">
                     <span className="font-semibold text-[var(--action-primary)]">
                       {doc.id} · {doc.domain}
                     </span>
                     <span
-                      className={`rounded-md px-2 py-0.5 text-[10px] ${
+                      className={`rounded-md px-2 py-0.5 text-xs ${
                         isDark
                           ? "bg-emerald-950/70 text-emerald-300"
                           : "bg-emerald-50 text-emerald-800"
@@ -177,7 +177,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
               {activeDoc.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
+                  className="rounded-md border border-[var(--border-default)] bg-[var(--surface-canvas)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]"
                 >
                   {tech}
                 </span>
@@ -186,7 +186,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
 
             <div className="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed">
               <div>
-                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Context &amp; Why We Changed It
                 </h4>
                 <p className="mt-1 text-[var(--text-secondary)]">
@@ -195,7 +195,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
               </div>
 
               <div>
-                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Architecture Decision
                 </h4>
                 <p className="mt-1 text-[var(--text-primary)]">
@@ -204,7 +204,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
               </div>
 
               <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] p-4">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-500">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-amber-500">
                   <PiGitBranch className="h-3.5 w-3.5" />
                   <span>Bottleneck Mitigated</span>
                 </div>
@@ -214,7 +214,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
                 <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-300" : "text-slate-700"}`}>
                   {activeDoc.bottleneck.mitigation}
                 </p>
-                <div className={`mt-2.5 flex items-center gap-1.5 font-mono text-[11px] ${
+                <div className={`mt-2.5 flex items-center gap-1.5 font-mono text-xs ${
                   isDark ? "text-emerald-300" : "text-emerald-800"
                 }`}>
                   <PiCheckCircle className="h-3.5 w-3.5 shrink-0" />
@@ -223,7 +223,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
               </div>
 
               <div>
-                <h4 className={`flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${
+                <h4 className={`flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider ${
                   isDark ? "text-slate-400" : "text-slate-500"
                 }`}>
                   <PiShieldCheck className="h-3.5 w-3.5" />

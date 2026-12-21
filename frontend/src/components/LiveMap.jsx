@@ -440,7 +440,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
       {/* Bottom-Left Minimal Legend & GPS Fix Indicator */}
       <div className="absolute bottom-[var(--space-3)] left-[var(--space-3)] z-[10] flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] shadow-sm">
+        <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-sm">
           <div className="flex items-center gap-1.5">
             <span className="w-4 border-t-2 border-dashed border-[var(--map-trail-color)]" />
             <span>Trail</span>
@@ -453,7 +453,7 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
         </div>
 
         {!hasLocation && (
-          <div className="flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)] shadow-sm">
+          <div className="flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--color-text-secondary)] shadow-sm">
             <TbMapPin className="h-3.5 w-3.5 text-amber-500 shrink-0" strokeWidth={1.85} />
             <span>Awaiting GNSS fix</span>
           </div>

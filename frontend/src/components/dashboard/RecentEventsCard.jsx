@@ -31,7 +31,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
             <button
               type="button"
               onClick={() => openTriage(recentFalls[0] || null)}
-              className="flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 font-mono text-[10px] font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-white dark:hover:text-slate-950 transition-colors cursor-pointer"
+              className="flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 font-mono text-xs font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-white dark:hover:text-slate-950 transition-colors cursor-pointer"
             >
               <TbGauge className="h-3 w-3" strokeWidth={1.85} />
               <span>Triage & Risk</span>
@@ -42,14 +42,14 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               onMouseEnter={() => prefetchRoute("/history")}
               onFocus={() => prefetchRoute("/history")}
               onTouchStart={() => prefetchRoute("/history")}
-              className="flex items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
+              className="flex items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
             >
               <span>History</span>
               <TbArrowRight className="h-3 w-3" strokeWidth={1.85} />
             </Link>
 
             <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
-              {recentFalls.length} today
+              {recentFalls.length} recent
             </span>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
               </div>
 
               <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-[230px] mx-auto">
-                50Hz impact monitoring is running. Alerts will appear here if triggered.
+                Fall alerts will appear here when triggered.
               </p>
             </div>
           </div>
@@ -106,12 +106,12 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                       </div>
 
                       <div className="mt-[var(--space-0-5)] text-xs capitalize text-[var(--color-text-secondary)] font-medium">
-                        {fall.severity} impact event · Click for Risk Engine
+                        {fall.severity ? `${fall.severity} impact` : "Impact event"}
                       </div>
                     </div>
 
                     <span
-                      className="shrink-0 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono border"
+                      className="shrink-0 rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider font-mono border"
                       style={
                         isSevere
                           ? {
@@ -126,7 +126,7 @@ export default function RecentEventsCard({ recentFalls = [] }) {
                             }
                       }
                     >
-                      {fall.status?.replace(/_/g, " ") || "DETECTED"}
+                      {fall.status ? fall.status.replace(/_/g, " ") : "--"}
                     </span>
                   </div>
                 </div>

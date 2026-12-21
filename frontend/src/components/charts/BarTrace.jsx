@@ -40,7 +40,7 @@ export default function BarTrace({
 
   return (
     <div className="relative grid h-[78px] grid-cols-[28px_minmax(0,1fr)] gap-2 items-center">
-      <div className="flex h-full flex-col justify-between py-1 font-mono text-[9px] font-bold text-slate-700 dark:text-slate-300">
+      <div className="flex h-full flex-col justify-between py-1 font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
         <span>100%</span>
         <span>50%</span>
         <span>0%</span>

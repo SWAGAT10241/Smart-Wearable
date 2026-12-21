@@ -84,7 +84,7 @@ export default function Login() {
           </div>
           <Badge
             variant="tactical"
-            className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono tracking-wider"
+            className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono tracking-wider"
           >
             <PiShieldCheck className="text-sm" />
             <span>SECURE</span>

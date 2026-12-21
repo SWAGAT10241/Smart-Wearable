@@ -49,7 +49,7 @@ function HeroTelemetryConsole({ isDark = true }) {
             ESP32-S3 Live Console
           </span>
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+        <div className="flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Ed25519 Verified</span>
           <span>·</span>
@@ -71,7 +71,7 @@ function HeroTelemetryConsole({ isDark = true }) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`min-w-0 flex-1 flex items-center justify-center gap-1.5 whitespace-nowrap border py-1.5 px-1.5 xl:px-2 rounded-[var(--radius-sm)] transition-colors cursor-pointer text-[11px] xl:text-xs font-medium ${
+              className={`min-w-0 flex-1 flex items-center justify-center gap-1.5 whitespace-nowrap border py-1.5 px-1.5 xl:px-2 rounded-[var(--radius-sm)] transition-colors cursor-pointer text-xs xl:text-xs font-medium ${
                 isActive
                   ? isDark
                     ? "bg-teal-500/15 text-teal-300 border-teal-500/35 font-semibold shadow-xs"
@@ -93,7 +93,7 @@ function HeroTelemetryConsole({ isDark = true }) {
         <div className="mt-4 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
                 GNSS Position Lock
               </div>
               <div
@@ -109,13 +109,13 @@ function HeroTelemetryConsole({ isDark = true }) {
             </div>
 
             <div className="text-right">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
                 Altitude
               </div>
               <div className="text-xl font-bold font-mono text-emerald-500 dark:text-emerald-400 tabular-nums">
                 2,840 m
               </div>
-              <div className="font-mono text-[10px] text-slate-400 tabular-nums">
+              <div className="font-mono text-xs text-slate-400 tabular-nums">
                 Baro: 712 hPa
               </div>
             </div>
@@ -187,22 +187,22 @@ function HeroTelemetryConsole({ isDark = true }) {
                 isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
               }`}
             >
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Current Force (G)</div>
+              <div className="text-xs font-mono text-slate-400 uppercase">Current Force (G)</div>
               <div className="text-xl font-bold font-mono text-teal-600 dark:text-teal-400 mt-1 tabular-nums">
                 0.98 G
               </div>
-              <div className="text-[10px] text-emerald-500 mt-0.5">● Nominal Gravity Vector</div>
+              <div className="text-xs text-emerald-500 mt-0.5">● Nominal Gravity Vector</div>
             </div>
             <div
               className={`rounded-xl border p-3 ${
                 isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
               }`}
             >
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Impact Threshold</div>
+              <div className="text-xs font-mono text-slate-400 uppercase">Impact Threshold</div>
               <div className="text-xl font-bold font-mono text-amber-400 mt-1 tabular-nums">
                 &gt; 3.0 G
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">Emergency Fall Threshold</div>
+              <div className="text-xs text-slate-400 mt-0.5">Emergency Fall Threshold</div>
             </div>
           </div>
 
@@ -211,7 +211,7 @@ function HeroTelemetryConsole({ isDark = true }) {
               isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
             }`}
           >
-            <div className="flex items-center justify-between text-slate-400 text-[11px] mb-1.5">
+            <div className="flex items-center justify-between text-slate-400 text-xs mb-1.5">
               <span>MPU-6050 6-Axis DMP</span>
               <span className="text-emerald-500 font-semibold">200 Hz Sampling</span>
             </div>
@@ -221,7 +221,7 @@ function HeroTelemetryConsole({ isDark = true }) {
                   isDark ? "border-slate-700/50" : "border-slate-200 bg-white"
                 }`}
               >
-                <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL X</div>
+                <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL X</div>
                 <div className={`font-bold tabular-nums ${isDark ? "text-slate-200" : "text-slate-900"}`}>+0.04g</div>
               </div>
               <div
@@ -229,7 +229,7 @@ function HeroTelemetryConsole({ isDark = true }) {
                   isDark ? "border-slate-700/50" : "border-slate-200 bg-white"
                 }`}
               >
-                <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL Y</div>
+                <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL Y</div>
                 <div className={`font-bold tabular-nums ${isDark ? "text-slate-200" : "text-slate-900"}`}>-0.12g</div>
               </div>
               <div
@@ -237,7 +237,7 @@ function HeroTelemetryConsole({ isDark = true }) {
                   isDark ? "border-slate-700/50" : "border-slate-200 bg-white"
                 }`}
               >
-                <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL Z</div>
+                <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>ACCEL Z</div>
                 <div className={`font-bold tabular-nums ${isDark ? "text-slate-200" : "text-slate-900"}`}>+0.98g</div>
               </div>
             </div>
@@ -382,8 +382,8 @@ function HowItWorksSection() {
 
                   {/* Bottom Technical Spec Pill */}
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--border-default)] pt-3 text-xs font-mono text-[var(--text-muted)]">
-                    <span className="text-[11px]">Spec:</span>
-                    <span className="rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
+                    <span className="text-xs">Spec:</span>
+                    <span className="rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-xs font-semibold text-teal-700 dark:text-teal-300">
                       {step.specTag}
                     </span>
                   </div>
@@ -593,7 +593,7 @@ function TacticalRadarTerminal({ isDark = true }) {
         <div className="flex items-center gap-2">
           <span className="font-medium text-[var(--text-secondary)]">Incident Stage:</span>
           <span
-            className={`rounded-full border px-3 py-1 font-semibold text-[11px] ${
+            className={`rounded-full border px-3 py-1 font-semibold text-xs ${
               simMode === "normal"
                 ? isDark
                   ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
@@ -668,21 +668,21 @@ function TacticalRadarTerminal({ isDark = true }) {
 
               <div className="mt-6 grid grid-cols-3 gap-3 font-mono text-xs">
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>HEART RATE</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>HEART RATE</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>74 BPM</div>
-                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Optical PPG</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Optical PPG</div>
                 </div>
 
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>BLOOD SPO2</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>BLOOD SPO2</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>99%</div>
-                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Steady</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Steady</div>
                 </div>
 
                 <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
-                  <div className={`text-[10px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>KINEMATICS</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>KINEMATICS</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-blue-400" : "text-blue-700"}`}>0.98g</div>
-                  <div className={`text-[9px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>Rest Posture</div>
+                  <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Rest Posture</div>
                 </div>
               </div>
             </div>
@@ -818,25 +818,25 @@ function TacticalRadarTerminal({ isDark = true }) {
                   }`}
                 />
               </span>
-              <span className="mt-1 font-mono text-[9px] text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-white/10">
+              <span className="mt-1 font-mono text-xs text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-white/10">
                 Hiker_01
               </span>
             </div>
 
             {/* Drone Relay Node */}
-            <div className="absolute top-14 right-16 z-10 flex flex-col items-center font-mono text-[8px] text-cyan-300">
+            <div className="absolute top-14 right-16 z-10 flex flex-col items-center font-mono text-xs text-cyan-300">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
               <span className="bg-slate-900/80 px-1 rounded mt-0.5">Ridge_Relay</span>
             </div>
 
             {/* SAR Basecamp Node */}
-            <div className="absolute bottom-14 left-16 z-10 flex flex-col items-center font-mono text-[8px] text-blue-300">
+            <div className="absolute bottom-14 left-16 z-10 flex flex-col items-center font-mono text-xs text-blue-300">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
               <span className="bg-slate-900/80 px-1 rounded mt-0.5">Basecamp_HQ</span>
             </div>
 
-            <span className="absolute top-2.5 font-mono text-[8px] text-emerald-500/50">15 km Range</span>
-            <span className="absolute bottom-2.5 font-mono text-[8px] text-emerald-500/50">LoRa Mesh</span>
+            <span className="absolute top-2.5 font-mono text-xs text-emerald-500/50">15 km Range</span>
+            <span className="absolute bottom-2.5 font-mono text-xs text-emerald-500/50">LoRa Mesh</span>
           </div>
         </div>
       </div>
@@ -1042,7 +1042,7 @@ export default function Landing() {
                 <span className="text-base font-bold tracking-tight font-sans">
                   Trail<span className="text-[var(--action-primary)]">Guard</span>
                 </span>
-                <span className="hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider text-[var(--text-muted)]">
+                <span className="hidden sm:inline-block font-mono text-xs font-medium tracking-wider text-[var(--text-muted)]">
                   SWAAS
                 </span>
               </div>
@@ -1092,7 +1092,7 @@ export default function Landing() {
                 ) : (
                   <PiMoon className="h-3.5 w-3.5" />
                 )}
-                <span className="hidden sm:inline font-mono text-[11px]">
+                <span className="hidden sm:inline font-mono text-xs">
                   {isDark ? "LIGHT MODE" : "DARK MODE"}
                 </span>
               </button>
@@ -1243,19 +1243,19 @@ export default function Landing() {
               <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--border-default)] pt-7 sm:grid-cols-4 font-mono tabular-nums">
                 <div>
                   <div className="text-xl font-bold text-teal-600 dark:text-teal-400">15 km</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">LoRa Mesh</div>
+                  <div className="text-xs text-[var(--text-secondary)]">LoRa Mesh</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">&gt; 3.0g</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Kinematic Threshold</div>
+                  <div className="text-xs text-[var(--text-secondary)]">Kinematic Threshold</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-sky-600 dark:text-sky-400">7-Day</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Local Buffer</div>
+                  <div className="text-xs text-[var(--text-secondary)]">Local Buffer</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-amber-600 dark:text-amber-400">Zero</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">Cellular Dependent</div>
+                  <div className="text-xs text-[var(--text-secondary)]">Cellular Dependent</div>
                 </div>
               </div>
             </div>
@@ -1363,7 +1363,7 @@ export default function Landing() {
                 key={pillar.title}
                 className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-teal-600 dark:text-teal-400 font-medium">
+                <div className="flex items-center justify-between font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
                   <span>{pillar.tag}</span>
                   <PiLock className="h-3.5 w-3.5" />
                 </div>
@@ -1487,7 +1487,7 @@ export default function Landing() {
       <footer className="relative z-10 border-t border-[var(--border-default)] bg-[var(--surface-elevated)]/55 px-4 py-10 sm:px-6 lg:px-8 font-mono text-xs text-[var(--text-secondary)]">
         <div className="mx-auto max-w-7xl flex flex-col items-center justify-between gap-4 lg:flex-row">
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="flex h-5 w-5 items-center justify-center rounded-[var(--btn-radius)] bg-[var(--action-primary)] text-[10px] font-bold text-[var(--text-on-action)]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-[var(--btn-radius)] bg-[var(--action-primary)] text-xs font-bold text-[var(--text-on-action)]">
               <PiShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <span className="font-medium whitespace-nowrap text-[var(--text-secondary)]">
@@ -1495,7 +1495,7 @@ export default function Landing() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-xs">
             <Link to="/privacy" className="hover:text-[var(--action-primary)] transition whitespace-nowrap">
               Privacy
             </Link>
@@ -1519,7 +1519,7 @@ export default function Landing() {
             </a>
           </div>
 
-          <div className="text-[10px] shrink-0 whitespace-nowrap text-[var(--text-muted)]">
+          <div className="text-xs shrink-0 whitespace-nowrap text-[var(--text-muted)]">
             ESP32-S3 · LoRa SX1278 · MAX30100 · MPU6050
           </div>
         </div>
