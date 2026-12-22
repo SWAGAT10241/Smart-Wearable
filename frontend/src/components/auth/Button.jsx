@@ -20,8 +20,8 @@ export default function Button({
     border-[1.5px]
     font-semibold tracking-[0.02em]
     shadow-none
-    transition-colors duration-120 ease-out
-    active:translate-y-px
+    transition-[color,background-color,border-color,transform] duration-120 ease-out
+    active:translate-y-px active:scale-[0.98]
     disabled:cursor-not-allowed
     disabled:opacity-50
   `;

@@ -40,7 +40,7 @@ function HeroTelemetryConsole({ isDark = true }) {
 
   return (
     <Motion3DCard maxTilt={8} scale={1.015}>
-      <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 sm:p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-lg)] transition-all duration-300">
+      <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 sm:p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300">
       {/* Console Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-3.5 text-xs">
         <div className="flex items-center gap-2">
@@ -359,7 +359,7 @@ function HowItWorksSection() {
             const Icon = step.icon;
             return (
               <Motion3DCard key={step.number} maxTilt={9} scale={1.02}>
-                <div className="h-full group relative rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-all duration-300 hover:border-teal-500/40">
+                <div className="h-full group relative rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-teal-500/40">
                   {/* Step Pill & Icon */}
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-2xl font-black text-teal-600 dark:text-teal-400">
@@ -410,7 +410,7 @@ function InteractiveBentoGrid() {
   return (
     <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* Featured Bento 1: Optical PPG Pulse Vitals */}
-      <div className={`md:col-span-2 rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40 ${cardCls}`}>
+      <div className={`md:col-span-2 rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiHeartbeat className="h-4 w-4" />
@@ -460,7 +460,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Featured Bento 2: LoRa SX1278 Sub-GHz Radio */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-blue-500/40 ${cardCls}`}>
+      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-blue-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-blue-600 dark:text-blue-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiBroadcast className="h-4 w-4" />
@@ -485,7 +485,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 3: MPU6050 6-DoF Kinematics */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-cyan-500/40 ${cardCls}`}>
+      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-cyan-700 dark:text-cyan-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiGauge className="h-4 w-4" />
@@ -510,7 +510,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 4: NEO-6M Multi-GNSS Satellite */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-amber-500/40 ${cardCls}`}>
+      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-amber-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-amber-600 dark:text-amber-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiCompass className="h-4 w-4" />
@@ -535,7 +535,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 5: ESP32-S3 Compute & Cryptography */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:border-rose-500/40 ${cardCls}`}>
+      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-rose-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-rose-600 dark:text-rose-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiStack className="h-4 w-4" />
@@ -587,7 +587,7 @@ function TacticalRadarTerminal({ isDark = true }) {
   }, [simMode]);
 
   return (
-    <div className="rounded-3xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-card-lg)] transition-all duration-300">
+    <div className="rounded-3xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300">
       {/* Simulation Stage Pills */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-default)] pb-5 font-mono text-xs">
         <div className="flex items-center gap-2">
@@ -713,7 +713,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                   isDark ? "bg-slate-800/60" : "bg-amber-200"
                 }`}>
                   <div
-                    className="bg-amber-500 h-full transition-all duration-1000 ease-linear"
+                    className="bg-amber-500 h-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-1000 ease-linear"
                     style={{ width: `${(simTimer / 30) * 100}%` }}
                   />
                 </div>
@@ -870,7 +870,7 @@ function SarAirborneExtractionSection() {
         <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Real Photograph with Taste-Skill Micro-Hover Zoom */}
           <div className="lg:col-span-7">
-            <div className="group relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card-lg)] transition-all duration-500">
+            <div className="group relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={sarHelicopterImg}
@@ -898,7 +898,7 @@ function SarAirborneExtractionSection() {
 
           {/* Tactical Specs List */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
               <div className="flex items-center justify-between font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold">
                 <span>01 · AUTONOMOUS DISPATCH</span>
                 <span className="tabular-nums">&lt; 60 SECONDS</span>
@@ -911,7 +911,7 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
               <div className="flex items-center justify-between font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span>02 · BIOMETRIC TRIAGE</span>
                 <span>FAIL-CLOSED AUDIT</span>
@@ -924,7 +924,7 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-all">
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
               <div className="flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold">
                 <span>03 · MULTI-CONSTELLATION GNSS</span>
                 <span className="tabular-nums">2.5M RADIAL ACCURACY</span>
@@ -1071,6 +1071,7 @@ export default function Landing() {
               })}
               <Link
                 to="/docs"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/docs")}
                 onFocus={() => prefetchRoute("/docs")}
                 onTouchStart={() => prefetchRoute("/docs")}
@@ -1099,20 +1100,22 @@ export default function Landing() {
 
               <Link
                 to="/login"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/login")}
                 onFocus={() => prefetchRoute("/login")}
                 onTouchStart={() => prefetchRoute("/login")}
-                className="hidden rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="hidden rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-[color,background-color,border-color,transform] active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 Login
               </Link>
 
               <Link
                 to="/dashboard"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/dashboard")}
                 onFocus={() => prefetchRoute("/dashboard")}
                 onTouchStart={() => prefetchRoute("/dashboard")}
-                className="hidden items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="hidden items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-on-action)] transition-[color,background-color,border-color,transform] active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] sm:inline-flex whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 <span className="xl:hidden">Dashboard</span>
                 <span className="hidden xl:inline">Access Web Dashboard</span>
@@ -1218,10 +1221,11 @@ export default function Landing() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/register"
+                  viewTransition
                   onMouseEnter={() => prefetchRoute("/register")}
                   onFocus={() => prefetchRoute("/register")}
                   onTouchStart={() => prefetchRoute("/register")}
-                  className="group inline-flex min-h-[var(--btn-height)] items-center gap-3 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-6 py-2.5 text-sm sm:text-base font-bold text-[var(--text-on-action)] transition-colors duration-120 hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
+                  className="group inline-flex min-h-[var(--btn-height)] items-center gap-3 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-6 py-2.5 text-sm sm:text-base font-bold text-[var(--text-on-action)] transition-[color,background-color,border-color,transform] duration-120 active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)]"
                 >
                   <span>Create Operator Account</span>
                   <PiArrowRight className="text-lg transition-transform duration-120 group-hover:translate-x-0.5" />
@@ -1457,7 +1461,7 @@ export default function Landing() {
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] transition-all duration-200"
+                  className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200"
                 >
                   <button
                     type="button"

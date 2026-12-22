@@ -126,7 +126,7 @@ function SummaryItem({
   const gradientId = useId();
 
   return (
-    <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-all hover:bg-slate-500/5 cursor-default">
+    <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-500/5 cursor-default">
       {/* Tactical Icon Box */}
       <div
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
@@ -232,7 +232,7 @@ export default function ActivitySummary({
   ];
 
   return (
-    <section className="overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition-all">
+    <section className="overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-3.5">
         <div>

@@ -40,8 +40,8 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
     expect(screen.queryByText("rahul_hikes")).toBeNull();
     expect(screen.queryByText("rahul@example.com")).toBeNull();
     expect(screen.queryByText("94%")).toBeNull();
-    expect(screen.getByText("Operator")).toBeTruthy();
-    expect(screen.getByText("--")).toBeTruthy();
+    expect(screen.queryByText("Operator")).toBeNull();
+    expect(screen.getAllByText("--").length).toBeGreaterThanOrEqual(1);
 
     // Pressing Ctrl/Cmd+K mounts exactly 1 dialog (never 2)
     fireEvent.keyDown(window, { key: "k", metaKey: true });

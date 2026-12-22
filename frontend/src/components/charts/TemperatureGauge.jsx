@@ -27,7 +27,7 @@ export default function TemperatureGauge({ temperature }) {
 
         {/* Sliding Indicator Thumb */}
         <div
-          className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center h-4 w-4 rounded-full bg-white transition-all duration-700 ease-out shadow-md"
+          className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center h-4 w-4 rounded-full bg-white transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-700 ease-out shadow-md"
           style={{
             left: `calc(${pct}% - 8px)`,
             border: "2.5px solid oklch(0.68 0.18 58)",

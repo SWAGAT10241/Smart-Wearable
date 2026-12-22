@@ -204,7 +204,7 @@ export default function Sidebar() {
             className="flex items-center gap-2 group overflow-hidden"
           >
             {/* Precision Geometric Alpine Shield Crest */}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] shadow-[0_0_12px_oklch(0.85_0.16_175/0.25)] ring-1 ring-teal-400/20 transition-all group-hover:scale-105">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] shadow-[0_0_12px_oklch(0.85_0.16_175/0.25)] ring-1 ring-teal-400/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] group-hover:scale-105">
               <svg
                 className="h-4 w-4"
                 viewBox="0 0 24 24"
@@ -395,7 +395,7 @@ export default function Sidebar() {
               onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-all duration-150 ${
+                `relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -445,7 +445,7 @@ export default function Sidebar() {
               onTouchStart={() => prefetchRoute(to)}
               title={isCollapsed ? label : undefined}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-all duration-150 ${
+                `flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-2 text-sm font-medium transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive

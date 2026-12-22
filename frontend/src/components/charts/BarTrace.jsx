@@ -61,7 +61,7 @@ export default function BarTrace({
             return (
               <span
                 key={`${value}-${index}`}
-                className="w-2.5 rounded-t-sm transition-all duration-500"
+                className="w-2.5 rounded-t-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500"
                 style={{
                   height: `${Math.max(6, safeValue)}%`,
                   background: `linear-gradient(to top, ${
