@@ -152,7 +152,7 @@ export default function FallAlertModal() {
     >
       <div
         data-lenis-prevent="true"
-        className="relative flex w-[540px] max-w-[94vw] flex-col items-center gap-4 rounded-[var(--card-radius)] border-2 bg-[var(--surface-card)] p-6 sm:p-7 text-center shadow-2xl transition-all overflow-hidden"
+        className="relative flex w-[540px] max-w-[94vw] flex-col items-center gap-4 rounded-[var(--card-radius)] border-2 bg-[var(--surface-card)] p-6 sm:p-7 text-center shadow-2xl transition-[color,background-color,border-color,opacity,transform,box-shadow] overflow-hidden"
         style={{
           borderColor: isSevere ? "oklch(0.65 0.22 25)" : "oklch(0.75 0.18 70)",
         }}

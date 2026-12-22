@@ -325,7 +325,7 @@ export default function Settings() {
     "rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-[var(--shadow-card)]";
 
   const themeOption = (active) =>
-    `flex-1 rounded-[var(--btn-radius)] border p-4 text-left transition-all cursor-pointer ${
+    `flex-1 rounded-[var(--btn-radius)] border p-4 text-left transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
       active
         ? "border-teal-400/80 bg-teal-500/15 ring-2 ring-teal-400/20 shadow-xs"
         : "border-[var(--color-border)] bg-[var(--color-surface-alt)] hover:border-teal-400/40 hover:bg-[var(--color-surface)]"

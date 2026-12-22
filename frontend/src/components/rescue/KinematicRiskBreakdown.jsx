@@ -83,7 +83,7 @@ export default function KinematicRiskBreakdown({ riskData, isSevere = false }) {
         </div>
         <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-elevated)] border border-[var(--border-default)]">
           <div
-            className="h-full rounded-full transition-all duration-500 ease-out"
+            className="h-full rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ease-out"
             style={{
               width: `${Math.min(100, score)}%`,
               background:

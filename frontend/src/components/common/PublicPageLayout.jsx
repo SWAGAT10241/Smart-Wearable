@@ -24,8 +24,9 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 text-xs font-medium">
             <Link
               to="/"
+              viewTransition
               onMouseEnter={() => prefetchRoute("/")}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 font-semibold text-[var(--text-primary)] transition-[color,background-color,border-color,transform] active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
             >
               <PiArrowLeft className="h-3.5 w-3.5" />
               <span>Home</span>
@@ -33,6 +34,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             <nav aria-label="Public page links" className="flex items-center gap-1 sm:gap-3 overflow-x-auto">
               <Link
                 to="/docs"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/docs")}
                 className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
@@ -40,6 +42,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
               </Link>
               <Link
                 to="/privacy"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/privacy")}
                 className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
@@ -47,6 +50,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
               </Link>
               <Link
                 to="/compliance"
+                viewTransition
                 onMouseEnter={() => prefetchRoute("/compliance")}
                 className="whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
@@ -59,7 +63,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer transition-[color,background-color,border-color,transform] active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
             {isDark ? (
               <>

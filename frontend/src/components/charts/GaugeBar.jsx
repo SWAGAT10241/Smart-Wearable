@@ -97,7 +97,7 @@ export default function GaugeBar({ pct = 0, color: _color }) {
 
               {/* Segment Bar */}
               <div
-                className={`w-full rounded-[2px] transition-all duration-300 ease-out ${
+                className={`w-full rounded-[2px] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out ${
                   isActive ? "scale-y-[1.02]" : ""
                 }`}
                 style={{

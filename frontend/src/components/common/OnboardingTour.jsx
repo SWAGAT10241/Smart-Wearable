@@ -464,7 +464,7 @@ export default function OnboardingTour() {
       {targetRect && (
         <div
           aria-hidden="true"
-          className="fixed pointer-events-none rounded-[var(--card-radius)] border-2 border-[var(--action-primary)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+          className="fixed pointer-events-none rounded-[var(--card-radius)] border-2 border-[var(--action-primary)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
           style={{
             top: `${targetRect.top}px`,
             left: `${targetRect.left}px`,
@@ -479,7 +479,7 @@ export default function OnboardingTour() {
       <div
         key={currentStep.id}
         style={popoverStyle}
-        className="fixed z-[135] max-h-[85vh] overflow-y-auto rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 text-[var(--color-text)] shadow-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] animate-card-entrance motion-reduce:animate-none motion-reduce:transition-none"
+        className="fixed z-[135] max-h-[85vh] overflow-y-auto rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 text-[var(--color-text)] shadow-2xl transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] animate-card-entrance motion-reduce:animate-none motion-reduce:transition-none"
       >
         {/* Top Row: Step Tag + Returning Badge + Dismiss */}
         <div className="flex items-center justify-between gap-2">

@@ -46,7 +46,7 @@ export default function About() {
         {/* =========================================================================
             1. HERO BANNER: PHOTO-DRIVEN NEGATIVE SPACE & TACTICAL BACKDROP
             ========================================================================= */}
-        <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-all">
+        <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
           <div className="relative z-10 flex flex-col gap-5">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
@@ -152,7 +152,7 @@ function OverviewTab() {
         {pillars.map(({ icon: Icon, title, spec, description }) => (
           <div
             key={title}
-            className="group relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-all hover:border-teal-500/40 hover:-translate-y-0.5"
+            className="group relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-teal-500/40 hover:-translate-y-0.5"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -266,7 +266,7 @@ function HowItWorksTab() {
         {steps.map(({ step, title, desc, tag, icon: Icon }) => (
           <div
             key={step}
-            className="group relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-all hover:border-teal-500/40 hover:-translate-y-0.5"
+            className="group relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-teal-500/40 hover:-translate-y-0.5"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -368,7 +368,7 @@ function HardwareTab({ selectedDevice }) {
         {sensors.map(({ name, model, role, metric, icon: Icon }) => (
           <div
             key={name}
-            className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition-all hover:border-teal-500/40"
+            className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-teal-500/40"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -431,7 +431,7 @@ function PrivacyTab() {
         {commitments.map(({ title, desc, badge }) => (
           <div
             key={title}
-            className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-all hover:border-teal-500/40"
+            className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-teal-500/40"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -558,7 +558,7 @@ function CreditsTab() {
               {items.map((item) => (
                 <div
                   key={item.name}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition-all hover:border-teal-500/40"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-teal-500/40"
                 >
                   <div>
                     <h3 className="text-sm font-bold text-[var(--color-text)] leading-snug">

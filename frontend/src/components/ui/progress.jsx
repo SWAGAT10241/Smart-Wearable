@@ -13,7 +13,7 @@ export function Progress({ value = 0, max = 100, className = "", indicatorClassN
       {...props}
     >
       <div
-        className={`h-full w-full flex-1 bg-emerald-500 transition-all duration-300 ease-in-out ${indicatorClassName}`}
+        className={`h-full w-full flex-1 bg-emerald-500 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-in-out ${indicatorClassName}`}
         style={{ transform: `translateX(-${100 - percentage}%)` }}
       />
     </div>
