@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { TbAlertTriangle, TbArrowRight, TbBell } from "react-icons/tb";
+import { prefetchRoute } from "../../utils/prefetch";
 
 export default function NotificationBell({ notifications = [] }) {
   const [open, setOpen] = useState(false);
@@ -39,7 +40,7 @@ export default function NotificationBell({ notifications = [] }) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((prev) => !prev)}
-        className="relative flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-colors duration-120 hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
+        className="relative flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-[var(--color-text-secondary)] transition-[color,background-color,transform] duration-120 active:scale-[0.98] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer"
       >
         <TbBell size={20} strokeWidth={1.85} />
 
@@ -52,7 +53,7 @@ export default function NotificationBell({ notifications = [] }) {
         <div
           role="region"
           aria-label="Recent alert notifications"
-          className="absolute right-0 top-12 z-50 w-[320px] sm:w-[340px] overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-xl"
+          className="absolute right-0 top-12 z-50 w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-xl"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-default)] px-4 py-3">
             <h3 className="text-sm font-semibold text-[var(--color-text)]">
@@ -90,8 +91,12 @@ export default function NotificationBell({ notifications = [] }) {
                 <Link
                   key={notification.id}
                   to="/history"
+                  viewTransition
+                  onMouseEnter={() => prefetchRoute("/history")}
+                  onFocus={() => prefetchRoute("/history")}
+                  onTouchStart={() => prefetchRoute("/history")}
                   onClick={() => setOpen(false)}
-                  className="flex gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
+                  className="flex gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500"
                 >
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
                     <TbAlertTriangle
