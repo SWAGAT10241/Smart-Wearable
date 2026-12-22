@@ -206,3 +206,17 @@ Whenever updating or introducing new components to TrailGuard:
    cd frontend && ./node_modules/.bin/vitest run && ./node_modules/.bin/vite build
    ```
 3. Update this document whenever a new design token or global component chassis is introduced.
+
+---
+
+## 9. External Motion & Design References
+
+Curated inspiration sources (none publish an official MCP server; inspect via browser/web search when adapting effects):
+
+- **https://osmo.supply** — Motion components, GSAP/CSS interaction recipes, creative layouts.
+- **https://details.so** — UI & micro-interaction craft details.
+- **https://annnimate.com** — Animation patterns & stateful feedback concepts.
+- **https://smooothy.federic.ooo** — Smooth inertial slider / carousel mechanics.
+- **https://maxibestof.one** — Curated web design & layout gallery.
+
+See [.agents/rules/motion-references.md](.agents/rules/motion-references.md) for TrailGuard's mandatory adaptation rules (native CSS / View Transitions / WAAPI first, `prefers-reduced-motion`, strict OKLCH, and anti-slop guardrails).
