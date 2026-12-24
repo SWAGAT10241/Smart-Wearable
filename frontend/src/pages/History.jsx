@@ -167,36 +167,36 @@ export default function History() {
 
   return (
     <AppLayout>
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-4">
         {/* HEADER & CONTROLS */}
-        <div className="flex flex-col gap-2.5 rounded-[18px] border border-[var(--border-default)] bg-[var(--surface-card)] p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
-                Telemetry History
-              </h1>
-              <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-                Interactive Route
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+        <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-pretty text-[26px] font-bold leading-tight tracking-[-0.025em] text-[var(--text-primary)]">
+              Telemetry History
+            </h1>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               {selectedDevice
                 ? `${selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"} · ${maskDeviceId(selectedDevice.deviceId)}`
                 : "No device selected"}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {/* Range Selector */}
-            <div className="flex rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] p-0.5">
+            <div
+              role="group"
+              aria-label="Time range"
+              className="flex rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] p-1 shadow-sm"
+            >
               {HISTORY_RANGES.map((item) => (
                 <button
                   key={item.label}
                   type="button"
+                  aria-pressed={range === item.hours}
                   onClick={() => setRange(item.hours)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     range === item.hours
-                      ? "border border-teal-500/30 bg-[#0E9C8C]/25 text-[#42E3D0] shadow-sm"
+                      ? "bg-[var(--surface-accent)] text-[var(--text-accent)] shadow-sm"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -216,7 +216,7 @@ export default function History() {
               <span>Export Report</span>
             </button>
           </div>
-        </div>
+        </header>
 
         {/* LOADING INDICATOR */}
         {loading && (
@@ -226,17 +226,18 @@ export default function History() {
         )}
 
         {/* METRIC CATEGORY TABS */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-default)] pb-2 text-sm">
-          <span className="flex items-center gap-1.5 font-bold text-[var(--text-secondary)]">
-            <IoFilterOutline className="h-4 w-4 text-teal-400" />
-            Filter:
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-default)] pb-2.5 text-sm">
+          <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+            <IoFilterOutline className="h-4 w-4 text-[var(--text-accent)]" />
+            Filter
           </span>
           <button
             type="button"
             onClick={() => setMetricFilter("all")}
-            className={`rounded-lg px-3 py-1 text-xs sm:text-sm font-semibold transition ${
+            aria-pressed={metricFilter === "all"}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-[13px] ${
               metricFilter === "all"
-                ? "bg-[var(--surface-elevated)] text-[var(--action-primary)] font-bold border border-teal-500/30"
+                ? "bg-[var(--surface-accent)] text-[var(--text-accent)] shadow-sm"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -245,9 +246,10 @@ export default function History() {
           <button
             type="button"
             onClick={() => setMetricFilter("vitals")}
-            className={`rounded-lg px-3 py-1 text-xs sm:text-sm font-semibold transition ${
+            aria-pressed={metricFilter === "vitals"}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-[13px] ${
               metricFilter === "vitals"
-                ? "bg-[var(--surface-elevated)] text-[var(--action-primary)] font-bold border border-teal-500/30"
+                ? "bg-[var(--surface-accent)] text-[var(--text-accent)] shadow-sm"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -256,9 +258,10 @@ export default function History() {
           <button
             type="button"
             onClick={() => setMetricFilter("env")}
-            className={`rounded-lg px-3 py-1 text-xs sm:text-sm font-semibold transition ${
+            aria-pressed={metricFilter === "env"}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-[13px] ${
               metricFilter === "env"
-                ? "bg-[var(--surface-elevated)] text-[var(--action-primary)] font-bold border border-teal-500/30"
+                ? "bg-[var(--surface-accent)] text-[var(--text-accent)] shadow-sm"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >

@@ -42,14 +42,14 @@ export default function About() {
 
           <div className="relative z-10 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-accent)]">
                 <IoShieldCheckmarkOutline className="h-3.5 w-3.5" />
                 SWAAS / TrailGuard Ecosystem
               </span>
               <span className="rounded-full border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-secondary)]">
                 Smart Wearable Safety
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] px-3 py-1 text-xs font-medium text-[var(--text-success)]">
                 <IoCheckmarkCircleOutline className="h-3.5 w-3.5" /> Off-Grid Ready
               </span>
             </div>
@@ -73,9 +73,10 @@ export default function About() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
+                  aria-pressed={activeTab === id}
                   className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
                     activeTab === id
-                      ? "border border-teal-500/30 bg-[#0E9C8C]/25 text-[#42E3D0] shadow-sm"
+                      ? "border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--text-accent)] shadow-sm"
                       : "border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -137,7 +138,7 @@ function OverviewTab() {
             key={title}
             className="flex flex-col gap-3 rounded-[20px] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-sm"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-300/30 bg-teal-400/15 text-[#2DD4BF]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--text-accent)]">
               <Icon className="h-5 w-5" />
             </div>
             <h3 className="text-base font-semibold text-[var(--text-primary)]">
@@ -157,7 +158,7 @@ function OverviewTab() {
         </h2>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-4 text-center">
-            <span className="font-mono text-2xl font-bold text-[#2DD4BF]">
+            <span className="font-mono text-2xl font-bold text-[var(--text-accent)]">
               15 km
             </span>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -165,7 +166,7 @@ function OverviewTab() {
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-4 text-center">
-            <span className="font-mono text-2xl font-bold text-emerald-400">
+            <span className="font-mono text-2xl font-bold text-[var(--text-success)]">
               IP67
             </span>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -181,7 +182,7 @@ function OverviewTab() {
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-4 text-center">
-            <span className="font-mono text-2xl font-bold text-teal-400">
+            <span className="font-mono text-2xl font-bold text-[var(--text-accent)]">
               ±2.5 m
             </span>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -236,7 +237,7 @@ function HowItWorksTab() {
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-bold text-[#2DD4BF]">
+                <span className="font-mono text-sm font-bold text-[var(--text-accent)]">
                   {step}
                 </span>
                 <Icon className="h-5 w-5 text-[var(--text-muted)]" />
@@ -308,8 +309,8 @@ function HardwareTab({ selectedDevice }) {
             ID: {selectedDevice ? maskDeviceId(selectedDevice.deviceId) : "Hardware Key Active"}
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-medium text-emerald-400">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-success)]">
+          <span className="h-2 w-2 rounded-full bg-[var(--status-optimal)]" />
           Hardware Link Ready
         </span>
       </div>
@@ -322,7 +323,7 @@ function HardwareTab({ selectedDevice }) {
             className="flex flex-col gap-3 rounded-[20px] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-300/30 bg-teal-400/15 text-[#2DD4BF]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--surface-accent)] text-[var(--text-accent)]">
                 <Icon className="h-4 w-4" />
               </div>
               <span className="rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
@@ -377,7 +378,7 @@ function PrivacyTab() {
             className="flex flex-col gap-2 rounded-[20px] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-sm"
           >
             <div className="flex items-center gap-2">
-              <IoCheckmarkCircleOutline className="h-4 w-4 text-[#2DD4BF]" />
+              <IoCheckmarkCircleOutline className="h-4 w-4 text-[var(--text-accent)]" />
               <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {title}
               </h3>

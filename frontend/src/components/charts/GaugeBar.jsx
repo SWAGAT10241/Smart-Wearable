@@ -7,26 +7,22 @@ export default function GaugeBar({ pct = 0, color }) {
   const value = Math.min(Math.max(Number(pct) || 0, 0), 100);
 
   return (
-    <div className="relative h-[72px] w-full">
-      <div
-        className="absolute left-0 right-0 top-[32px] h-[7px] rounded-full"
-        style={{ background: `${color}25` }}
-      />
+    <div className="flex h-full w-full items-center">
+      <div className="relative h-[7px] w-full rounded-full bg-[var(--surface-elevated)]">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all duration-700"
+          style={{ width: `${value}%`, background: color }}
+        />
 
-      <div
-        className="absolute left-0 top-[32px] h-[7px] rounded-full transition-all duration-700"
-        style={{ width: `${value}%`, background: color }}
-      />
-
-      <span
-        className="absolute top-[26px] h-[18px] w-[18px] rounded-full bg-[var(--color-surface)] transition-all duration-700"
-        style={{
-          left: `calc(${value}% - 9px)`,
-          border: `2px solid ${color}`,
-          boxShadow: `0 2px 8px ${color}55`,
-        }}
-      />
+        <span
+          className="absolute top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full bg-[var(--surface-card)] transition-all duration-700"
+          style={{
+            left: `calc(${value}% - 9px)`,
+            border: `2px solid ${color}`,
+            boxShadow: "var(--shadow-card)",
+          }}
+        />
+      </div>
     </div>
   );
 }
-

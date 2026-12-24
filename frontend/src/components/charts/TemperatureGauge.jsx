@@ -11,24 +11,25 @@ export default function TemperatureGauge({ temperature }) {
     : 0;
 
   return (
-    <div className="relative h-[72px] w-full">
-      <div
-        className="absolute left-0 right-0 top-[32px] h-[7px] rounded-full"
-        style={{
-          background:
-            "linear-gradient(90deg,#1976D2,#18BFC1,#9DDC67,#F2A93B,#F59E0B)",
-        }}
-      />
+    <div className="flex h-full w-full items-center">
+      <div className="relative h-[7px] w-full rounded-full">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "linear-gradient(90deg,#1976D2,#18BFC1,#9DDC67,#F2A93B,#F59E0B)",
+          }}
+        />
 
-      <span
-        className="absolute top-[26px] h-[19px] w-[19px] rounded-full bg-[var(--surface-card)] transition-all duration-700"
-        style={{
-          left: `calc(${pct}% - 9.5px)`,
-          border: "2px solid var(--status-warning)",
-          boxShadow: "0 2px 6px rgba(245,158,11,0.25)",
-        }}
-      />
+        <span
+          className="absolute top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full bg-[var(--surface-card)] transition-all duration-700"
+          style={{
+            left: `calc(${pct}% - 9px)`,
+            border: "2px solid var(--status-warning)",
+            boxShadow: "var(--shadow-card)",
+          }}
+        />
+      </div>
     </div>
   );
 }
-

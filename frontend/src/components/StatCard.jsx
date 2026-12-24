@@ -15,6 +15,14 @@ const STATUS_COLORS = {
   alert: "var(--status-sos)",
 };
 
+const STATUS_TEXT_COLORS = {
+  live: "var(--text-success)",
+  normal: "var(--text-success)",
+  mild: "var(--text-warning)",
+  warning: "var(--text-warning)",
+  alert: "var(--text-error)",
+};
+
 const STYLES = {
   heart: {
     bg: "var(--surface-error)",
@@ -59,32 +67,25 @@ export default function StatCard({
 }) {
   const style = STYLES[iconType] || STYLES.oxygen;
   const updatedText = useUpdatedTime(updatedAt);
-  const resolvedStatusColor =
-    STATUS_COLORS[String(status || "").toLowerCase()] || statusColor;
+  const statusKey = String(status || "").toLowerCase();
+  const resolvedStatusColor = STATUS_COLORS[statusKey] || statusColor;
+  const resolvedStatusText = STATUS_TEXT_COLORS[statusKey] || "var(--text-secondary)";
   const chartVariant = ["ppg", "line", "bars", "pressure"].includes(variant);
 
   return (
-    <article className="flex min-w-0 flex-col rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)]">
-      {/* Icon */}
-      <div
-        className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"
-        style={{ background: style.bg }}
-      >
-        {icon}
-      </div>
-
+    <article className="flex min-w-0 flex-col rounded-[20px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-strong)]">
       {/* Title + Status */}
-      <div className="mb-2 flex min-h-[22px] items-center justify-between gap-2">
-        <span className="min-w-0 truncate text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+      <div className="flex items-center justify-between gap-1.5">
+        <span className="min-w-0 truncate text-[10px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--text-secondary)]">
           {label}
         </span>
 
         {status && (
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+            className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase leading-3 tracking-[0.06em]"
             style={{
-              background: `${resolvedStatusColor}20`,
-              color: resolvedStatusColor,
+              background: `color-mix(in srgb, ${resolvedStatusColor} 14%, transparent)`,
+              color: resolvedStatusText,
             }}
           >
             {status}
@@ -92,21 +93,30 @@ export default function StatCard({
         )}
       </div>
 
-      {/* Current Value */}
-      <div className="mb-3 flex min-h-[38px] items-baseline gap-1.5">
-        <span className="text-[28px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[var(--color-text)]">
-          {value}
+      {/* Icon + Current Value */}
+      <div className="mt-3 flex items-center gap-2">
+        <span
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] [&>svg]:h-4 [&>svg]:w-4"
+          style={{ background: style.bg }}
+        >
+          {icon}
         </span>
 
-        {unit && (
-          <span className="text-sm font-semibold text-[var(--color-text-secondary)]">
-            {unit}
+        <div className="flex min-w-0 flex-1 items-baseline gap-1">
+          <span className="text-[24px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[var(--text-primary)] 2xl:text-[28px]">
+            {value}
           </span>
-        )}
+
+          {unit && (
+            <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[var(--text-secondary)]">
+              {unit}
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Sensor Visual */}
-      <div className={chartVariant ? "mb-2 h-[76px]" : "mb-2 h-[64px]"}>
+      <div className={chartVariant ? "mt-3 h-[86px]" : "mt-3 flex h-[56px] items-center"}>
         {variant === "ppg" && (
           <LineTrace
             color={style.color}
@@ -138,33 +148,31 @@ export default function StatCard({
             emptyText="Waiting for pressure data..."
           />
         )}
-
-        {variant === "plain" && <div className="h-[64px]" />}
       </div>
 
       {/* Normal Range Indicator */}
       {normalRange && (
-        <div className="mb-3 flex items-center gap-1.5">
+        <div className="mt-2 flex items-start gap-1.5">
           <span
-            className="h-2 w-2 shrink-0 rounded-full"
-            style={{ background: "var(--status-optimal)" }}
+            aria-hidden="true"
+            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-optimal)]"
           />
 
-          <span className="truncate text-xs font-medium text-[var(--color-text-secondary)]">
+          <span className="text-[11px] font-medium leading-4 text-[var(--text-secondary)]">
             {normalRange}
           </span>
         </div>
       )}
 
       {/* Min / Avg / Peak Summary */}
-      <div className="mt-auto">
+      <div className="mt-auto pt-3">
         <MiniStats items={miniStats} />
       </div>
 
       {/* Relative Updated Timestamp */}
       {updatedText && (
-        <div className="mt-3 flex items-center gap-1.5 border-t border-[var(--color-border)] pt-2.5 text-xs font-medium text-[var(--color-text-secondary)]">
-          <IoTimeOutline size={14} />
+        <div className="mt-2.5 flex items-center gap-1.5 border-t border-[var(--border-default)] pt-2.5 text-[11px] font-medium text-[var(--text-muted)]">
+          <IoTimeOutline aria-hidden="true" size={13} />
           <span>Last seen {updatedText}</span>
         </div>
       )}

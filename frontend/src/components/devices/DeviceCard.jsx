@@ -37,8 +37,8 @@ export default function DeviceCard({
     <div
       className={`rounded-2xl border p-4 transition ${
         selected
-          ? "border-teal-400/60 bg-teal-400/5 shadow-sm"
-          : "border-[var(--color-border)] bg-[var(--color-surface-alt)]"
+          ? "border-[var(--border-accent)] bg-[var(--surface-accent)] shadow-sm"
+          : "border-[var(--border-default)] bg-[var(--surface-elevated)]"
       }`}
     >
       <div className="flex items-start justify-between gap-4">
@@ -70,19 +70,19 @@ export default function DeviceCard({
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-2">
-                <h4 className="truncate text-base font-semibold text-[var(--color-text)]">
+              <div className="flex flex-wrap items-center gap-2">
+                <h4 className="truncate text-[15px] font-semibold text-[var(--text-primary)]">
                   {deviceName}
                 </h4>
 
                 {selected && (
-                  <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-2 py-0.5 text-[9px] font-bold uppercase text-teal-400">
+                  <span className="rounded-full border border-[var(--border-accent)] bg-[var(--surface-card)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--text-accent)]">
                     Selected
                   </span>
                 )}
               </div>
 
-              <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {device.deviceId}
               </p>
             </>
@@ -93,13 +93,14 @@ export default function DeviceCard({
           <span
             className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
               isActive
-                ? "bg-emerald-400/10 text-emerald-400"
-                : "bg-[var(--color-surface)] text-[var(--color-text-muted)]"
+                ? "bg-[var(--surface-card)] text-[var(--text-success)]"
+                : "bg-[var(--surface-card)] text-[var(--text-secondary)]"
             }`}
           >
             <span
+              aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full ${
-                isActive ? "bg-emerald-400" : "bg-slate-400"
+                isActive ? "bg-[var(--status-optimal)]" : "bg-[var(--text-muted)]"
               }`}
             />
             {isActive ? "Active" : "Inactive"}
