@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { FiLink, FiX } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { FiLink, FiSettings, FiShield, FiX } from "react-icons/fi";
 import { HiOutlineSquares2X2, HiOutlineInformationCircle } from "react-icons/hi2";
 import { MdHistory } from "react-icons/md";
-import { FiSettings } from "react-icons/fi";
 
 import { useDevices } from "../context/DeviceContext";
 import loginBackground from "../assets/images/login-background.png";
 import { maskDeviceId } from "../utils/masking";
+import { BrandLogo } from "./BrandMark";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
@@ -15,6 +15,65 @@ const NAV_ITEMS = [
   { to: "/settings", label: "Settings", icon: FiSettings },
   { to: "/about", label: "About", icon: HiOutlineInformationCircle },
 ];
+
+function ModalHeader({ title, text, onClose }) {
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <div>
+        <h2 className="text-lg font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+          {title}
+        </h2>
+        <p className="mt-1 text-sm leading-5 text-[var(--text-secondary)]">
+          {text}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close dialog"
+        className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
+      >
+        <FiX className="text-lg" />
+      </button>
+    </div>
+  );
+}
+
+function ModalButtons({
+  onCancel,
+  onConfirm,
+  cancelText,
+  confirmText,
+  disabled,
+  danger = false,
+}) {
+  return (
+    <div className="mt-6 grid grid-cols-2 gap-3">
+      <button
+        type="button"
+        onClick={onCancel}
+        disabled={disabled}
+        className="h-11 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] px-4 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-50"
+      >
+        {cancelText}
+      </button>
+
+      <button
+        type="button"
+        onClick={onConfirm}
+        disabled={disabled}
+        className={`h-11 rounded-xl px-4 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
+          danger
+            ? "bg-[var(--action-destructive)] hover:bg-[var(--action-destructive-hover)]"
+            : "bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)]"
+        }`}
+      >
+        {confirmText}
+      </button>
+    </div>
+  );
+}
 
 export default function Sidebar() {
   const { selectedDevice, removeDevice } = useDevices();
@@ -25,6 +84,17 @@ export default function Sidebar() {
 
   const deviceName =
     selectedDevice?.deviceName || selectedDevice?.name || "TrailGuard Wearable";
+
+  useEffect(() => {
+    if (!showUnpairModal) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setShowUnpairModal(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [showUnpairModal]);
 
   const handleUnpair = async () => {
     if (!selectedDevice?.deviceId) return;
@@ -41,258 +111,193 @@ export default function Sidebar() {
     }
   };
 
-  const openPairModal = () => {
-    navigate("/settings");
-  };
-
   return (
     <>
       {/* SIDEBAR */}
-      <aside className="relative hidden min-h-screen w-[250px] shrink-0 overflow-hidden border-r border-[#102F4A]/80 bg-[#061B2D] lg:flex lg:flex-col">
-        {/* ATMOSPHERIC BACKGROUND WITH MOUNTAIN SILHOUETTE */}
-        <div className="absolute inset-0 bg-[#061B2D]" />
-
+      <aside className="sticky top-0 hidden h-screen w-[260px] shrink-0 overflow-hidden border-r border-white/[0.06] bg-[#061B2D] lg:flex lg:flex-col">
+        {/* Atmospheric backdrop */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-cover bg-bottom opacity-85"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-cover bg-bottom opacity-70"
           style={{ backgroundImage: `url(${loginBackground})` }}
         />
-
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
           style={{
             background:
-              "linear-gradient(to bottom, #061B2D 0%, rgba(6,27,45,.97) 20%, rgba(6,27,45,.88) 45%, rgba(6,27,45,.62) 72%, rgba(6,27,45,.78) 100%)",
+              "linear-gradient(to bottom, #061B2D 0%, rgba(6,27,45,0.96) 22%, rgba(6,27,45,0.82) 52%, rgba(6,27,45,0.62) 78%, rgba(6,27,45,0.86) 100%)",
           }}
         />
 
-        <div className="pointer-events-none absolute inset-0 bg-[#031827]/10" />
+        <div className="relative z-10 flex h-full flex-col px-4 py-5">
+          {/* Brand */}
+          <Link
+            to="/dashboard"
+            className="mb-8 inline-flex items-center rounded-xl px-1 py-1 focus-visible:outline-white"
+            aria-label="TrailGuard dashboard"
+          >
+            <BrandLogo size={38} onDark />
+          </Link>
 
-        <div className="relative z-10 flex min-h-screen flex-col px-4 py-5">
-          {/* LOGO & BRAND IDENTITY */}
-          <div className="mb-8 flex items-center gap-2.5 px-1">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-teal-300/30 bg-teal-400/15 shadow-sm">
-              🛡
+          {/* Navigation */}
+          <nav aria-label="Sidebar navigation" className="flex flex-col gap-1">
+            <span className="mb-1 px-3.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+              Workspace
             </span>
 
-            <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-white">
-                Trail<span className="text-[#2DD4BF]">Guard</span>
-              </span>
-            </div>
-          </div>
-
-          {/* NAVIGATION */}
-          <nav className="flex flex-col gap-2">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition ${
+                  `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
                     isActive
-                      ? "border border-teal-500/30 bg-[#0E9C8C]/25 font-semibold text-[#42E3D0] shadow-sm"
-                      : "text-slate-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#0E9C8C]/25 font-semibold text-[#5EEAD4] ring-1 ring-inset ring-teal-400/25"
+                      : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                   }`
                 }
               >
-                <Icon className="shrink-0 text-[20px]" />
+                <Icon aria-hidden="true" className="shrink-0 text-[20px]" />
                 <span>{label}</span>
               </NavLink>
             ))}
           </nav>
 
-          {/* DEVICE & SAFETY CARDS */}
-          <div className="mt-6 space-y-3">
-            {/* SAFETY */}
-            <div className="rounded-2xl border border-white/10 bg-[#102F4A]/70 p-4 shadow-lg backdrop-blur-sm">
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-300/20 bg-teal-400/15 text-teal-300">
-                  🛡
-                </div>
+          <div className="flex-1" />
 
-                <div>
-                  <div className="text-[12px] font-semibold text-white">
-                    Stay safe. Explore more.
-                  </div>
-
-                  <p className="mt-1 text-[10px] leading-4 text-slate-300">
-                    TrailGuard is watching
-                    <br />
-                    over you.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* DEVICE */}
-            <div className="rounded-2xl border border-white/10 bg-[#102F4A]/70 p-4 shadow-lg backdrop-blur-sm">
+          {/* Device + reassurance */}
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-white/10 bg-[#0B2438]/85 p-4 backdrop-blur-sm">
               {selectedDevice ? (
                 <>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.7)]" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"
+                    />
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[12px] font-semibold text-white">
+                      <p className="text-xs font-semibold text-white">
                         Device paired
-                      </div>
-
+                      </p>
                       <p className="mt-1 truncate text-[11px] text-slate-300">
                         {deviceName}
                       </p>
-
                       <p className="mt-0.5 truncate font-mono text-[10px] text-slate-400">
                         {maskDeviceId(selectedDevice.deviceId)}
                       </p>
                     </div>
 
-                    <FiLink className="text-[18px] text-emerald-400" />
+                    <FiLink
+                      aria-hidden="true"
+                      className="shrink-0 text-[18px] text-emerald-400"
+                    />
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setShowUnpairModal(true)}
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+                    className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
                   >
-                    <FiLink className="text-[15px]" />
-                    Unpair Device
+                    <FiLink aria-hidden="true" className="text-[14px]" />
+                    Unpair device
                   </button>
                 </>
               ) : (
                 <>
                   <div className="flex items-start gap-3">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-slate-500" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-slate-500"
+                    />
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[12px] font-semibold text-white">
+                      <p className="text-xs font-semibold text-white">
                         No device paired
-                      </div>
-
-                      <p className="mt-1 text-[10px] leading-4 text-slate-400">
-                        Pair using the QR and Bluetooth flow in Settings.
+                      </p>
+                      <p className="mt-1 text-[11px] leading-4 text-slate-400">
+                        Pair with QR and Bluetooth in Settings.
                       </p>
                     </div>
-
-                    <FiLink className="text-[18px] text-slate-500" />
                   </div>
 
                   <button
                     type="button"
-                    onClick={openPairModal}
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-3 py-2 text-[11px] font-semibold text-[#06202D] transition hover:bg-[#5EEAD4]"
+                    onClick={() => navigate("/settings")}
+                    className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-3 py-2 text-[11px] font-semibold text-[#06202D] transition hover:bg-[#5EEAD4]"
                   >
-                    <FiLink className="text-[15px]" />
-                    Pair Device
+                    <FiLink aria-hidden="true" className="text-[14px]" />
+                    Pair device
                   </button>
                 </>
               )}
+            </div>
+
+            <div className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-300/20 bg-teal-400/10 text-teal-300">
+                <FiShield aria-hidden="true" className="text-[17px]" />
+              </span>
+              <div>
+                <p className="text-[12px] font-semibold text-white">
+                  Stay safe. Explore more.
+                </p>
+                <p className="mt-1 text-[11px] leading-4 text-slate-400">
+                  TrailGuard is watching over you.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </aside>
 
-      {/* MODAL BACKDROP */}
-      {showUnpairModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 px-4 backdrop-blur-[2px]">
-          {/* UNPAIR MODAL */}
-          {showUnpairModal && selectedDevice && (
-            <div className="w-full max-w-[440px] rounded-[22px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-2xl">
+      {/* Unpair confirmation */}
+      {showUnpairModal && selectedDevice && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="unpair-dialog-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 px-4 backdrop-blur-sm"
+          onClick={(event) => {
+            if (event.target === event.currentTarget && !unpairing) {
+              setShowUnpairModal(false);
+            }
+          }}
+        >
+          <div className="w-full max-w-[440px] rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 shadow-2xl">
+            <div id="unpair-dialog-title">
               <ModalHeader
-                title="Unpair Device?"
+                title="Unpair device?"
                 text="This will disconnect the wearable from your account."
                 onClose={() => setShowUnpairModal(false)}
               />
-
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 dark:border-slate-700 dark:bg-slate-900">
-                <div className="text-[15px] font-bold text-slate-900 dark:text-white">
-                  {deviceName}
-                </div>
-
-                <div className="mt-1.5 font-mono text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">
-                  {selectedDevice.deviceId}
-                </div>
-              </div>
-
-              <div className="mt-4 rounded-xl border border-amber-400/40 bg-amber-50 px-4 py-3.5 text-sm font-medium leading-5 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300">
-                Historical telemetry will be preserved. Only the device pairing
-                will be removed.
-              </div>
-
-              <ModalButtons
-                onCancel={() => setShowUnpairModal(false)}
-                onConfirm={handleUnpair}
-                cancelText="Cancel"
-                confirmText={unpairing ? "Unpairing…" : "Unpair Device"}
-                disabled={unpairing}
-                danger
-              />
             </div>
-          )}
+
+            <div className="mt-5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] px-4 py-3.5">
+              <div className="text-sm font-semibold text-[var(--text-primary)]">
+                {deviceName}
+              </div>
+              <div className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
+                {selectedDevice.deviceId}
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-[13px] font-medium leading-5 text-amber-700 dark:text-amber-300">
+              Historical telemetry is preserved. Only the device pairing will be
+              removed.
+            </div>
+
+            <ModalButtons
+              onCancel={() => setShowUnpairModal(false)}
+              onConfirm={handleUnpair}
+              cancelText="Cancel"
+              confirmText={unpairing ? "Unpairing…" : "Unpair device"}
+              disabled={unpairing}
+              danger
+            />
+          </div>
         </div>
       )}
     </>
-  );
-}
-
-/* =========================================================
- * MODAL HEADER
- * ======================================================= */
-
-function ModalHeader({ title, text, onClose }) {
-  return (
-    <div className="flex items-start justify-between gap-4">
-      <div>
-        <h2 className="text-xl font-bold text-[var(--color-text)]">{title}</h2>
-        <p className="mt-1.5 text-sm leading-5 text-[var(--color-text-secondary)]">
-          {text}
-        </p>
-      </div>
-
-      <button
-        type="button"
-        onClick={onClose}
-        className="rounded-lg p-1.5 text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-text)]"
-      >
-        <FiX className="text-xl" />
-      </button>
-    </div>
-  );
-}
-
-/* =========================================================
- * MODAL BUTTONS
- * ======================================================= */
-
-function ModalButtons({
-  onCancel,
-  onConfirm,
-  cancelText,
-  confirmText,
-  disabled,
-  danger = false,
-}) {
-  return (
-    <div className="mt-6 grid grid-cols-2 gap-3">
-      <button
-        type="button"
-        onClick={onCancel}
-        disabled={disabled}
-        className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-4 py-3 text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-text-muted)] hover:bg-[var(--color-border)] disabled:opacity-50"
-      >
-        {cancelText}
-      </button>
-
-      <button
-        type="button"
-        onClick={onConfirm}
-        disabled={disabled}
-        className={`rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-          danger
-            ? "bg-red-500 text-white hover:bg-red-600"
-            : "bg-teal-500 text-white hover:bg-teal-600"
-        }`}
-      >
-        {confirmText}
-      </button>
-    </div>
   );
 }

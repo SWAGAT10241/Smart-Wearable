@@ -9,30 +9,28 @@ import { ImFire } from "react-icons/im";
 
 function MiniGraph({ points = [], color }) {
   if (!Array.isArray(points) || points.length < 2) {
-    return <div className="mt-2 h-7 w-full" />;
+    return null;
   }
 
   const min = Math.min(...points);
   const max = Math.max(...points);
   const range = max - min || 1;
   const width = 150;
-  const height = 32;
+  const height = 28;
   const padding = 2;
 
   const path = points
     .map((value, index) => {
       const x = padding + (index / (points.length - 1)) * (width - padding * 2);
-      const y =
-        height - padding - ((value - min) / range) * (height - padding * 2);
-
-      return `${index ? "L" : "M"} ${x} ${y}`;
+      const y = height - padding - ((value - min) / range) * (height - padding * 2);
+      return `${index ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`;
     })
     .join(" ");
 
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="mt-2 h-7 w-full"
+      className="mt-2.5 h-6 w-full"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -43,6 +41,7 @@ function MiniGraph({ points = [], color }) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        opacity="0.85"
       />
     </svg>
   );
@@ -53,70 +52,50 @@ function MiniGraph({ points = [], color }) {
  * ======================================================= */
 
 const ACTIVITY_STYLES = {
-  distance: {
-    color: "var(--action-primary)",
-  },
-  duration: {
-    color: "var(--status-info)",
-  },
-  elevation: {
-    color: "var(--status-info)",
-  },
-  calories: {
-    color: "var(--status-warning)",
-  },
+  distance: { color: "var(--status-optimal)" },
+  duration: { color: "var(--status-info)" },
+  elevation: { color: "var(--status-info)" },
+  calories: { color: "var(--status-warning)" },
 };
 
 /* =======================================================
  * Summary Item
  * ======================================================= */
 
-function SummaryItem({
-  label,
-  value,
-  unit,
-  sub,
-  icon,
-  color,
-  glow,
-  graphPoints,
-}) {
+function SummaryItem({ label, value, unit, sub, icon, color, graphPoints }) {
   return (
-    <div className="flex min-w-0 items-center gap-4 px-5 py-5 transition-colors hover:bg-teal-400/[0.03]">
-      {/* Icon */}
-
+    <div className="flex min-w-0 items-start gap-3.5 px-5 py-4">
       <div
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
         style={{
-          background: `linear-gradient(145deg,${color}30,${color}08)`,
-          borderColor: `${color}55`,
-          boxShadow: `0 0 18px ${glow},inset 0 0 12px ${glow}`,
+          background: `color-mix(in srgb, ${color} 10%, transparent)`,
+          borderColor: `color-mix(in srgb, ${color} 26%, transparent)`,
           color,
         }}
       >
-        <span className="text-[22px]">{icon}</span>
+        <span className="text-[19px]" aria-hidden="true">
+          {icon}
+        </span>
       </div>
 
-      {/* Content */}
-
       <div className="min-w-0 flex-1">
-        <div className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+        <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
           {label}
         </div>
 
         <div className="mt-1 flex items-baseline gap-1">
-          <span className="truncate text-xl font-bold leading-none tracking-[-0.025em] tabular-nums text-[var(--color-text)] sm:text-2xl">
+          <span className="truncate text-xl font-bold leading-none tracking-[-0.025em] tabular-nums text-[var(--text-primary)] sm:text-[22px]">
             {value ?? "--"}
           </span>
 
           {unit && value != null && (
-            <span className="text-sm font-semibold text-[var(--color-text-secondary)]">
+            <span className="text-[13px] font-medium text-[var(--text-secondary)]">
               {unit}
             </span>
           )}
         </div>
 
-        <div className="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+        <div className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
           {sub}
         </div>
 
@@ -187,39 +166,27 @@ export default function ActivitySummary({
   ];
 
   return (
-    <section className="overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-      {/* Header */}
-
-      <div className="border-b border-[var(--color-border)] px-5 py-4">
+    <section className="overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]">
+      <div className="border-b border-[var(--border-default)] px-5 py-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-[17px] font-semibold text-[var(--color-text)]">
+            <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
               Activity Summary
             </h2>
-
-            <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
-              Today's trail activity
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              Today&apos;s trail activity
             </p>
           </div>
 
-          <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-teal-400">
-            TODAY
+          <span className="rounded-full border border-[var(--border-accent)] bg-[var(--surface-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-accent)]">
+            Today
           </span>
         </div>
       </div>
 
-      {/* Four activity metrics only */}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
-        {items.map(({ key, ...itemProps }, index) => (
-          <div
-            key={key}
-            className={`relative ${
-              index > 0
-                ? "after:absolute after:left-0 after:top-6 after:h-[calc(100%-3rem)] after:w-px after:bg-[var(--color-border)]"
-                : ""
-            }`}
-          >
+      <div className="grid grid-cols-1 gap-px bg-[var(--border-default)] md:grid-cols-2 xl:grid-cols-4">
+        {items.map(({ key, ...itemProps }) => (
+          <div key={key} className="bg-[var(--surface-card)]">
             <SummaryItem {...itemProps} />
           </div>
         ))}

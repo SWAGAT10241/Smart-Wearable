@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiChevronDown, FiLogOut, FiSettings, FiUser } from "react-icons/fi";
+import { FiChevronDown, FiLogOut, FiSettings, FiInfo } from "react-icons/fi";
 import { useAuth } from "../../context/AuthContext";
 
 export default function ProfileMenu() {
@@ -9,112 +9,116 @@ export default function ProfileMenu() {
   const menuRef = useRef(null);
 
   useEffect(() => {
+    if (!open) return undefined;
+
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setOpen(false);
       }
     };
 
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
 
   const username = user?.username || "User";
   const email = user?.email || "";
+  const initial = username.charAt(0).toUpperCase();
 
-  const menuClass =
-    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-alt)]";
+  const menuItemClass =
+    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-[var(--text-secondary)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]";
 
   return (
     <div ref={menuRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="
-          flex items-center gap-3 rounded-full
-          border border-[var(--color-border)]
-          bg-[var(--color-surface)]
-          px-2.5 py-2 shadow-sm transition
-          hover:border-[var(--color-accent)]
-          hover:shadow-md
-        "
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-label={`Account menu for ${username}`}
+        className="flex items-center gap-2.5 rounded-full border border-[var(--border-default)] bg-[var(--surface-card)] py-1.5 pl-1.5 pr-2.5 shadow-sm transition hover:border-[var(--border-strong)]"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#b7f3df,#15967f)] text-sm font-bold text-white shadow-inner">
-          {username.charAt(0).toUpperCase()}
+        <span
+          aria-hidden="true"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-700 text-[13px] font-bold text-white"
+        >
+          {initial}
         </span>
 
         <span className="hidden text-left sm:block">
-          <span className="block max-w-[130px] truncate text-sm font-semibold text-[var(--color-text)]">
+          <span className="block max-w-[130px] truncate text-[13px] font-semibold leading-4 text-[var(--text-primary)]">
             {username}
           </span>
-          <span className="block max-w-[130px] truncate text-[11px] text-[var(--color-text-muted)]">
+          <span className="block max-w-[130px] truncate text-[11px] leading-4 text-[var(--text-muted)]">
             {email}
           </span>
         </span>
 
         <FiChevronDown
-          className={`text-[var(--color-text-muted)] transition-transform ${
+          aria-hidden="true"
+          className={`text-[var(--text-muted)] transition-transform ${
             open ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {open && (
-        <div className="
-          absolute right-0 top-[calc(100%+10px)] z-50 w-60
-          overflow-hidden rounded-2xl
-          border border-[var(--color-border)]
-          bg-[var(--color-surface)]
-          p-2 shadow-xl
-        ">
-          <div className="border-b border-[var(--color-border)] px-3 py-3">
+        <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-60 overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-2 shadow-[var(--shadow-card-lg)]">
+          <div className="border-b border-[var(--border-default)] px-3 pb-3 pt-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#b7f3df,#15967f)] font-bold text-white">
-                {username.charAt(0).toUpperCase()}
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-700 text-sm font-bold text-white"
+              >
+                {initial}
               </span>
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[var(--color-text)]">
+                <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
                   {username}
                 </p>
-                <p className="truncate text-xs text-[var(--color-text-muted)]">
+                <p className="truncate text-xs text-[var(--text-secondary)]">
                   {email}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="py-1">
+          <div className="py-1.5">
             <Link
               to="/settings"
               onClick={() => setOpen(false)}
-              className={menuClass}
+              className={menuItemClass}
             >
-              <FiUser className="text-[18px] text-[var(--color-text-muted)]" />
-              Profile
+              <FiSettings aria-hidden="true" className="text-[17px]" />
+              Settings
             </Link>
 
             <Link
-              to="/settings"
+              to="/about"
               onClick={() => setOpen(false)}
-              className={menuClass}
+              className={menuItemClass}
             >
-              <FiSettings className="text-[18px] text-[var(--color-text-muted)]" />
-              Settings
+              <FiInfo aria-hidden="true" className="text-[17px]" />
+              About TrailGuard
             </Link>
           </div>
 
-          <div className="border-t border-[var(--color-border)] pt-1">
+          <div className="border-t border-[var(--border-default)] pt-1.5">
             <button
               type="button"
               onClick={logout}
-              className="
-                flex w-full items-center gap-3 rounded-xl
-                px-3 py-2.5 text-sm text-red-500 transition
-                hover:bg-red-50
-              "
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-error)] transition hover:bg-[var(--surface-error)]"
             >
-              <FiLogOut className="text-[18px]" />
+              <FiLogOut aria-hidden="true" className="text-[17px]" />
               Log out
             </button>
           </div>
