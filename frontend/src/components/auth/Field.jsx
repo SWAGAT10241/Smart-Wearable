@@ -1,42 +1,56 @@
-import { useState } from "react";
-import { BsEye, BsEyeSlash } from "react-icons/bs";
-import { CiLock, CiMail } from "react-icons/ci";
+import { useId, useState } from "react";
+import { FiEye, FiEyeOff, FiLock, FiMail } from "react-icons/fi";
 
-export default function Field({ label, className = "", ...props }) {
+export default function Field({ label, className = "", hint, error, ...props }) {
+  const generatedId = useId();
+  const inputId = props.id || props.name || generatedId;
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = props.type === "password";
   const isEmail = props.type === "email";
   const inputType = isPassword && showPassword ? "text" : props.type;
+  const hasIcon = isEmail || isPassword;
+  const describedBy = error
+    ? `${inputId}-error`
+    : hint
+      ? `${inputId}-hint`
+      : undefined;
 
   return (
-    <div className={`flex w-full flex-col gap-2 ${className}`}>
+    <div className={`flex w-full flex-col gap-1.5 ${className}`}>
       {label && (
         <label
-          htmlFor={props.id || props.name}
-          className="text-[13px] font-medium text-[var(--color-text)]"
+          htmlFor={inputId}
+          className="text-[13px] font-semibold text-[var(--text-primary)]"
         >
           {label}
         </label>
       )}
 
       <div className="relative">
-        {(isEmail || isPassword) && (
-          <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-[22px] text-[var(--color-text-muted)]">
-            {isEmail ? <CiMail /> : <CiLock />}
+        {hasIcon && (
+          <span className="pointer-events-none absolute left-3.5 top-1/2 flex -translate-y-1/2 items-center text-[18px] text-[var(--text-muted)]">
+            {isEmail ? <FiMail /> : <FiLock />}
           </span>
         )}
 
         <input
-          id={props.id || props.name}
+          id={inputId}
           {...props}
           type={inputType}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={describedBy}
           className={`
-            h-[56px] w-full rounded-[12px] border border-[var(--color-border)]
-            bg-[var(--color-surface)] px-4 text-[15px] text-[var(--color-text)] outline-none
-            transition-all placeholder:text-[var(--color-text-muted)]
-            focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/15
+            h-12 w-full rounded-xl border bg-[var(--surface-card)] px-3.5 text-[15px]
+            text-[var(--text-primary)] outline-none transition
+            placeholder:text-[var(--text-muted)]
+            focus:border-[var(--border-focus)] focus:ring-4 focus:ring-[var(--focus-ring)]
             disabled:cursor-not-allowed disabled:opacity-60
-            ${isEmail || isPassword ? "pl-12" : ""}
+            ${
+              error
+                ? "border-[var(--border-error)]"
+                : "border-[var(--border-default)] hover:border-[var(--border-strong)]"
+            }
+            ${hasIcon ? "pl-11" : ""}
             ${isPassword ? "pr-12" : ""}
           `}
         />
@@ -44,14 +58,31 @@ export default function Field({ label, className = "", ...props }) {
         {isPassword && (
           <button
             type="button"
-            onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center text-[20px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
+            onClick={() => setShowPassword((value) => !value)}
             aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[18px] text-[var(--text-muted)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
           >
-            {showPassword ? <BsEyeSlash /> : <BsEye />}
+            {showPassword ? <FiEyeOff /> : <FiEye />}
           </button>
         )}
       </div>
+
+      {error && (
+        <p
+          id={`${inputId}-error`}
+          role="alert"
+          className="text-xs font-medium text-[var(--text-error)]"
+        >
+          {error}
+        </p>
+      )}
+
+      {!error && hint && (
+        <p id={`${inputId}-hint`} className="text-xs text-[var(--text-muted)]">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

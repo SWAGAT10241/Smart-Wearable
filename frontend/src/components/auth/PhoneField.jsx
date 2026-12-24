@@ -11,11 +11,11 @@ export default function PhoneField({
   required = false,
 }) {
   return (
-    <div className="flex w-full flex-col gap-2">
+    <div className="flex w-full flex-col gap-1.5">
       {label && (
         <label
           htmlFor={name}
-          className="text-[13px] font-medium text-[var(--color-text)]"
+          className="text-[13px] font-semibold text-[var(--text-primary)]"
         >
           {label}
         </label>

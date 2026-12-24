@@ -61,7 +61,7 @@ export default function Dashboard() {
         signal: vitalsHistory
           .map((item) => item.heartRate)
           .filter((value) => value != null),
-        normalRange: "Normal Range: 60 - 100 bpm",
+        normalRange: "Normal 60–100 bpm",
         updatedAt: heartRateTimestamp,
         miniStats: [
           [
@@ -94,13 +94,13 @@ export default function Dashboard() {
         statusColor: "var(--status-optimal)",
         variant: "gauge",
         gaugePct: hr?.spo2 ?? 0,
-        normalRange: "Normal Range: 95% - 100%",
+        normalRange: "Normal 95–100%",
         updatedAt: heartRateTimestamp,
         miniStats: [
           ["Min", spo2Stats.min != null ? `${spo2Stats.min.toFixed(0)}%` : "--"],
           [
             "Avg",
-            spo2Stats.average != null ? `${spo2Stats.average.toFixed(1)}%` : "--",
+            spo2Stats.average != null ? `${spo2Stats.average.toFixed(0)}%` : "--",
           ],
           ["Max", spo2Stats.max != null ? `${spo2Stats.max.toFixed(0)}%` : "--"],
         ],
@@ -121,7 +121,7 @@ export default function Dashboard() {
                 Math.max(0, ((Number(env.temperature) - 10) / 30) * 100),
               )
             : 0,
-        normalRange: "Comfort Range: 18°C - 26°C",
+        normalRange: "Comfort 18–26°C",
         updatedAt: environmentTimestamp,
         miniStats: [
           [
@@ -160,22 +160,22 @@ export default function Dashboard() {
         signal: environmentHistory
           .map((item) => item.humidity)
           .filter((value) => value != null),
-        normalRange: "Comfort Range: 30% - 60%",
+        normalRange: "Comfort 30–60%",
         updatedAt: environmentTimestamp,
         miniStats: [
           [
             "Low",
-            humidityStats.min != null ? `${humidityStats.min.toFixed(1)}%` : "--",
+            humidityStats.min != null ? `${Math.round(humidityStats.min)}%` : "--",
           ],
           [
             "Avg",
             humidityStats.average != null
-              ? `${humidityStats.average.toFixed(1)}%`
+              ? `${Math.round(humidityStats.average)}%`
               : "--",
           ],
           [
             "High",
-            humidityStats.max != null ? `${humidityStats.max.toFixed(1)}%` : "--",
+            humidityStats.max != null ? `${Math.round(humidityStats.max)}%` : "--",
           ],
         ],
       },
@@ -191,22 +191,26 @@ export default function Dashboard() {
         signal: environmentHistory
           .map((item) => item.pressure)
           .filter((value) => value != null),
-        normalRange: "Normal Range: 1000 - 1025 hPa",
+        normalRange: "Normal 1000–1025 hPa",
         updatedAt: environmentTimestamp,
         miniStats: [
           [
             "Low",
-            pressureStats.min != null ? pressureStats.min.toFixed(1) : "--",
+            pressureStats.min != null
+              ? Math.round(pressureStats.min)
+              : "--",
           ],
           [
             "Avg",
             pressureStats.average != null
-              ? pressureStats.average.toFixed(1)
+              ? Math.round(pressureStats.average)
               : "--",
           ],
           [
             "High",
-            pressureStats.max != null ? pressureStats.max.toFixed(1) : "--",
+            pressureStats.max != null
+              ? Math.round(pressureStats.max)
+              : "--",
           ],
         ],
       },
@@ -242,7 +246,7 @@ export default function Dashboard() {
         <QuickStatsGrid stats={stats} />
 
         {/* Live Location and Recent Events */}
-        <section className="grid min-h-0 flex-1 gap-4 xl:grid-cols-[1.45fr_minmax(300px,0.8fr)]">
+        <section className="grid min-h-0 flex-1 items-start gap-4 xl:grid-cols-[1.5fr_minmax(320px,0.85fr)] xl:items-stretch">
           <LiveLocationCard
             loc={loc}
             trail={trail}

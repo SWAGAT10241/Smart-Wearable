@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import maplibreWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { FiCheck, FiChevronDown, FiChevronUp, FiMapPin } from "react-icons/fi";
 
 maplibregl.setWorkerUrl(maplibreWorker);
 
@@ -68,9 +69,10 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
   const isDark = useDarkMode();
   const [styleMenuOpen, setStyleMenuOpen] = useState(false);
+  const [mapStatus, setMapStatus] = useState("loading");
 
   const [selectedStyle, setSelectedStyle] = useState(() => {
-    const savedStyle = localStorage.getItem("trailguard-map-style");
+    const savedStyle = localStorage.getItem("trailguard-map-style-v2");
 
     if (savedStyle && MAP_STYLES[savedStyle]) {
       return savedStyle;
@@ -109,12 +111,13 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
   }, [trail, lat, lng, hasLocation]);
 
   /*
-   * Persist the user's selected map style.
-   * The preference survives page navigation and reloads.
+   * Follow the app theme until the user explicitly picks a map style.
    */
   useEffect(() => {
-    localStorage.setItem("trailguard-map-style", selectedStyle);
-  }, [selectedStyle]);
+    if (localStorage.getItem("trailguard-map-style-v2")) return;
+
+    applyMapStyle(isDark ? "dark" : "bright", false);
+  }, [isDark]);
   /*
    * Initialize map.
    */
@@ -150,6 +153,8 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
     );
 
     map.on("load", () => {
+      setMapStatus("ready");
+
       /*
        * Trail source.
        */
@@ -214,7 +219,18 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
       }
     });
 
+    map.on("error", () => {
+      setMapStatus((previous) => (previous === "ready" ? previous : "error"));
+    });
+
+    const loadTimeout = setTimeout(() => {
+      setMapStatus((previous) => (previous === "loading" ? "error" : previous));
+    }, 8000);
+
+    map.once("load", () => clearTimeout(loadTimeout));
+
     return () => {
+      clearTimeout(loadTimeout);
       markerRef.current?.remove();
       markerRef.current = null;
 
@@ -269,23 +285,26 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
   }, [trailPositions]);
 
   /*
-   * Change map style.
+   * Apply a map style and restore the trail layer after the style loads.
    */
-  const changeMapStyle = (styleName) => {
+  const applyMapStyle = (styleName, persist = false) => {
     const map = mapRef.current;
-
-    if (!map) return;
-
     const style = MAP_STYLES[styleName];
 
-    if (!style) return;
+    if (!map || !style) return;
 
     setSelectedStyle(styleName);
     setStyleMenuOpen(false);
+    setMapStatus("loading");
+
+    if (persist) {
+      localStorage.setItem("trailguard-map-style-v2", styleName);
+    }
 
     map.setStyle(style.url);
 
     map.once("style.load", () => {
+      setMapStatus("ready");
       trailSourceReady.current = false;
 
       if (!map.getSource("trail")) {
@@ -332,19 +351,53 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
     });
   };
 
+  const changeMapStyle = (styleName) => applyMapStyle(styleName, true);
+
   return (
-    <div className="relative h-full min-h-[320px] w-full overflow-hidden rounded-[16px]">
-      <div ref={mapContainer} className="h-full min-h-[320px] w-full" />
+    <div className="relative h-full min-h-[280px] w-full">
+      <div
+        ref={mapContainer}
+        aria-label="Live location map"
+        className="h-full min-h-[280px] w-full"
+      />
+
+      {/* Tile loading / unavailable feedback */}
+      {mapStatus !== "ready" && (
+        <div className="pointer-events-none absolute inset-0 z-[999] flex items-center justify-center bg-[color-mix(in_srgb,var(--chart-surface)_72%,transparent)] p-4">
+          <div className="flex max-w-[300px] items-center gap-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-card)] backdrop-blur">
+            {mapStatus === "loading" ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[var(--text-muted)] border-t-[var(--action-primary)]"
+                />
+                <span>Loading map tiles…</span>
+              </>
+            ) : (
+              <>
+                <FiMapPin
+                  aria-hidden="true"
+                  className="shrink-0 text-[var(--text-accent)]"
+                />
+                <span>
+                  Map tiles unavailable right now — live coordinates still
+                  update below.
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Standby overlay when location is acquiring */}
       {!hasLocation && (
-        <div className="pointer-events-none absolute inset-0 z-[999] flex items-center justify-center bg-black/20 backdrop-blur-[1px]">
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/95 px-3.5 py-2 text-xs font-semibold text-[var(--color-text)] shadow-lg backdrop-blur-md">
+        <div className="pointer-events-none absolute inset-0 z-[998] flex items-center justify-center bg-slate-950/20 backdrop-blur-[1px]">
+          <div className="flex items-center gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-card)] backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span>Waiting for GPS fix...</span>
+            <span>Waiting for GPS fix…</span>
           </div>
         </div>
       )}
@@ -354,65 +407,36 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
         <button
           type="button"
           onClick={() => setStyleMenuOpen((value) => !value)}
-          className="
-            flex items-center gap-2
-            rounded-xl
-            border border-[var(--color-border)]
-            bg-[var(--color-surface)]/95
-            px-3 py-2
-            text-sm font-semibold
-            text-[var(--color-text)]
-            shadow-lg
-            backdrop-blur-md
-            transition-all
-            hover:bg-[var(--color-surface-alt)]
-          "
-          aria-label="Change map style"
+          aria-expanded={styleMenuOpen}
+          aria-haspopup="true"
+          className="flex items-center gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-card)] backdrop-blur transition hover:bg-[var(--surface-elevated)]"
         >
-          <span>🗺️</span>
+          <FiMapPin aria-hidden="true" className="text-[var(--text-accent)]" />
           <span>{MAP_STYLES[selectedStyle].label}</span>
-          <span className="text-xs opacity-60">
-            {styleMenuOpen ? "▲" : "▼"}
-          </span>
+          {styleMenuOpen ? (
+            <FiChevronUp aria-hidden="true" className="text-[var(--text-secondary)]" />
+          ) : (
+            <FiChevronDown aria-hidden="true" className="text-[var(--text-secondary)]" />
+          )}
         </button>
 
         {styleMenuOpen && (
-          <div
-            className="
-              mt-2
-              w-[190px]
-              overflow-hidden
-              rounded-2xl
-              border border-[var(--color-border)]
-              bg-[var(--color-surface)]/98
-              p-1.5
-              shadow-xl
-              backdrop-blur-md
-            "
-          >
+          <div className="mt-2 w-[190px] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-1.5 shadow-[var(--shadow-card-lg)]">
             {Object.entries(MAP_STYLES).map(([key, style]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => changeMapStyle(key)}
-                className={`
-                    flex w-full items-center
-                    justify-between
-                    rounded-xl
-                    px-3 py-2.5
-                    text-left text-sm
-                    transition-colors
-                    ${
-                      selectedStyle === key
-                        ? "bg-[var(--color-accent)]/15 text-[var(--color-text)]"
-                        : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-alt)]"
-                    }
-                  `}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-colors ${
+                  selectedStyle === key
+                    ? "bg-[var(--surface-accent)] font-semibold text-[var(--text-accent)]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 <span>{style.label}</span>
 
                 {selectedStyle === key && (
-                  <span className="text-[var(--color-accent)]">✓</span>
+                  <FiCheck aria-hidden="true" className="text-[var(--text-accent)]" />
                 )}
               </button>
             ))}
@@ -421,32 +445,22 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
       </div>
 
       {/* Map legend */}
-      <div
-        className="
-          absolute bottom-3 left-3 z-[1000]
-          flex items-center gap-4
-          rounded-xl
-          border border-[var(--color-border)]/80
-          bg-[var(--color-surface)]/95
-          px-3 py-2
-          text-[11px] font-medium
-          text-[var(--color-text-secondary)]
-          shadow-md
-          backdrop-blur-sm
-        "
-      >
+      <div className="absolute bottom-9 left-3 z-[1000] flex items-center gap-4 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-2 text-[11px] font-medium text-[var(--text-secondary)] shadow-[var(--shadow-card)] backdrop-blur sm:bottom-3">
         <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#16B890]" />
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#16B890]" />
           Trail
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-5 border-t-2 border-dashed border-slate-400" />
+          <span
+            aria-hidden="true"
+            className="h-2 w-5 border-t-2 border-dashed border-[var(--text-muted)]"
+          />
           Path
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#1976D2]" />
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#1976D2]" />
           You
         </div>
       </div>

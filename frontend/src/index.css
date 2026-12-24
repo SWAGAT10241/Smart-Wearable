@@ -122,7 +122,15 @@
   --status-optimal: var(--color-primary-500);
   --status-sos: var(--color-red-500);
   --status-warning: var(--color-yellow-500);
-  --status-info: var(--color-secondary-400);
+  --status-info: var(--color-secondary-500);
+
+  /* Accent / Focus / Chart surfaces */
+  --text-accent: var(--color-primary-700);
+  --text-warning: var(--color-yellow-700);
+  --text-info: var(--color-secondary-700);
+  --border-accent: var(--color-primary-200);
+  --focus-ring: rgba(16, 185, 129, 0.35);
+  --chart-surface: var(--color-grayscale-50);
 
   /* Backward Compatibility Aliases */
   --color-main: var(--text-primary);
@@ -199,6 +207,14 @@ html.dark {
   --status-warning: var(--color-yellow-500);
   --status-info: var(--color-secondary-400);
 
+  /* Accent / Focus / Chart surfaces */
+  --text-accent: var(--color-primary-300);
+  --text-warning: var(--color-yellow-300);
+  --text-info: var(--color-secondary-300);
+  --border-accent: rgba(52, 211, 153, 0.28);
+  --focus-ring: rgba(52, 211, 153, 0.4);
+  --chart-surface: var(--color-grayscale-900);
+
   /* Backward Compatibility Aliases */
   --color-main: var(--text-primary);
   --color-secondary: var(--text-secondary);
@@ -235,13 +251,24 @@ html.dark {
   --color-surface-canvas: var(--surface-canvas);
   --color-surface-card: var(--surface-card);
   --color-surface-elevated: var(--surface-elevated);
+  --color-surface-alt: var(--surface-elevated);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-error: var(--surface-error);
+  --color-surface-warning: var(--surface-warning);
   --color-border-default: var(--border-default);
   --color-border-strong: var(--border-strong);
   --color-border-focus: var(--border-focus);
+  --color-border-accent: var(--border-accent);
+  --color-border-error: var(--border-error);
+  --color-border-success: var(--border-success);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
+  --color-text-accent: var(--text-accent);
+  --color-text-error: var(--text-error);
+  --color-text-success: var(--text-success);
+  --color-text-on-action: var(--text-on-action);
   --color-action-primary: var(--action-primary);
   --color-action-primary-hover: var(--action-primary-hover);
   --color-action-destructive: var(--action-destructive);
@@ -260,6 +287,14 @@ html.dark {
     box-sizing: border-box;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   html,
   body,
   #root {
@@ -272,14 +307,34 @@ html.dark {
     margin: 0;
     font-family: var(--font-sans);
     color: var(--color-text);
-    background: linear-gradient(180deg,
-        var(--color-bg),
-        var(--color-bg-alt));
+    background: var(--color-bg);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
+  }
+
+  ::selection {
+    background: var(--surface-accent);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   button,
@@ -310,6 +365,17 @@ html.dark {
 @layer components {
   .tg-page {
     @apply flex min-h-screen;
+  }
+
+  .tg-loading-screen {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: var(--surface-canvas);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
 
   .tg-formcard__title {
@@ -433,7 +499,7 @@ html.dark {
     display: flex;
     align-items: center;
     width: 100%;
-    height: 56px;
+    height: 48px;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 12px;
@@ -445,8 +511,8 @@ html.dark {
   }
 
   .tg-phone-field .PhoneInput:focus-within {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 4px var(--focus-ring);
   }
 
   .tg-phone-field .PhoneInputCountry {
@@ -527,6 +593,12 @@ html.dark {
 }
 
 @layer utilities {
+  /* Keep brand-teal text legible on both light and dark surfaces */
+  .text-teal-400,
+  .text-teal-300 {
+    color: var(--text-accent);
+  }
+
   html.dark .bg-white {
     background-color: var(--color-surface) !important;
   }
@@ -627,4 +699,64 @@ html.dark {
   html.dark .shadow-\[var\(--shadow-card-lg\)\] {
     box-shadow: var(--shadow-card-lg) !important;
   }
+}
+
+/* =========================================================================
+   MAPLIBRE OVERRIDES
+   Kept unlayered so they can style the third-party map stylesheet.
+   ========================================================================= */
+.tg-map-shell {
+  position: relative;
+  overflow: hidden;
+  background: var(--chart-surface);
+}
+
+.maplibregl-map {
+  background: var(--chart-surface);
+  font-family: var(--font-sans);
+}
+
+.tg-map-shell .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.tg-map-shell .maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+
+.tg-map-shell .maplibregl-ctrl-group button + button {
+  border-top-color: var(--border-default);
+}
+
+.tg-map-shell .maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: var(--surface-elevated);
+}
+
+.tg-map-shell .maplibregl-ctrl-attrib,
+.tg-map-shell .maplibregl-ctrl-attrib.maplibregl-compact,
+.tg-map-shell .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  border-top-left-radius: 8px;
+  background: color-mix(in srgb, var(--surface-card) 90%, transparent);
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.tg-map-shell .maplibregl-ctrl-attrib a {
+  color: var(--text-secondary);
+}
+
+.tg-map-shell .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+}
+
+html.dark .tg-map-shell .maplibregl-ctrl-attrib,
+html.dark .tg-map-shell .maplibregl-ctrl-attrib.maplibregl-compact,
+html.dark .tg-map-shell .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background: rgba(22, 27, 34, 0.9);
+  color: var(--text-muted);
 }

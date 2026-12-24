@@ -329,11 +329,12 @@ export default function PairDevicePanel({
   const bluetoothError = getBluetoothSupport();
 
   return (
-    <section className="mb-5 rounded-2xl border border-teal-400/20 bg-teal-400/5 p-4">
-      <h4 className="text-sm font-semibold text-[var(--color-text)]">
+    <section className="mb-5 rounded-2xl border border-[var(--border-accent)] bg-[var(--surface-accent)] p-4">
+      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
         Pair TrailGuard Wearable
-      </h4>
-      <ol className="mt-2 list-inside list-decimal space-y-1 text-xs leading-5 text-[var(--color-text-secondary)]">
+      </h3>
+
+      <ol className="mt-2 flex list-inside list-decimal flex-col gap-1 text-xs leading-5 text-[var(--text-secondary)]">
         <li>Scan the sealed one-time pairing QR code.</li>
         <li>Press the physical pairing button on the wearable.</li>
         <li>Connect over Bluetooth while the device advertises.</li>
@@ -350,7 +351,7 @@ export default function PairDevicePanel({
           <button
             type="button"
             onClick={cancelScan}
-            className="rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs"
+            className="h-9 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-3 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--surface-elevated)]"
           >
             Cancel scan
           </button>
@@ -358,23 +359,25 @@ export default function PairDevicePanel({
       )}
 
       {qrData && (
-        <p className="mt-3 break-all rounded-lg bg-[var(--color-surface-alt)] p-2 font-mono text-xs">
+        <p className="mt-3 break-all rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5 font-mono text-xs text-[var(--text-primary)]">
           Device: {qrData.deviceId}
         </p>
       )}
 
       {message && (
-        <p role="status" className="mt-3 text-xs text-emerald-600">
+        <p role="status" className="mt-3 text-xs font-medium text-[var(--text-success)]">
           {message}
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-3 text-xs text-red-500">
+        <p role="alert" className="mt-3 text-xs font-medium text-[var(--text-error)]">
           {error}
         </p>
       )}
       {bluetoothError && (
-        <p className="mt-3 text-xs text-amber-600">{bluetoothError}</p>
+        <p className="mt-3 text-xs font-medium text-[var(--text-warning)]">
+          {bluetoothError}
+        </p>
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -382,7 +385,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={scanQrCode}
           disabled={busy || cameraOpen}
-          className="rounded-xl border border-[var(--color-border)] px-4 py-2 text-xs font-semibold disabled:opacity-50"
+          className="h-10 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] px-4 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)] disabled:opacity-50"
         >
           Scan pairing QR
         </button>
@@ -390,7 +393,7 @@ export default function PairDevicePanel({
           type="button"
           onClick={connectAndPair}
           disabled={busy || !qrData || Boolean(bluetoothError)}
-          className="rounded-xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] px-4 py-2 text-xs font-semibold text-[var(--text-on-action)] transition disabled:opacity-50"
+          className="h-10 rounded-xl bg-[var(--action-primary)] px-4 text-xs font-semibold text-[var(--text-on-action)] transition hover:bg-[var(--action-primary-hover)] disabled:opacity-50"
         >
           {busy ? "Pairing…" : "Connect and pair"}
         </button>
