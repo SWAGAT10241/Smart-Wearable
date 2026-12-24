@@ -4,6 +4,7 @@ import { useDevices } from "../context/DeviceContext";
 import ChartCard from "../components/charts/ChartCard";
 import LiveMap from "../components/LiveMap";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import ExportReportDialog from "../components/ExportReportDialog";
 import { useTelemetryHistory, HISTORY_RANGES } from "../hooks/useTelemetryHistory";
 import {
   IoShieldOutline,
@@ -16,6 +17,7 @@ import {
   IoCloseOutline,
   IoChevronBackOutline,
   IoChevronForwardOutline,
+  IoDownloadOutline,
 } from "react-icons/io5";
 import { maskDeviceId } from "../utils/masking";
 
@@ -56,10 +58,13 @@ export default function History() {
   const [fallSearchQuery, setFallSearchQuery] = useState("");
   const [pageSize, setPageSize] = useState(10); // 10 | 20 | 50
   const [currentPage, setCurrentPage] = useState(1);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const {
     range,
     setRange,
+    vitals,
+    env,
     falls,
     loading,
     hrPoints,
@@ -181,7 +186,7 @@ export default function History() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Range Selector */}
             <div className="flex rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] p-0.5">
               {HISTORY_RANGES.map((item) => (
@@ -199,6 +204,17 @@ export default function History() {
                 </button>
               ))}
             </div>
+
+            {/* Export Report */}
+            <button
+              type="button"
+              onClick={() => setExportOpen(true)}
+              disabled={!selectedDeviceId}
+              className="flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-[#0E9C8C]/20 px-3 py-1.5 text-xs font-semibold text-[#2DD4BF] shadow-sm transition hover:bg-[#0E9C8C]/30 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <IoDownloadOutline className="h-4 w-4" />
+              <span>Export Report</span>
+            </button>
           </div>
         </div>
 
@@ -668,6 +684,20 @@ export default function History() {
             </div>
           )}
         </div>
+
+        <ExportReportDialog
+          open={exportOpen}
+          onClose={() => setExportOpen(false)}
+          range={range}
+          onRangeChange={setRange}
+          loading={loading}
+          deviceName={selectedDevice?.deviceName || selectedDevice?.name || "TrailGuard Wearable"}
+          deviceId={selectedDevice?.deviceId || ""}
+          vitals={vitals}
+          environment={env}
+          trail={trail}
+          falls={falls}
+        />
       </div>
     </AppLayout>
   );
