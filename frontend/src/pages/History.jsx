@@ -275,7 +275,7 @@ export default function History() {
                 <button
                   type="button"
                   onClick={() => setFocusedFall(null)}
-                  className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] cursor-pointer"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
                 >
                   <span>Focused Incident</span>
                   <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
@@ -370,8 +370,9 @@ export default function History() {
                   <button
                     key={item.label}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => handleRangeChange(item.hours)}
-                    className={`min-h-[38px] rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`min-h-[38px] rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                       isActive
                         ? "border border-teal-500/30 bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -388,10 +389,10 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh telemetry and incident history"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <TbRefresh
-                className={`h-3.5 w-3.5 ${loading ? "animate-spin text-teal-600 dark:text-teal-400" : ""}`}
+                className={`h-3.5 w-3.5 ${loading ? "animate-spin motion-reduce:animate-none text-teal-600 dark:text-teal-400" : ""}`}
                 strokeWidth={1.85}
               />
               <span>Refresh</span>
@@ -464,8 +465,9 @@ export default function History() {
                 <button
                   key={view.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setActiveView(view.id)}
-                  className={`rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  className={`min-h-8 rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                     isSelected
                       ? "border border-teal-500/30 bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                       : "border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -550,7 +552,7 @@ export default function History() {
                       <button
                         type="button"
                         onClick={handleUndoFeedback}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                        className="inline-flex min-h-9 items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
                       >
                         <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
                         <span>Undo</span>
@@ -605,11 +607,12 @@ export default function History() {
                       <button
                         key={chip.id}
                         type="button"
+                        aria-pressed={fallSeverityFilter === chip.id}
                         onClick={() => {
                           setFallSeverityFilter(chip.id);
                           setCurrentPage(1);
                         }}
-                        className={`rounded-[var(--btn-radius)] px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                        className={`min-h-8 rounded-[var(--btn-radius)] px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                           fallSeverityFilter === chip.id ? chip.activeClass : chip.inactiveClass
                         }`}
                       >
@@ -621,11 +624,12 @@ export default function History() {
 
                     <button
                       type="button"
+                      aria-pressed={fallWindowOnly}
                       onClick={() => {
                         setFallWindowOnly((prev) => !prev);
                         setCurrentPage(1);
                       }}
-                      className={`rounded-[var(--btn-radius)] px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                      className={`min-h-8 rounded-[var(--btn-radius)] px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                         fallWindowOnly
                           ? "bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 border border-teal-500/35 font-bold"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -805,7 +809,7 @@ export default function History() {
                                     <button
                                       type="button"
                                       onClick={() => handleLocateFall(fall)}
-                                      className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+                                      className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
                                       title="Focus coordinates on GPS map"
                                     >
                                       <TbNavigation className="h-3 w-3" strokeWidth={1.85} />
@@ -816,7 +820,7 @@ export default function History() {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenTriage(fall)}
-                                    className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 transition-colors hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-[var(--text-on-action)] cursor-pointer"
+                                    className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 transition-colors hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-[var(--text-on-action)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
                                     title="Inspect kinematic risk breakdown and rescue triage"
                                   >
                                     <TbGauge className="h-3 w-3" strokeWidth={1.85} />
@@ -829,7 +833,7 @@ export default function History() {
                                         type="button"
                                         disabled={isUpdating}
                                         onClick={() => handleUpdateFallStatus(fall, "confirmed_false_alarm")}
-                                        className="rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
+                                        className="min-h-8 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] disabled:opacity-50 cursor-pointer"
                                       >
                                         False Alarm
                                       </button>
@@ -837,7 +841,7 @@ export default function History() {
                                         type="button"
                                         disabled={isUpdating}
                                         onClick={() => handleUpdateFallStatus(fall, "resolved")}
-                                        className="rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] disabled:opacity-50 cursor-pointer"
+                                        className="min-h-8 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-1 text-xs font-bold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] disabled:opacity-50 cursor-pointer"
                                       >
                                         Resolve
                                       </button>
@@ -879,11 +883,12 @@ export default function History() {
                           <button
                             key={size}
                             type="button"
+                            aria-pressed={pageSize === size}
                             onClick={() => {
                               setPageSize(size);
                               setCurrentPage(1);
                             }}
-                            className={`rounded-[var(--radius-xs)] px-2 py-0.5 text-xs font-semibold transition cursor-pointer ${
+                            className={`min-h-7 rounded-[var(--radius-xs)] px-2 py-0.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                               pageSize === size
                                 ? "bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 border border-teal-500/30"
                                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -944,8 +949,9 @@ export default function History() {
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={metricFilter === tab.id}
                   onClick={() => setMetricFilter(tab.id)}
-                  className={`rounded-[var(--btn-radius)] border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  className={`min-h-8 rounded-[var(--btn-radius)] border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer ${
                     metricFilter === tab.id
                       ? "border-teal-500/35 bg-[var(--surface-elevated)] text-teal-700 dark:text-teal-300 font-bold"
                       : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
@@ -961,7 +967,7 @@ export default function History() {
                 role="status"
                 className="mb-3 flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
               >
-                <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" />
+                <span className="h-2 w-2 animate-pulse motion-reduce:animate-none rounded-full bg-teal-400" />
                 <span>Syncing {range}h telemetry series and incident records…</span>
               </div>
             )}
