@@ -17,7 +17,9 @@ async function getLatestEnvironment(userId, deviceId) {
   const reading = await EnvironmentReading.findOne({
     userId,
     deviceId: deviceId.toUpperCase(),
-  }).sort({ timestamp: -1 });
+  })
+    .sort({ timestamp: -1 })
+    .lean();
 
   return reading || {};
 }

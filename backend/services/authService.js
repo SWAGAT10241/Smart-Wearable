@@ -71,7 +71,11 @@ async function registerUser(payload) {
   }
 
   const sanitizedEmail = String(email).trim().toLowerCase();
-  const existing = await User.findOne({ email: sanitizedEmail });
+  const existingQuery = User.findOne({ email: sanitizedEmail });
+  const existing =
+    existingQuery && typeof existingQuery.select === "function"
+      ? await existingQuery.select("_id").lean()
+      : await existingQuery;
   if (existing) {
     throw new AppError("Email already registered", 409, "EMAIL_EXISTS");
   }

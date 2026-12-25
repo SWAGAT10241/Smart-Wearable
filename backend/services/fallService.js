@@ -38,7 +38,7 @@ async function getLatestFall(userId, deviceId) {
     query.deviceId = deviceId.toUpperCase();
   }
 
-  const event = await FallEvent.findOne(query).sort({ timestamp: -1 });
+  const event = await FallEvent.findOne(query).sort({ timestamp: -1 }).lean();
   return event || {};
 }
 
