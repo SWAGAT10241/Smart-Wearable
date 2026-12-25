@@ -22,7 +22,7 @@ async function getFalls(userId, deviceId) {
     query.deviceId = deviceId.toUpperCase();
   }
 
-  return FallEvent.find(query).sort({ timestamp: -1 });
+  return FallEvent.find(query).sort({ timestamp: -1 }).lean();
 }
 
 /**

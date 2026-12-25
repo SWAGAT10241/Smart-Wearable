@@ -45,7 +45,9 @@ async function getEnvironmentHistory(userId, deviceId, windowOrHours = 1) {
     userId,
     deviceId: deviceId.toUpperCase(),
     timestamp: { $gte: since, $lte: until },
-  }).sort({ timestamp: 1 });
+  })
+    .sort({ timestamp: 1 })
+    .lean();
 }
 
 /**
