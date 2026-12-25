@@ -1,5 +1,6 @@
 const authService = require("../services/authService");
 const googleOneTapService = require("../services/googleOneTapService");
+const twoFactorService = require("../services/twoFactorService");
 const config = require("../config/env");
 const asyncHandler = require("../utils/asyncHandler");
 
@@ -56,6 +57,21 @@ const getMe = asyncHandler(async (req, res) => {
   res.json({ user });
 });
 
+const setupTwoFactor = asyncHandler(async (req, res) => {
+  const result = await twoFactorService.setupTwoFactor(req.userId);
+  res.json(result);
+});
+
+const enableTwoFactor = asyncHandler(async (req, res) => {
+  const result = await twoFactorService.enableTwoFactor(req.userId, req.body?.code);
+  res.json(result);
+});
+
+const disableTwoFactor = asyncHandler(async (req, res) => {
+  const result = await twoFactorService.disableTwoFactor(req.userId, req.body?.code);
+  res.json(result);
+});
+
 module.exports = {
   register,
   login,
@@ -63,4 +79,7 @@ module.exports = {
   googleOneTap,
   completeProfile,
   getMe,
+  setupTwoFactor,
+  enableTwoFactor,
+  disableTwoFactor,
 };
