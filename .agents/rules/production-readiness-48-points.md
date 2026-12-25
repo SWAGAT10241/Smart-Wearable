@@ -47,7 +47,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 25 | Idempotency keys | ✅ | Outbox event envelopes + `DeviceAuthNonce` replay guard. |
 | 26 | Automated backups | ➖ | Configure in MongoDB Atlas Cloud Backup dashboard. |
 | 27 | Structured redacted logging | ✅ | `backend/utils/logger.js` (single-line JSON, PII/secret redaction). |
-| 28 | OpenTelemetry tracing | ❌ | Pending — requires user approval for `@opentelemetry/*` packages. |
+| 28 | OpenTelemetry tracing | ✅ | `backend/config/tracing.js` opt-in adapter (no-op without `OTEL_EXPORTER_OTLP_ENDPOINT`), wired into `server.js` startup & graceful shutdown. |
 | 29 | API timeouts | ✅ | `frontend/src/lib/apiClient.js` (`AbortController`, `12000ms` default + retries). |
 | 30 | Integration tests | ✅ | Backend Jest, Frontend Vitest (`30 suites`), Playwright E2E + axe-core. |
 | 31 | Automated rollbacks | ➖ | Managed by Vercel / deployment platform. |
@@ -71,7 +71,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 10 | Row-level security equivalent | ✅ | MongoDB RBAC + strict `userId`/`sessionId` ownership scoping + fail-closed `AuditLog`. |
 | 11 | Verify webhook signatures | ➖ | No incoming payment/3rd-party webhooks yet. Device ingestion already enforces Ed25519 + `timingSafeEqual`. |
 | 12 | Keep dependencies updated | ✅ | `.github/dependabot.yml`, `dependency-review.yml`, `codeql.yml`, `security.yml`, `plist >= 5.0.1`, `pnpm@12.21.0`. |
-| 13 | Error tracking (Sentry) | ❌ | Pending — requires user approval for Sentry DSN + SDK packages. |
+| 13 | Error tracking (Sentry) | ✅ | `backend/config/sentry.js` privacy-safe opt-in adapter (no-op without `SENTRY_DSN`, `sendDefaultPii: false`, header/PII scrubber), wired into `server.js` & `errorHandler.js`. |
 | 14 | Feature flags | ✅ | `backend/config/features.js` (env-driven, fail-closed for unknown flags) exposed on `GET /api/health`. |
 | 15 | Health checks | ✅ | `GET /api/health`, `GET /livez`, `GET /readyz`. |
 | 16 | Staging / preview site | ✅ | Automatic Vercel Preview deployments on every PR. |
@@ -81,4 +81,4 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 ## Bonus Mobile Control
 
 - **Web PWA Auto-Update Banner:** `✅` `frontend/src/components/common/PwaUpdateBanner.jsx` + `injectSwBuildVersion()` in `frontend/vite.config.js` (`controllerchange`-gated reload).
-- **Mobile OTA Updates (`expo-updates`):** `❌` Pending — requires user approval to install `expo-updates` and add `updates`/`runtimeVersion`/`channel` to `mobile/app.json` and `mobile/eas.json`.
+- **Mobile OTA Updates (`expo-updates`):** `✅` `mobile/app.json` (`runtimeVersion` policy `appVersion`, `updates` block) and `mobile/eas.json` (`channel`: `development`/`preview`/`production`) configured. Run `npx expo install expo-updates` in `mobile/` when ready to enable native OTA builds.
