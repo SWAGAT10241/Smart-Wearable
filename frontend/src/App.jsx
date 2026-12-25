@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { ThemeProvider } from "./context/ThemeContext";
+import { ToastProvider } from "./context/ToastContext";
 import { AuthProvider } from "./context/AuthContext";
 import { DeviceProvider } from "./context/DeviceContext";
 import { LiveDataProvider } from "./context/LiveDataContext";
@@ -87,7 +88,8 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <AuthProvider>
+        <ToastProvider>
+          <AuthProvider>
           <DeviceProvider>
             <LiveDataProvider>
               <BrowserRouter>
@@ -128,7 +130,8 @@ export default function App() {
               </BrowserRouter>
             </LiveDataProvider>
           </DeviceProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </ToastProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
