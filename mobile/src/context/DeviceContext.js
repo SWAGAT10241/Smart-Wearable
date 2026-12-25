@@ -55,7 +55,9 @@ export function DeviceProvider({
         await saveSelectedDevice(null);
       }
     } catch (error) {
-      console.log("Device loading error:", error);
+      if (typeof __DEV__ !== "undefined" && __DEV__) {
+        console.warn("Device loading error:", error?.message || "unknown");
+      }
       setDevices([]);
     } finally {
       setLoading(false);

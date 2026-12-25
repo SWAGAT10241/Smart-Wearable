@@ -1,4 +1,11 @@
 const twilio = require("twilio");
+const { CircuitBreaker } = require("../utils/circuitBreaker");
+
+const whatsappBreaker = new CircuitBreaker({
+  name: "twilio-whatsapp",
+  failureThreshold: 3,
+  resetTimeoutMs: 30000,
+});
 
 const {
   TWILIO_SID,
@@ -39,15 +46,15 @@ async function sendEmergencyWhatsApp({
     `TRAILGUARD SOS: ${userName} needs help. ` +
     `Location: ${locationText}`;
 
-  const message = await client.messages.create({
-    from: TWILIO_WHATSAPP_FROM,
-    to: `whatsapp:${to}`,
-    body,
-  });
-
-  console.log(
-    `[WhatsApp] Emergency message sent. SID: ${message.sid}`,
+  const message = await whatsappBreaker.execute(() =>
+    client.messages.create({
+      from: TWILIO_WHATSAPP_FROM,
+      to: `whatsapp:${to}`,
+      body,
+    }),
   );
+
+  console.info("emergency_whatsapp_sent", { sid: message.sid });
 
   return {
     success: true,
