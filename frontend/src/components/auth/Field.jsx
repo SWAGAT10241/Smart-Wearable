@@ -10,6 +10,7 @@ import {
 
 export default function Field({
   label,
+  error = "",
   className = "",
   onKeyDown,
   onKeyUp,
@@ -20,6 +21,9 @@ export default function Field({
   const isPassword = props.type === "password";
   const isEmail = props.type === "email";
   const inputType = isPassword && showPassword ? "text" : props.type;
+  const inputId = props.id || props.name;
+  const errorId = error && inputId ? `${inputId}-error` : undefined;
+  const hasError = Boolean(error);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const isEmailValid =
@@ -60,16 +64,23 @@ export default function Field({
         )}
 
         <input
-          id={props.id || props.name}
+          id={inputId}
           {...props}
           type={inputType}
+          aria-invalid={hasError ? "true" : props["aria-invalid"]}
+          aria-describedby={errorId || props["aria-describedby"]}
           onKeyDown={handleKeyDown}
           onKeyUp={handleKeyUp}
           className={`
-            h-[var(--input-height)] w-full rounded-[var(--input-radius)] border border-[var(--color-border)]
+            h-[var(--input-height)] w-full rounded-[var(--input-radius)] border
+            ${
+              hasError
+                ? "border-[var(--border-error)] focus:border-[var(--border-error)] focus:ring-[var(--border-error)]/20"
+                : "border-[var(--color-border)] focus:border-[var(--color-accent)] focus:ring-[var(--color-accent)]/15"
+            }
             bg-[var(--color-surface)] px-[var(--input-padding-x)] text-[15px] text-[var(--color-text)] outline-none
             transition-colors placeholder:text-[var(--color-text-muted)]
-            focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/15
+            focus:ring-2
             disabled:cursor-not-allowed disabled:opacity-60
             ${isEmail || isPassword ? "pl-10" : ""}
             ${isPassword || (isEmail && isEmailValid) ? "pr-11" : ""}
@@ -104,6 +115,16 @@ export default function Field({
           <PiWarning className="text-sm shrink-0" />
           <span>Caps Lock is ON</span>
         </div>
+      )}
+
+      {hasError && (
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-[var(--text-error)]"
+        >
+          {error}
+        </p>
       )}
     </div>
   );

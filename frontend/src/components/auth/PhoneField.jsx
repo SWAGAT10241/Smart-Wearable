@@ -6,10 +6,14 @@ export default function PhoneField({
   name,
   value,
   onChange,
+  error = "",
   placeholder = "Enter phone number",
   defaultCountry = "IN",
   required = false,
 }) {
+  const hasError = Boolean(error);
+  const errorId = hasError && name ? `${name}-error` : undefined;
+
   return (
     <div className="flex w-full flex-col gap-[var(--space-2)]">
       {label && (
@@ -21,7 +25,9 @@ export default function PhoneField({
         </label>
       )}
 
-      <div className="tg-phone-field">
+      <div
+        className={`tg-phone-field ${hasError ? "rounded-[var(--input-radius)] ring-1 ring-[var(--border-error)]" : ""}`}
+      >
         <PhoneInput
           id={name}
           international
@@ -39,8 +45,20 @@ export default function PhoneField({
           }
           placeholder={placeholder}
           required={required}
+          aria-invalid={hasError ? "true" : undefined}
+          aria-describedby={errorId}
         />
       </div>
+
+      {hasError && (
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-[var(--text-error)]"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 }
