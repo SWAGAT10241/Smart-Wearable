@@ -12,6 +12,8 @@ function GhostIllustration() {
         alt="Floating ghost illustration"
         width={202}
         height={248}
+        loading="lazy"
+        decoding="async"
         draggable={false}
         className="h-full w-full object-contain drop-shadow-[0_14px_22px_oklch(0.15_0.02_240/0.16)] dark:drop-shadow-[0_14px_26px_oklch(0.65_0.19_155/0.22)]"
       />
