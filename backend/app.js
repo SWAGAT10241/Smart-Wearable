@@ -5,6 +5,7 @@ const helmet = require("helmet");
 const mongoose = require("mongoose");
 
 const config = require("./config/env");
+const { getFeatureFlags } = require("./config/features");
 require("./config/passport");
 
 const {
@@ -93,6 +94,7 @@ app.get("/api/health", (req, res) => {
     message: "TrailGuard backend running",
     uptime: process.uptime(),
     latency: getLatencySnapshot(),
+    features: getFeatureFlags(),
   });
 });
 
