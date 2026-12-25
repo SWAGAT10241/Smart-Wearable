@@ -63,4 +63,9 @@ router.patch("/complete-profile", protect, authController.completeProfile);
 // GET /api/auth/me
 router.get("/me", protect, authController.getMe);
 
+// TOTP Two-Factor Authentication enrollment routes
+router.post("/2fa/setup", protect, authLimiter, authController.setupTwoFactor);
+router.post("/2fa/enable", protect, authLimiter, authController.enableTwoFactor);
+router.post("/2fa/disable", protect, authLimiter, authController.disableTwoFactor);
+
 module.exports = router;
