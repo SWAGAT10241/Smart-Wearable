@@ -1,3 +1,5 @@
+const { captureException } = require("../config/sentry");
+
 /**
  * Centralized Express Error Handling Middleware.
  */
@@ -28,6 +30,12 @@ const errorHandler = (err, req, res, _next) => {
       meta.code = err.code;
     }
     console.error("request_failed", meta);
+    captureException(err, {
+      requestId: req.requestId || null,
+      route,
+      statusCode,
+      code: err.code || "INTERNAL_ERROR",
+    });
   }
 
   res.status(statusCode).json({
