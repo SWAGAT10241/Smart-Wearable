@@ -1,16 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PiArrowsClockwise, PiX } from "react-icons/pi";
-import { SW_UPDATE_EVENT } from "../../registerServiceWorker";
+import {
+  SW_UPDATE_EVENT,
+  clearPendingSwUpdate,
+  getPendingSwUpdate,
+} from "../../registerServiceWorker";
 
 export default function PwaUpdateBanner() {
-  const [registration, setRegistration] = useState(null);
-  const [visible, setVisible] = useState(false);
+  const [registration, setRegistration] = useState(() => getPendingSwUpdate());
+  const [visible, setVisible] = useState(() => Boolean(getPendingSwUpdate()));
+  const [activating, setActivating] = useState(false);
+  const reloadingRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
+    const existing = getPendingSwUpdate();
+    if (existing) {
+      setRegistration(existing);
+      setVisible(true);
+    }
+
     const handleUpdate = (event) => {
       setRegistration(event.detail?.registration || null);
+      setActivating(false);
       setVisible(true);
     };
 
@@ -21,11 +34,31 @@ export default function PwaUpdateBanner() {
   if (!visible) return null;
 
   const handleRefresh = () => {
+    if (activating) return;
     const waiting = registration?.waiting;
-    if (waiting && typeof waiting.postMessage === "function") {
+    const sw = typeof navigator !== "undefined" ? navigator.serviceWorker : null;
+
+    if (waiting && typeof waiting.postMessage === "function" && sw?.addEventListener) {
+      setActivating(true);
+      const onControllerChange = () => {
+        if (reloadingRef.current) return;
+        reloadingRef.current = true;
+        sw.removeEventListener("controllerchange", onControllerChange);
+        clearPendingSwUpdate();
+        window.location.reload();
+      };
+      sw.addEventListener("controllerchange", onControllerChange);
       waiting.postMessage({ type: "SKIP_WAITING" });
+      return;
     }
+
+    clearPendingSwUpdate();
     window.location.reload();
+  };
+
+  const handleDismiss = () => {
+    clearPendingSwUpdate();
+    setVisible(false);
   };
 
   return (
@@ -36,21 +69,24 @@ export default function PwaUpdateBanner() {
     >
       <PiArrowsClockwise
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-[var(--action-primary)]"
+        className={`h-4 w-4 shrink-0 text-[var(--action-primary)] ${activating ? "animate-spin" : ""}`}
       />
       <p className="min-w-0 flex-1 text-xs font-medium text-[var(--text-primary)]">
-        A new version of TrailGuard is ready.
+        {activating
+          ? "Applying TrailGuard update…"
+          : "A new version of TrailGuard is ready."}
       </p>
       <button
         type="button"
         onClick={handleRefresh}
-        className="inline-flex shrink-0 items-center rounded-[var(--radius-xs)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-on-action)] transition-[background-color,transform] active:scale-[0.98] hover:bg-[var(--action-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
+        disabled={activating}
+        className="inline-flex shrink-0 items-center rounded-[var(--radius-xs)] bg-[var(--action-primary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-on-action)] transition-[background-color,transform] active:scale-[0.98] hover:bg-[var(--action-primary-hover)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
       >
-        Refresh
+        {activating ? "Updating…" : "Refresh"}
       </button>
       <button
         type="button"
-        onClick={() => setVisible(false)}
+        onClick={handleDismiss}
         aria-label="Dismiss update notification"
         className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-[var(--text-secondary)] transition-[color,background-color] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
       >

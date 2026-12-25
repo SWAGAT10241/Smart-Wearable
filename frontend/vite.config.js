@@ -1,9 +1,31 @@
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+function injectSwBuildVersion() {
+  return {
+    name: "trailguard-sw-build-version",
+    apply: "build",
+    writeBundle(options) {
+      const swPath = path.resolve(options.dir || "dist", "sw.js");
+      if (!fs.existsSync(swPath)) return;
+      const buildId = Date.now().toString(36);
+      const source = fs.readFileSync(swPath, "utf8");
+      const updated = source.replace(
+        /const CACHE_NAME = "([^"]+)";/,
+        `const CACHE_NAME = "$1-${buildId}";`,
+      );
+      if (updated !== source) {
+        fs.writeFileSync(swPath, updated, "utf8");
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), injectSwBuildVersion()],
   server: {
     host: true,
     port: 5173,
