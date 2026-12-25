@@ -67,7 +67,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 6 | Global toast messages | ✅ | `frontend/src/context/ToastContext.jsx` (OKLCH, `role="status"`/`role="alert"`, optional Undo action). |
 | 7 | Clear accessible form errors | ✅ | `frontend/src/components/auth/Field.jsx` & `PhoneField.jsx` (`error`, `aria-invalid`, `aria-describedby`, `role="alert"`). |
 | 8 | Undo button | ✅ | `Settings`, `History`, `FallAlertModal`, `DeviceCard`, `TrailReadinessStrip`, and `ToastContext`. |
-| 9 | Two-factor login (2FA) | ⚠️ | Crypto core complete: `backend/utils/totp.js` (RFC 6238, `timingSafeEqual`, `otpauth://`). Remaining: wire `User` model + `/api/auth/2fa/*` endpoints + UI enrollment modal. |
+| 9 | Two-factor login (2FA) | ✅ | RFC 6238 `backend/utils/totp.js`, `User` schema fields, `POST /api/auth/2fa/{setup,enable,disable}`, and polished `TwoFactorCard.jsx` in `Settings.jsx` (plus pure-Rust `totp.rs` + C-ABI FFI). |
 | 10 | Row-level security equivalent | ✅ | MongoDB RBAC + strict `userId`/`sessionId` ownership scoping + fail-closed `AuditLog`. |
 | 11 | Verify webhook signatures | ➖ | No incoming payment/3rd-party webhooks yet. Device ingestion already enforces Ed25519 + `timingSafeEqual`. |
 | 12 | Keep dependencies updated | ✅ | `.github/dependabot.yml`, `dependency-review.yml`, `codeql.yml`, `security.yml`, `plist >= 5.0.1`, `pnpm@12.21.0`. |
@@ -75,6 +75,43 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 14 | Feature flags | ✅ | `backend/config/features.js` (env-driven, fail-closed for unknown flags) exposed on `GET /api/health`. |
 | 15 | Health checks | ✅ | `GET /api/health`, `GET /livez`, `GET /readyz`. |
 | 16 | Staging / preview site | ✅ | Automatic Vercel Preview deployments on every PR. |
+
+---
+
+## Part 3 — 30 Extended Production Controls (`samajhgaya.tech` Reel `DhYU5dTRw6N`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | ⚡ Fast | Browser caching | ✅ | `immutable` `/assets/*` + `must-revalidate` on `/index.html`, `/sw.js`, `/manifest.webmanifest` (`vercel.json`, `nginx.conf`) + `Cache-Control: no-store` on health/livez/readyz & `max-age=60` on `/api/auth/google/config`. |
+| 2 | ⚡ Fast | Parallel API calls | ✅ | `Promise.all` / `Promise.allSettled` in `useDashboardData.js` and `useTelemetryHistory.js` (and `emergencySessionService.js`). |
+| 3 | ⚡ Fast | Virtual scrolling for lists | ⚠️ | Lists use pagination (`10/20/50`) and `.limit()` caps (`20/100/200`); add virtual scrolling only if a single view renders 500+ rows. |
+| 4 | ⚡ Fast | Prevent duplicate API requests | ⚠️ | `useTelemetryHistory.js` uses `requestIdRef` to drop stale responses; optional future upgrade: in-flight `GET` request deduplication map in `apiClient.js`. |
+| 5 | ✨ Looks Good | Error states with retry | ✅ | Non-silent error banners + `Retry` buttons in `Dashboard.jsx`, `History.jsx`, and `ErrorBoundary.jsx`. |
+| 6 | ✨ Looks Good | Feedback on button clicks | ✅ | `disabled`/busy labels, `ToastContext`, copy `Copied` states, and Undo banners across `Settings`, `History`, `LiveLocationCard`, and `TwoFactorCard`. |
+| 7 | ✨ Looks Good | Shared design tokens | ✅ | Strict OKLCH CSS custom properties in `frontend/src/index.css` enforced by CI grep check. |
+| 8 | ✨ Looks Good | Color contrast (WCAG AA) | ✅ | Light/Dark contrast tokens verified by Playwright `@axe-core/playwright` E2E (`frontend-e2e`). |
+| 9 | ✨ Looks Good | Keyboard navigation | ✅ | `Tab`, `Enter`, `Escape` modal close, `⌘K` search, `aria-pressed`, and `focus-visible:ring-2` across controls. |
+| 10 | ✨ Looks Good | Respect reduced motion | ✅ | `@media (prefers-reduced-motion: reduce)` in `frontend/src/index.css` + `motion-reduce:animate-none` classes. |
+| 11 | ✨ Looks Good | Keep scroll position | ⚠️ | Not yet explicitly configured; add route-aware scroll restoration if needed for long `History`/`Docs` lists. |
+| 12 | 🔒 Secure | CSRF protection | ➖ | Primary auth uses `Authorization: Bearer` JWT headers (not cookie-based sessions). Re-add CSRF tokens if moving to cookies. |
+| 13 | 🔒 Secure | CSP headers | ✅ | `helmet()` in `backend/app.js` + security headers in `vercel.json`/`nginx.conf` (tested in `frontend/test/securityHeaders.test.js`). |
+| 14 | 🔒 Secure | Validate inputs on server | ✅ | Strict boundary checks and allowlists across controllers, services, and `deviceAuthMiddleware.js`. |
+| 15 | 🔒 Secure | Rotate refresh tokens | ❌ | Pending — add short-lived access tokens + rotated refresh tokens if moving beyond single JWT Bearer tokens. |
+| 16 | 🔒 Secure | Check upload type and size | ➖ | No user file upload endpoints currently exposed in backend. |
+| 17 | 🔒 Secure | Single-use reset links | ➖ | No password-reset email link endpoint implemented yet (WebSocket tickets & pairing challenges are already single-use + TTL). |
+| 18 | 🔒 Secure | Force HTTPS everywhere | ✅ | `helmet()` HSTS header + HTTPS enforced at Vercel Edge CDN / reverse proxy. |
+| 19 | 📈 Scalable | Autoscaling | ➖ | Infra-level (configure HPA / cloud autoscaler when deployed to K8s/PaaS). |
+| 20 | 📈 Scalable | Database read replicas | ➖ | Infra-level (MongoDB Atlas read replicas when traffic requires). |
+| 21 | 📈 Scalable | Retry with exponential backoff | ✅ | `outboxEventService.js` retry backoff + `apiClient.js` GET retry delays (`DEFAULT_GET_RETRY_DELAYS_MS`). |
+| 22 | 📈 Scalable | Object storage for files | ➖ | No binary/user-upload storage needed yet; static WebP assets served via CDN. |
+| 23 | 📈 Scalable | Partition big tables | ➖ | Ephemeral TTL indexes (`48h` sessions, `60s` WS tickets, nonce TTL) prevent unbounded collection growth. |
+| 24 | 📈 Scalable | Backpressure | ⚠️ | Rate limiters (`rateLimiter.js`) and `.limit()` caps exist; add queue depth limits when adding high-throughput workers. |
+| 25 | 🛟 Reliable | Graceful shutdown | ✅ | `gracefulShutdown` on `SIGINT`, `SIGTERM`, `SIGUSR2`, and `uncaughtException` in `backend/server.js` (closes tracing/HTTP/DB cleanly). |
+| 26 | 🛟 Reliable | React error boundaries | ✅ | `frontend/src/components/common/ErrorBoundary.jsx` wraps the app in `App.jsx`. |
+| 27 | 🛟 Reliable | Dead-letter queue (DLQ) | ⚠️ | `outboxEventService.js` tracks retries; optional future enhancement: move permanently failed events to a dedicated DLQ status/alert. |
+| 28 | 🛟 Reliable | Uptime alerts | ➖ | External monitoring (e.g., UptimeRobot/BetterStack pointed at `/livez` & `/readyz`). |
+| 29 | 🛟 Reliable | Version database migrations | ➖ | Schema-flexible MongoDB with Mongoose models; add `migrate-mongo` only if running breaking backfills. |
+| 30 | 🛟 Reliable | Load test app | ❌ | Pending — add a lightweight `k6` / `autocannon` smoke script targeting `/api/health` and auth routes. |
 
 ---
 
