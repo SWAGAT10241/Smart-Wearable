@@ -12,6 +12,7 @@ import PhoneField from "../components/auth/PhoneField";
 import DeviceCard from "../components/devices/DeviceCard";
 import { DeviceCardSkeleton, PairScannerSkeleton } from "../components/common/Skeleton";
 import Row from "../components/common/InfoRow";
+import TwoFactorCard from "../components/settings/TwoFactorCard";
 import {
   TbAlertTriangle,
   TbArrowBackUp,
@@ -886,6 +887,8 @@ export default function Settings() {
                 </button>
               </div>
             </section>
+
+            <TwoFactorCard initialEnabled={Boolean(user?.twoFactorEnabled)} cardStyle={cardStyle} />
 
             {/* Session & Station Security Card */}
             <section className={cardStyle}>
