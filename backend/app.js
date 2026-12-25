@@ -16,6 +16,10 @@ const { createApiRouter } = require("./routes");
 const notFoundHandler = require("./middleware/notFoundHandler");
 const errorHandler = require("./middleware/errorHandler");
 const requestContextMiddleware = require("./middleware/requestContextMiddleware");
+const {
+  latencyMetricsMiddleware,
+  getLatencySnapshot,
+} = require("./middleware/latencyMetrics");
 const { apiLimiter, authLimiter } = require("./middleware/rateLimiter");
 
 const app = express();
@@ -55,6 +59,7 @@ app.use(
 );
 
 app.use(requestContextMiddleware);
+app.use(latencyMetricsMiddleware);
 
 // JSON body parser with strict size limit and raw body capture for device signatures
 app.use(
@@ -87,6 +92,7 @@ app.get("/api/health", (req, res) => {
     status: "ok",
     message: "TrailGuard backend running",
     uptime: process.uptime(),
+    latency: getLatencySnapshot(),
   });
 });
 
