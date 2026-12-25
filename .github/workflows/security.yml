@@ -2,10 +2,10 @@ name: Security Checks
 
 on:
   pull_request:
-    branches: [main, SWAAS]
+    branches: [main, SWAAS, TrailGuard]
 
   push:
-    branches: [main, SWAAS]
+    branches: [main, SWAAS, TrailGuard]
 
   workflow_dispatch:
 
