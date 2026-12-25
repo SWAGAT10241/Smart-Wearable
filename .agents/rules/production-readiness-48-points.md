@@ -92,7 +92,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 8 | ✨ Looks Good | Color contrast (WCAG AA) | ✅ | Light/Dark contrast tokens verified by Playwright `@axe-core/playwright` E2E (`frontend-e2e`). |
 | 9 | ✨ Looks Good | Keyboard navigation | ✅ | `Tab`, `Enter`, `Escape` modal close, `⌘K` search, `aria-pressed`, and `focus-visible:ring-2` across controls. |
 | 10 | ✨ Looks Good | Respect reduced motion | ✅ | `@media (prefers-reduced-motion: reduce)` in `frontend/src/index.css` + `motion-reduce:animate-none` classes. |
-| 11 | ✨ Looks Good | Keep scroll position | ⚠️ | Not yet explicitly configured; add route-aware scroll restoration if needed for long `History`/`Docs` lists. |
+| 11 | ✨ Looks Good | Keep scroll position | ✅ | `frontend/src/components/common/ScrollManager.jsx` mounted in `App.jsx` preserves `window.scrollY` per route and restores on `POP` navigation while honoring hash links. |
 | 12 | 🔒 Secure | CSRF protection | ➖ | Primary auth uses `Authorization: Bearer` JWT headers (not cookie-based sessions). Re-add CSRF tokens if moving to cookies. |
 | 13 | 🔒 Secure | CSP headers | ✅ | `helmet()` in `backend/app.js` + security headers in `vercel.json`/`nginx.conf` (tested in `frontend/test/securityHeaders.test.js`). |
 | 14 | 🔒 Secure | Validate inputs on server | ✅ | Strict boundary checks and allowlists across controllers, services, and `deviceAuthMiddleware.js`. |
@@ -105,10 +105,10 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 21 | 📈 Scalable | Retry with exponential backoff | ✅ | `outboxEventService.js` retry backoff + `apiClient.js` GET retry delays (`DEFAULT_GET_RETRY_DELAYS_MS`). |
 | 22 | 📈 Scalable | Object storage for files | ➖ | No binary/user-upload storage needed yet; static WebP assets served via CDN. |
 | 23 | 📈 Scalable | Partition big tables | ➖ | Ephemeral TTL indexes (`48h` sessions, `60s` WS tickets, nonce TTL) prevent unbounded collection growth. |
-| 24 | 📈 Scalable | Backpressure | ⚠️ | Rate limiters (`rateLimiter.js`) and `.limit()` caps exist; add queue depth limits when adding high-throughput workers. |
+| 24 | 📈 Scalable | Backpressure | ✅ | `rateLimiter.js`, `.limit()` caps, and `maxQueueSize` backpressure guard (`BACKPRESSURE_LIMIT`) in `OutboxRelay` (`backend/services/outboxEventService.js`). |
 | 25 | 🛟 Reliable | Graceful shutdown | ✅ | `gracefulShutdown` on `SIGINT`, `SIGTERM`, `SIGUSR2`, and `uncaughtException` in `backend/server.js` (closes tracing/HTTP/DB cleanly). |
 | 26 | 🛟 Reliable | React error boundaries | ✅ | `frontend/src/components/common/ErrorBoundary.jsx` wraps the app in `App.jsx`. |
-| 27 | 🛟 Reliable | Dead-letter queue (DLQ) | ⚠️ | `outboxEventService.js` tracks retries; optional future enhancement: move permanently failed events to a dedicated DLQ status/alert. |
+| 27 | 🛟 Reliable | Dead-letter queue (DLQ) | ✅ | `OutboxRelay` (`backend/services/outboxEventService.js`) captures permanently failed events into `deadLetters` (`listDeadLetters()`) and invokes optional `onDeadLetter` callback. |
 | 28 | 🛟 Reliable | Uptime alerts | ➖ | External monitoring (e.g., UptimeRobot/BetterStack pointed at `/livez` & `/readyz`). |
 | 29 | 🛟 Reliable | Version database migrations | ➖ | Schema-flexible MongoDB with Mongoose models; add `migrate-mongo` only if running breaking backfills. |
 | 30 | 🛟 Reliable | Load test app | ✅ | Zero-dependency HTTP smoke load test script `backend/scripts/loadTest.js` (configurable `BASE_URL`, `PATH_TARGET`, `CONCURRENCY`, `TOTAL_REQUESTS`; reports RPS, error rate, `p50Ms`/`p95Ms`/`p99Ms`). |

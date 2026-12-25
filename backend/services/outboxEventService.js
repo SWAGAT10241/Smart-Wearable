@@ -64,9 +64,12 @@ function computeRetryDelayMs(retryCount = 0) {
  * or defaults to an in-memory store for unit tests and local dry runs.
  */
 class OutboxRelay {
-  constructor({ store = null, maxRetries = 5 } = {}) {
+  constructor({ store = null, maxRetries = 5, maxQueueSize = 1000, onDeadLetter = null } = {}) {
     this.maxRetries = maxRetries;
+    this.maxQueueSize = maxQueueSize;
+    this.onDeadLetter = typeof onDeadLetter === "function" ? onDeadLetter : null;
     this.publishedIds = new Set();
+    this.deadLetters = [];
     this.store = store || this.#createMemoryStore();
   }
 
@@ -78,6 +81,13 @@ class OutboxRelay {
           records.set(event.eventId, { ...event });
         }
         return records.get(event.eventId);
+      },
+      countPending() {
+        let count = 0;
+        for (const evt of records.values()) {
+          if (evt.status === "pending") count += 1;
+        }
+        return count;
       },
       listPending(nowMs) {
         return Array.from(records.values()).filter(
@@ -111,8 +121,20 @@ class OutboxRelay {
   }
 
   enqueue(input) {
+    if (
+      typeof this.store.countPending === "function" &&
+      this.store.countPending() >= this.maxQueueSize
+    ) {
+      const err = new Error(`Outbox backpressure: pending queue limit (${this.maxQueueSize}) reached`);
+      err.code = "BACKPRESSURE_LIMIT";
+      throw err;
+    }
     const event = input?.eventId && input?.status === "pending" ? input : createOutboxEvent(input);
     return this.store.enqueue(event);
+  }
+
+  listDeadLetters() {
+    return this.deadLetters.slice();
   }
 
   async flush(publishFn, { now = Date.now() } = {}) {
@@ -141,12 +163,24 @@ class OutboxRelay {
         const nextRetryCount = (event.retryCount || 0) + 1;
         const failedPermanently = nextRetryCount >= this.maxRetries;
         const delayMs = computeRetryDelayMs(event.retryCount || 0);
+        const errorMessage = err?.message || "publish_error";
         await this.store.markRetry(
           event.eventId,
-          err?.message || "publish_error",
+          errorMessage,
           now + delayMs,
           failedPermanently,
         );
+        if (failedPermanently) {
+          const dlqEntry = {
+            ...event,
+            status: "failed",
+            retryCount: nextRetryCount,
+            lastError: String(errorMessage).slice(0, 240),
+            deadLetteredAt: new Date(now).toISOString(),
+          };
+          this.deadLetters.push(dlqEntry);
+          if (this.onDeadLetter) this.onDeadLetter(dlqEntry);
+        }
         retried += 1;
       }
     }

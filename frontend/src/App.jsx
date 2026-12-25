@@ -9,6 +9,7 @@ import { LiveDataProvider } from "./context/LiveDataContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/common/ErrorBoundary";
+import ScrollManager from "./components/common/ScrollManager";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
 import PwaUpdateBanner from "./components/common/PwaUpdateBanner";
 import { registerRouteLoaders, prefetchRoutes } from "./utils/prefetch";
@@ -94,6 +95,7 @@ export default function App() {
           <DeviceProvider>
             <LiveDataProvider>
               <BrowserRouter>
+                <ScrollManager />
                 <SmoothScrollProvider>
                   <Suspense fallback={null}>
                     <FallAlertModal />
