@@ -174,6 +174,23 @@ export const authApi = {
       method: "POST",
       body: payload,
     }),
+  setupTwoFactor: () =>
+    request("/auth/2fa/setup", {
+      method: "POST",
+      auth: true,
+    }),
+  enableTwoFactor: (code) =>
+    request("/auth/2fa/enable", {
+      method: "POST",
+      body: { code },
+      auth: true,
+    }),
+  disableTwoFactor: (code) =>
+    request("/auth/2fa/disable", {
+      method: "POST",
+      body: { code },
+      auth: true,
+    }),
   googleLoginUrl: () => `${API_URL}/auth/google`,
 };
 
