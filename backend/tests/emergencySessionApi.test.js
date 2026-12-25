@@ -380,9 +380,10 @@ describe("Emergency Session API & Real-time Integration", () => {
 
   describe("GET /api/emergency/sessions/active", () => {
     test("returns active emergency sessions for citizen (filtered by userId)", async () => {
-      const populateMock = jest.fn().mockResolvedValue([
+      const leanMock = jest.fn().mockResolvedValue([
         { sessionId: testSessionId, status: "active", userId: mockCurrentUser },
       ]);
+      const populateMock = jest.fn().mockReturnValue({ lean: leanMock });
       mockEmergencySessionFind.mockReturnValue({
         sort: jest.fn().mockReturnValue({
           populate: populateMock,
@@ -404,7 +405,11 @@ describe("Emergency Session API & Real-time Integration", () => {
     test("filters responder lists by assignment", async () => {
       mockCurrentUser = { _id: "responder-id", role: "responder" };
       mockEmergencySessionFind.mockReturnValue({
-        sort: jest.fn().mockReturnValue({ populate: jest.fn().mockResolvedValue([]) }),
+        sort: jest.fn().mockReturnValue({
+          populate: jest.fn().mockReturnValue({
+            lean: jest.fn().mockResolvedValue([]),
+          }),
+        }),
       });
 
       const response = await request(app).get("/api/emergency/sessions/active");
@@ -423,10 +428,11 @@ describe("Emergency Session API & Real-time Integration", () => {
         username: "Rescue Coordinator",
       };
 
-      const populateMock = jest.fn().mockResolvedValue([
+      const leanMock = jest.fn().mockResolvedValue([
         { sessionId: testSessionId, status: "active" },
         { sessionId: "session-2", status: "escalated" },
       ]);
+      const populateMock = jest.fn().mockReturnValue({ lean: leanMock });
       mockEmergencySessionFind.mockReturnValue({
         sort: jest.fn().mockReturnValue({
           populate: populateMock,

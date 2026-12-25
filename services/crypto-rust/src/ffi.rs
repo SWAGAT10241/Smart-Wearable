@@ -151,7 +151,14 @@ pub unsafe extern "C" fn trailguard_verify_totp_sha256(
         Err(_) => return -1,
     };
 
-    if verify_totp_sha256(secret, token, timestamp_seconds, step_seconds, digits, window) {
+    if verify_totp_sha256(
+        secret,
+        token,
+        timestamp_seconds,
+        step_seconds,
+        digits,
+        window,
+    ) {
         1
     } else {
         0
