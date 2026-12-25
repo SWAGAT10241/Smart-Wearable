@@ -329,7 +329,8 @@ async function getActiveSessions(user) {
 
   const sessions = await EmergencySession.find(query)
     .sort({ createdAt: -1 })
-    .populate("userId", "username phoneNumber emergencyContactName emergencyContactPhone");
+    .populate("userId", "username phoneNumber emergencyContactName emergencyContactPhone")
+    .lean();
 
   return sessions;
 }
@@ -641,7 +642,8 @@ async function getSessionAudit(sessionId, user) {
   const entries = await AuditLog.find({ targetResource: `EmergencySession:${sessionId.trim()}` })
     .sort({ timestamp: -1 })
     .limit(200)
-    .populate("actorId", "username email role");
+    .populate("actorId", "username email role")
+    .lean();
 
   return entries;
 }
