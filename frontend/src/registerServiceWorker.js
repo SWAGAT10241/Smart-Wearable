@@ -1,3 +1,5 @@
+export const SW_UPDATE_EVENT = "trailguard:sw-update";
+
 /**
  * Service Worker Registration for TrailGuard PWA.
  * Only registers in production builds; clears stale service workers during Vite dev.
@@ -26,7 +28,11 @@ export function registerServiceWorker() {
                 installingWorker.state === "installed" &&
                 navigator.serviceWorker.controller
               ) {
-                // New service worker installed; ready on next navigation.
+                window.dispatchEvent(
+                  new CustomEvent(SW_UPDATE_EVENT, {
+                    detail: { registration },
+                  }),
+                );
               }
             });
           }
