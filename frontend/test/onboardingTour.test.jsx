@@ -74,7 +74,7 @@ describe("onboardingTour logic & interactive spotlight component", () => {
     });
   });
 
-  it("renders interactive 6-step spotlight tour on /dashboard, supports Next/Skip, and replays via Guide button", () => {
+  it("renders interactive 7-step spotlight tour on /dashboard, supports Next/Skip, and replays via Guide button", () => {
     render(
       <ThemeProvider>
         <MemoryRouter initialEntries={["/dashboard"]}>
@@ -89,17 +89,17 @@ describe("onboardingTour logic & interactive spotlight component", () => {
       screen.getByRole("dialog", { name: /TrailGuard Interactive Control Tour/i })
     ).toBeTruthy();
     expect(screen.getByText(/Wearable Status & Battery Link/i)).toBeTruthy();
-    expect(screen.getByText("1/6")).toBeTruthy();
+    expect(screen.getByText("1/7")).toBeTruthy();
 
     // Advance via Next button -> Step 2
     fireEvent.click(screen.getByRole("button", { name: /^Next$/i }));
-    expect(screen.getByText(/Quick Search \(⌘K\) & Alerts/i)).toBeTruthy();
-    expect(screen.getByText("2/6")).toBeTruthy();
+    expect(screen.getByText(/Real-Time Vitals & Environment Grid/i)).toBeTruthy();
+    expect(screen.getByText("2/7")).toBeTruthy();
 
     // Advance via keyboard ArrowRight -> Step 3
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(screen.getByText(/Real-Time Vitals & Environment Grid/i)).toBeTruthy();
-    expect(screen.getByText("3/6")).toBeTruthy();
+    expect(screen.getByText(/Live Location & Trail Map/i)).toBeTruthy();
+    expect(screen.getByText("3/7")).toBeTruthy();
 
     // Skip closes tour and persists dismissal under scoped user key
     fireEvent.click(screen.getByRole("button", { name: /Skip tour/i }));
@@ -113,7 +113,7 @@ describe("onboardingTour logic & interactive spotlight component", () => {
     expect(
       screen.getByRole("dialog", { name: /TrailGuard Interactive Control Tour/i })
     ).toBeTruthy();
-    expect(screen.getByText("1/6")).toBeTruthy();
+    expect(screen.getByText("1/7")).toBeTruthy();
 
     // Also supports programmatic trigger
     fireEvent.keyDown(window, { key: "Escape" });
