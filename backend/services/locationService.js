@@ -42,7 +42,7 @@ async function getLocationHistory(userId, deviceId, windowOrHours = 24) {
     query.deviceId = deviceId.toUpperCase();
   }
 
-  return LocationReading.find(query).sort({ timestamp: 1 });
+  return LocationReading.find(query).sort({ timestamp: 1 }).lean();
 }
 
 module.exports = {

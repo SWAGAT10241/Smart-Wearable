@@ -17,6 +17,9 @@ const {
 } = require("./realtime/socketManager");
 
 const server = http.createServer(app);
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+server.requestTimeout = 30000;
 initSentry();
 initTracing();
 

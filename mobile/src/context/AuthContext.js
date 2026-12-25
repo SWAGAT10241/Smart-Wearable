@@ -37,7 +37,6 @@ export function AuthProvider({ children }) {
       password,
     });
 
-    console.log("LOGIN RESPONSE:", response);
     const receivedToken = response.token || response.accessToken || response.jwt;
 
     if (!receivedToken) {
