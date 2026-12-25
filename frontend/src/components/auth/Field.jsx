@@ -8,6 +8,8 @@ import {
   PiWarning,
 } from "react-icons/pi";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function Field({
   label,
   error = "",
@@ -25,9 +27,8 @@ export default function Field({
   const errorId = error && inputId ? `${inputId}-error` : undefined;
   const hasError = Boolean(error);
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const isEmailValid =
-    isEmail && Boolean(props.value) && emailRegex.test(String(props.value).trim());
+    isEmail && Boolean(props.value) && EMAIL_REGEX.test(String(props.value).trim());
 
   const handleKeyModifier = (e) => {
     if (isPassword && e.getModifierState) {

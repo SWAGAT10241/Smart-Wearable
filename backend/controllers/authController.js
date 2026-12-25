@@ -25,6 +25,7 @@ const login = asyncHandler(async (req, res) => {
  */
 const getGoogleConfig = asyncHandler(async (_req, res) => {
   const clientId = config.google.clientId || null;
+  res.setHeader("Cache-Control", "public, max-age=60");
   res.json({
     enabled: Boolean(clientId),
     clientId,

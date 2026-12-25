@@ -17,7 +17,9 @@ async function getLatestVitals(userId, deviceId) {
   const reading = await VitalsReading.findOne({
     userId,
     deviceId: deviceId.toUpperCase(),
-  }).sort({ timestamp: -1 });
+  })
+    .sort({ timestamp: -1 })
+    .lean();
 
   return reading || {};
 }
