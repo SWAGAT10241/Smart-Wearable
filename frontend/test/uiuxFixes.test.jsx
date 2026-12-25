@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Sidebar from "../src/components/Sidebar";
 import DashboardHeader from "../src/components/dashboard/DashboardHeader";
@@ -26,7 +26,7 @@ vi.mock("../src/context/DeviceContext", () => ({
 }));
 
 describe("UI/UX bug fixes & dead-feature cleanup", () => {
-  it("opens only a single global SearchModal when Cmd+K or header button is pressed", () => {
+  it("opens only a single global SearchModal when Cmd+K or header button is pressed", async () => {
     render(
       <ThemeProvider>
         <MemoryRouter initialEntries={["/dashboard"]}>
@@ -57,8 +57,10 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
 
     const searchInput = screen.getByPlaceholderText(/Search pages, wearables, or actions/i);
     fireEvent.change(searchInput, { target: { value: "wearables" } });
-    expect(screen.getByText("Pair or Manage Wearables")).toBeTruthy();
-    expect(screen.queryByText("About TrailGuard")).toBeNull();
+    await waitFor(() => {
+      expect(screen.getByText("Pair or Manage Wearables")).toBeTruthy();
+      expect(screen.queryByText("About TrailGuard")).toBeNull();
+    });
   });
 
   it("navigates directly to /register from Landing CTA without blocking overlay", () => {
