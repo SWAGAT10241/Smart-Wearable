@@ -20,6 +20,9 @@ describe("TwoFactorCard", () => {
   });
 
   it("enables and disables TOTP 2FA using verified 6-digit codes", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+
     mockSetup.mockResolvedValue({
       secret: "JBSWY3DPEHPK3PXP",
       otpauthUri: "otpauth://totp/TrailGuard:user@test?secret=JBSWY3DPEHPK3PXP",
@@ -32,6 +35,18 @@ describe("TwoFactorCard", () => {
     fireEvent.click(screen.getByRole("button", { name: /enable 2fa/i }));
     await waitFor(() => {
       expect(screen.getByText("JBSWY3DPEHPK3PXP")).toBeInTheDocument();
+    });
+
+    const appLink = screen.getByRole("link", { name: /open in authenticator app/i });
+    expect(appLink).toHaveAttribute(
+      "href",
+      "otpauth://totp/TrailGuard:user@test?secret=JBSWY3DPEHPK3PXP"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /copy setup key/i }));
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith("JBSWY3DPEHPK3PXP");
+      expect(screen.getByRole("button", { name: /setup key copied/i })).toBeInTheDocument();
     });
 
     const input = screen.getByLabelText(/6-digit authenticator verification code/i);
