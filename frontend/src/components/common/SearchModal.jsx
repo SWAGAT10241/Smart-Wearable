@@ -20,6 +20,7 @@ import { triggerOnboardingTour } from "../../lib/onboardingTour";
 import { useLiveData } from "../../context/LiveDataContext";
 import { useDevices } from "../../context/DeviceContext";
 import { useTheme } from "../../context/ThemeContext";
+import { useDebounce } from "../../hooks/useDebounce";
 
 const CATEGORY_ORDER = [
   "Emergency Alert",
@@ -31,6 +32,7 @@ const CATEGORY_ORDER = [
 export default function SearchModal({ isOpen, onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebounce(query, 150);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const itemRefs = useRef([]);
@@ -196,7 +198,7 @@ export default function SearchModal({ isOpen, onClose }) {
   }, [activeFall, selectedDevice, isDark, navigate, onClose, toggleTheme]);
 
   const filteredItems = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
+    const trimmed = debouncedQuery.trim().toLowerCase();
     if (!trimmed) return allItems;
     return allItems.filter(
       (item) =>
@@ -204,7 +206,7 @@ export default function SearchModal({ isOpen, onClose }) {
         item.description.toLowerCase().includes(trimmed) ||
         item.category.toLowerCase().includes(trimmed),
     );
-  }, [allItems, query]);
+  }, [allItems, debouncedQuery]);
 
   const groupedSections = useMemo(() => {
     const byCategory = new Map();
