@@ -1,4 +1,5 @@
 use crate::packet::TelemetryFrame;
+use crate::totp::verify_totp_sha256;
 use crate::verifier::verify_canonical_request;
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
@@ -121,5 +122,38 @@ pub unsafe extern "C" fn trailguard_free_string(ptr: *mut c_char) {
         unsafe {
             let _ = CString::from_raw(ptr);
         }
+    }
+}
+
+/// C-ABI: Constant-time RFC 6238 TOTP-SHA256 verification.
+/// Returns 1 on valid token, 0 on invalid token, -1 on invalid arguments / error.
+///
+/// # Safety
+/// `secret_ptr` must be valid for `secret_len` bytes and `token_ptr` must be a
+/// NUL-terminated C string valid for the duration of this call.
+#[no_mangle]
+pub unsafe extern "C" fn trailguard_verify_totp_sha256(
+    secret_ptr: *const u8,
+    secret_len: usize,
+    token_ptr: *const c_char,
+    timestamp_seconds: u64,
+    step_seconds: u64,
+    digits: u32,
+    window: i64,
+) -> i32 {
+    if secret_ptr.is_null() || secret_len == 0 || token_ptr.is_null() || digits == 0 || window < 0 {
+        return -1;
+    }
+
+    let secret = unsafe { std::slice::from_raw_parts(secret_ptr, secret_len) };
+    let token = match unsafe { CStr::from_ptr(token_ptr) }.to_str() {
+        Ok(s) => s,
+        Err(_) => return -1,
+    };
+
+    if verify_totp_sha256(secret, token, timestamp_seconds, step_seconds, digits, window) {
+        1
+    } else {
+        0
     }
 }
