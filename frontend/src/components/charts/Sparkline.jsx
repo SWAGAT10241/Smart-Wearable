@@ -13,10 +13,33 @@ export default function Sparkline({
     ? points.map(Number).filter(Number.isFinite)
     : [];
 
-  if (values.length < 2) {
+  if (values.length === 0) {
     return (
-      <div className="flex h-[180px] sm:h-[200px] items-center justify-center font-mono text-xs sm:text-sm text-[var(--color-text-muted)]">
-        Waiting for telemetry samples...
+      <div className="relative flex h-[180px] sm:h-[200px] items-center justify-center overflow-hidden">
+        <svg
+          viewBox="0 0 640 180"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 opacity-60"
+        >
+          {[0.2, 0.5, 0.8].map((pct) => (
+            <line
+              key={pct}
+              x1="0"
+              x2="640"
+              y1={180 * pct}
+              y2={180 * pct}
+              stroke="var(--color-border)"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+            />
+          ))}
+        </svg>
+        <span className="relative rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-1 font-mono text-xs text-[var(--color-text-muted)]">
+          No readings in this window
+        </span>
       </div>
     );
   }
@@ -79,13 +102,23 @@ export default function Sparkline({
     { label: `${formatScaleLabel(scaleMin)}`, yPct: 100 },
   ];
 
-  // Derive SVG polyline coordinates
-  const pointsCoords = values.map((val, idx) => {
-    const x = chartPadLeft + (idx / (values.length - 1)) * chartWidth;
-    const safeVal = Math.min(Math.max(val, scaleMin), scaleMax);
-    const y = 10 + ((scaleMax - safeVal) / range) * (height - 20);
-    return { x, y, val };
-  });
+  // Derive SVG polyline coordinates (single point plots centered with flat reference line)
+  const pointsCoords =
+    values.length === 1
+      ? (() => {
+          const safeVal = Math.min(Math.max(values[0], scaleMin), scaleMax);
+          const y = 10 + ((scaleMax - safeVal) / range) * (height - 20);
+          return [
+            { x: chartPadLeft, y, val: values[0] },
+            { x: chartPadLeft + chartWidth, y, val: values[0] },
+          ];
+        })()
+      : values.map((val, idx) => {
+          const x = chartPadLeft + (idx / (values.length - 1)) * chartWidth;
+          const safeVal = Math.min(Math.max(val, scaleMin), scaleMax);
+          const y = 10 + ((scaleMax - safeVal) / range) * (height - 20);
+          return { x, y, val };
+        });
 
   const pathD = pointsCoords
     .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)

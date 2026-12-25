@@ -6,7 +6,6 @@ import {
   TbChevronRight,
   TbCircleCheck,
   TbClock,
-  TbFilter,
   TbGauge,
   TbMapPin,
   TbNavigation,
@@ -28,7 +27,6 @@ import ActiveRescueQueueModal from "../components/rescue/ActiveRescueQueueModal"
 import HistorySharePanel from "../components/history/HistorySharePanel";
 import { useTelemetryHistory, HISTORY_RANGES } from "../hooks/useTelemetryHistory";
 import { fallsApi } from "../lib/apiClient";
-import { maskDeviceId } from "../utils/masking";
 import {
   isValidCoordinate,
   prepareFallIncidents,
@@ -210,13 +208,13 @@ export default function History() {
       updateFallLocally(fall._id, { status: updated?.status || nextStatus });
       setActionFeedback({
         type: "success",
-        text: `Incident marked as ${nextStatus.replace(/_/g, " ")}.`,
+        text: `Marked as ${nextStatus.replace(/_/g, " ")}.`,
         onUndo: async () => {
           const reverted = await fallsApi.updateStatus(fall._id, previousStatus);
           updateFallLocally(fall._id, { status: reverted?.status || previousStatus });
           setActionFeedback({
             type: "success",
-            text: `Incident restored to ${previousStatus.replace(/_/g, " ")}.`,
+            text: `Restored to ${previousStatus.replace(/_/g, " ")}.`,
           });
         },
       });
@@ -265,7 +263,7 @@ export default function History() {
                   GPS Route & Location Trail
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Recorded GPS waypoints and path ({range}h window)
+                  {trail.length} waypoints · {range}h
                 </p>
               </div>
             </div>
@@ -277,7 +275,7 @@ export default function History() {
                   onClick={() => setFocusedFall(null)}
                   className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-amber-500/60 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-[var(--text-on-action)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
                 >
-                  <span>Focused Incident</span>
+                  <span>Clear focus</span>
                   <TbX className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </button>
               )}
@@ -295,17 +293,11 @@ export default function History() {
               expandedHeight ? "h-[460px]" : "h-[360px] flex-1 min-h-[340px]"
             }`}
           >
-            {mapCenterLocation ? (
-              <LiveMap
-                latitude={mapCenterLocation.latitude}
-                longitude={mapCenterLocation.longitude}
-                trail={trail}
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-xs text-[var(--text-muted)]">
-                No GPS coordinates recorded for this {range}h window.
-              </div>
-            )}
+            <LiveMap
+              latitude={mapCenterLocation?.latitude}
+              longitude={mapCenterLocation?.longitude}
+              trail={trail}
+            />
           </div>
         </div>
       )}
@@ -320,7 +312,7 @@ export default function History() {
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                Incident & Telemetry History
+                History
               </h1>
               {fallStats.unresolved > 0 && (
                 <button
@@ -333,26 +325,16 @@ export default function History() {
                 >
                   <TbAlertTriangle className="h-3.5 w-3.5" strokeWidth={1.85} />
                   <span>
-                    {fallStats.unresolved} Open Incident{fallStats.unresolved > 1 ? "s" : ""}
+                    {fallStats.unresolved} Open
                   </span>
                 </button>
               )}
             </div>
             <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm font-medium text-[var(--text-secondary)]">
               {selectedDevice ? (
-                <>
-                  <span>{selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}</span>
-                  <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {maskDeviceId(selectedDevice.deviceId)}
-                  </span>
-                  <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
-                  <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">
-                    Last {range}h window
-                  </span>
-                </>
+                <span>{selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}</span>
               ) : (
-                <span>No wearable selected</span>
+                <span>Pick a device to view history</span>
               )}
             </p>
           </div>
@@ -362,7 +344,7 @@ export default function History() {
             <div
               className="flex rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-1"
               role="group"
-              aria-label="Telemetry time window"
+              aria-label="Time range"
             >
               {HISTORY_RANGES.map((item) => {
                 const isActive = !customWindow?.from && range === item.hours;
@@ -388,7 +370,7 @@ export default function History() {
               type="button"
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
-              aria-label="Refresh telemetry and incident history"
+              aria-label="Refresh history"
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-default)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <TbRefresh
@@ -415,7 +397,7 @@ export default function History() {
         {activeSnapshotMeta && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-teal-500/30 bg-teal-500/10 px-4 py-2 text-xs text-teal-700 dark:text-teal-400">
             <span>
-              Viewing consented user snapshot ({new Date(activeSnapshotMeta.windowStart).toLocaleDateString()} –{" "}
+              Shared snapshot ({new Date(activeSnapshotMeta.windowStart).toLocaleDateString()} –{" "}
               {new Date(activeSnapshotMeta.windowEnd).toLocaleDateString()})
             </span>
             <button
@@ -423,7 +405,7 @@ export default function History() {
               onClick={refreshHistory}
               className="rounded-[var(--btn-radius)] border border-teal-500/35 px-2.5 py-1 font-semibold hover:bg-teal-500/20 cursor-pointer"
             >
-              Return to Cloud Window
+              Back to live window
             </button>
           </div>
         )}
@@ -453,12 +435,8 @@ export default function History() {
           <div
             className="inline-flex flex-wrap items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-1"
             role="group"
-            aria-label="History view filter"
+            aria-label="Switch view"
           >
-            <span className="px-2 flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)]">
-              <TbFilter className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
-              View:
-            </span>
             {HISTORY_VIEWS.map((view) => {
               const isSelected = activeView === view.id;
               return (
@@ -483,8 +461,8 @@ export default function History() {
             {showIncidents
               ? `${filteredFalls.length} incidents · ${trail.length} waypoints`
               : showLocationOnly
-                ? `${trail.length} GPS waypoints · ${range}h`
-                : `${metricFilter === "vitals" ? "2" : metricFilter === "env" ? "3" : "5"} sensor charts · ${range}h range`}
+                ? `${trail.length} waypoints`
+                : `${metricFilter === "vitals" ? "2" : metricFilter === "env" ? "3" : "5"} charts · ${range}h`}
           </span>
         </div>
 
@@ -505,9 +483,6 @@ export default function History() {
                     <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                       Fall Incidents Timeline
                     </h2>
-                    <p className="text-xs text-[var(--text-secondary)]">
-                      Impact alerts, sensor readings, and resolution status
-                    </p>
                   </div>
                 </div>
 
@@ -634,7 +609,7 @@ export default function History() {
                           ? "bg-[var(--surface-card)] text-teal-700 dark:text-teal-300 border border-teal-500/35 font-bold"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       }`}
-                      title={`Toggle between all recorded incidents and the last ${range}h`}
+                      title={`Show all dates or only the last ${range}h`}
                     >
                       {fallWindowOnly ? `Last ${range}h Only` : "All Time"}
                     </button>
@@ -651,7 +626,7 @@ export default function History() {
                         setFallSearchQuery(e.target.value);
                         setCurrentPage(1);
                       }}
-                      placeholder="Search time, severity, status..."
+                      placeholder="Search incidents..."
                       className="w-full lg:w-52 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] py-1.5 pl-8 pr-8 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]/50"
                     />
                     {fallSearchQuery && (
@@ -692,14 +667,11 @@ export default function History() {
                 ) : falls.length === 0 ? (
                   <div className="flex h-20 flex-col items-center justify-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
                     <TbCircleCheck className="h-5 w-5" strokeWidth={1.85} />
-                    <span>No fall incidents recorded for this device.</span>
+                    <span>No fall incidents recorded.</span>
                   </div>
                 ) : filteredFalls.length === 0 ? (
                   <div className="flex h-24 flex-col items-center justify-center gap-2 text-xs text-[var(--text-muted)]">
-                    <p>
-                      No fall incidents found matching your current{" "}
-                      {fallWindowOnly ? `${range}h window and ` : ""}filters.
-                    </p>
+                    <p>No matching incidents.</p>
                     <button
                       type="button"
                       onClick={resetIncidentFilters}
@@ -810,7 +782,7 @@ export default function History() {
                                       type="button"
                                       onClick={() => handleLocateFall(fall)}
                                       className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
-                                      title="Focus coordinates on GPS map"
+                                      title="Show on map"
                                     >
                                       <TbNavigation className="h-3 w-3" strokeWidth={1.85} />
                                       <span>Locate</span>
@@ -821,7 +793,7 @@ export default function History() {
                                     type="button"
                                     onClick={() => handleOpenTriage(fall)}
                                     className="inline-flex min-h-8 items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 transition-colors hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-[var(--text-on-action)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
-                                    title="Inspect kinematic risk breakdown and rescue triage"
+                                    title="Open triage details"
                                   >
                                     <TbGauge className="h-3 w-3" strokeWidth={1.85} />
                                     <span>Triage</span>
@@ -863,14 +835,14 @@ export default function History() {
                 <div className="mt-3 flex flex-col gap-2.5 border-t border-[var(--border-default)] pt-3 text-xs sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2 text-[var(--text-secondary)]">
                     <span>
-                      Showing <strong className="text-[var(--text-primary)]">{startIndex}–{endIndex}</strong> of{" "}
-                      <strong className="text-[var(--text-primary)]">{filteredFalls.length}</strong> incidents
+                      <strong className="text-[var(--text-primary)]">{startIndex}–{endIndex}</strong> of{" "}
+                      <strong className="text-[var(--text-primary)]">{filteredFalls.length}</strong>
                     </span>
 
                     {pageTimelineSpan && (
                       <div className="flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-teal-500/25 bg-teal-500/10 px-2 py-0.5 text-xs font-medium text-teal-700 dark:text-teal-400">
                         <TbClock className="h-3 w-3" strokeWidth={1.85} />
-                        <span>Timeline: {pageTimelineSpan}</span>
+                        <span>{pageTimelineSpan}</span>
                       </div>
                     )}
                   </div>
@@ -968,7 +940,7 @@ export default function History() {
                 className="mb-3 flex items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
               >
                 <span className="h-2 w-2 animate-pulse motion-reduce:animate-none rounded-full bg-teal-400" />
-                <span>Syncing {range}h telemetry series and incident records…</span>
+                <span>Syncing {range}h data…</span>
               </div>
             )}
 
