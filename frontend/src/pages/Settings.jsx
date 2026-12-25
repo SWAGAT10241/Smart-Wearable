@@ -323,13 +323,13 @@ export default function Settings() {
   const weight = user?.weight != null ? `${user.weight} kg` : "Not provided";
 
   const cardStyle =
-    "rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-[var(--shadow-card)]";
+    "rounded-2xl border border-(--color-border) bg-(--color-surface) p-5 sm:p-6 shadow-(--shadow-card)";
 
   const themeOption = (active) =>
-    `flex-1 rounded-[var(--btn-radius)] border p-4 text-left transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
+    `flex-1 rounded-(--btn-radius) border p-4 text-left transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
       active
         ? "border-teal-400/80 bg-teal-500/15 ring-2 ring-teal-400/20 shadow-xs"
-        : "border-[var(--color-border)] bg-[var(--color-surface-alt)] hover:border-teal-400/40 hover:bg-[var(--color-surface)]"
+        : "border-(--color-border) bg-(--color-surface-alt) hover:border-teal-400/40 hover:bg-(--color-surface)"
     }`;
 
   const tabs = [
@@ -362,23 +362,23 @@ export default function Settings() {
         <header className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-black tracking-tight text-[var(--color-text)] font-sans">
+              <h1 className="text-2xl font-black tracking-tight text-(--color-text) font-sans">
                 Settings
               </h1>
-              <span className="rounded-[var(--radius-sm)] border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
+              <span className="rounded-sm border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-teal-700 dark:text-teal-400 uppercase">
                 Operator Station
               </span>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-[var(--color-text-secondary)] font-medium">
+            <p className="mt-1 text-xs sm:text-sm text-text-secondary font-medium">
               Manage your personal credentials, emergency dispatch parameters, and paired wearables.
             </p>
           </div>
 
           {/* Safety Readiness Progress Pill */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)]">
+          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-sm border border-(--color-border) bg-(--color-surface-alt) px-3 py-1 text-xs font-semibold text-text-secondary">
             <span
               className={`h-2 w-2 rounded-full ${
-                readinessPercent === 100 ? "bg-[var(--status-optimal)]" : "bg-amber-500"
+                readinessPercent === 100 ? "bg-(--status-optimal)" : "bg-amber-500"
               }`}
             />
             <span>
@@ -401,7 +401,7 @@ export default function Settings() {
           <div
             role="alert"
             aria-live="polite"
-            className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300 animate-undo-enter motion-reduce:animate-none"
+            className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300 animate-undo-enter motion-reduce:animate-none"
           >
             <div
               aria-hidden="true"
@@ -417,7 +417,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={cancelPendingUnpair}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-amber-600/40 bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-amber-600/40 bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) cursor-pointer"
             >
               <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Undo Unpair</span>
@@ -429,7 +429,7 @@ export default function Settings() {
         {feedback && (
           <div
             role="alert"
-            className={`relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border p-3.5 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
+            className={`relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border p-3.5 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
               feedback.type === "success"
                 ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
@@ -438,7 +438,7 @@ export default function Settings() {
             {feedback.onUndo && (
               <div
                 aria-hidden="true"
-                className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--action-primary)]"
+                className="animate-undo-drain pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-(--action-primary)"
                 style={{ "--undo-duration": "10s" }}
               />
             )}
@@ -456,7 +456,7 @@ export default function Settings() {
                   type="button"
                   disabled={undoBusy}
                   onClick={handleUndoFeedback}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-(--border-strong) bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) disabled:opacity-60 cursor-pointer"
                 >
                   <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>{undoBusy ? "Undoing…" : feedback.undoLabel || "Undo"}</span>
@@ -465,7 +465,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => setFeedback(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer text-sm font-bold"
+                className="flex h-9 w-9 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) cursor-pointer text-sm font-bold"
                 aria-label="Dismiss message"
               >
                 ×
@@ -476,7 +476,7 @@ export default function Settings() {
 
         {/* Tab Navigation with WAI-ARIA and Keyboard Arrow support */}
         <div
-          className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2 overflow-x-auto"
+          className="flex items-center gap-2 border-b border-(--color-border) pb-2 overflow-x-auto"
           role="tablist"
           aria-label="Settings sections"
         >
@@ -494,20 +494,20 @@ export default function Settings() {
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
-                className={`flex items-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-2 rounded-(--btn-radius) border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? "border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--text-on-action)]"
-                    : "border-transparent text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)]"
+                    ? "border-(--action-primary) bg-(--action-primary) text-(--text-on-action)"
+                    : "border-transparent text-text-secondary hover:border-(--border-strong) hover:text-(--color-text)"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.85} />
                 <span>{tab.label}</span>
                 {tab.badge != null && (
                   <span
-                    className={`ml-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-xs font-mono font-bold ${
+                    className={`ml-0.5 rounded-sm px-2 py-0.5 text-xs font-mono font-bold ${
                       active
-                        ? "bg-[oklch(1_0_0/0.2)] text-[var(--text-on-action)]"
-                        : "bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
+                        ? "bg-[oklch(1_0_0/0.2)] text-(--text-on-action)"
+                        : "bg-(--color-surface-alt) text-text-muted border border-(--color-border)"
                     }`}
                   >
                     {tab.badge}
@@ -529,14 +529,14 @@ export default function Settings() {
             {/* Account Profile Card */}
             <section className={cardStyle}>
               <div className="mb-4 flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                   <TbUser className="h-4 w-4" strokeWidth={1.85} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[var(--color-text)]">
+                  <h2 className="text-base font-bold text-(--color-text)">
                     Operator Account
                   </h2>
-                  <p className="text-xs text-[var(--color-text-secondary)]">
+                  <p className="text-xs text-text-secondary">
                     Identity and authentication credentials
                   </p>
                 </div>
@@ -557,14 +557,14 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                     <TbShieldCheck className="h-4 w-4" strokeWidth={1.85} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[var(--color-text)]">
+                    <h2 className="text-base font-bold text-(--color-text)">
                       Safety & Incident Dispatch
                     </h2>
-                    <p className="text-xs text-[var(--color-text-secondary)]">
+                    <p className="text-xs text-text-secondary">
                       Autonomous notification parameters during fall triage
                     </p>
                   </div>
@@ -652,14 +652,14 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                     <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[var(--color-text)]">
+                    <h2 className="text-base font-bold text-(--color-text)">
                       Pair New Wearable
                     </h2>
-                    <p className="text-xs text-[var(--color-text-secondary)]">
+                    <p className="text-xs text-text-secondary">
                       Connect ESP32-S3 sensor band via Web Bluetooth or QR code
                     </p>
                   </div>
@@ -675,9 +675,9 @@ export default function Settings() {
                 />
               </Suspense>
 
-              <div className="mt-4 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3 text-xs">
+              <div className="mt-4 rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-[var(--color-text-secondary)]">
+                  <span className="font-medium text-text-secondary">
                     Bluetooth link status:
                   </span>
                   <span className="font-mono font-bold uppercase text-teal-400">
@@ -702,35 +702,35 @@ export default function Settings() {
               <section className={cardStyle}>
                 <div className="mb-3 flex items-baseline justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-bold text-[var(--color-text)]">
+                    <h3 className="text-sm font-bold text-(--color-text)">
                       Live Hardware Telemetry
                     </h3>
-                    <p className="text-xs text-[var(--color-text-secondary)]">
+                    <p className="text-xs text-text-secondary">
                       Diagnostic report from active on-body sensor
                     </p>
                   </div>
                   {deviceStatusUpdatedAt && (
-                    <span className="font-mono text-xs text-[var(--color-text-muted)]">
+                    <span className="font-mono text-xs text-text-muted">
                       Sync {new Date(deviceStatusUpdatedAt).toLocaleTimeString()}
                     </span>
                   )}
                 </div>
 
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs pt-1">
-                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Device State</dt>
-                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                  <div className="rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3">
+                    <dt className="text-text-secondary text-xs uppercase font-bold tracking-wider">Device State</dt>
+                    <dd className="mt-1 font-bold text-sm text-(--color-text)">
                       {deviceStatus.deviceState}
                     </dd>
                   </div>
-                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Firmware</dt>
-                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                  <div className="rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3">
+                    <dt className="text-text-secondary text-xs uppercase font-bold tracking-wider">Firmware</dt>
+                    <dd className="mt-1 font-bold text-sm text-(--color-text)">
                       {deviceStatus.firmwareVersion}
                     </dd>
                   </div>
-                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Battery Health</dt>
+                  <div className="rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3">
+                    <dt className="text-text-secondary text-xs uppercase font-bold tracking-wider">Battery Health</dt>
                     <dd className="mt-1 font-bold text-sm text-teal-400">
                       {deviceStatus.batteryHealth === "not_integrated"
                         ? "N/A"
@@ -739,9 +739,9 @@ export default function Settings() {
                           : `${deviceStatus.batteryPercent}%`}
                     </dd>
                   </div>
-                  <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-3">
-                    <dt className="text-[var(--color-text-secondary)] text-xs uppercase font-bold tracking-wider">Edge Risk Engine</dt>
-                    <dd className="mt-1 font-bold text-sm text-[var(--color-text)]">
+                  <div className="rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3">
+                    <dt className="text-text-secondary text-xs uppercase font-bold tracking-wider">Edge Risk Engine</dt>
+                    <dd className="mt-1 font-bold text-sm text-(--color-text)">
                       {deviceStatus.riskEngineStatus}
                     </dd>
                   </div>
@@ -753,14 +753,14 @@ export default function Settings() {
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-[var(--color-text)]">
+                  <h3 className="text-base font-bold text-(--color-text)">
                     Paired Wearables
                   </h3>
-                  <p className="text-xs text-[var(--color-text-secondary)]">
+                  <p className="text-xs text-text-secondary">
                     Authorized sensor bands linked to this account
                   </p>
                 </div>
-                <span className="rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-bold text-teal-400 border border-[var(--color-border)]">
+                <span className="rounded-full bg-(--color-surface-alt) px-2.5 py-0.5 font-mono text-xs font-bold text-teal-400 border border-(--color-border)">
                   {devices.length} {devices.length === 1 ? "device" : "devices"}
                 </span>
               </div>
@@ -771,11 +771,11 @@ export default function Settings() {
                   <DeviceCardSkeleton />
                 </div>
               ) : devices.length === 0 ? (
-                <div className="rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface-alt)] p-6 text-center">
-                  <div className="text-xs font-semibold text-[var(--color-text)]">
+                <div className="rounded-md border border-dashed border-(--color-border) bg-(--color-surface-alt) p-6 text-center">
+                  <div className="text-xs font-semibold text-(--color-text)">
                     No wearables paired yet
                   </div>
-                  <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                  <p className="mt-1 text-xs text-text-secondary">
                     Scan a device above using Web Bluetooth or the QR pairing code to link your first wearable.
                   </p>
                 </div>
@@ -801,10 +801,10 @@ export default function Settings() {
                   <div className="font-mono text-xs font-bold uppercase tracking-wider text-teal-400">
                     Active Primary Sensor
                   </div>
-                  <div className="mt-0.5 text-xs font-bold text-[var(--color-text)] truncate">
+                  <div className="mt-0.5 text-xs font-bold text-(--color-text) truncate">
                     {selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}
                   </div>
-                  <div className="mt-0.5 font-mono text-xs text-[var(--color-text-muted)] truncate">
+                  <div className="mt-0.5 font-mono text-xs text-text-muted truncate">
                     {selectedDevice.deviceId}
                   </div>
                 </div>
@@ -824,10 +824,10 @@ export default function Settings() {
             {/* Appearance Theme Selector Card */}
             <section className={cardStyle}>
               <div className="mb-4">
-                <h2 className="text-base font-bold text-[var(--color-text)]">
+                <h2 className="text-base font-bold text-(--color-text)">
                   Console Theme
                 </h2>
-                <p className="text-xs text-[var(--color-text-secondary)]">
+                <p className="text-xs text-text-secondary">
                   Choose Light, Dark, or follow your device System appearance
                 </p>
               </div>
@@ -840,12 +840,12 @@ export default function Settings() {
                   aria-pressed={theme === "light"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
                       <TbSun className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Light Mode</p>
-                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">High contrast daylight</p>
+                      <p className="text-sm font-bold text-(--color-text) leading-tight">Light Mode</p>
+                      <p className="mt-0.5 text-xs text-text-secondary">High contrast daylight</p>
                     </div>
                   </div>
                 </button>
@@ -857,12 +857,12 @@ export default function Settings() {
                   aria-pressed={theme === "dark"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
                       <TbMoon className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">Dark Mode</p>
-                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">Low light tactical night</p>
+                      <p className="text-sm font-bold text-(--color-text) leading-tight">Dark Mode</p>
+                      <p className="mt-0.5 text-xs text-text-secondary">Low light tactical night</p>
                     </div>
                   </div>
                 </button>
@@ -874,12 +874,12 @@ export default function Settings() {
                   aria-pressed={theme === "system"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-(--color-border) bg-(--color-surface) text-(--color-text)">
                       <TbDeviceDesktop className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[var(--color-text)] leading-tight">System</p>
-                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
+                      <p className="text-sm font-bold text-(--color-text) leading-tight">System</p>
+                      <p className="mt-0.5 text-xs text-text-secondary">
                         Auto · Matches OS ({systemTheme === "dark" ? "Dark" : "Light"})
                       </p>
                     </div>
@@ -893,20 +893,20 @@ export default function Settings() {
             {/* Session & Station Security Card */}
             <section className={cardStyle}>
               <div className="mb-3 flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
                   <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[var(--color-text)]">
+                  <h2 className="text-base font-bold text-(--color-text)">
                     Operator Session
                   </h2>
-                  <p className="text-xs text-[var(--color-text-secondary)]">
+                  <p className="text-xs text-text-secondary">
                     Workstation session security and token cache control
                   </p>
                 </div>
               </div>
 
-              <p className="mb-4 text-xs text-[var(--color-text-secondary)] leading-relaxed">
+              <p className="mb-4 text-xs text-text-secondary leading-relaxed">
                 Ending your session immediately terminates local cryptographic tokens, revokes the single-use ticket buffer, and locks this workstation.
               </p>
 
@@ -936,20 +936,20 @@ export default function Settings() {
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
           />
           <div
-            className="relative z-10 w-full max-w-md rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
+            className="relative z-10 w-full max-w-md rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} />
                 </div>
                 <div>
-                  <h3 id="device-confirm-title" className="text-sm font-bold text-[var(--color-text)]">
+                  <h3 id="device-confirm-title" className="text-sm font-bold text-(--color-text)">
                     {pendingDeviceConfirm.kind === "remove"
                       ? `Unpair ${pendingDeviceConfirm.name}?`
                       : `${pendingDeviceConfirm.nextStatus === "inactive" ? "Deactivate" : "Activate"} ${pendingDeviceConfirm.name}?`}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                  <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                     {pendingDeviceConfirm.kind === "remove"
                       ? "This device will stop telemetry links and emergency alerts until you pair it again."
                       : pendingDeviceConfirm.nextStatus === "inactive"
@@ -964,7 +964,7 @@ export default function Settings() {
                 aria-label="Close confirmation dialog"
                 disabled={confirmBusy}
                 onClick={() => setPendingDeviceConfirm(null)}
-                className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+                className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) transition-colors cursor-pointer"
               >
                 <TbX className="h-4 w-4" strokeWidth={1.85} />
               </button>

@@ -115,10 +115,10 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div
-            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border ${
+            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border ${
               enabled
-                ? "border-[var(--border-success)] bg-[var(--surface-accent)] text-[var(--text-success)]"
-                : "border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]"
+                ? "border-(--border-success) bg-(--surface-accent) text-(--text-success)"
+                : "border-(--border-default) bg-(--surface-elevated) text-(--text-secondary)"
             }`}
           >
             {enabled ? (
@@ -130,11 +130,11 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
           <div>
             <h2
               id="two-factor-heading"
-              className="text-base font-bold text-[var(--text-primary)] leading-snug"
+              className="text-base font-bold text-(--text-primary) leading-snug"
             >
               Two-Factor Authentication (TOTP)
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-0.5 text-xs text-(--text-secondary) leading-relaxed">
               Protect your account with a time-based 6-digit authenticator code
             </p>
           </div>
@@ -142,8 +142,8 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
         <span
           className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide ${
             enabled
-              ? "border-[var(--border-success)] bg-[var(--surface-accent)] text-[var(--text-success)]"
-              : "border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]"
+              ? "border-(--border-success) bg-(--surface-accent) text-(--text-success)"
+              : "border-(--border-default) bg-(--surface-elevated) text-(--text-secondary)"
           }`}
         >
           {enabled ? "ENABLED" : "OFF"}
@@ -153,7 +153,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
       {statusMessage && (
         <p
           role="status"
-          className="mb-4 flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-success)] bg-[var(--surface-accent)] px-3 py-2 text-xs font-medium text-[var(--text-success)]"
+          className="mb-4 flex items-center gap-2 rounded-(--radius-md) border border-(--border-success) bg-(--surface-accent) px-3 py-2 text-xs font-medium text-(--text-success)"
         >
           <TbCircleCheck className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>{statusMessage}</span>
@@ -163,7 +163,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
       {errorMessage && (
         <p
           role="alert"
-          className="mb-4 flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-error)] bg-[var(--surface-error)] px-3 py-2 text-xs font-medium text-[var(--text-error)]"
+          className="mb-4 flex items-center gap-2 rounded-(--radius-md) border border-(--border-error) bg-(--surface-error) px-3 py-2 text-xs font-medium text-(--text-error)"
         >
           <TbAlertTriangle className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>{errorMessage}</span>
@@ -172,7 +172,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
       {!enabled && !setupData && (
         <div className="space-y-4">
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs text-(--text-secondary) leading-relaxed">
             Adds a second verification step at sign-in using Google Authenticator, 1Password, Authy, or Apple Passwords.
           </p>
           <Button
@@ -188,28 +188,28 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
       {!enabled && setupData && (
         <form onSubmit={handleEnable} className="space-y-4">
-          <div className="space-y-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-4">
+          <div className="space-y-3 rounded-(--radius-lg) border border-(--border-default) bg-(--surface-elevated) p-4">
             <div className="flex items-start gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-card)] font-mono text-[11px] font-bold text-[var(--text-primary)] border border-[var(--border-default)]">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--surface-card) font-mono text-[11px] font-bold text-(--text-primary) border border-(--border-default)">
                 1
               </span>
               <div className="min-w-0 flex-1 space-y-2">
-                <p className="text-xs font-semibold text-[var(--text-primary)]">
+                <p className="text-xs font-semibold text-(--text-primary)">
                   Add this setup key to your authenticator app
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <code className="block flex-1 break-all rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-[var(--text-primary)] select-all">
+                  <code className="block flex-1 break-all rounded-sm border border-(--border-default) bg-(--surface-card) px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-(--text-primary) select-all">
                     {setupData.secret}
                   </code>
                   <button
                     type="button"
                     onClick={handleCopySecret}
-                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-(--border-default) bg-(--surface-card) px-3 text-xs font-semibold text-(--text-primary) transition-colors hover:bg-(--surface-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
                     aria-label={copied ? "Setup key copied" : "Copy setup key"}
                   >
                     {copied ? (
                       <>
-                        <TbCheck className="h-3.5 w-3.5 text-[var(--text-success)]" strokeWidth={2.2} />
+                        <TbCheck className="h-3.5 w-3.5 text-(--text-success)" strokeWidth={2.2} />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -223,7 +223,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
                 {setupData.otpauthUri && (
                   <a
                     href={setupData.otpauthUri}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--action-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] rounded-[var(--radius-xs)]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-(--action-primary) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) rounded-xs"
                   >
                     <TbExternalLink className="h-3.5 w-3.5" strokeWidth={1.9} />
                     <span>Open in authenticator app</span>
@@ -232,15 +232,15 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
               </div>
             </div>
 
-            <div className="border-t border-[var(--border-default)] pt-3">
+            <div className="border-t border-(--border-default) pt-3">
               <div className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-card)] font-mono text-[11px] font-bold text-[var(--text-primary)] border border-[var(--border-default)]">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--surface-card) font-mono text-[11px] font-bold text-(--text-primary) border border-(--border-default)">
                   2
                 </span>
                 <div className="flex-1 space-y-2.5">
                   <label
                     htmlFor="totp-enable-code"
-                    className="block text-xs font-semibold text-[var(--text-primary)]"
+                    className="block text-xs font-semibold text-(--text-primary)"
                   >
                     Enter the 6-digit code shown in your app
                   </label>
@@ -256,7 +256,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
                       placeholder="000000"
                       aria-label="6-digit authenticator verification code"
                       aria-invalid={Boolean(errorMessage)}
-                      className="h-10 w-full sm:w-40 rounded-[var(--input-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--action-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--action-primary)]/20"
+                      className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--action-primary) focus:outline-none focus:ring-2 focus:ring-(--action-primary)/20"
                     />
                     <Button type="submit" disabled={busy}>
                       {busy ? "Verifying..." : "Confirm & Enable"}
@@ -279,12 +279,12 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
       {enabled && (
         <div className="space-y-4">
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs text-(--text-secondary) leading-relaxed">
             Your account is protected by TOTP verification. To turn it off, confirm with a current 6-digit code from your authenticator app.
           </p>
           <form
             onSubmit={handleDisable}
-            className="flex flex-col gap-2 border-t border-[var(--border-default)] pt-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-2 border-t border-(--border-default) pt-4 sm:flex-row sm:items-center"
           >
             <input
               type="text"
@@ -296,7 +296,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
               placeholder="000000"
               aria-label="6-digit code to disable 2FA"
               aria-invalid={Boolean(errorMessage)}
-              className="h-10 w-full sm:w-40 rounded-[var(--input-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-error)] focus:outline-none focus:ring-2 focus:ring-[var(--border-error)]/20"
+              className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-error) focus:outline-none focus:ring-2 focus:ring-(--border-error)/20"
             />
             <Button type="submit" variant="danger" disabled={busy} className="w-full sm:w-auto">
               {busy ? "Disabling..." : "Disable 2FA"}
