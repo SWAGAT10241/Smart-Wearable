@@ -7,6 +7,7 @@ const http = require("http");
 const mongoose = require("mongoose");
 const config = require("./config/env");
 const connectDB = require("./config/db");
+const { initSentry } = require("./config/sentry");
 const { app } = require("./app");
 const {
   initWebSocket,
@@ -15,6 +16,7 @@ const {
 } = require("./realtime/socketManager");
 
 const server = http.createServer(app);
+initSentry();
 
 // Attach WebSocket live broadcast server and cross-instance Redis Pub/Sub bridge
 initWebSocket(server);
