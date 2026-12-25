@@ -129,8 +129,15 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
   const resolvedStyleKey =
     stylePref === "auto" ? (isDark ? "dark" : "bright") : stylePref;
 
-  const lat = Number(latitude);
-  const lng = Number(longitude);
+  const hasRawCoords =
+    latitude !== null &&
+    latitude !== undefined &&
+    latitude !== "" &&
+    longitude !== null &&
+    longitude !== undefined &&
+    longitude !== "";
+  const lat = hasRawCoords ? Number(latitude) : NaN;
+  const lng = hasRawCoords ? Number(longitude) : NaN;
   const hasLocation = Number.isFinite(lat) && Number.isFinite(lng);
 
   const position = useMemo(
