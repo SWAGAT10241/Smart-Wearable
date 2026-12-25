@@ -1,4 +1,11 @@
 const twilio = require("twilio");
+const { CircuitBreaker } = require("../utils/circuitBreaker");
+
+const smsBreaker = new CircuitBreaker({
+  name: "twilio-sms",
+  failureThreshold: 3,
+  resetTimeoutMs: 30000,
+});
 
 const { TWILIO_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER } = process.env;
 
@@ -36,13 +43,15 @@ async function sendEmergencySMS({
       ? `https://maps.google.com/?q=${latitude},${longitude}`
       : "Location unavailable");
 
-  const message = await client.messages.create({
-    body,
-    from: TWILIO_PHONE_NUMBER,
-    to,
-  });
+  const message = await smsBreaker.execute(() =>
+    client.messages.create({
+      body,
+      from: TWILIO_PHONE_NUMBER,
+      to,
+    }),
+  );
 
-  console.log(`[SMS] Emergency SMS sent. SID: ${message.sid}`);
+  console.info("emergency_sms_sent", { sid: message.sid });
 
   return {
     success: true,

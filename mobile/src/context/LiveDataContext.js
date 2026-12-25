@@ -58,7 +58,9 @@ export function LiveDataProvider({ children }) {
           : fallsResponse?.falls || [],
       );
     } catch (error) {
-      console.log("Live data error:", error);
+      if (typeof __DEV__ !== "undefined" && __DEV__) {
+        console.warn("Live data error:", error?.message || "unknown");
+      }
     } finally {
       setLoading(false);
     }

@@ -77,7 +77,9 @@ export function useHistoryData(hours = 24, options = {}) {
       );
     } catch (err) {
       if (requestId !== requestSequence.current) return;
-      console.log("History fetch error:", err);
+      if (typeof __DEV__ !== "undefined" && __DEV__) {
+        console.warn("History fetch error:", err?.message || "unknown");
+      }
       setError(err?.message || "Failed to load telemetry history");
     } finally {
       if (requestId === requestSequence.current) setLoading(false);
