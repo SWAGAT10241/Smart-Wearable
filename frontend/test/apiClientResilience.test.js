@@ -53,4 +53,27 @@ describe("apiClient resilience", () => {
       details: { requestId: "req-prod-9988" },
     });
   });
+
+  test("deduplicates concurrent identical in-flight GET requests", async () => {
+    let resolveFetch;
+    const fetchMock = vi.fn().mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveFetch = resolve;
+        }),
+    );
+    globalThis.fetch = fetchMock;
+
+    const p1 = request("/health", { method: "GET" });
+    const p2 = request("/health", { method: "GET" });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    resolveFetch(
+      new Response(JSON.stringify({ status: "ok" }), { status: 200 }),
+    );
+
+    const [r1, r2] = await Promise.all([p1, p2]);
+    expect(r1).toEqual({ status: "ok" });
+    expect(r2).toEqual({ status: "ok" });
+  });
 });

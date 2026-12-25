@@ -36,34 +36,18 @@ export function clearToken() {
 const DEFAULT_TIMEOUT_MS = 12000;
 const DEFAULT_GET_RETRY_DELAYS_MS = [300, 800];
 const RETRYABLE_STATUS_CODES = new Set([502, 503, 504]);
+const inFlightGetRequests = new Map();
 
 function waitMs(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function request(
+async function executeRequest(
   path,
-  {
-    method = "GET",
-    body,
-    auth = false,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
-    retryDelaysMs = DEFAULT_GET_RETRY_DELAYS_MS,
-  } = {},
+  normalizedMethod,
+  headers,
+  { body, timeoutMs, retryDelaysMs },
 ) {
-  const normalizedMethod = String(method || "GET").toUpperCase();
-  const headers = {
-    "Content-Type": "application/json",
-  };
-
-  if (auth) {
-    const token = getToken();
-    if (!token) {
-      throw new ApiError("Authentication required", 401, "UNAUTHENTICATED");
-    }
-    headers.Authorization = `Bearer ${token}`;
-  }
-
   const maxAttempts = normalizedMethod === "GET" ? retryDelaysMs.length + 1 : 1;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
@@ -141,6 +125,54 @@ export async function request(
     503,
     "SERVICE_UNAVAILABLE",
   );
+}
+
+export async function request(
+  path,
+  {
+    method = "GET",
+    body,
+    auth = false,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    retryDelaysMs = DEFAULT_GET_RETRY_DELAYS_MS,
+    dedupe = true,
+  } = {},
+) {
+  const normalizedMethod = String(method || "GET").toUpperCase();
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (auth) {
+    const token = getToken();
+    if (!token) {
+      throw new ApiError("Authentication required", 401, "UNAUTHENTICATED");
+    }
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  if (normalizedMethod === "GET" && dedupe) {
+    const key = `GET:${API_URL}${path}:${headers.Authorization || ""}`;
+    const existing = inFlightGetRequests.get(key);
+    if (existing) {
+      return existing;
+    }
+    const promise = executeRequest(path, normalizedMethod, headers, {
+      body,
+      timeoutMs,
+      retryDelaysMs,
+    }).finally(() => {
+      inFlightGetRequests.delete(key);
+    });
+    inFlightGetRequests.set(key, promise);
+    return promise;
+  }
+
+  return executeRequest(path, normalizedMethod, headers, {
+    body,
+    timeoutMs,
+    retryDelaysMs,
+  });
 }
 
 // ------------------------------------------------------------
