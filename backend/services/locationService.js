@@ -15,7 +15,7 @@ async function getLatestLocation(userId, deviceId) {
     query.deviceId = deviceId.toUpperCase();
   }
 
-  const reading = await LocationReading.findOne(query).sort({ timestamp: -1 });
+  const reading = await LocationReading.findOne(query).sort({ timestamp: -1 }).lean();
   return reading || {};
 }
 

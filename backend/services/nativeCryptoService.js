@@ -8,6 +8,9 @@ const RUST_BIN_PATH = path.resolve(
   "../../services/crypto-rust/target/release/trailguard-crypto"
 );
 
+const BASE64URL_SIG_REGEX = /^[A-Za-z0-9_-]{86}$/;
+const HEX_SIG_REGEX = /^[0-9a-fA-F]{128}$/;
+
 let isNativeAvailable = null;
 
 function checkNativeAvailability() {
@@ -30,8 +33,9 @@ function checkNativeAvailability() {
 }
 
 /**
- * Verifies a canonical SWAAS Ed25519 request signature.
- * Tries the high-performance Rust core first (<50µs), falling back to Node.js crypto.
+ * Verifies a canonical SWAAS Ed25519 request signature in-process via Node.js crypto.
+ * Avoids spawning a child process with execFileSync (which blocks the event loop).
+ * The Rust cdylib/CLI remains available for binary packet unpacking and Go/C FFI callers.
  */
 function verifyCanonicalSignature({
   publicKey,
@@ -53,35 +57,6 @@ function verifyCanonicalSignature({
     bodyHash,
   ].join("\n");
 
-  // Attempt Rust native verification if available
-  if (checkNativeAvailability()) {
-    try {
-      const output = execFileSync(
-        RUST_BIN_PATH,
-        [
-          "verify",
-          publicKey,
-          method.toUpperCase(),
-          requestPath,
-          deviceId,
-          String(timestamp),
-          nonce,
-          bodyHash,
-          signature,
-        ],
-        {
-          encoding: "utf8",
-          timeout: 1000,
-          stdio: ["ignore", "pipe", "ignore"],
-        }
-      );
-      return output.trim() === "VALID";
-    } catch {
-      // Fall through to Node.js crypto verification
-    }
-  }
-
-  // Node.js fallback verification
   try {
     let keyObject;
     try {
@@ -96,9 +71,9 @@ function verifyCanonicalSignature({
 
     let decodedSig;
     try {
-      if (/^[A-Za-z0-9_-]{86}$/.test(signature)) {
+      if (BASE64URL_SIG_REGEX.test(signature)) {
         decodedSig = Buffer.from(signature, "base64url");
-      } else if (/^[0-9a-fA-F]{128}$/.test(signature)) {
+      } else if (HEX_SIG_REGEX.test(signature)) {
         decodedSig = Buffer.from(signature, "hex");
       } else {
         decodedSig = Buffer.from(signature, "base64");
