@@ -1,6 +1,9 @@
 use std::env;
 use std::time::Instant;
 use trailguard_crypto::packet::TelemetryFrame;
+use trailguard_crypto::totp::{
+    generate_totp_sha256, verify_totp_sha256, DEFAULT_DIGITS, DEFAULT_STEP_SECONDS, DEFAULT_WINDOW,
+};
 use trailguard_crypto::verifier::verify_canonical_request;
 
 fn print_usage() {
@@ -9,6 +12,7 @@ fn print_usage() {
     println!("  trailguard-crypto benchmark");
     println!("  trailguard-crypto unpack <hex_packet_56_bytes>");
     println!("  trailguard-crypto verify <public_key> <method> <path> <device_id> <timestamp> <nonce> <body_hash> <signature>");
+    println!("  trailguard-crypto verify-totp <secret> <token> <timestamp_seconds> [step_seconds] [digits] [window]");
 }
 
 fn run_benchmark() {
@@ -104,6 +108,29 @@ fn run_benchmark() {
     println!("      Completed in {:?}", unpack_elapsed);
     println!("      Mean latency: {:.2} ns / unpack", unpack_nanos);
     println!("      Throughput:   {:.0} packets / sec", unpack_throughput);
+
+    println!("\n[3/3] Benchmarking RFC 6238 TOTP-SHA256 verification (10,000 iterations)...");
+    let totp_secret = b"TrailGuard-Rust-Bench-Secret";
+    let totp_ts = 1_700_000_000u64;
+    let totp_code = format!(
+        "{:06}",
+        generate_totp_sha256(totp_secret, totp_ts, DEFAULT_STEP_SECONDS, DEFAULT_DIGITS)
+    );
+    let start_totp = Instant::now();
+    for _ in 0..iterations {
+        assert!(verify_totp_sha256(
+            totp_secret,
+            &totp_code,
+            totp_ts,
+            DEFAULT_STEP_SECONDS,
+            DEFAULT_DIGITS,
+            DEFAULT_WINDOW,
+        ));
+    }
+    let totp_elapsed = start_totp.elapsed();
+    let totp_micros = totp_elapsed.as_micros() as f64 / iterations as f64;
+    println!("      Completed in {:?}", totp_elapsed);
+    println!("      Mean latency: {:.2} µs / verification", totp_micros);
     println!("========================================");
 }
 
@@ -181,6 +208,38 @@ fn main() {
                     eprintln!("Verification error: {}", e);
                     std::process::exit(2);
                 }
+            }
+        }
+        "verify-totp" => {
+            if args.len() < 5 {
+                eprintln!("Error: Required at least 3 arguments: <secret> <token> <timestamp_seconds> [step_seconds] [digits] [window]");
+                std::process::exit(2);
+            }
+            let secret = args[2].as_bytes();
+            let token = &args[3];
+            let ts: u64 = args[4].parse().unwrap_or_else(|_| {
+                eprintln!("Invalid timestamp_seconds");
+                std::process::exit(2);
+            });
+            let step: u64 = args
+                .get(5)
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(DEFAULT_STEP_SECONDS);
+            let digits: u32 = args
+                .get(6)
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(DEFAULT_DIGITS);
+            let window: i64 = args
+                .get(7)
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(DEFAULT_WINDOW);
+
+            if verify_totp_sha256(secret, token, ts, step, digits, window) {
+                println!("VALID");
+                std::process::exit(0);
+            } else {
+                println!("INVALID");
+                std::process::exit(1);
             }
         }
         _ => {
