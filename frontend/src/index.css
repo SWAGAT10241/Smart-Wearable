@@ -103,15 +103,15 @@
   /* Text */
   --text-primary: var(--color-grayscale-900);
   --text-secondary: var(--color-grayscale-600);
-  --text-muted: var(--color-grayscale-400);
+  --text-muted: var(--color-grayscale-500);
   --text-on-action: var(--color-grayscale-00);
   --text-error: var(--color-red-700);
   --text-success: var(--color-primary-700);
 
   /* Actions (Buttons & Controls) */
-  --action-primary: var(--color-primary-500);
-  --action-primary-hover: var(--color-primary-600);
-  --action-primary-pressed: var(--color-primary-700);
+  --action-primary: var(--color-primary-700);
+  --action-primary-hover: var(--color-primary-800);
+  --action-primary-pressed: var(--color-primary-900);
   --action-secondary: var(--color-grayscale-200);
   --action-secondary-hover: var(--color-grayscale-300);
   --action-destructive: var(--color-red-500);
