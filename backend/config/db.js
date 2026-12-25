@@ -2,8 +2,35 @@ const mongoose = require("mongoose");
 
 const DEFAULT_MAX_RETRIES = 5;
 const DEFAULT_INITIAL_DELAY_MS = 1500;
+const DEFAULT_MAX_POOL_SIZE = 25;
+const DEFAULT_MIN_POOL_SIZE = 5;
+const DEFAULT_MAX_IDLE_TIME_MS = 30000;
+const DEFAULT_SERVER_SELECTION_TIMEOUT_MS = 5000;
+const DEFAULT_SOCKET_TIMEOUT_MS = 45000;
 
 let listenersAttached = false;
+
+function parsePositiveInt(value, fallback) {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function getMongoPoolOptions(env = process.env) {
+  const maxPoolSize = parsePositiveInt(env.MONGODB_MAX_POOL_SIZE, DEFAULT_MAX_POOL_SIZE);
+  const rawMinPoolSize = parsePositiveInt(env.MONGODB_MIN_POOL_SIZE, DEFAULT_MIN_POOL_SIZE);
+  const minPoolSize = Math.min(rawMinPoolSize, maxPoolSize);
+
+  return {
+    maxPoolSize,
+    minPoolSize,
+    maxIdleTimeMS: parsePositiveInt(env.MONGODB_MAX_IDLE_TIME_MS, DEFAULT_MAX_IDLE_TIME_MS),
+    serverSelectionTimeoutMS: parsePositiveInt(
+      env.MONGODB_SERVER_SELECTION_TIMEOUT_MS,
+      DEFAULT_SERVER_SELECTION_TIMEOUT_MS,
+    ),
+    socketTimeoutMS: parsePositiveInt(env.MONGODB_SOCKET_TIMEOUT_MS, DEFAULT_SOCKET_TIMEOUT_MS),
+  };
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -44,17 +71,25 @@ async function connectDB({
   uri = process.env.MONGODB_URI,
   maxRetries = DEFAULT_MAX_RETRIES,
   initialDelayMs = DEFAULT_INITIAL_DELAY_MS,
+  options = {},
   mongooseInstance = mongoose,
   sleepFn = sleep,
 } = {}) {
   attachConnectionListeners(mongooseInstance.connection);
 
+  const connectOptions = {
+    ...getMongoPoolOptions(),
+    ...options,
+  };
+
   let attempt = 0;
   while (true) {
     try {
-      await mongooseInstance.connect(uri);
+      await mongooseInstance.connect(uri, connectOptions);
       console.info("mongodb_connected", {
         host: mongooseInstance.connection?.host || "connected",
+        maxPoolSize: connectOptions.maxPoolSize,
+        minPoolSize: connectOptions.minPoolSize,
       });
       return mongooseInstance.connection;
     } catch (err) {
@@ -79,5 +114,7 @@ async function connectDB({
     }
   }
 }
+
+connectDB.getMongoPoolOptions = getMongoPoolOptions;
 
 module.exports = connectDB;

@@ -90,4 +90,43 @@ describe("Production Resilience & Observability", () => {
       infoSpy.mockRestore();
     }
   });
+
+  test("connectDB applies explicit MongoDB connection pool and timeout defaults", async () => {
+    const infoSpy = jest.spyOn(console, "info").mockImplementation(() => {});
+    const connectMock = jest.fn(async () => {});
+    const fakeMongoose = {
+      connection: { host: "mongo-pool.internal", on: jest.fn() },
+      connect: connectMock,
+    };
+
+    try {
+      await connectDB({
+        uri: "mongodb://localhost/test",
+        mongooseInstance: fakeMongoose,
+      });
+
+      expect(connectMock).toHaveBeenCalledWith(
+        "mongodb://localhost/test",
+        expect.objectContaining({
+          maxPoolSize: 25,
+          minPoolSize: 5,
+          maxIdleTimeMS: 30000,
+          serverSelectionTimeoutMS: 5000,
+          socketTimeoutMS: 45000,
+        }),
+      );
+
+      expect(
+        connectDB.getMongoPoolOptions({
+          MONGODB_MAX_POOL_SIZE: "10",
+          MONGODB_MIN_POOL_SIZE: "20",
+        }),
+      ).toMatchObject({
+        maxPoolSize: 10,
+        minPoolSize: 10,
+      });
+    } finally {
+      infoSpy.mockRestore();
+    }
+  });
 });
