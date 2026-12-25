@@ -10,6 +10,7 @@ import { LiveDataProvider } from "./context/LiveDataContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
+import PwaUpdateBanner from "./components/common/PwaUpdateBanner";
 import { registerRouteLoaders, prefetchRoutes } from "./utils/prefetch";
 
 const FallAlertModal = lazy(() => import("./components/FallAlertModal"));
@@ -97,6 +98,7 @@ export default function App() {
                   <Suspense fallback={null}>
                     <FallAlertModal />
                   </Suspense>
+                  <PwaUpdateBanner />
 
                   <Suspense fallback={<RouteLoadingFallback />}>
                     <Routes>
