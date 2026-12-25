@@ -89,6 +89,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/health", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   res.status(200).json({
     status: "ok",
     message: "TrailGuard backend running",
@@ -99,10 +100,12 @@ app.get("/api/health", (req, res) => {
 });
 
 app.get("/livez", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   res.status(200).json({ status: "live" });
 });
 
 app.get("/readyz", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   const isMongoReady = mongoose.connection.readyState === 1;
   res.status(isMongoReady ? 200 : 503).json({
     status: isMongoReady ? "ready" : "not_ready",
