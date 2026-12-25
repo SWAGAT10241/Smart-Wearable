@@ -21,13 +21,13 @@ The backend enforces strict **Controller-Service separation** and adheres to saf
 
 ```text
 backend/
-├── config/              # Frozen, schema-validated configuration (env.js, db.js)
+├── config/              # Frozen, schema-validated config (env.js, db.js pooling, features.js flags)
 ├── controllers/         # Request validation & HTTP dispatching (asyncHandler, AppError)
 ├── services/            # Pure business logic & cryptography (devicePairingService, emergencySessionService)
 ├── routes/              # Thin Express route definitions with rate limiters (authLimiter, telemetryLimiter)
 ├── models/              # Mongoose schemas with automated TTL purge indexes (EmergencySession, WebSocketTicket)
 ├── realtime/            # Session-scoped WebSockets (socketManager.js) & Redis RESP2 Pub/Sub (redisPubSub.js)
-├── middleware/          # Security (deviceAuthMiddleware, authMiddleware, rateLimiter)
+├── middleware/          # Security, rate limiting, and latency metrics (deviceAuthMiddleware, latencyMetrics)
 ├── scripts/             # Authority key generation & device provisioning CLIs
 ├── tests/               # In-memory Jest & security regression test suites
 └── server.js            # HTTP/WebSocket server entry point
@@ -51,6 +51,9 @@ Create a local `backend/.env` file from `.env.example`:
 | `EMERGENCY_DOSSIER_RSA_PRIVATE_KEY` | Optional | RSA private key ($\ge 2048$-bit) for decrypting mobile emergency dossiers |
 | `GOOGLE_CLIENT_ID` | Optional | Google OAuth 2.0 & GIS One Tap client ID |
 | `REDIS_HOST` | Optional | Redis host for cross-instance WebSocket RESP2 Pub/Sub failover (`REDIS_PORT` `6379`, `REDIS_PASSWORD`) |
+| `MONGODB_MAX_POOL_SIZE` | Optional | `25` — Max MongoDB pool connections (`MONGODB_MIN_POOL_SIZE` `5`, clamped `<= max`) |
+| `MONGODB_SERVER_SELECTION_TIMEOUT_MS` | Optional | `5000` — Server selection timeout (`MONGODB_SOCKET_TIMEOUT_MS` `45000`, `MONGODB_MAX_IDLE_TIME_MS` `30000`) |
+| `FEATURE_*` | Optional | Env-driven feature flags (`FEATURE_GOOGLE_ONE_TAP`, `FEATURE_SMS_ALERTS`, `FEATURE_WHATSAPP_ALERTS`, `FEATURE_HISTORY_PULL_REQUESTS`, `FEATURE_BLE_PAIRING`, `FEATURE_DEMO_SIMULATOR`) |
 
 ---
 
@@ -107,6 +110,7 @@ All API endpoints include an `X-Request-ID` correlation header and standardized 
 | **Device Inventory**| `/api/devices` | User device listing, renaming, status updates |
 | **Emergency** | `/api/emergency` | Active sessions, 60s WS tickets (`/ws-ticket`), 6h historical replay |
 | **Telemetry** | `/api/vitals`, `/api/location` | Ephemeral sensor ingestion during active emergency sessions |
+| **Health** | `/api/health`, `/livez`, `/readyz` | Liveness/readiness probes plus rolling `p50`/`p95`/`p99` API latency metrics and active feature flags |
 | **Realtime** | `/live` | Session-scoped WebSockets authenticated via single-use tickets |
 
 ---

@@ -19,7 +19,7 @@
   - `TemperatureGauge.jsx`: Thermal spectrum gradient gauge.
 - **🛡️ Active Incident Monitoring:** Live radar pulse ring indicating continuous 50Hz 3-axis IMU sampling with high-contrast OKLCH severity flags.
 - **📱 Web Bluetooth (BLE) Diagnostics:** Direct browser-to-wearable diagnostic pairing via Web Bluetooth API.
-- **🎫 Secure Real-Time Feed & Readiness UX:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` over `/live`, supports Google Identity Services One Tap login, and guides operators via per-user onboarding, tiered returning re-checks, and safety check-in streaks (`TrailReadinessStrip.jsx`).
+- **🎫 Secure Real-Time Feed, PWA Updates & Accessible UX:** Consumes single-use tickets from `POST /api/emergency/ws-ticket` over `/live`, supports Google Identity Services One Tap login, provides a global accessible `ToastContext` (with Undo actions), `useDebounce` filtering in `SearchModal`, `aria-invalid` / `role="alert"` inline form errors on `Field` & `PhoneField`, WCAG AA contrast tokens across Light/Dark themes, and a build-versioned `PwaUpdateBanner` (auto-stamped `dist/sw.js` + `controllerchange` reload + `must-revalidate` cache headers on Nginx/Vercel).
 
 ---
 
@@ -33,16 +33,16 @@ frontend/
 │   │   ├── app/             # Application shell, navigation, & layout
 │   │   ├── auth/            # AuthCard, PhoneField, login/register forms
 │   │   ├── charts/          # Modular SVG trace charts (LineTrace, GaugeBar, etc.)
-│   │   ├── common/          # OnboardingTour, SearchModal, MiniStats, ErrorBoundary
+│   │   ├── common/          # OnboardingTour, SearchModal, PwaUpdateBanner, MiniStats, ErrorBoundary
 │   │   ├── dashboard/       # DashboardHeader, TrailReadinessStrip, QuickStatsGrid, LiveLocationCard, RecentEventsCard
 │   │   ├── devices/         # Device inventory & pairing panels
 │   │   └── ui/              # Motion3DCard and tactile container widgets
-│   ├── context/             # React Contexts (AuthContext, DeviceContext, LiveDataContext, ThemeContext)
-│   ├── hooks/               # Custom hooks (useDashboardData, useTelemetryHistory, useUpdatedTime)
+│   ├── context/             # React Contexts (AuthContext, DeviceContext, LiveDataContext, ThemeContext, ToastContext)
+│   ├── hooks/               # Custom hooks (useDashboardData, useTelemetryHistory, useUpdatedTime, useDebounce)
 │   ├── lib/                 # REST apiClient, onboardingTour, safetyReadiness, Web BLE clients
 │   ├── pages/               # Route views (Landing, Dashboard, History, Settings, About)
 │   └── utils/               # Formatting, normalization, and metrics calculation
-├── test/                    # Vitest & React Testing Library test suites (24 suites, 87 tests)
+├── test/                    # Vitest & React Testing Library test suites (30 suites)
 ├── e2e/                     # Playwright accessibility (@axe-core/playwright) & E2E specs
 ├── vite.config.js           # Vite 8 configuration with Rollup/Rolldown optimizations
 └── package.json
