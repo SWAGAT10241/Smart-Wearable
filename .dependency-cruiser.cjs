@@ -87,6 +87,7 @@ module.exports = {
       from: {},
       to: {
         couldNotResolve: true,
+        pathNot: "^(@sentry/node|@opentelemetry/(sdk-node|auto-instrumentations-node))$",
       },
     },
   ],
