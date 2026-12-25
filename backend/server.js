@@ -8,6 +8,7 @@ const mongoose = require("mongoose");
 const config = require("./config/env");
 const connectDB = require("./config/db");
 const { initSentry } = require("./config/sentry");
+const { initTracing, shutdownTracing } = require("./config/tracing");
 const { app } = require("./app");
 const {
   initWebSocket,
@@ -17,6 +18,7 @@ const {
 
 const server = http.createServer(app);
 initSentry();
+initTracing();
 
 // Attach WebSocket live broadcast server and cross-instance Redis Pub/Sub bridge
 initWebSocket(server);
@@ -59,6 +61,11 @@ const gracefulShutdown = (signal) => {
   closeClusterPubSub();
   server.close(async () => {
     console.info("server_listeners_closed");
+    try {
+      await shutdownTracing();
+    } catch (err) {
+      console.error("tracing_shutdown_error", { errorType: err?.name || "Error" });
+    }
     try {
       if (mongoose.connection.readyState !== 0) {
         await mongoose.connection.close(false);
