@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { TbArrowLeft, TbCompass, TbMapPin } from "react-icons/tb";
+import { TbArrowLeft, TbCompass } from "react-icons/tb";
 import { useAuth } from "../context/AuthContext";
 import ghostImg from "../assets/images/ghost-404.webp";
 
@@ -75,7 +75,7 @@ export default function NotFound() {
         <div className="mt-9">
           <Link
             to={homeTarget}
-            className="inline-flex min-h-[var(--btn-height)] items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--color-text)] bg-[var(--color-text)] px-7 py-2.5 text-sm sm:text-base font-semibold text-[var(--color-bg)] transition-colors duration-120 hover:bg-transparent hover:text-[var(--color-text)]"
+            className="inline-flex min-h-[var(--btn-height)] items-center justify-center rounded-[var(--btn-radius)] border-[1.5px] border-[var(--color-text)] bg-[var(--color-text)] px-7 py-2.5 text-sm sm:text-base font-semibold text-[var(--color-bg)] transition-colors duration-120 hover:bg-transparent hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
           >
             Find shelter
           </Link>
