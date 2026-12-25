@@ -96,7 +96,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 12 | 🔒 Secure | CSRF protection | ➖ | Primary auth uses `Authorization: Bearer` JWT headers (not cookie-based sessions). Re-add CSRF tokens if moving to cookies. |
 | 13 | 🔒 Secure | CSP headers | ✅ | `helmet()` in `backend/app.js` + security headers in `vercel.json`/`nginx.conf` (tested in `frontend/test/securityHeaders.test.js`). |
 | 14 | 🔒 Secure | Validate inputs on server | ✅ | Strict boundary checks and allowlists across controllers, services, and `deviceAuthMiddleware.js`. |
-| 15 | 🔒 Secure | Rotate refresh tokens | ❌ | Pending — add short-lived access tokens + rotated refresh tokens if moving beyond single JWT Bearer tokens. |
+| 15 | 🔒 Secure | Rotate refresh tokens | ✅ | Zero-dependency `backend/models/RefreshToken.js` (SHA-256 `tokenHash`, `familyId`, TTL index) + `backend/services/refreshTokenService.js` (atomic rotation + replay reuse-detection revoking token family; tested in `refreshTokenService.test.js`). |
 | 16 | 🔒 Secure | Check upload type and size | ➖ | No user file upload endpoints currently exposed in backend. |
 | 17 | 🔒 Secure | Single-use reset links | ➖ | No password-reset email link endpoint implemented yet (WebSocket tickets & pairing challenges are already single-use + TTL). |
 | 18 | 🔒 Secure | Force HTTPS everywhere | ✅ | `helmet()` HSTS header + HTTPS enforced at Vercel Edge CDN / reverse proxy. |
