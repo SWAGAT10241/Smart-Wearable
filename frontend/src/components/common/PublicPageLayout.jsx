@@ -62,7 +62,7 @@ export default function PublicPageLayout({ children, maxWidth = "max-w-3xl" }) {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={isDark ? "Light Mode, switch theme" : "Dark Mode, switch theme"}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--border-strong)] bg-transparent px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer transition-[color,background-color,border-color,transform] active:scale-[0.98] hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--surface-canvas)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
             {isDark ? (

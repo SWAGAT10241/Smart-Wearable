@@ -1085,7 +1085,7 @@ export default function Landing() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={isDark ? "Light Mode, switch theme" : "Dark Mode, switch theme"}
                 className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-transparent bg-transparent px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               >
                 {isDark ? (

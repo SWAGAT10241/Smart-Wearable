@@ -31,7 +31,7 @@ describe("Landing Page", () => {
       </ThemeProvider>
     );
 
-    const toggleButton = screen.getByRole("button", { name: /Toggle Theme/i });
+    const toggleButton = screen.getByRole("button", { name: /(light|dark) mode/i });
     expect(toggleButton).toBeInTheDocument();
 
     // Initial state is dark mode, so button offers LIGHT MODE
