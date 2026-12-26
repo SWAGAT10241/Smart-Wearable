@@ -3,6 +3,8 @@ const config = require("./env");
 const DEFAULT_MAX_POOL_SIZE = 15;
 const DEFAULT_IDLE_TIMEOUT_MS = 30000;
 const DEFAULT_CONNECTION_TIMEOUT_MS = 5000;
+const DEFAULT_STATEMENT_TIMEOUT_MS = 10000;
+const DEFAULT_QUERY_TIMEOUT_MS = 12000;
 
 function parsePositiveInt(value, fallback) {
   const parsed = Number.parseInt(value, 10);
@@ -25,6 +27,14 @@ function getPostgresPoolOptions(env = process.env) {
     connectionTimeoutMillis: parsePositiveInt(
       env.POSTGRES_CONNECTION_TIMEOUT_MS,
       DEFAULT_CONNECTION_TIMEOUT_MS,
+    ),
+    statement_timeout: parsePositiveInt(
+      env.POSTGRES_STATEMENT_TIMEOUT_MS,
+      DEFAULT_STATEMENT_TIMEOUT_MS,
+    ),
+    query_timeout: parsePositiveInt(
+      env.POSTGRES_QUERY_TIMEOUT_MS,
+      DEFAULT_QUERY_TIMEOUT_MS,
     ),
     ssl:
       env.POSTGRES_SSL === "true" || env.NODE_ENV === "production"
@@ -63,6 +73,13 @@ function createPostgresManager({
       return null;
     }
     pool = poolFactory(poolOptions);
+    if (typeof pool.on === "function") {
+      pool.on("error", (err) => {
+        if (process.env.NODE_ENV !== "test") {
+          console.error("postgres_pool_error", { errorType: err?.name || "PostgresError" });
+        }
+      });
+    }
     return pool;
   }
 

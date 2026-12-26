@@ -28,6 +28,8 @@ const REDACTED_KEYS = new Set([
   "privatekey",
 ]);
 
+const MAX_BATCH_SIZE = 100;
+
 function redactPayload(value, depth = 0) {
   if (depth > 6 || value === null || value === undefined) {
     return value;
@@ -95,7 +97,8 @@ function createSearchSinkService({
       return { sent: 0, skipped: true, reason: "unconfigured" };
     }
 
-    const sanitizedEvents = events.map((event) => ({
+    const boundedEvents = events.slice(0, MAX_BATCH_SIZE);
+    const sanitizedEvents = boundedEvents.map((event) => ({
       eventId: event.eventId,
       aggregateType: event.aggregateType,
       aggregateId: event.aggregateId,
