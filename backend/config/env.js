@@ -37,10 +37,20 @@ const config = {
   redis: {
     host: process.env.REDIS_HOST || "",
     port: parseInt(process.env.REDIS_PORT || "6379", 10),
+    username: process.env.REDIS_USERNAME || "",
     password: process.env.REDIS_PASSWORD || "",
+    tls: process.env.REDIS_TLS === "true",
   },
   postgres: {
     uri: process.env.POSTGRES_URI || "",
+    maxPoolSize: parseInt(process.env.POSTGRES_MAX_POOL_SIZE || "15", 10),
+    ssl: process.env.POSTGRES_SSL === "true",
+  },
+  searchSink: {
+    url: process.env.SEARCH_SINK_URL || "",
+    index: process.env.SEARCH_SINK_INDEX || "swaas-events",
+    apiKey: process.env.SEARCH_SINK_API_KEY || "",
+    format: process.env.SEARCH_SINK_FORMAT || "ndjson",
   },
   twilio: {
     accountSid: process.env.TWILIO_SID || "",

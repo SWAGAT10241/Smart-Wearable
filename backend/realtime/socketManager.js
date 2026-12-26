@@ -163,7 +163,9 @@ function initClusterPubSub(redisConfig = config.redis, customBridgeFactory = cre
   clusterBridge = customBridgeFactory({
     host: redisConfig.host,
     port: redisConfig.port || 6379,
+    username: redisConfig.username || "",
     password: redisConfig.password || "",
+    tls: Boolean(redisConfig.tls),
     onMessage: handleClusterMessage,
   });
   return clusterBridge;
