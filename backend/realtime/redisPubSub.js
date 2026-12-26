@@ -3,6 +3,7 @@ const tlsModule = require("tls");
 
 const RECONNECT_MIN_MS = 1000;
 const RECONNECT_MAX_MS = 15000;
+const MAX_FRAME_BUFFER_BYTES = 1024 * 1024; // 1 MiB guard against unbounded frame buffering
 
 /**
  * Encode a Redis command array using RESP2 bulk strings.
@@ -204,6 +205,14 @@ function createRedisPubSubBridge({
     });
 
     socket.on("data", (chunk) => {
+      if (subBuffer.length + chunk.length > MAX_FRAME_BUFFER_BYTES) {
+        subBuffer = Buffer.alloc(0);
+        if (process.env.NODE_ENV !== "test") {
+          console.warn("redis_sub_buffer_overflow_reset");
+        }
+        socket.destroy?.();
+        return;
+      }
       subBuffer = Buffer.concat([subBuffer, chunk]);
       const { messages, rest } = parseRespFrames(subBuffer);
       subBuffer = rest;
