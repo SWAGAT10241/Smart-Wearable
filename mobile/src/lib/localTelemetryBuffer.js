@@ -1,5 +1,7 @@
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const EMERGENCY_WINDOW_MS = 6 * 60 * 60 * 1000;
 const MAX_SAMPLES_PER_KIND = 500;
+const MAX_EMERGENCY_EXPORT_PER_KIND = 100;
 
 /**
  * Local-first 7-day rolling telemetry ring buffer for mobile companion devices.
@@ -78,5 +80,23 @@ export function getBufferStats(deviceId) {
     vitals: buffer.vitals.length,
     environment: buffer.environment.length,
     locations: buffer.locations.length,
+  };
+}
+
+/**
+ * Returns telemetry strictly bounded to the preceding 6-hour emergency window
+ * and capped at 100 readings per sensor type (Invariant 2).
+ */
+export function getEmergencyExportSlice(deviceId, nowMs = Date.now()) {
+  const windowEnd = nowMs;
+  const windowStart = nowMs - EMERGENCY_WINDOW_MS;
+  const slice = getWindowSlice(deviceId, windowStart, windowEnd);
+
+  return {
+    windowStart: new Date(windowStart).toISOString(),
+    windowEnd: new Date(windowEnd).toISOString(),
+    vitals: slice.vitals.slice(-MAX_EMERGENCY_EXPORT_PER_KIND),
+    environment: slice.environment.slice(-MAX_EMERGENCY_EXPORT_PER_KIND),
+    locations: slice.locations.slice(-MAX_EMERGENCY_EXPORT_PER_KIND),
   };
 }
