@@ -1,4 +1,5 @@
 const net = require("net");
+const tlsModule = require("tls");
 
 const RECONNECT_MIN_MS = 1000;
 const RECONNECT_MAX_MS = 15000;
@@ -96,13 +97,20 @@ function createRedisPubSubBridge({
   host,
   port = 6379,
   password = "",
+  username = "",
+  tls = false,
   channel = "trailguard:ws:events",
   onMessage,
-  socketFactory = net.createConnection,
+  socketFactory,
 } = {}) {
   if (!host) {
     return null;
   }
+
+  const defaultSocketFactory = tls
+    ? (opts) => tlsModule.connect({ ...opts, servername: opts.host })
+    : (opts) => net.createConnection(opts);
+  const openSocket = socketFactory || defaultSocketFactory;
 
   let closed = false;
   let subSocket = null;
@@ -110,33 +118,56 @@ function createRedisPubSubBridge({
   let subConnected = false;
   let pubConnected = false;
   let subBuffer = Buffer.alloc(0);
-  let reconnectTimer = null;
-  let retryAttempt = 0;
+  let subReconnectTimer = null;
+  let pubReconnectTimer = null;
+  let subRetryAttempt = 0;
+  let pubRetryAttempt = 0;
 
-  function scheduleReconnect() {
-    if (closed || reconnectTimer) return;
-    retryAttempt += 1;
+  function writeAuth(socket) {
+    if (username && password) {
+      socket.write(encodeRespCommand(["AUTH", username, password]));
+    } else if (password) {
+      socket.write(encodeRespCommand(["AUTH", password]));
+    }
+  }
+
+  function scheduleSubReconnect() {
+    if (closed || subReconnectTimer) return;
+    subRetryAttempt += 1;
     const delay = Math.min(
-      RECONNECT_MIN_MS * Math.pow(2, retryAttempt - 1),
+      RECONNECT_MIN_MS * Math.pow(2, subRetryAttempt - 1),
       RECONNECT_MAX_MS,
     );
-    reconnectTimer = setTimeout(() => {
-      reconnectTimer = null;
+    subReconnectTimer = setTimeout(() => {
+      subReconnectTimer = null;
       connectSubscriber();
     }, delay);
-    reconnectTimer.unref?.();
+    subReconnectTimer.unref?.();
+  }
+
+  function schedulePubReconnect() {
+    if (closed || pubReconnectTimer) return;
+    pubRetryAttempt += 1;
+    const delay = Math.min(
+      RECONNECT_MIN_MS * Math.pow(2, pubRetryAttempt - 1),
+      RECONNECT_MAX_MS,
+    );
+    pubReconnectTimer = setTimeout(() => {
+      pubReconnectTimer = null;
+      connectPublisher();
+    }, delay);
+    pubReconnectTimer.unref?.();
   }
 
   function connectPublisher() {
     if (closed || pubSocket) return;
-    const socket = socketFactory({ host, port });
+    const socket = openSocket({ host, port });
     pubSocket = socket;
 
     socket.on("connect", () => {
       pubConnected = true;
-      if (password) {
-        socket.write(encodeRespCommand(["AUTH", password]));
-      }
+      pubRetryAttempt = 0;
+      writeAuth(socket);
     });
 
     socket.on("data", () => {
@@ -155,21 +186,20 @@ function createRedisPubSubBridge({
       if (pubSocket === socket) {
         pubSocket = null;
       }
+      schedulePubReconnect();
     });
   }
 
   function connectSubscriber() {
     if (closed || subSocket) return;
-    const socket = socketFactory({ host, port });
+    const socket = openSocket({ host, port });
     subSocket = socket;
     subBuffer = Buffer.alloc(0);
 
     socket.on("connect", () => {
       subConnected = true;
-      retryAttempt = 0;
-      if (password) {
-        socket.write(encodeRespCommand(["AUTH", password]));
-      }
+      subRetryAttempt = 0;
+      writeAuth(socket);
       socket.write(encodeRespCommand(["SUBSCRIBE", channel]));
     });
 
@@ -206,7 +236,7 @@ function createRedisPubSubBridge({
       if (subSocket === socket) {
         subSocket = null;
       }
-      scheduleReconnect();
+      scheduleSubReconnect();
     });
   }
 
@@ -234,9 +264,13 @@ function createRedisPubSubBridge({
 
   function close() {
     closed = true;
-    if (reconnectTimer) {
-      clearTimeout(reconnectTimer);
-      reconnectTimer = null;
+    if (subReconnectTimer) {
+      clearTimeout(subReconnectTimer);
+      subReconnectTimer = null;
+    }
+    if (pubReconnectTimer) {
+      clearTimeout(pubReconnectTimer);
+      pubReconnectTimer = null;
     }
     subSocket?.destroy?.();
     pubSocket?.destroy?.();

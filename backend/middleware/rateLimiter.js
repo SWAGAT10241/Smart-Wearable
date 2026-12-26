@@ -101,8 +101,52 @@ const queryLimiter = createLimiter({
   },
 });
 
+/**
+ * Creates a Redis-backed store adapter for express-rate-limit so multiple
+ * backend instances share rate-limit counters consistently.
+ */
+function createRedisRateLimitStore(
+  redisClient,
+  { prefix = "swaas:rl:", windowMs = 15 * 60 * 1000 } = {},
+) {
+  let effectiveWindowMs = windowMs;
+
+  return {
+    init(options) {
+      if (options && Number.isFinite(options.windowMs) && options.windowMs > 0) {
+        effectiveWindowMs = options.windowMs;
+      }
+    },
+
+    async increment(key) {
+      const namespacedKey = `${prefix}${key}`;
+      const result = await redisClient.incrWithExpiry(namespacedKey, effectiveWindowMs);
+      const totalHits = Number(result?.totalHits ?? result?.count ?? 1);
+      const resetTime =
+        result?.resetTime instanceof Date
+          ? result.resetTime
+          : new Date(Date.now() + effectiveWindowMs);
+
+      return { totalHits, resetTime };
+    },
+
+    async decrement(key) {
+      if (typeof redisClient.decr === "function") {
+        await redisClient.decr(`${prefix}${key}`);
+      }
+    },
+
+    async resetKey(key) {
+      if (typeof redisClient.del === "function") {
+        await redisClient.del(`${prefix}${key}`);
+      }
+    },
+  };
+}
+
 module.exports = {
   createLimiter,
+  createRedisRateLimitStore,
   apiLimiter,
   authLimiter,
   telemetryLimiter,

@@ -1,5 +1,6 @@
 const {
   createMemoryCacheStore,
+  createRedisCacheStore,
   createResponseCache,
 } = require("../middleware/responseCache");
 
@@ -67,5 +68,24 @@ describe("responseCache middleware", () => {
     await middleware({ method: "GET", originalUrl: "/api/config" }, getRes, next);
     expect(next).toHaveBeenCalledTimes(2);
     expect(getRes.headers["X-Cache"]).toBe("MISS");
+  });
+
+  test("createRedisCacheStore serializes and namespaces entries for shared Redis caching", async () => {
+    const backing = new Map();
+    const fakeRedis = {
+      async get(key) {
+        return backing.get(key) ?? null;
+      },
+      async set(key, value, ttlMs) {
+        backing.set(key, value);
+        expect(ttlMs).toBeGreaterThanOrEqual(1000);
+      },
+    };
+
+    const store = createRedisCacheStore(fakeRedis, { prefix: "swaas:cache:" });
+    await store.set("GET:/api/health", { status: "ok" }, 5000);
+    expect(backing.has("swaas:cache:GET:/api/health")).toBe(true);
+    expect(await store.get("GET:/api/health")).toEqual({ status: "ok" });
+    expect(await store.get("GET:/api/missing")).toBeNull();
   });
 });
