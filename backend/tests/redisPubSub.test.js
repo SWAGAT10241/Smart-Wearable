@@ -76,6 +76,49 @@ describe("redisPubSub & Multi-Instance WebSocket Failover", () => {
     expect(bridge.isConnected()).toBe(false);
   });
 
+  test("pubSocket reconnects with backoff after close and supports ACL username/password AUTH", () => {
+    jest.useFakeTimers();
+    try {
+      const createdSockets = [];
+      const socketFactory = () => {
+        const sock = new EventEmitter();
+        sock.writes = [];
+        sock.write = jest.fn((chunk) => sock.writes.push(chunk));
+        sock.destroy = jest.fn();
+        createdSockets.push(sock);
+        return sock;
+      };
+
+      const bridge = createRedisPubSubBridge({
+        host: "redis.internal",
+        port: 6380,
+        username: "swaas",
+        password: "secret-pass",
+        socketFactory,
+      });
+
+      const [subSock, pubSock] = createdSockets;
+      subSock.emit("connect");
+      pubSock.emit("connect");
+      expect(pubSock.writes[0]).toContain("swaas");
+      expect(pubSock.writes[0]).toContain("secret-pass");
+      expect(bridge.isConnected()).toBe(true);
+
+      pubSock.emit("close");
+      expect(bridge.isConnected()).toBe(false);
+
+      jest.advanceTimersByTime(1000);
+      expect(createdSockets.length).toBe(3);
+
+      const reconnectedPub = createdSockets[2];
+      reconnectedPub.emit("connect");
+      expect(bridge.isConnected()).toBe(true);
+      bridge.close();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   test("socketManager ignores self-originating cluster messages and forwards remote instance events to owner", () => {
     const client = {
       OPEN: 1,

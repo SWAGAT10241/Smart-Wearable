@@ -87,7 +87,42 @@ function createResponseCache({
   };
 }
 
+/**
+ * Creates a Redis-backed cache store adapter compatible with createResponseCache.
+ * Expects a client providing async `get(key)` and `set(key, value, ttlMs)` methods.
+ */
+function createRedisCacheStore(redisClient, { prefix = "swaas:cache:" } = {}) {
+  return {
+    async get(key) {
+      if (!redisClient || typeof redisClient.get !== "function") {
+        return null;
+      }
+      const raw = await redisClient.get(`${prefix}${key}`);
+      if (raw === null || raw === undefined) {
+        return null;
+      }
+      if (typeof raw === "string") {
+        try {
+          return JSON.parse(raw);
+        } catch {
+          return raw;
+        }
+      }
+      return raw;
+    },
+
+    async set(key, value, ttlMs = DEFAULT_TTL_MS) {
+      if (!redisClient || typeof redisClient.set !== "function") {
+        return;
+      }
+      const serialized = typeof value === "string" ? value : JSON.stringify(value);
+      await redisClient.set(`${prefix}${key}`, serialized, Math.max(1000, ttlMs));
+    },
+  };
+}
+
 module.exports = {
   createMemoryCacheStore,
+  createRedisCacheStore,
   createResponseCache,
 };
