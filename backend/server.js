@@ -7,6 +7,7 @@ const http = require("http");
 const mongoose = require("mongoose");
 const config = require("./config/env");
 const connectDB = require("./config/db");
+const { postgresManager } = require("./config/postgres");
 const { initSentry } = require("./config/sentry");
 const { initTracing, shutdownTracing } = require("./config/tracing");
 const { app } = require("./app");
@@ -46,7 +47,13 @@ server.on("error", (err) => {
 connectDB()
   .then(() => {
     server.listen(config.port, () => {
-      console.info("server_started", { port: config.port, env: config.env });
+      console.info("server_started", {
+        port: config.port,
+        env: config.env,
+        postgresConfigured: postgresManager.isConfigured(),
+        redisConfigured: Boolean(config.redis?.host),
+        searchSinkConfigured: Boolean(config.searchSink?.url),
+      });
       console.info("websocket_ready", { path: "/live" });
     });
   })
@@ -76,6 +83,14 @@ const gracefulShutdown = (signal) => {
       }
     } catch (err) {
       console.error("mongodb_shutdown_error", { errorType: err?.name || "Error" });
+    }
+    try {
+      if (postgresManager.isConfigured()) {
+        await postgresManager.close();
+        console.info("postgres_closed");
+      }
+    } catch (err) {
+      console.error("postgres_shutdown_error", { errorType: err?.name || "Error" });
     }
     process.exit(0);
   });
