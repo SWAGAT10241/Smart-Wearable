@@ -875,7 +875,7 @@ function SarAirborneExtractionSection() {
                 <img
                   src={sarHelicopterImg}
                   alt="Mountain Search and Rescue Helicopter"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"

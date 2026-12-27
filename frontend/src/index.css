@@ -203,8 +203,8 @@
   --radius-card: var(--radius-2xl);          /* Unified primary card radius (20px) */
   --radius-full: 9999px;                     /* 7. Pill: Round badges, circular avatars, status dots */
 
-  /* Mathematical Concentric Curve (floor at 8px so cards with 16-20px padding never collapse to sharp 3px corners) */
-  --radius-card-inner: max(8px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px));
+  /* Mathematical Concentric Curve (R_inner = R_outer - Padding - Border, capped at R_outer / 2, floor 4px) */
+  --radius-card-inner: min(calc(var(--radius-card) / 2), max(4px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px)));
   --radius-inner: var(--radius-card-inner);
 
   /* Unified Semantic Aliases (Zero Collisions Across Codebase) */
@@ -254,6 +254,13 @@
   --font-size-md: 1.0625rem;
   --font-size-stat: 1.75rem;
   --font-size-4xl: 2.25rem;
+
+  /* Leading Scale (Calibrated for tall x-height fonts Inter & JetBrains Mono) */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --leading-mono: 1.45;
 
   /* =========================================================================
      LAYER 4: SEMANTIC COMPONENT & LAYOUT TOKENS (Single Source of Truth)

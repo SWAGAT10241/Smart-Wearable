@@ -29,7 +29,7 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
   $$R_{\text{inner}} = R_{\text{outer}} - \text{Padding} - \text{BorderWidth}$$
   - **Share the Center:** Inner and outer curves must share the exact same focal center of curvature to eliminate pinched, bulging, or awkward corner gaps.
   - **Count the Border:** Always subtract the 1px/2px container border width along with internal padding from the inner radius.
-  - **The Exception:** When $\text{Padding} \ge R_{\text{outer}}$, the inner element is sufficiently far from the corner that it no longer shares the curve center; use clean micro radii ($4\text{px}$–$6\text{px}$) or floating pill badges (`rounded-full`). Never blindly set $R_{\text{inner}} = R_{\text{outer}}$.
+  - **The Cap & Exception:** When $\text{Padding} \ge R_{\text{outer}}$ or gaps are large, stop at half the outer radius ($R_{\text{outer}} / 2$) or use micro radii ($4\text{px}$–$6\text{px}$) or pill badges (`rounded-full`). Never blindly set $R_{\text{inner}} = R_{\text{outer}}$.
 - **Enforcement:**
   - Primary Card $24\text{px}$ with $16\text{px}$ padding $\to$ Inner container $R_{\text{inner}} = 24 - 16 - 1 = 7\text{px} \approx 8\text{px}$ (`rounded-md` / `rounded-lg`).
   - Secondary Card $16\text{px}$ with $10\text{px}$ padding $\to$ Inner icon box $R_{\text{inner}} = 16 - 10 - 1 = 5\text{px} \approx 6\text{px}$ (`rounded-sm` / `rounded-md`).
@@ -42,3 +42,25 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
 ### 8. Restraint Over Opacity Stacking
 - **Rule:** Avoid stacking multiple semi-transparent blur layers (`bg-white/[0.08] backdrop-blur-2xl` inside `bg-black/60`).
 - **Enforcement:** Use clean, solid surface tokens defined in `frontend/src/index.css`.
+
+---
+
+### 9. Leading Formula & Tall x-Height Calibration
+- **Rule:** Control text rhythm using explicit leading tokens (`1.2` display headings, `1.35` card titles, `1.55–1.65` body prose, `1.45` monospace telemetry), compensating manually for typefaces with large x-heights (`Inter`, `JetBrains Mono`).
+- **Enforcement:** Use semantic leading variables (`--leading-tight`, `--leading-snug`, `--leading-normal`, `--leading-relaxed`, `--leading-mono`) in `frontend/src/index.css`.
+
+### 10. Motion Timing & High-Frequency Restraint
+- **Rule:** Respect the Doherty threshold (`<= 400ms`) and keep purposeful UI motion within `100–400ms`. Never animate high-frequency (`100x/day`) controls such as command menus, tab switches, or dense list rows.
+- **Enforcement:** Cap interactive transitions at `duration-120` to `duration-300` (prohibit `duration-700+` on interactive chrome) and honor `prefers-reduced-motion`.
+
+### 11. Surface & Divider Restraint (7 Swaps)
+- **Rule:** Reduce visual line noise by preferring layout spacing (`gap`) and tonal surface shifts (`--surface-card` vs `--surface-elevated`) over nested boxes.
+- **Enforcement:** Keep structural borders to one edge when adjacent, use horizontal-only borders in tables, fade subtle dividers (~8%), align row dividers with text labels rather than icons, reserve focus/selection outlines for active items, and keep form input edges at `>= 3:1` contrast.
+
+### 12. Seven Required UI States
+- **Rule:** Design beyond the happy path across every interactive screen: **Empty**, **Loading**, **Error**, **Success**, **Disabled**, **Offline**, and **Skeleton**.
+- **Enforcement:** Provide next-step guidance in empty/error states, non-blocking offline status (`OfflineBanner`), accessible status feedback (`role="status"` / `role="alert"`), and network-driven skeleton loaders.
+
+### 13. Touch Target Floor & CTA Restraint
+- **Rule:** Mobile touch targets must measure at least `44px` (`min-h-11` / `h-11 w-11` on `<sm` viewports) and avoid competing primary CTAs in the same viewport.
+- **Enforcement:** Audit icon-only buttons, header links, and modal close controls at `390x844` so interactive targets never drop below `44px` on touch screens.

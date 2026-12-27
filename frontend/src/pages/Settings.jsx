@@ -418,7 +418,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={cancelPendingUnpair}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-amber-600/40 bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) cursor-pointer"
+              className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-amber-600/40 bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) cursor-pointer"
             >
               <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Undo Unpair</span>
@@ -457,7 +457,7 @@ export default function Settings() {
                   type="button"
                   disabled={undoBusy}
                   onClick={handleUndoFeedback}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-(--border-strong) bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-(--border-strong) bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) disabled:opacity-60 cursor-pointer"
                 >
                   <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>{undoBusy ? "Undoing…" : feedback.undoLabel || "Undo"}</span>
@@ -466,7 +466,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => setFeedback(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) cursor-pointer text-sm font-bold"
+                className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) cursor-pointer text-sm font-bold"
                 aria-label="Dismiss message"
               >
                 ×
@@ -495,7 +495,7 @@ export default function Settings() {
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
-                className={`flex items-center gap-2 rounded-(--btn-radius) border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex min-h-11 sm:min-h-0 items-center gap-2 rounded-(--btn-radius) border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? "border-(--action-primary) bg-(--action-primary) text-(--text-on-action)"
                     : "border-transparent text-text-secondary hover:border-(--border-strong) hover:text-(--color-text)"
@@ -967,7 +967,7 @@ export default function Settings() {
                 aria-label="Close confirmation dialog"
                 disabled={confirmBusy}
                 onClick={() => setPendingDeviceConfirm(null)}
-                className="flex h-9 w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) transition-colors cursor-pointer"
+                className="flex h-11 w-11 sm:h-9 sm:w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) transition-colors cursor-pointer"
               >
                 <TbX className="h-4 w-4" strokeWidth={1.85} />
               </button>
