@@ -122,7 +122,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 1 | 🔒 Secure | Add a firewall (WAF) | ➖ | Edge/infra layer (Vercel Firewall / Cloudflare WAF in front of API & web). |
 | 2 | 🔒 Secure | Add DDoS protection | ➖ | Edge/infra layer (Vercel Edge / Cloudflare DDoS protection) + app-level `rateLimiter.js`. |
 | 3 | 🔒 Secure | Block SSRF in link requests | ➖ | No user-supplied URL fetch endpoints yet. If added, enforce allowlist + private/loopback IP blocking (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`). |
-| 4 | 🔒 Secure | Encrypt sensitive data fields | ❌ | PII fields (phone, emergency contact, vitals) rely on TLS + Atlas encryption at rest; no app-level AES-256-GCM field encryption yet. |
+| 4 | 🔒 Secure | Encrypt sensitive data fields | ⚠️ | Zero-dependency AES-256-GCM helper `backend/utils/fieldEncryption.js` (`enc:v1:` envelope, random 12-byte IV, auth-tag verification, tested in `fieldEncryption.test.js`) ready; wire into `User`/contact persistence once `FIELD_ENCRYPTION_KEY` is configured in env. |
 | 5 | 🔒 Secure | Use mTLS between services | ➖ | Single backend service today (Postgres uses `rejectUnauthorized` TLS in `backend/config/postgres.js`); adopt mTLS when splitting microservices. |
 | 6 | 🔒 Secure | Use signed URLs that expire | ➖ | No S3/object-storage file downloads yet. Note: WebSocket tickets (`60s` TTL) and pairing challenges already expire and are single-use. |
 | 7 | 🔒 Secure | Give every login error one text | ✅ | `backend/services/authService.js` (`loginUser`) returns uniform `"Invalid email or password"` (`401 INVALID_CREDENTIALS`) for missing input, unknown user, and wrong password. |
@@ -142,7 +142,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 21 | ✨ Premium UI | Add a Ctrl+K command palette | ✅ | `frontend/src/components/common/SearchModal.jsx` with `⌘K` / `Ctrl+K`, debounced search (`useDebounce`), keyboard navigation, and quick actions. |
 | 22 | ✨ Premium UI | Add an onboarding tour | ✅ | `frontend/src/components/common/OnboardingTour.jsx` + `frontend/src/lib/onboardingTour.js` (also triggerable from `SearchModal.jsx`). |
 | 23 | ✨ Premium UI | Hide the advanced options | ⚠️ | Basic settings layout exists in `Settings.jsx`; group diagnostic/advanced controls behind progressive disclosure / collapsible sections where needed. |
-| 24 | ✨ Premium UI | Autosave and restore drafts | ❌ | Forms (profile/emergency settings, notes) do not persist unsaved drafts to `localStorage`/`sessionStorage` yet. |
+| 24 | ✨ Premium UI | Autosave and restore drafts | ⚠️ | Reusable debounced hook `frontend/src/hooks/useDraftAutosave.js` (auto-strips sensitive keys, safe storage fallback, tested in `frontend/test/useDraftAutosave.test.js`) ready; wire into `Settings.jsx` / profile forms in follow-up PR. |
 | 25 | ✨ Premium UI | Break long forms into steps | ❌ | Registration/profile completion and settings forms render as single views; split long flows into stepped wizards if friction increases. |
 | 26 | ✨ Premium UI | Add filters to search | ⚠️ | `SearchModal.jsx` supports text query + category grouping; add filter chips/tags (e.g. severity/status/date) in `History.jsx` & command palette as data grows. |
 | 27 | ✨ Premium UI | Add deep links to every screen | ⚠️ | 18 lazy-loaded routes exist in `App.jsx` with `ScrollManager.jsx`; ensure tab/filter/session state (e.g. `Settings` tabs, `History` snapshots) syncs to URL query params. |
