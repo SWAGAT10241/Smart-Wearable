@@ -88,4 +88,77 @@ describe("responseCache middleware", () => {
     expect(await store.get("GET:/api/health")).toEqual({ status: "ok" });
     expect(await store.get("GET:/api/missing")).toBeNull();
   });
+
+  test("coalesces concurrent cache misses (single-flight) and serves X-Cache COALESCED", async () => {
+    const store = createMemoryCacheStore();
+    const middleware = createResponseCache({ store, ttlMs: 5000 });
+    const next = jest.fn();
+
+    const req = { method: "GET", originalUrl: "/api/public/summary" };
+    const leaderRes = createMockRes();
+    const followerRes1 = createMockRes();
+    const followerRes2 = createMockRes();
+
+    await middleware(req, leaderRes, next);
+    expect(next).toHaveBeenCalledTimes(1);
+    expect(leaderRes.headers["X-Cache"]).toBe("MISS");
+
+    const f1Promise = middleware(req, followerRes1, next);
+    const f2Promise = middleware(req, followerRes2, next);
+
+    // Yield to allow followers to register on the in-flight promise.
+    await Promise.resolve();
+    expect(next).toHaveBeenCalledTimes(1);
+
+    leaderRes.json({ total: 42 });
+    await Promise.all([f1Promise, f2Promise]);
+
+    expect(next).toHaveBeenCalledTimes(1);
+    expect(followerRes1.headers["X-Cache"]).toBe("COALESCED");
+    expect(followerRes1.body).toEqual({ total: 42 });
+    expect(followerRes2.headers["X-Cache"]).toBe("COALESCED");
+    expect(followerRes2.body).toEqual({ total: 42 });
+  });
+
+  test("falls through to next() when the leader fails with non-200 status", async () => {
+    const store = createMemoryCacheStore();
+    const middleware = createResponseCache({ store, ttlMs: 5000 });
+    const next = jest.fn();
+
+    const req = { method: "GET", originalUrl: "/api/public/flaky" };
+    const leaderRes = createMockRes();
+    const followerRes = createMockRes();
+
+    await middleware(req, leaderRes, next);
+    const followerPromise = middleware(req, followerRes, next);
+    await Promise.resolve();
+
+    leaderRes.status(503).json({ error: "unavailable" });
+    await followerPromise;
+
+    expect(next).toHaveBeenCalledTimes(2);
+    expect(followerRes.headers["X-Cache"]).toBe("MISS");
+  });
+
+  test("applies negative-only TTL jitter bounded by ttlMs", async () => {
+    const seenTtls = [];
+    const store = {
+      async get() {
+        return null;
+      },
+      async set(_key, _value, ttl) {
+        seenTtls.push(ttl);
+      },
+    };
+    const middleware = createResponseCache({
+      store,
+      ttlMs: 10000,
+      jitterRatio: 0.2,
+      randomFn: () => 0.5,
+    });
+    const res = createMockRes();
+    await middleware({ method: "GET", originalUrl: "/api/jitter" }, res, jest.fn());
+    res.json({ ok: true });
+    expect(seenTtls).toEqual([9000]);
+  });
 });

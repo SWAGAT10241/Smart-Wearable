@@ -1,6 +1,6 @@
-# 48-Point Production Readiness Checklist (Persistent Agent Rule)
+# 48-Point Production Readiness Checklist (Persistent Agent Rule — 108 Controls Total)
 
-Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 48 production-readiness controls intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
+Every AI agent and developer working on **TrailGuard / SWAAS** must keep these production-readiness controls (Parts 1–4: **108 total** = 32 + 16 + 30 + 30) intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
 
 > **Source Audit:** Consolidated from the two production-readiness checklists audited against `SWAAS` on `2026-12-25`.
 > **Legend:** `✅ Implemented` · `⚠️ Partial / Optional Enhancement` · `❌ Pending (Requires Package or Wiring)` · `➖ Infra / N/A`
@@ -112,6 +112,43 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these 4
 | 28 | 🛟 Reliable | Uptime alerts | ➖ | External monitoring (e.g., UptimeRobot/BetterStack pointed at `/livez` & `/readyz`). |
 | 29 | 🛟 Reliable | Version database migrations | ➖ | Schema-flexible MongoDB with Mongoose models; add `migrate-mongo` only if running breaking backfills. |
 | 30 | 🛟 Reliable | Load test app | ✅ | Zero-dependency HTTP smoke load test script `backend/scripts/loadTest.js` (configurable `BASE_URL`, `PATH_TARGET`, `CONCURRENCY`, `TOTAL_REQUESTS`; reports RPS, error rate, `p50Ms`/`p95Ms`/`p99Ms`). |
+
+---
+
+## Part 4 — 30 Extended Production Controls (`samajhgaya.tech` Reel `Dha6RFbxOyD`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | 🔒 Secure | Add a firewall (WAF) | ➖ | Edge/infra layer (Vercel Firewall / Cloudflare WAF in front of API & web). |
+| 2 | 🔒 Secure | Add DDoS protection | ➖ | Edge/infra layer (Vercel Edge / Cloudflare DDoS protection) + app-level `rateLimiter.js`. |
+| 3 | 🔒 Secure | Block SSRF in link requests | ➖ | No user-supplied URL fetch endpoints yet. If added, enforce allowlist + private/loopback IP blocking (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`). |
+| 4 | 🔒 Secure | Encrypt sensitive data fields | ❌ | PII fields (phone, emergency contact, vitals) rely on TLS + Atlas encryption at rest; no app-level AES-256-GCM field encryption yet. |
+| 5 | 🔒 Secure | Use mTLS between services | ➖ | Single backend service today (Postgres uses `rejectUnauthorized` TLS in `backend/config/postgres.js`); adopt mTLS when splitting microservices. |
+| 6 | 🔒 Secure | Use signed URLs that expire | ➖ | No S3/object-storage file downloads yet. Note: WebSocket tickets (`60s` TTL) and pairing challenges already expire and are single-use. |
+| 7 | 🔒 Secure | Give every login error one text | ✅ | `backend/services/authService.js` (`loginUser`) returns uniform `"Invalid email or password"` (`401 INVALID_CREDENTIALS`) for missing input, unknown user, and wrong password. |
+| 8 | 🔒 Secure | Show all logged-in devices | ❌ | `backend/models/RefreshToken.js` and `refreshTokenService.js` exist, but there is no `GET /api/auth/sessions` list + per-device revoke UI in `Settings.jsx` yet. |
+| 9 | 🔒 Secure | Put an access gateway on admin | ⚠️ | RBAC + `adminLimiter` (50/15min) enforced in backend; add edge access gateway (e.g. Cloudflare Access / VPN / IP allowlist) in production. |
+| 10 | 🔒 Secure | Restrict outgoing traffic | ➖ | Infra/egress layer (firewall/security-group allowlist for Atlas, OAuth, Sentry, OTLP endpoints). |
+| 11 | 🔒 Secure | Keep a tamper-proof audit log | ⚠️ | `backend/utils/auditHashChain.js` (SHA-256 `prevHash`/`entryHash` + `verifyAuditChain`, tested in `auditHashChain.test.js`) is ready; wire into protected `backend/models/AuditLog.js` manually (hook-protected audit schema). |
+| 12 | 🛟 Reliable | Run app in many regions | ➖ | Infra-level (add multi-region deployment once traffic/SLA requires it). |
+| 13 | 🛟 Reliable | Set a limit for each customer | ⚠️ | `backend/middleware/rateLimiter.js` uses IP-keyed limiters (`apiLimiter`, `authLimiter`, `telemetryLimiter`, `deviceLimiter`, `adminLimiter`, `queryLimiter`); add `userId`/tenant `keyGenerator` for authenticated routes. |
+| 14 | 🛟 Reliable | Prevent cache stampedes | ✅ | Single-flight in-flight key coalescing (`X-Cache: COALESCED` + fail-open timeout/error cleanup) and negative-only TTL jitter (`computeJitteredTtlMs`) in `backend/middleware/responseCache.js` (tested in `responseCache.test.js`). |
+| 15 | 🛟 Reliable | Give background jobs a priority | ❌ | `backend/services/outboxEventService.js` handles retries & backpressure without priority lanes (e.g. critical SOS vs routine alerts). |
+| 16 | 🛟 Reliable | Add event streaming | ➖ | Only needed at high scale; current WS pub/sub (`backend/realtime/redisPubSub.js`) + outbox relay covers current volume. |
+| 17 | 🛟 Reliable | Archive old data automatically | ⚠️ | Ephemeral TTL indexes auto-purge expired sessions (`48h`), WS tickets (`60s`), and nonces; add cold-archive job if compliance requires retaining resolved records. |
+| 18 | 🛟 Reliable | Add service discovery | ➖ | Not needed until running multiple dynamic internal services. |
+| 19 | 🛟 Reliable | Give each job its own pool | ❌ | Single `OutboxRelay` loop; separate worker pools if slow jobs start starving urgent emergency notifications. |
+| 20 | 🛟 Reliable | Use materialized views | ❌ | Queries run live aggregations/filters; add precomputed summary views only when history/analytics queries become hot. |
+| 21 | ✨ Premium UI | Add a Ctrl+K command palette | ✅ | `frontend/src/components/common/SearchModal.jsx` with `⌘K` / `Ctrl+K`, debounced search (`useDebounce`), keyboard navigation, and quick actions. |
+| 22 | ✨ Premium UI | Add an onboarding tour | ✅ | `frontend/src/components/common/OnboardingTour.jsx` + `frontend/src/lib/onboardingTour.js` (also triggerable from `SearchModal.jsx`). |
+| 23 | ✨ Premium UI | Hide the advanced options | ⚠️ | Basic settings layout exists in `Settings.jsx`; group diagnostic/advanced controls behind progressive disclosure / collapsible sections where needed. |
+| 24 | ✨ Premium UI | Autosave and restore drafts | ❌ | Forms (profile/emergency settings, notes) do not persist unsaved drafts to `localStorage`/`sessionStorage` yet. |
+| 25 | ✨ Premium UI | Break long forms into steps | ❌ | Registration/profile completion and settings forms render as single views; split long flows into stepped wizards if friction increases. |
+| 26 | ✨ Premium UI | Add filters to search | ⚠️ | `SearchModal.jsx` supports text query + category grouping; add filter chips/tags (e.g. severity/status/date) in `History.jsx` & command palette as data grows. |
+| 27 | ✨ Premium UI | Add deep links to every screen | ⚠️ | 18 lazy-loaded routes exist in `App.jsx` with `ScrollManager.jsx`; ensure tab/filter/session state (e.g. `Settings` tabs, `History` snapshots) syncs to URL query params. |
+| 28 | ✨ Premium UI | Add tooltips to the buttons | ⚠️ | Some icon buttons rely on `aria-label`; standardize accessible hover/focus tooltips on icon-only controls. |
+| 29 | ✨ Premium UI | Add bulk actions | ❌ | No multi-select bulk actions on history rows, notifications, or rescue queue yet. |
+| 30 | ✨ Premium UI | Show dates and money by country | ⚠️ | Dates/numbers use browser locale (`toLocaleString`/`toLocaleDateString`/`toLocaleTimeString` across `incidentHistory.js`, `RecentEventsCard.jsx`, `HistorySharePanel.jsx`, `ActivitySummary.jsx`). No currency formatting needed (no billing yet). |
 
 ---
 
