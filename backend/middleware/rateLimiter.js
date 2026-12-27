@@ -1,5 +1,18 @@
 const rateLimit = require("express-rate-limit");
+const { ipKeyGenerator } = rateLimit;
 const config = require("../config/env");
+
+/**
+ * Generates a per-customer rate-limit key when authenticated (`user:<id>`),
+ * falling back to express-rate-limit's IPv6-safe `ipKeyGenerator` for anonymous traffic.
+ */
+function customerKeyGenerator(req) {
+  const userId = req?.userId || req?.user?._id || req?.user?.id;
+  if (userId) {
+    return `user:${String(userId)}`;
+  }
+  return `ip:${ipKeyGenerator(req?.ip || "0.0.0.0")}`;
+}
 
 /**
  * Factory helper for consistent express-rate-limit configuration.
@@ -67,6 +80,7 @@ const telemetryLimiter = createLimiter({
 const deviceLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 100,
+  keyGenerator: customerKeyGenerator,
   message: {
     success: false,
     error: "Too many device requests. Please try again later.",
@@ -81,6 +95,7 @@ const deviceLimiter = createLimiter({
 const adminLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 50,
+  keyGenerator: customerKeyGenerator,
   message: {
     success: false,
     error: "Too many administrative requests. Please try again later.",
@@ -95,6 +110,7 @@ const adminLimiter = createLimiter({
 const queryLimiter = createLimiter({
   windowMs: 60 * 1000,
   limit: 120,
+  keyGenerator: customerKeyGenerator,
   message: {
     success: false,
     error: "Too many telemetry queries. Please try again later.",
@@ -147,6 +163,7 @@ function createRedisRateLimitStore(
 module.exports = {
   createLimiter,
   createRedisRateLimitStore,
+  customerKeyGenerator,
   apiLimiter,
   authLimiter,
   telemetryLimiter,
