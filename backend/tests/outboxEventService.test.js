@@ -81,4 +81,57 @@ describe("Transactional Outbox Service (Polyglot Persistence)", () => {
     expect(computeRetryDelayMs(0)).toBe(1000);
     expect(computeRetryDelayMs(20)).toBe(RETRY_MAX_MS);
   });
+
+  it("dispatches critical SOS jobs ahead of normal and low-priority jobs with FIFO tie-breaking", async () => {
+    const relay = new OutboxRelay();
+    const t0 = 1_700_000_000_000;
+
+    relay.enqueue({
+      eventId: "low-1",
+      aggregateType: "Vitals",
+      aggregateId: "TG-01",
+      eventType: "vitals.recorded",
+      now: t0,
+    });
+    relay.enqueue({
+      eventId: "normal-1",
+      aggregateType: "User",
+      aggregateId: "U-1",
+      eventType: "profile.updated",
+      now: t0 + 1,
+    });
+    relay.enqueue({
+      eventId: "high-1",
+      aggregateType: "Device",
+      aggregateId: "TG-01",
+      eventType: "battery.alert",
+      now: t0 + 2,
+    });
+    relay.enqueue({
+      eventId: "crit-1",
+      aggregateType: "EmergencySession",
+      aggregateId: "S-1",
+      eventType: "sos.triggered",
+      now: t0 + 3,
+    });
+    relay.enqueue({
+      eventId: "crit-2",
+      aggregateType: "EmergencySession",
+      aggregateId: "S-2",
+      eventType: "custom.event",
+      priority: "critical",
+      now: t0 + 4,
+    });
+
+    const order = [];
+    const result = await relay.flush(
+      async (evt) => {
+        order.push(evt.eventId);
+      },
+      { now: t0 + 10 },
+    );
+
+    expect(result).toEqual({ published: 5, retried: 0, skipped: 0 });
+    expect(order).toEqual(["crit-1", "crit-2", "high-1", "normal-1", "low-1"]);
+  });
 });

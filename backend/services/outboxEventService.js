@@ -1,8 +1,31 @@
 const crypto = require("crypto");
 
 const ALLOWED_STATUSES = new Set(["pending", "published", "failed"]);
+const PRIORITY_RANKS = Object.freeze({
+  critical: 0,
+  high: 1,
+  normal: 2,
+  low: 3,
+});
 const RETRY_BASE_MS = 1000;
 const RETRY_MAX_MS = 30_000;
+
+/**
+ * Resolve a normalized job priority lane from explicit input or eventType.
+ */
+function resolveEventPriority(eventType = "", explicitPriority) {
+  if (typeof explicitPriority === "string") {
+    const normalized = explicitPriority.trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(PRIORITY_RANKS, normalized)) {
+      return normalized;
+    }
+  }
+  const type = String(eventType || "").toLowerCase();
+  if (/sos|emergency|fall|panic/.test(type)) return "critical";
+  if (/alert|risk|warning/.test(type)) return "high";
+  if (/vitals|telemetry|analytics|archive/.test(type)) return "low";
+  return "normal";
+}
 
 /**
  * Create a validated, idempotent Transactional Outbox event envelope
@@ -16,6 +39,7 @@ function createOutboxEvent({
   aggregateType,
   aggregateId,
   eventType,
+  priority,
   payload = {},
   now = Date.now(),
 } = {}) {
@@ -37,6 +61,7 @@ function createOutboxEvent({
     aggregateType: aggregateType.trim(),
     aggregateId: aggregateId.trim(),
     eventType: eventType.trim(),
+    priority: resolveEventPriority(eventType, priority),
     payload,
     status: "pending",
     retryCount: 0,
@@ -142,7 +167,13 @@ class OutboxRelay {
       throw new Error("publishFn must be a function");
     }
 
-    const pending = await this.store.listPending(now);
+    const pendingRaw = await this.store.listPending(now);
+    const pending = [...pendingRaw].sort((a, b) => {
+      const rankA = PRIORITY_RANKS[resolveEventPriority(a.eventType, a.priority)] ?? PRIORITY_RANKS.normal;
+      const rankB = PRIORITY_RANKS[resolveEventPriority(b.eventType, b.priority)] ?? PRIORITY_RANKS.normal;
+      if (rankA !== rankB) return rankA - rankB;
+      return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime();
+    });
     let published = 0;
     let retried = 0;
     let skipped = 0;
@@ -192,6 +223,8 @@ class OutboxRelay {
 module.exports = {
   createOutboxEvent,
   computeRetryDelayMs,
+  resolveEventPriority,
+  PRIORITY_RANKS,
   OutboxRelay,
   RETRY_BASE_MS,
   RETRY_MAX_MS,
