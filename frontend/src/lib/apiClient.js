@@ -223,6 +223,15 @@ export const authApi = {
       body: { code },
       auth: true,
     }),
+  listSessions: () =>
+    request("/auth/sessions", {
+      auth: true,
+    }),
+  revokeSession: (familyId) =>
+    request(`/auth/sessions/${encodeURIComponent(String(familyId || ""))}`, {
+      method: "DELETE",
+      auth: true,
+    }),
   googleLoginUrl: () => `${API_URL}/auth/google`,
 };
 
