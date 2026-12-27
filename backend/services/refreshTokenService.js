@@ -47,6 +47,70 @@ async function revokeRefreshTokenFamily(familyId, { now = Date.now() } = {}) {
 }
 
 /**
+ * Lists active (unconsumed, unrevoked, unexpired) session families for a user.
+ * Never exposes tokenHash or internal database IDs.
+ */
+async function listActiveSessions(
+  userId,
+  { now = Date.now(), limit = 50 } = {},
+) {
+  if (!userId) {
+    throw new AppError("userId is required", 400, "VALIDATION_ERROR");
+  }
+
+  const safeLimit = Math.min(100, Math.max(1, Number(limit) || 50));
+  const docs = await RefreshToken.find({
+    userId,
+    consumedAt: null,
+    revokedAt: null,
+    expiresAt: { $gt: new Date(now) },
+  })
+    .sort({ createdAt: -1 })
+    .limit(safeLimit)
+    .select("familyId expiresAt createdAt updatedAt -_id")
+    .lean();
+
+  return (docs || []).map((doc) => ({
+    familyId: doc.familyId,
+    createdAt: doc.createdAt || null,
+    lastActiveAt: doc.updatedAt || doc.createdAt || null,
+    expiresAt: doc.expiresAt || null,
+  }));
+}
+
+/**
+ * Revokes a single session family owned by the specified user.
+ */
+async function revokeUserSessionFamily(
+  userId,
+  familyId,
+  { now = Date.now() } = {},
+) {
+  if (!userId) {
+    throw new AppError("userId is required", 400, "VALIDATION_ERROR");
+  }
+  const safeFamilyId = typeof familyId === "string" ? familyId.trim() : "";
+  if (!safeFamilyId) {
+    throw new AppError("familyId is required", 400, "VALIDATION_ERROR");
+  }
+
+  const result = await RefreshToken.updateMany(
+    { userId, familyId: safeFamilyId, revokedAt: null },
+    { $set: { revokedAt: new Date(now) } },
+  );
+
+  if (result && typeof result.matchedCount === "number" && result.matchedCount === 0) {
+    throw new AppError("Active session not found", 404, "SESSION_NOT_FOUND");
+  }
+
+  return {
+    revoked: true,
+    familyId: safeFamilyId,
+    revokedCount: result?.modifiedCount ?? 0,
+  };
+}
+
+/**
  * Atomically rotates a single-use refresh token.
  * If an already-consumed token is presented again, revokes the entire token family
  * to contain potential token theft.
@@ -110,4 +174,6 @@ module.exports = {
   issueRefreshToken,
   rotateRefreshToken,
   revokeRefreshTokenFamily,
+  listActiveSessions,
+  revokeUserSessionFamily,
 };

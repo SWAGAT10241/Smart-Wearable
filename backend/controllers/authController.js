@@ -1,6 +1,7 @@
 const authService = require("../services/authService");
 const googleOneTapService = require("../services/googleOneTapService");
 const twoFactorService = require("../services/twoFactorService");
+const refreshTokenService = require("../services/refreshTokenService");
 const config = require("../config/env");
 const asyncHandler = require("../utils/asyncHandler");
 
@@ -73,6 +74,19 @@ const disableTwoFactor = asyncHandler(async (req, res) => {
   res.json(result);
 });
 
+const listSessions = asyncHandler(async (req, res) => {
+  const sessions = await refreshTokenService.listActiveSessions(req.userId);
+  res.json({ sessions });
+});
+
+const revokeSession = asyncHandler(async (req, res) => {
+  const result = await refreshTokenService.revokeUserSessionFamily(
+    req.userId,
+    req.params.familyId,
+  );
+  res.json(result);
+});
+
 module.exports = {
   register,
   login,
@@ -83,4 +97,6 @@ module.exports = {
   setupTwoFactor,
   enableTwoFactor,
   disableTwoFactor,
+  listSessions,
+  revokeSession,
 };

@@ -68,4 +68,8 @@ router.post("/2fa/setup", protect, authLimiter, authController.setupTwoFactor);
 router.post("/2fa/enable", protect, authLimiter, authController.enableTwoFactor);
 router.post("/2fa/disable", protect, authLimiter, authController.disableTwoFactor);
 
+// Active session management (logged-in devices list & revoke)
+router.get("/sessions", protect, authLimiter, authController.listSessions);
+router.delete("/sessions/:familyId", protect, authLimiter, authController.revokeSession);
+
 module.exports = router;
