@@ -84,3 +84,77 @@ export function formatReadingValue(value, decimals = 1, fallback = "--") {
   const num = Number(value);
   return Number.isInteger(num) ? String(num) : num.toFixed(decimals);
 }
+
+/**
+ * Resolve the user's preferred BCP-47 locale safely in browser or test runtimes.
+ */
+function resolveLocale(locale) {
+  if (typeof locale === "string" && locale.trim()) {
+    return locale.trim();
+  }
+  if (typeof navigator !== "undefined" && typeof navigator.language === "string") {
+    return navigator.language;
+  }
+  return "en-US";
+}
+
+/**
+ * Format a date/timestamp using the user's country/locale conventions.
+ *
+ * @param {Date|string|number|null|undefined} value
+ * @param {object} [options]
+ * @param {string} [options.locale]
+ * @param {Intl.DateTimeFormatOptions} [options.formatOptions]
+ * @param {string} [options.fallback="--"]
+ * @returns {string}
+ */
+export function formatLocaleDate(
+  value,
+  {
+    locale,
+    formatOptions = { dateStyle: "medium", timeStyle: "short" },
+    fallback = "--",
+  } = {},
+) {
+  if (value == null || value === "") return fallback;
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return fallback;
+
+  try {
+    return new Intl.DateTimeFormat(resolveLocale(locale), formatOptions).format(date);
+  } catch {
+    return new Intl.DateTimeFormat("en-US", formatOptions).format(date);
+  }
+}
+
+/**
+ * Format monetary amounts using locale-aware currency symbols and grouping.
+ *
+ * @param {number|string|null|undefined} amount
+ * @param {string} [currency="USD"]
+ * @param {string} [locale]
+ * @param {string} [fallback="--"]
+ * @returns {string}
+ */
+export function formatLocaleCurrency(amount, currency = "USD", locale, fallback = "--") {
+  if (amount == null || amount === "" || !Number.isFinite(Number(amount))) {
+    return fallback;
+  }
+  const numericAmount = Number(amount);
+  const safeCurrency =
+    typeof currency === "string" && /^[A-Za-z]{3}$/.test(currency.trim())
+      ? currency.trim().toUpperCase()
+      : "USD";
+
+  try {
+    return new Intl.NumberFormat(resolveLocale(locale), {
+      style: "currency",
+      currency: safeCurrency,
+    }).format(numericAmount);
+  } catch {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(numericAmount);
+  }
+}
