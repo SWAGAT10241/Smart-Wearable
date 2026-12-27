@@ -133,7 +133,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 12 | 🛟 Reliable | Run app in many regions | ➖ | Infra-level (add multi-region deployment once traffic/SLA requires it). |
 | 13 | 🛟 Reliable | Set a limit for each customer | ✅ | `customerKeyGenerator` (`user:<id>` with IPv6-safe `ipKeyGenerator` fallback) wired into `deviceLimiter`, `adminLimiter`, and `queryLimiter` in `backend/middleware/rateLimiter.js` (tested in `rateLimiter.test.js`). |
 | 14 | 🛟 Reliable | Prevent cache stampedes | ✅ | Single-flight in-flight key coalescing (`X-Cache: COALESCED` + fail-open timeout/error cleanup) and negative-only TTL jitter (`computeJitteredTtlMs`) in `backend/middleware/responseCache.js` (tested in `responseCache.test.js`). |
-| 15 | 🛟 Reliable | Give background jobs a priority | ❌ | `backend/services/outboxEventService.js` handles retries & backpressure without priority lanes (e.g. critical SOS vs routine alerts). |
+| 15 | 🛟 Reliable | Give background jobs a priority | ✅ | Priority lanes (`critical` > `high` > `normal` > `low`, auto-inferred for SOS/fall/emergency vs telemetry/vitals, with FIFO tie-breaking) implemented in `OutboxRelay` (`backend/services/outboxEventService.js`, tested in `outboxEventService.test.js`). |
 | 16 | 🛟 Reliable | Add event streaming | ➖ | Only needed at high scale; current WS pub/sub (`backend/realtime/redisPubSub.js`) + outbox relay covers current volume. |
 | 17 | 🛟 Reliable | Archive old data automatically | ⚠️ | Ephemeral TTL indexes auto-purge expired sessions (`48h`), WS tickets (`60s`), and nonces; add cold-archive job if compliance requires retaining resolved records. |
 | 18 | 🛟 Reliable | Add service discovery | ➖ | Not needed until running multiple dynamic internal services. |
