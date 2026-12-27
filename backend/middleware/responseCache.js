@@ -1,5 +1,16 @@
 const DEFAULT_TTL_MS = 30000;
 const DEFAULT_MAX_ENTRIES = 200;
+const DEFAULT_JITTER_RATIO = 0.1;
+const DEFAULT_COALESCE_TIMEOUT_MS = 10000;
+
+function computeJitteredTtlMs(ttlMs, jitterRatio, randomFn) {
+  const safeTtl = Math.max(1000, Number(ttlMs) || DEFAULT_TTL_MS);
+  const safeJitter = Math.min(0.5, Math.max(0, Number(jitterRatio) || 0));
+  if (safeJitter === 0) return safeTtl;
+  // Negative-only jitter spreads expirations without exceeding the caller's max TTL.
+  const factor = 1 - Math.max(0, Math.min(1, Number(randomFn()) || 0)) * safeJitter;
+  return Math.max(1000, Math.round(safeTtl * factor));
+}
 
 /**
  * Bounded in-memory TTL cache store (default fallback when Redis is unconfigured).
@@ -52,8 +63,14 @@ function createMemoryCacheStore({
 function createResponseCache({
   store = createMemoryCacheStore(),
   ttlMs = DEFAULT_TTL_MS,
+  jitterRatio = DEFAULT_JITTER_RATIO,
+  coalesce = true,
+  coalesceTimeoutMs = DEFAULT_COALESCE_TIMEOUT_MS,
+  randomFn = Math.random,
   keyFn = (req) => `${req.method}:${req.originalUrl || req.url}`,
 } = {}) {
+  const inFlight = new Map();
+
   return async function responseCacheMiddleware(req, res, next) {
     if (req.method !== "GET") {
       return next();
@@ -74,11 +91,53 @@ function createResponseCache({
       // Fail open on cache read errors so API requests keep working.
     }
 
+    // Single-flight coalescing: wait for an existing leader request on the same key.
+    if (coalesce && inFlight.has(cacheKey)) {
+      const sharedBody = await inFlight.get(cacheKey).promise;
+      if (sharedBody !== undefined) {
+        res.setHeader?.("X-Cache", "COALESCED");
+        return res.status(200).json(sharedBody);
+      }
+    }
+
+    let resolveFlight;
+    let settled = false;
+    let timer = null;
+    const settleFlight = (value) => {
+      if (settled) return;
+      settled = true;
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (inFlight.get(cacheKey)?.resolve === resolveFlight) {
+        inFlight.delete(cacheKey);
+      }
+      resolveFlight?.(value);
+    };
+
+    if (coalesce) {
+      const promise = new Promise((resolve) => {
+        resolveFlight = resolve;
+      });
+      if (coalesceTimeoutMs > 0) {
+        timer = setTimeout(() => settleFlight(undefined), coalesceTimeoutMs);
+        timer.unref?.();
+      }
+      inFlight.set(cacheKey, { promise, resolve: resolveFlight });
+      res.once?.("close", () => settleFlight(undefined));
+      res.once?.("finish", () => settleFlight(undefined));
+    }
+
     res.setHeader?.("X-Cache", "MISS");
     const originalJson = res.json.bind(res);
     res.json = (body) => {
       if (res.statusCode === 200) {
-        Promise.resolve(store.set(cacheKey, body, ttlMs)).catch(() => {});
+        const effectiveTtlMs = computeJitteredTtlMs(ttlMs, jitterRatio, randomFn);
+        Promise.resolve(store.set(cacheKey, body, effectiveTtlMs)).catch(() => {});
+        settleFlight(body);
+      } else {
+        settleFlight(undefined);
       }
       return originalJson(body);
     };
