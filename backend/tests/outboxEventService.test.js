@@ -134,4 +134,35 @@ describe("Transactional Outbox Service (Polyglot Persistence)", () => {
     expect(result).toEqual({ published: 5, retried: 0, skipped: 0 });
     expect(order).toEqual(["crit-1", "crit-2", "high-1", "normal-1", "low-1"]);
   });
+
+  it("bounds simultaneous worker execution with maxConcurrent", async () => {
+    const relay = new OutboxRelay({ maxConcurrent: 2 });
+    const t0 = 1_700_000_000_000;
+
+    for (let i = 1; i <= 5; i += 1) {
+      relay.enqueue({
+        eventId: `job-${i}`,
+        aggregateType: "EmergencySession",
+        aggregateId: `S-${i}`,
+        eventType: "session.notify",
+        now: t0 + i,
+      });
+    }
+
+    let inFlight = 0;
+    let peakInFlight = 0;
+
+    const result = await relay.flush(
+      async () => {
+        inFlight += 1;
+        peakInFlight = Math.max(peakInFlight, inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 15));
+        inFlight -= 1;
+      },
+      { now: t0 + 10 },
+    );
+
+    expect(result).toEqual({ published: 5, retried: 0, skipped: 0 });
+    expect(peakInFlight).toBe(2);
+  });
 });

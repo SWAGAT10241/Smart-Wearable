@@ -78,6 +78,22 @@ defined.
 4. Monitor API 5xx rate, readiness failures, WebSocket disconnects, and emergency-alert delivery for 15 minutes before widening traffic.
 5. Perform an external HTTPS/WSS smoke test using a real user flow, not only a health endpoint.
 
+## Service level objectives (SLO) & error budget
+
+- **Availability SLO:** `99.9%` monthly availability across emergency session endpoints (`POST /api/emergency/sessions`, status/location updates, `POST /api/emergency/ws-ticket`) and `/readyz` probes (30-day error budget: ~43.2 minutes of outage or `0.1%` failed eligible requests).
+- **Latency SLO:** Authenticated REST API `p95 <= 300ms` (monitored via `GET /api/health` latency snapshot from `backend/middleware/latencyMetrics.js`); emergency session initiation and WebSocket ticket issuance `p95 <= 500ms`.
+- **Realtime Alert Delivery SLO:** Session creation to scoped WebSocket broadcast / priority outbox dispatch `p95 <= 2000ms`.
+- **Error Budget Policy:** If monthly error budget consumption exceeds `50%` or any rollback trigger fires, freeze non-critical feature deploys on `SWAAS`/`main` and prioritize stability/latency fixes until healthy error margin recovers.
+
+## Recovery objectives (RTO & RPO)
+
+- **RTO (Recovery Time Objective):**
+  - Stateless backend/frontend rollback or container image redeploy: `<= 15 minutes`.
+  - Primary database restoration from verified backup (`scripts/backup-mongodb.sh` or Atlas snapshot): `<= 30 minutes`.
+- **RPO (Recovery Point Objective):**
+  - MongoDB Atlas Point-in-Time Recovery (production): `<= 5 minutes` (or latest scheduled backup interval for self-hosted `backup-mongodb.sh` deployments).
+  - Security `AuditLog` writes for protected emergency history queries: `0` data-loss tolerance (fail-closed `AUDIT_FAILURE` prevents unlogged reads).
+
 ## Rollback triggers
 
 Roll back immediately when any of these occurs:
