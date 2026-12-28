@@ -1,8 +1,8 @@
-# 48-Point Production Readiness Checklist (Persistent Agent Rule — 108 Controls Total)
+# Production Readiness Checklist (Persistent Agent Rule — 136 Controls Total)
 
-Every AI agent and developer working on **TrailGuard / SWAAS** must keep these production-readiness controls (Parts 1–4: **108 total** = 32 + 16 + 30 + 30) intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
+Every AI agent and developer working on **TrailGuard / SWAAS** must keep these production-readiness controls (Parts 1–5: **136 total** = 32 + 16 + 30 + 30 + 28 from `@samajhgaya.tech`) intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
 
-> **Source Audit:** Consolidated from the two production-readiness checklists audited against `SWAAS` on `2026-12-25`.
+> **Source Audit:** Consolidated and verified against all 5 `@samajhgaya.tech` production-readiness reels (`DhVvJr-RRra`, `DhXLoaKxlLA`, `DhYU5dTRw6N`, `Dha6RFbxOyD`, `Dhdg3RNx46G`) and audited against `SWAAS` (`2026-12-28`).
 > **Legend:** `✅ Implemented` · `⚠️ Partial / Optional Enhancement` · `❌ Pending (Requires Package or Wiring)` · `➖ Infra / N/A`
 
 ---
@@ -16,7 +16,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 
 ---
 
-## Part 1 — 32 Core Production Controls
+## Part 1 — 32 Core Production Controls (`samajhgaya.tech` Reel `DhVvJr-RRra`)
 
 | # | Control | Status | TrailGuard Implementation / Next Step |
 | :-: | :--- | :---: | :--- |
@@ -55,7 +55,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 
 ---
 
-## Part 2 — 16 Extended Production Controls
+## Part 2 — 16 Extended Production Controls (`samajhgaya.tech` Reel `DhXLoaKxlLA`)
 
 | # | Control | Status | TrailGuard Implementation / Next Step |
 | :-: | :--- | :---: | :--- |
@@ -149,6 +149,41 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 28 | ✨ Premium UI | Add tooltips to the buttons | ⚠️ | Some icon buttons rely on `aria-label`; standardize accessible hover/focus tooltips on icon-only controls. |
 | 29 | ✨ Premium UI | Add bulk actions | ❌ | No multi-select bulk actions on history rows, notifications, or rescue queue yet. |
 | 30 | ✨ Premium UI | Show dates and money by country | ⚠️ | Dates/numbers use browser locale (`toLocaleString`/`toLocaleDateString`/`toLocaleTimeString` across `incidentHistory.js`, `RecentEventsCard.jsx`, `HistorySharePanel.jsx`, `ActivitySummary.jsx`). No currency formatting needed (no billing yet). |
+
+---
+
+## Part 5 — 28 Extended Production Controls (`samajhgaya.tech` Reel `Dhdg3RNx46G`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | 🔒 Secure | Add passkeys to my app | ❌ | Auth uses JWT + Google OAuth + RFC 6238 TOTP (`backend/utils/totp.js`). Add WebAuthn/Passkeys if passwordless FIDO2 login is required. |
+| 2 | 🔒 Secure | Scan my code for secrets | ✅ | Gitleaks secret scanner (`gitleaks/gitleaks-action`) active in `.github/workflows/security.yml` + `.gitleaks.toml`. |
+| 3 | 🔒 Secure | Scan uploads for malware | ➖ | No user file upload endpoints currently exposed in backend. Add ClamAV/quarantine scanning if user uploads are introduced. |
+| 4 | 🔒 Secure | Sign my container images | ⚠️ | `.github/workflows/cd-ghcr.yml` builds & pushes immutable `sha-<short>` GHCR images; add keyless Cosign/Sigstore signing on push. |
+| 5 | 🔒 Secure | Rotate the encryption keys | ✅ | `backend/utils/fieldEncryption.js` supports multi-key keyring rotation (`enc:v2:<keyId>:...`) with legacy `enc:v1:` fallback, `needsReencryption()`, and `reencryptField()`/`reencryptFields()` (`fieldEncryption.test.js`); `refreshTokenService.js` rotates refresh tokens. |
+| 6 | 🔒 Secure | Give services minimum access | ✅ | Least-privilege `ANALYTICS_MONGODB_URI` (`find`-only on `emergencysessions` in `docs/DEPLOYMENT_RUNBOOK.md`), `backend-private` (`internal: true`) network in `docker-compose.yml`, and RBAC in `backend/config/permissions.js`. |
+| 7 | 🔒 Secure | Add bot detection | ⚠️ | `backend/middleware/rateLimiter.js` + Ed25519 device signatures protect endpoints; add challenge/Turnstile bot detection on public auth/SOS forms if abused. |
+| 8 | 📈 Scalable | Split reads and writes (CQRS) | ➖ | Single-primary MongoDB + optional PostgreSQL core suits current scale; avoid premature CQRS complexity until read/write contention demands it. |
+| 9 | 📈 Scalable | Add distributed locks | ⚠️ | Atomic `findOneAndDelete` guards prevent single-use ticket races (`backend/tests/concurrencyGuard.test.js`); add Redis `SET NX EX` locks only if multi-worker exclusive jobs are introduced. |
+| 10 | 📈 Scalable | Shard my database | ➖ | Ephemeral TTL indexes (`48h` sessions, `60s` WS tickets, nonces) bound collection growth; shard MongoDB/Atlas only at high multi-terabyte volume. |
+| 11 | 📈 Scalable | Limit jobs running at once | ✅ | `OutboxRelay` (`backend/services/outboxEventService.js`) enforces bounded concurrent worker pools (`maxConcurrent`), `maxQueueSize` backpressure (`BACKPRESSURE_LIMIT`), and priority lanes (`outboxEventService.test.js`). |
+| 12 | 📈 Scalable | Broadcast WebSocket messages | ✅ | Session-scoped WS delivery + cross-instance Redis Pub/Sub (`backend/realtime/redisPubSub.js`, `backend/realtime/socketManager.js`). |
+| 13 | 📈 Scalable | Put an API gateway in front | ✅ | Go ingestion/edge gateway (`services/gateway-go`) + Vercel Edge / Nginx ingress routing in front of backend APIs. |
+| 14 | 🛟 Reliable | Set an SLO and an error budget | ✅ | Monthly `99.9%` availability SLO, latency targets (`p95 <= 300ms` REST, `<= 500ms` emergency/WS ticket, `<= 2000ms` alert delivery), and `50%` error-budget freeze policy codified in `docs/DEPLOYMENT_RUNBOOK.md`. |
+| 15 | 🛟 Reliable | Run chaos tests | ❌ | Unit circuit-breaker & resilience tests exist (`resilienceHardening.test.js`); no automated chaos/fault-injection drill suite yet. |
+| 16 | 🛟 Reliable | Add API contract tests | ⚠️ | Integration tests (`emergencySessionApi.test.js`, `server.test.js`) verify routes; add automated OpenAPI/Swagger (`backend/config/swagger.js`) schema contract checks in CI. |
+| 17 | 🛟 Reliable | Use blue-green deployment | ⚠️ | `docs/DEPLOYMENT_RUNBOOK.md` uses canary/single-instance rollout & immutable Vercel/GHCR builds; automate blue-green traffic switching if zero-downtime infra slots are added. |
+| 18 | 🛟 Reliable | Set my RTO and RPO | ✅ | Recovery targets (`RTO <= 15m` rollback / `<= 30m` DB restore; `RPO <= 5m` Atlas PITR, `0` loss on fail-closed `AuditLog`) codified in `docs/DEPLOYMENT_RUNBOOK.md`. |
+| 19 | ⚡ Fast | Add ETags to my API | ⚠️ | Express 5 enables weak `ETag` responses by default in `backend/app.js` (health routes set `no-store`); add explicit conditional `If-None-Match` (`304`) caching on heavy GET responses if needed. |
+| 20 | ⚡ Fast | Cancel outdated requests | ⚠️ | `frontend/src/lib/apiClient.js` enforces `AbortController` timeouts + GET dedup and `useTelemetryHistory.js` drops stale responses via `requestIdRef`; pass caller `AbortSignal` on rapid filter changes. |
+| 21 | ⚡ Fast | Batch the database writes | ❌ | Readings ingest per request today; add `insertMany`/`bulkWrite` batching if high-frequency bulk device bursts occur. |
+| 22 | ⚡ Fast | Run EXPLAIN ANALYZE on queries | ❌ | 17 MongoDB indexes & Postgres migrations exist, but no automated `.explain()` / `EXPLAIN ANALYZE` query-plan regression script is wired yet. |
+| 23 | ✨ Premium UI | Add an offline mode | ✅ | PWA Service Worker (`frontend/public/sw.js`) caches app-shell assets and returns offline `/api/` JSON fallback (`PwaUpdateBanner.jsx`). |
+| 24 | ✨ Premium UI | Warn about unsaved changes | ❌ | No `beforeunload` or unsaved-form navigation prompt in `Settings.jsx` / profile forms yet. |
+| 25 | ✨ Premium UI | Say why a button is disabled | ⚠️ | Busy/disabled button labels exist, but explicit inline reasons/tooltips explaining disabled states are inconsistent across forms. |
+| 26 | ✨ Premium UI | Add a version history | ❌ | Audit logs and incident timelines exist; no user-facing config/document version history UI yet. |
+| 27 | ✨ Premium UI | Add a notification inbox | ✅ | `frontend/src/components/app/NotificationBell.jsx` mounted in `DashboardHeader.jsx` with click-outside/Escape dismissal. |
+| 28 | ✨ Premium UI | Let users arrange the dashboard | ❌ | `Dashboard.jsx` uses a fixed priority hierarchy (by design); user-customizable layout arrangement is not implemented. |
 
 ---
 

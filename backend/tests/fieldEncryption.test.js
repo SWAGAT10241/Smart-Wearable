@@ -1,13 +1,18 @@
 const {
   ENVELOPE_PREFIX,
+  KEYRING_ENVELOPE_PREFIX,
   isEncryptedField,
+  needsReencryption,
   encryptField,
   decryptField,
+  reencryptField,
   encryptFields,
   decryptFields,
+  reencryptFields,
 } = require("../utils/fieldEncryption");
 
 const TEST_KEY = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+const ROTATED_KEY = "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789";
 const WRONG_KEY = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
 
 describe("fieldEncryption (AES-256-GCM)", () => {
@@ -62,5 +67,46 @@ describe("fieldEncryption (AES-256-GCM)", () => {
       TEST_KEY,
     );
     expect(decrypted).toEqual(input);
+  });
+
+  test("supports multi-key keyring rotation (enc:v1 and enc:v2) and reencryption", () => {
+    const legacyEncrypted = encryptField("+91-9999999999", TEST_KEY);
+    const v1Ring = {
+      activeKeyId: "k1",
+      keys: { v1: TEST_KEY, k1: TEST_KEY },
+    };
+    const v1KeyringEnvelope = encryptField("SOS Contact", v1Ring);
+    expect(v1KeyringEnvelope.startsWith(`${KEYRING_ENVELOPE_PREFIX}k1:`)).toBe(true);
+
+    const rotatedRing = {
+      activeKeyId: "k2",
+      keys: {
+        v1: TEST_KEY,
+        k1: TEST_KEY,
+        k2: ROTATED_KEY,
+      },
+    };
+
+    expect(decryptField(legacyEncrypted, rotatedRing)).toBe("+91-9999999999");
+    expect(decryptField(v1KeyringEnvelope, rotatedRing)).toBe("SOS Contact");
+    expect(needsReencryption(legacyEncrypted, rotatedRing)).toBe(true);
+    expect(needsReencryption(v1KeyringEnvelope, rotatedRing)).toBe(true);
+
+    const rotatedRecord = reencryptFields(
+      { phone: legacyEncrypted, contact: v1KeyringEnvelope, label: "safe" },
+      ["phone", "contact"],
+      rotatedRing,
+    );
+
+    expect(rotatedRecord.phone.startsWith(`${KEYRING_ENVELOPE_PREFIX}k2:`)).toBe(true);
+    expect(rotatedRecord.contact.startsWith(`${KEYRING_ENVELOPE_PREFIX}k2:`)).toBe(true);
+    expect(rotatedRecord.label).toBe("safe");
+    expect(needsReencryption(rotatedRecord.phone, rotatedRing)).toBe(false);
+    expect(reencryptField(rotatedRecord.phone, rotatedRing)).toBe(rotatedRecord.phone);
+    expect(decryptField(rotatedRecord.phone, ROTATED_KEY)).toBe("+91-9999999999");
+
+    expect(() =>
+      decryptField(rotatedRecord.phone, { activeKeyId: "k1", keys: { k1: TEST_KEY } }),
+    ).toThrow(/k2/);
   });
 });

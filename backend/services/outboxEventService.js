@@ -89,13 +89,25 @@ function computeRetryDelayMs(retryCount = 0) {
  * or defaults to an in-memory store for unit tests and local dry runs.
  */
 class OutboxRelay {
-  constructor({ store = null, maxRetries = 5, maxQueueSize = 1000, onDeadLetter = null } = {}) {
+  constructor({
+    store = null,
+    maxRetries = 5,
+    maxQueueSize = 1000,
+    maxConcurrent = 1,
+    onDeadLetter = null,
+  } = {}) {
     this.maxRetries = maxRetries;
     this.maxQueueSize = maxQueueSize;
+    this.maxConcurrent = this.#normalizeConcurrency(maxConcurrent);
     this.onDeadLetter = typeof onDeadLetter === "function" ? onDeadLetter : null;
     this.publishedIds = new Set();
     this.deadLetters = [];
     this.store = store || this.#createMemoryStore();
+  }
+
+  #normalizeConcurrency(value) {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
   }
 
   #createMemoryStore() {
@@ -162,10 +174,52 @@ class OutboxRelay {
     return this.deadLetters.slice();
   }
 
-  async flush(publishFn, { now = Date.now() } = {}) {
+  async #deliverEvent(event, publishFn, now) {
+    if (this.publishedIds.has(event.eventId)) {
+      await this.store.markPublished(event.eventId, now);
+      return "skipped";
+    }
+
+    try {
+      await publishFn(event);
+      this.publishedIds.add(event.eventId);
+      await this.store.markPublished(event.eventId, now);
+      return "published";
+    } catch (err) {
+      const nextRetryCount = (event.retryCount || 0) + 1;
+      const failedPermanently = nextRetryCount >= this.maxRetries;
+      const delayMs = computeRetryDelayMs(event.retryCount || 0);
+      const errorMessage = err?.message || "publish_error";
+      await this.store.markRetry(
+        event.eventId,
+        errorMessage,
+        now + delayMs,
+        failedPermanently,
+      );
+      if (failedPermanently) {
+        const dlqEntry = {
+          ...event,
+          status: "failed",
+          retryCount: nextRetryCount,
+          lastError: String(errorMessage).slice(0, 240),
+          deadLetteredAt: new Date(now).toISOString(),
+        };
+        this.deadLetters.push(dlqEntry);
+        if (this.onDeadLetter) this.onDeadLetter(dlqEntry);
+      }
+      return "retried";
+    }
+  }
+
+  async flush(publishFn, { now = Date.now(), maxConcurrent } = {}) {
     if (typeof publishFn !== "function") {
       throw new Error("publishFn must be a function");
     }
+
+    const concurrencyLimit =
+      maxConcurrent !== undefined
+        ? this.#normalizeConcurrency(maxConcurrent)
+        : this.maxConcurrent;
 
     const pendingRaw = await this.store.listPending(now);
     const pending = [...pendingRaw].sort((a, b) => {
@@ -174,49 +228,25 @@ class OutboxRelay {
       if (rankA !== rankB) return rankA - rankB;
       return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime();
     });
-    let published = 0;
-    let retried = 0;
-    let skipped = 0;
 
-    for (const event of pending) {
-      if (this.publishedIds.has(event.eventId)) {
-        await this.store.markPublished(event.eventId, now);
-        skipped += 1;
-        continue;
-      }
-
-      try {
-        await publishFn(event);
-        this.publishedIds.add(event.eventId);
-        await this.store.markPublished(event.eventId, now);
-        published += 1;
-      } catch (err) {
-        const nextRetryCount = (event.retryCount || 0) + 1;
-        const failedPermanently = nextRetryCount >= this.maxRetries;
-        const delayMs = computeRetryDelayMs(event.retryCount || 0);
-        const errorMessage = err?.message || "publish_error";
-        await this.store.markRetry(
-          event.eventId,
-          errorMessage,
-          now + delayMs,
-          failedPermanently,
-        );
-        if (failedPermanently) {
-          const dlqEntry = {
-            ...event,
-            status: "failed",
-            retryCount: nextRetryCount,
-            lastError: String(errorMessage).slice(0, 240),
-            deadLetteredAt: new Date(now).toISOString(),
-          };
-          this.deadLetters.push(dlqEntry);
-          if (this.onDeadLetter) this.onDeadLetter(dlqEntry);
-        }
-        retried += 1;
-      }
+    const summary = { published: 0, retried: 0, skipped: 0 };
+    if (pending.length === 0) {
+      return summary;
     }
 
-    return { published, retried, skipped };
+    let cursor = 0;
+    const workerCount = Math.min(concurrencyLimit, pending.length);
+    const runWorker = async () => {
+      while (cursor < pending.length) {
+        const index = cursor;
+        cursor += 1;
+        const outcome = await this.#deliverEvent(pending[index], publishFn, now);
+        summary[outcome] += 1;
+      }
+    };
+
+    await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+    return summary;
   }
 }
 
