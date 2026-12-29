@@ -134,6 +134,7 @@ describe("incidentHistory utilities", () => {
 describe("History Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    window.history.replaceState({}, "", "/history");
     Element.prototype.scrollIntoView = vi.fn();
     mockHistoryState = {
       range: 24,
@@ -265,5 +266,29 @@ describe("History Page", () => {
     expect(screen.getByText("Heart Rate")).toBeInTheDocument();
     expect(screen.queryByText("Pressure")).toBeNull();
     expect(window.location.search).toContain("metric=vitals");
+  });
+
+  it("supports bulk selection and bulk resolving incidents from the timeline", async () => {
+    mockUpdateStatus.mockResolvedValue({ _id: "fall-1", status: "resolved" });
+
+    render(
+      <BrowserRouter>
+        <History />
+      </BrowserRouter>,
+    );
+
+    const checkbox = screen.getByRole("checkbox", { name: /Select incident/i });
+    fireEvent.click(checkbox);
+
+    expect(screen.getByRole("region", { name: "Bulk incident actions" })).toHaveTextContent(
+      "1 incident selected",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Resolve Selected" }));
+
+    await waitFor(() => {
+      expect(mockUpdateStatus).toHaveBeenCalledWith("fall-1", "resolved");
+      expect(mockUpdateFallLocally).toHaveBeenCalledWith("fall-1", { status: "resolved" });
+    });
   });
 });
