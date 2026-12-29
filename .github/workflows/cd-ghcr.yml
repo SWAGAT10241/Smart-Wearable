@@ -12,6 +12,7 @@ concurrency:
 permissions:
   contents: read
   packages: write
+  id-token: write
 
 env:
   REGISTRY: ghcr.io
@@ -63,7 +64,11 @@ jobs:
             type=sha,prefix=sha-
             type=raw,value=latest,enable={{is_default_branch}}
 
+      - name: Setup Cosign
+        uses: sigstore/cosign-installer@v3.8.0
+
       - name: Build and push immutable image
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
@@ -72,6 +77,11 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+      - name: Sign container image digest with Cosign (OIDC)
+        env:
+          IMAGE_REF: ${{ env.REGISTRY }}/${{ steps.repo.outputs.owner }}/trailguard-${{ matrix.service }}@${{ steps.build.outputs.digest }}
+        run: cosign sign --yes "$IMAGE_REF"
 
   promote-staging:
     name: Staging Promotion Gate
