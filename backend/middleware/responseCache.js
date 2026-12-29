@@ -1,7 +1,38 @@
+const crypto = require("crypto");
+
 const DEFAULT_TTL_MS = 30000;
 const DEFAULT_MAX_ENTRIES = 200;
 const DEFAULT_JITTER_RATIO = 0.1;
 const DEFAULT_COALESCE_TIMEOUT_MS = 10000;
+
+function computePayloadEtag(payload) {
+  const serialized = typeof payload === "string" ? payload : JSON.stringify(payload ?? null);
+  const hash = crypto.createHash("sha256").update(serialized, "utf8").digest("base64url").slice(0, 22);
+  return `"${hash}"`;
+}
+
+function matchesIfNoneMatch(headerValue, currentEtag) {
+  if (!headerValue || !currentEtag) return false;
+  const raw = String(headerValue).trim();
+  if (raw === "*") return true;
+  const normalizedTarget = currentEtag.replace(/^W\//, "");
+  return raw.split(",").some((candidate) => candidate.trim().replace(/^W\//, "") === normalizedTarget);
+}
+
+function sendCachedJsonOr304(req, res, payload, etag) {
+  if (etag) {
+    res.setHeader?.("ETag", etag);
+  }
+  const clientEtag = req.headers?.["if-none-match"] || req.get?.("if-none-match");
+  if (etag && matchesIfNoneMatch(clientEtag, etag)) {
+    res.status(304);
+    if (typeof res.end === "function") {
+      return res.end();
+    }
+    return res.json(undefined);
+  }
+  return res.status(200).json(payload);
+}
 
 function computeJitteredTtlMs(ttlMs, jitterRatio, randomFn) {
   const safeTtl = Math.max(1000, Number(ttlMs) || DEFAULT_TTL_MS);
@@ -85,7 +116,8 @@ function createResponseCache({
       const cached = await store.get(cacheKey);
       if (cached !== null && cached !== undefined) {
         res.setHeader?.("X-Cache", "HIT");
-        return res.status(200).json(cached);
+        const etag = computePayloadEtag(cached);
+        return sendCachedJsonOr304(req, res, cached, etag);
       }
     } catch {
       // Fail open on cache read errors so API requests keep working.
@@ -96,7 +128,8 @@ function createResponseCache({
       const sharedBody = await inFlight.get(cacheKey).promise;
       if (sharedBody !== undefined) {
         res.setHeader?.("X-Cache", "COALESCED");
-        return res.status(200).json(sharedBody);
+        const etag = computePayloadEtag(sharedBody);
+        return sendCachedJsonOr304(req, res, sharedBody, etag);
       }
     }
 
@@ -133,9 +166,16 @@ function createResponseCache({
     const originalJson = res.json.bind(res);
     res.json = (body) => {
       if (res.statusCode === 200) {
+        const etag = computePayloadEtag(body);
+        res.setHeader?.("ETag", etag);
         const effectiveTtlMs = computeJitteredTtlMs(ttlMs, jitterRatio, randomFn);
         Promise.resolve(store.set(cacheKey, body, effectiveTtlMs)).catch(() => {});
         settleFlight(body);
+        const clientEtag = req.headers?.["if-none-match"] || req.get?.("if-none-match");
+        if (matchesIfNoneMatch(clientEtag, etag)) {
+          res.status(304);
+          return typeof res.end === "function" ? res.end() : res;
+        }
       } else {
         settleFlight(undefined);
       }
@@ -181,6 +221,8 @@ function createRedisCacheStore(redisClient, { prefix = "swaas:cache:" } = {}) {
 }
 
 module.exports = {
+  computePayloadEtag,
+  matchesIfNoneMatch,
   createMemoryCacheStore,
   createRedisCacheStore,
   createResponseCache,
