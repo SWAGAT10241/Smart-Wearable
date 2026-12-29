@@ -259,9 +259,11 @@ describe("History Page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Telemetry Charts" }));
     expect(screen.getByText("Heart Rate")).toBeInTheDocument();
     expect(screen.getByText("Pressure")).toBeInTheDocument();
+    expect(window.location.search).toContain("view=charts");
 
     fireEvent.click(screen.getByRole("button", { name: "Biometrics (2)" }));
     expect(screen.getByText("Heart Rate")).toBeInTheDocument();
     expect(screen.queryByText("Pressure")).toBeNull();
+    expect(window.location.search).toContain("metric=vitals");
   });
 });

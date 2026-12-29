@@ -26,6 +26,14 @@ module.exports = function (broadcast) {
     telemetryController.ingestReadings(broadcast),
   );
 
+  // POST /api/device/readings/batch — Device/gateway sends batched telemetry
+  router.post(
+    "/readings/batch",
+    telemetryLimiter,
+    deviceAuth,
+    telemetryController.ingestReadingsBatch(broadcast),
+  );
+
   // GET /api/device/:deviceId — Owner gets device details
   router.get("/:deviceId", deviceLimiter, protect, deviceController.getDevice);
 

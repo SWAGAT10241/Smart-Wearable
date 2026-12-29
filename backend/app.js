@@ -68,7 +68,7 @@ app.use(
     limit: "100kb",
     verify: (req, res, buffer) => {
       const requestPath = req.path.toLowerCase();
-      if (/^\/api\/device\/readings\/?$/.test(requestPath)) {
+      if (/^\/api\/device\/readings(?:\/batch)?\/?$/.test(requestPath)) {
         req.rawBody = Buffer.from(buffer);
       }
     },

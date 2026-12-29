@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   TbAlertTriangle,
   TbArrowBackUp,
@@ -55,8 +56,25 @@ const CHART_FILTERS = [
 
 export default function History() {
   const { selectedDeviceId, selectedDevice } = useDevices();
-  const [activeView, setActiveView] = useState("incidents"); // 'incidents' | 'location' | 'charts'
-  const [metricFilter, setMetricFilter] = useState("all"); // 'all' | 'vitals' | 'env'
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const urlView = searchParams.get("view");
+  const initialView = ["incidents", "location", "charts"].includes(urlView)
+    ? urlView
+    : "incidents";
+
+  const urlMetric = searchParams.get("metric");
+  const initialMetric = ["all", "vitals", "env"].includes(urlMetric)
+    ? urlMetric
+    : "all";
+
+  const urlRange = Number.parseInt(searchParams.get("range") || "", 10);
+  const initialRange = HISTORY_RANGES.some((item) => item.hours === urlRange)
+    ? urlRange
+    : 24;
+
+  const [activeView, setActiveView] = useState(initialView); // 'incidents' | 'location' | 'charts'
+  const [metricFilter, setMetricFilter] = useState(initialMetric); // 'all' | 'vitals' | 'env'
   const [fallSeverityFilter, setFallSeverityFilter] = useState("all"); // 'all' | 'severe' | 'moderate' | 'minor'
   const [fallWindowOnly, setFallWindowOnly] = useState(false);
   const [fallSearchQuery, setFallSearchQuery] = useState("");
@@ -90,7 +108,7 @@ export default function History() {
     humidityPoints,
     pressurePoints,
     trail,
-  } = useTelemetryHistory(selectedDeviceId, 24);
+  } = useTelemetryHistory(selectedDeviceId, initialRange);
 
   // Latest valid location coordinates from historical trail
   const latestLocation = useMemo(() => {
@@ -174,8 +192,31 @@ export default function History() {
   const showLocationOnly = activeView === "location";
   const showCharts = activeView === "charts";
 
+  const syncQueryParams = (updates) => {
+    const next = new URLSearchParams(searchParams);
+    for (const [k, v] of Object.entries(updates)) {
+      if (v === undefined || v === null || v === "") {
+        next.delete(k);
+      } else {
+        next.set(k, String(v));
+      }
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleViewChange = (nextView) => {
+    setActiveView(nextView);
+    syncQueryParams({ view: nextView });
+  };
+
+  const handleMetricFilterChange = (nextMetric) => {
+    setMetricFilter(nextMetric);
+    syncQueryParams({ metric: nextMetric });
+  };
+
   const handleRangeChange = (hours) => {
     setRange(hours);
+    syncQueryParams({ range: hours });
     setCurrentPage(1);
     setFocusedFall(null);
   };
@@ -444,7 +485,7 @@ export default function History() {
                   key={view.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setActiveView(view.id)}
+                  onClick={() => handleViewChange(view.id)}
                   className={`min-h-8 rounded-sm px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                     isSelected
                       ? "border border-teal-500/30 bg-(--surface-card) text-teal-700 dark:text-teal-300 shadow-xs font-bold"
@@ -922,7 +963,7 @@ export default function History() {
                   key={tab.id}
                   type="button"
                   aria-pressed={metricFilter === tab.id}
-                  onClick={() => setMetricFilter(tab.id)}
+                  onClick={() => handleMetricFilterChange(tab.id)}
                   className={`min-h-8 rounded-(--btn-radius) border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                     metricFilter === tab.id
                       ? "border-teal-500/35 bg-(--surface-elevated) text-teal-700 dark:text-teal-300 font-bold"
