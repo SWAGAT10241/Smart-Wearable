@@ -44,6 +44,7 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const requestIdRef = useRef(0);
+  const abortControllerRef = useRef(null);
 
   const queryWindow = useMemo(() => {
     if (customWindow?.from) {
@@ -54,8 +55,10 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
 
   const fetchHistory = useCallback(async () => {
     const requestId = ++requestIdRef.current;
+    abortControllerRef.current?.abort();
 
     if (!deviceId) {
+      abortControllerRef.current = null;
       setVitals([]);
       setEnv([]);
       setTrail([]);
@@ -65,6 +68,11 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
       return;
     }
 
+    const controller =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    abortControllerRef.current = controller;
+    const reqOpts = controller ? { signal: controller.signal } : undefined;
+
     setLoading(true);
     setError(null);
     setActiveSnapshotMeta(null);
@@ -72,17 +80,22 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
     try {
       const [vitalsResult, envResult, trailResult, fallsResult] =
         await Promise.allSettled([
-          vitalsApi.history(deviceId, queryWindow),
-          environmentApi.history(deviceId, queryWindow),
-          locationApi.history(deviceId, queryWindow),
-          fallsApi.all(deviceId),
+          vitalsApi.history(deviceId, queryWindow, reqOpts),
+          environmentApi.history(deviceId, queryWindow, reqOpts),
+          locationApi.history(deviceId, queryWindow, reqOpts),
+          fallsApi.all(deviceId, reqOpts),
         ]);
 
-      // Ignore stale responses if deviceId or range changed mid-flight
-      if (requestId !== requestIdRef.current) return;
+      // Ignore stale or explicitly aborted responses if deviceId or range changed mid-flight
+      if (requestId !== requestIdRef.current || controller?.signal.aborted) {
+        return;
+      }
 
       const results = [vitalsResult, envResult, trailResult, fallsResult];
-      const rejected = results.filter((r) => r.status === "rejected");
+      const rejected = results.filter(
+        (r) =>
+          r.status === "rejected" && r.reason?.code !== "REQUEST_CANCELLED",
+      );
 
       setVitals(
         vitalsResult.status === "fulfilled" && Array.isArray(vitalsResult.value)
@@ -138,6 +151,7 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
   const loadFulfilledSnapshot = useCallback((snapshot) => {
     if (!snapshot?.payload) return;
     requestIdRef.current += 1;
+    abortControllerRef.current?.abort();
     setVitals(Array.isArray(snapshot.payload.vitals) ? snapshot.payload.vitals : []);
     setEnv(Array.isArray(snapshot.payload.environment) ? snapshot.payload.environment : []);
     setTrail(Array.isArray(snapshot.payload.locations) ? snapshot.payload.locations : []);
@@ -158,6 +172,9 @@ export function useTelemetryHistory(deviceId, initialRange = 24) {
 
   useEffect(() => {
     fetchHistory();
+    return () => {
+      abortControllerRef.current?.abort();
+    };
   }, [fetchHistory]);
 
   // Chart point arrays

@@ -76,4 +76,30 @@ describe("apiClient resilience", () => {
     expect(r1).toEqual({ status: "ok" });
     expect(r2).toEqual({ status: "ok" });
   });
+
+  test("aborts in-flight request cleanly with REQUEST_CANCELLED when caller AbortSignal fires", async () => {
+    const controller = new AbortController();
+    const fetchMock = vi.fn().mockImplementation((_url, options) => {
+      return new Promise((_resolve, reject) => {
+        options.signal?.addEventListener("abort", () => {
+          reject(Object.assign(new Error("Aborted"), { name: "AbortError" }));
+        });
+      });
+    });
+    globalThis.fetch = fetchMock;
+
+    const pending = request("/vitals/history?deviceId=TG-01", {
+      method: "GET",
+      signal: controller.signal,
+      retryDelaysMs: [100, 200],
+    });
+
+    controller.abort();
+
+    await expect(pending).rejects.toMatchObject({
+      code: "REQUEST_CANCELLED",
+      status: 0,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });

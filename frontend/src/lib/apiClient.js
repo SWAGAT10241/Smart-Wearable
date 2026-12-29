@@ -42,21 +42,63 @@ function waitMs(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function createAbortLink(externalSignal, timeoutMs) {
+  const controller =
+    typeof AbortController !== "undefined" ? new AbortController() : null;
+  let abortedByCaller = Boolean(externalSignal?.aborted);
+  let abortedByTimeout = false;
+
+  if (controller && externalSignal?.aborted) {
+    controller.abort(externalSignal.reason);
+  }
+
+  const onExternalAbort = () => {
+    abortedByCaller = true;
+    controller?.abort(externalSignal?.reason);
+  };
+
+  if (controller && externalSignal && !externalSignal.aborted) {
+    externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+  }
+
+  const timeoutId =
+    controller &&
+    !abortedByCaller &&
+    Number.isFinite(timeoutMs) &&
+    timeoutMs > 0
+      ? setTimeout(() => {
+          abortedByTimeout = true;
+          controller.abort();
+        }, timeoutMs)
+      : null;
+
+  return {
+    signal: controller?.signal || externalSignal,
+    isCallerAbort: () => abortedByCaller || Boolean(externalSignal?.aborted),
+    isTimeoutAbort: () => abortedByTimeout,
+    cleanup: () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      if (externalSignal) {
+        externalSignal.removeEventListener("abort", onExternalAbort);
+      }
+    },
+  };
+}
+
 async function executeRequest(
   path,
   normalizedMethod,
   headers,
-  { body, timeoutMs, retryDelaysMs },
+  { body, timeoutMs, retryDelaysMs, signal: externalSignal },
 ) {
   const maxAttempts = normalizedMethod === "GET" ? retryDelaysMs.length + 1 : 1;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const controller =
-      typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timeoutId =
-      controller && Number.isFinite(timeoutMs) && timeoutMs > 0
-        ? setTimeout(() => controller.abort(), timeoutMs)
-        : null;
+    if (externalSignal?.aborted) {
+      throw new ApiError("Request cancelled.", 0, "REQUEST_CANCELLED");
+    }
+
+    const abortLink = createAbortLink(externalSignal, timeoutMs);
 
     let response;
     try {
@@ -64,23 +106,27 @@ async function executeRequest(
         method: normalizedMethod,
         headers,
         body: body !== undefined ? JSON.stringify(body) : undefined,
-        ...(controller ? { signal: controller.signal } : {}),
+        ...(abortLink.signal ? { signal: abortLink.signal } : {}),
       });
     } catch (networkError) {
+      if (abortLink.isCallerAbort()) {
+        throw new ApiError("Request cancelled.", 0, "REQUEST_CANCELLED");
+      }
       if (attempt < maxAttempts - 1) {
         await waitMs(retryDelaysMs[attempt] ?? 300);
         continue;
       }
-      const isAbort = networkError?.name === "AbortError";
+      const isTimeout =
+        abortLink.isTimeoutAbort() || networkError?.name === "AbortError";
       throw new ApiError(
-        isAbort
+        isTimeout
           ? "Request timed out. Please try again shortly."
           : "Network unavailable. Please check your connection.",
         0,
-        isAbort ? "REQUEST_TIMEOUT" : "NETWORK_ERROR",
+        isTimeout ? "REQUEST_TIMEOUT" : "NETWORK_ERROR",
       );
     } finally {
-      if (timeoutId) clearTimeout(timeoutId);
+      abortLink.cleanup();
     }
 
     if (
@@ -136,6 +182,7 @@ export async function request(
     timeoutMs = DEFAULT_TIMEOUT_MS,
     retryDelaysMs = DEFAULT_GET_RETRY_DELAYS_MS,
     dedupe = true,
+    signal,
   } = {},
 ) {
   const normalizedMethod = String(method || "GET").toUpperCase();
@@ -151,7 +198,7 @@ export async function request(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  if (normalizedMethod === "GET" && dedupe) {
+  if (normalizedMethod === "GET" && dedupe && !signal) {
     const key = `GET:${API_URL}${path}:${headers.Authorization || ""}`;
     const existing = inFlightGetRequests.get(key);
     if (existing) {
@@ -161,6 +208,7 @@ export async function request(
       body,
       timeoutMs,
       retryDelaysMs,
+      signal,
     }).finally(() => {
       inFlightGetRequests.delete(key);
     });
@@ -172,6 +220,7 @@ export async function request(
     body,
     timeoutMs,
     retryDelaysMs,
+    signal,
   });
 }
 
@@ -252,17 +301,20 @@ function buildHistoryQuery(deviceId, windowOrHours = 24) {
 // ------------------------------------------------------------
 
 export const vitalsApi = {
-  latest: (deviceId) =>
+  latest: (deviceId, { signal } = {}) =>
     request(`/vitals/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
+      signal,
     }),
-  history: (deviceId, windowOrHours = 1) =>
+  history: (deviceId, windowOrHours = 1, { signal } = {}) =>
     request(`/vitals/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
       auth: true,
+      signal,
     }),
-  stats: (deviceId, windowOrHours = 1) =>
+  stats: (deviceId, windowOrHours = 1, { signal } = {}) =>
     request(`/vitals/stats?${buildHistoryQuery(deviceId, windowOrHours)}`, {
       auth: true,
+      signal,
     }),
 };
 
@@ -271,22 +323,25 @@ export const vitalsApi = {
 // ------------------------------------------------------------
 
 export const environmentApi = {
-  latest: (deviceId) =>
+  latest: (deviceId, { signal } = {}) =>
     request(`/environment/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
+      signal,
     }),
-  history: (deviceId, windowOrHours = 1) =>
+  history: (deviceId, windowOrHours = 1, { signal } = {}) =>
     request(
       `/environment/history?${buildHistoryQuery(deviceId, windowOrHours)}`,
       {
         auth: true,
+        signal,
       },
     ),
-  stats: (deviceId, windowOrHours = 1) =>
+  stats: (deviceId, windowOrHours = 1, { signal } = {}) =>
     request(
       `/environment/stats?${buildHistoryQuery(deviceId, windowOrHours)}`,
       {
         auth: true,
+        signal,
       },
     ),
 };
@@ -296,14 +351,16 @@ export const environmentApi = {
 // ------------------------------------------------------------
 
 export const locationApi = {
-  latest: (deviceId) =>
+  latest: (deviceId, { signal } = {}) =>
     request(`/location/latest?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
+      signal,
     }),
 
-  history: (deviceId, windowOrHours = 24) =>
+  history: (deviceId, windowOrHours = 24, { signal } = {}) =>
     request(`/location/history?${buildHistoryQuery(deviceId, windowOrHours)}`, {
       auth: true,
+      signal,
     }),
 };
 
@@ -312,9 +369,10 @@ export const locationApi = {
 // ------------------------------------------------------------
 
 export const fallsApi = {
-  all: (deviceId) =>
+  all: (deviceId, { signal } = {}) =>
     request(`/falls?deviceId=${encodeURIComponent(deviceId)}`, {
       auth: true,
+      signal,
     }),
 
   latest: (deviceId) =>
