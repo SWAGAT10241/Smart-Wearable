@@ -96,10 +96,22 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
       </ThemeProvider>
     );
 
-    const emergencyPhoneInput = screen.getByPlaceholderText(/Emergency contact number/i);
-    expect(emergencyPhoneInput.hasAttribute("required")).toBe(true);
     const passwordInput = screen.getByPlaceholderText("••••••••");
     expect(passwordInput.getAttribute("minLength")).toBe("6");
+
+    fireEvent.change(screen.getByLabelText(/Username/i), {
+      target: { name: "username", value: "trailblazer" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { name: "email", value: "alex@mail.com" },
+    });
+    fireEvent.change(passwordInput, {
+      target: { name: "password", value: "Secret123!" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Continue to Emergency Profile/i }));
+
+    const emergencyPhoneInput = screen.getByPlaceholderText(/Emergency contact number/i);
+    expect(emergencyPhoneInput.hasAttribute("required")).toBe(true);
   });
 
   it("renders public info pages cleanly in light mode with home navigation", () => {
