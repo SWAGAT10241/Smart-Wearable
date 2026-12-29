@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import AppLayout from "../components/app/AppLayout";
@@ -7,6 +7,7 @@ import Button from "../components/auth/Button";
 import { useAuth } from "../context/AuthContext";
 import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
+import { useDraftAutosave } from "../hooks/useDraftAutosave";
 import { authApi } from "../lib/apiClient";
 import PhoneField from "../components/auth/PhoneField";
 import DeviceCard from "../components/devices/DeviceCard";
@@ -75,25 +76,70 @@ export default function Settings() {
   const [undoBusy, setUndoBusy] = useState(false);
   const unpairTimerRef = useRef(null);
 
-  const [form, setForm] = useState({
-    phoneNumber: "",
-    emergencyContactName: "",
-    emergencyContactPhone: "",
-    height: "",
-    weight: "",
+  const savedSafetyBaseline = useMemo(
+    () => ({
+      phoneNumber: user?.phoneNumber || "",
+      emergencyContactName: user?.emergencyContactName || "",
+      emergencyContactPhone: user?.emergencyContactPhone || "",
+      height: user?.height ?? "",
+      weight: user?.weight ?? "",
+    }),
+    [user],
+  );
+
+  const [form, setForm] = useState(savedSafetyBaseline);
+
+  useEffect(() => {
+    if (!user || editingSafety) return;
+    setForm(savedSafetyBaseline);
+  }, [user, editingSafety, savedSafetyBaseline]);
+
+  const hasUnsavedSafetyChanges = useMemo(() => {
+    if (!editingSafety) return false;
+    return Object.keys(savedSafetyBaseline).some(
+      (key) => String(form[key] ?? "").trim() !== String(savedSafetyBaseline[key] ?? "").trim(),
+    );
+  }, [editingSafety, form, savedSafetyBaseline]);
+
+  const handleRestoreSafetyDraft = useCallback((draftValue) => {
+    if (!draftValue || typeof draftValue !== "object") return;
+    setForm((prev) => ({
+      ...prev,
+      phoneNumber: draftValue.phoneNumber ?? prev.phoneNumber,
+      emergencyContactName: draftValue.emergencyContactName ?? prev.emergencyContactName,
+      emergencyContactPhone: draftValue.emergencyContactPhone ?? prev.emergencyContactPhone,
+      height: draftValue.height ?? prev.height,
+      weight: draftValue.weight ?? prev.weight,
+    }));
+  }, []);
+
+  const {
+    hasRestoredDraft: hasRestoredSafetyDraft,
+    clearDraft: clearSafetyDraft,
+    restoreDraft: restoreSafetyDraft,
+  } = useDraftAutosave({
+    key: user?.id ? `settings:safety:${user.id}` : "settings:safety",
+    value: form,
+    enabled: editingSafety && hasUnsavedSafetyChanges,
   });
 
   useEffect(() => {
-    if (!user) return;
+    if (!editingSafety) return;
+    const saved = restoreSafetyDraft();
+    if (saved) {
+      handleRestoreSafetyDraft(saved);
+    }
+  }, [editingSafety, restoreSafetyDraft, handleRestoreSafetyDraft]);
 
-    setForm({
-      phoneNumber: user.phoneNumber || "",
-      emergencyContactName: user.emergencyContactName || "",
-      emergencyContactPhone: user.emergencyContactPhone || "",
-      height: user.height ?? "",
-      weight: user.weight ?? "",
-    });
-  }, [user]);
+  useEffect(() => {
+    if (!hasUnsavedSafetyChanges) return undefined;
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [hasUnsavedSafetyChanges]);
 
   // Auto-dismiss feedback message (longer window when an Undo action is offered)
   useEffect(() => {
@@ -176,6 +222,7 @@ export default function Settings() {
       });
 
       await refreshUser();
+      clearSafetyDraft();
       setEditingSafety(false);
       setFeedback({
         type: "success",
@@ -209,13 +256,8 @@ export default function Settings() {
   };
 
   const cancelSafety = () => {
-    setForm({
-      phoneNumber: user?.phoneNumber || "",
-      emergencyContactName: user?.emergencyContactName || "",
-      emergencyContactPhone: user?.emergencyContactPhone || "",
-      height: user?.height ?? "",
-      weight: user?.weight ?? "",
-    });
+    clearSafetyDraft();
+    setForm(savedSafetyBaseline);
     setEditingSafety(false);
     setFeedback(null);
   };
@@ -627,13 +669,46 @@ export default function Settings() {
                       />
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 pt-2">
-                    <Button size="md" onClick={saveSafety} disabled={busy}>
+                  {(hasUnsavedSafetyChanges || hasRestoredSafetyDraft) && (
+                    <div
+                      role="status"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-(--radius-md) border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
+                    >
+                      <span>
+                        {hasUnsavedSafetyChanges
+                          ? "You have unsaved changes. Save before leaving this page."
+                          : "Saved local draft restored."}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <Button
+                      size="md"
+                      onClick={saveSafety}
+                      disabled={busy || !hasUnsavedSafetyChanges}
+                      title={
+                        busy
+                          ? "Saving your safety profile..."
+                          : !hasUnsavedSafetyChanges
+                            ? "Change at least one field above to enable saving."
+                            : undefined
+                      }
+                      aria-describedby={
+                        busy || !hasUnsavedSafetyChanges ? "safety-save-reason" : undefined
+                      }
+                    >
                       {busy ? "Saving…" : "Save changes"}
                     </Button>
                     <Button variant="tertiary" size="md" onClick={cancelSafety} disabled={busy}>
                       Cancel
                     </Button>
+                    {(busy || !hasUnsavedSafetyChanges) && (
+                      <span id="safety-save-reason" className="text-xs text-text-secondary">
+                        {busy
+                          ? "Saving changes…"
+                          : "Edit at least one field above to enable Save changes."}
+                      </span>
+                    )}
                   </div>
                 </div>
               )}
