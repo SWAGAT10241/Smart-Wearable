@@ -68,6 +68,7 @@ export default function Settings() {
   };
 
   const [editingSafety, setEditingSafety] = useState(false);
+  const [showAdvancedDiagnostics, setShowAdvancedDiagnostics] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [pendingDeviceConfirm, setPendingDeviceConfirm] = useState(null);
@@ -751,8 +752,8 @@ export default function Settings() {
                 />
               </Suspense>
 
-              <div className="mt-4 rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
-                <div className="flex items-center justify-between">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
+                <div className="flex items-center gap-2">
                   <span className="font-medium text-text-secondary">
                     Bluetooth link status:
                   </span>
@@ -760,21 +761,38 @@ export default function Settings() {
                     {bleConnectionState.toLowerCase().replaceAll("_", " ")}
                   </span>
                 </div>
-                {bleConnectionState === "STALE" && (
-                  <p className="mt-1 text-xs text-amber-400 font-medium">
-                    Warning: Telemetry stale for more than 60 seconds.
-                  </p>
-                )}
-                {bleConnectionState === "UNAUTHORIZED" && (
-                  <p className="mt-1 text-xs text-rose-400 font-medium">
-                    Error: Device cryptographic authorization failed.
-                  </p>
-                )}
+                <button
+                  type="button"
+                  aria-expanded={showAdvancedDiagnostics}
+                  onClick={() => setShowAdvancedDiagnostics((prev) => !prev)}
+                  className="rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) px-2.5 py-1 text-xs font-semibold text-(--color-text) hover:bg-(--surface-hover) cursor-pointer"
+                >
+                  {showAdvancedDiagnostics ? "Hide Advanced Diagnostics" : "Show Advanced Diagnostics"}
+                </button>
               </div>
+              {showAdvancedDiagnostics && (
+                <div className="mt-2 rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
+                  {bleConnectionState === "STALE" && (
+                    <p className="text-xs text-amber-400 font-medium">
+                      Warning: Telemetry stale for more than 60 seconds.
+                    </p>
+                  )}
+                  {bleConnectionState === "UNAUTHORIZED" && (
+                    <p className="text-xs text-rose-400 font-medium">
+                      Error: Device cryptographic authorization failed.
+                    </p>
+                  )}
+                  {bleConnectionState !== "STALE" && bleConnectionState !== "UNAUTHORIZED" && (
+                    <p className="text-xs text-text-secondary">
+                      Transport framing, BLE heart-rate characteristic, and nonce clock skew checks active.
+                    </p>
+                  )}
+                </div>
+              )}
             </section>
 
-            {/* Hardware Telemetry Snapshot (if available) */}
-            {deviceStatus && (
+            {/* Hardware Telemetry Snapshot (Advanced Diagnostics, progressive disclosure) */}
+            {showAdvancedDiagnostics && deviceStatus && (
               <section className={cardStyle}>
                 <div className="mb-3 flex items-baseline justify-between gap-2">
                   <div>
@@ -1040,6 +1058,7 @@ export default function Settings() {
               <button
                 type="button"
                 aria-label="Close confirmation dialog"
+                title="Close confirmation dialog (Esc)"
                 disabled={confirmBusy}
                 onClick={() => setPendingDeviceConfirm(null)}
                 className="flex h-11 w-11 sm:h-9 sm:w-9 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-(--btn-radius) text-text-secondary hover:bg-(--surface-hover) hover:text-(--color-text) transition-colors cursor-pointer"

@@ -3,6 +3,48 @@ const mongoose = require("mongoose");
 const User = require("../models/User");
 const AppError = require("../utils/appError");
 const config = require("../config/env");
+const { encryptFields, decryptFields } = require("../utils/fieldEncryption");
+
+const SENSITIVE_USER_FIELDS = ["phoneNumber", "emergencyContactPhone"];
+
+function getFieldEncryptionKeyring() {
+  const activeKey = String(process.env.FIELD_ENCRYPTION_KEY || "").trim();
+  if (!activeKey) return null;
+
+  const activeKeyId = String(process.env.FIELD_ENCRYPTION_KEY_ID || "k1").trim() || "k1";
+  const keys = { [activeKeyId]: activeKey, v1: activeKey };
+
+  const previousRaw = String(process.env.FIELD_ENCRYPTION_PREVIOUS_KEYS || "").trim();
+  if (previousRaw) {
+    previousRaw
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean)
+      .forEach((entry, index) => {
+        const sep = entry.indexOf(":");
+        if (sep > 0) {
+          keys[entry.slice(0, sep).trim()] = entry.slice(sep + 1).trim();
+        } else {
+          keys[`prev_${index + 1}`] = entry;
+        }
+      });
+  }
+
+  return { activeKeyId, legacyKey: keys.v1, keys };
+}
+
+function encryptUserSensitiveFields(record) {
+  const keyring = getFieldEncryptionKeyring();
+  if (!keyring) return record;
+  return encryptFields(record, SENSITIVE_USER_FIELDS, keyring);
+}
+
+function decryptUserSensitiveFields(record) {
+  const keyring = getFieldEncryptionKeyring();
+  if (!keyring || !record) return record;
+  const plain = typeof record.toObject === "function" ? record.toObject() : record;
+  return decryptFields(plain, SENSITIVE_USER_FIELDS, keyring, { passthroughLegacy: true });
+}
 
 /**
  * Generate a signed JWT for the given user ID.
@@ -17,18 +59,19 @@ function signToken(userId) {
 }
 
 function serializeAuthUser(user) {
+  const resolved = decryptUserSensitiveFields(user);
   return {
-    id: user._id,
-    username: user.username,
-    email: user.email,
-    phoneNumber: user.phoneNumber,
-    emergencyContactName: user.emergencyContactName,
-    emergencyContactPhone: user.emergencyContactPhone,
-    height: user.height,
-    weight: user.weight,
-    profileComplete: user.profileComplete,
-    ...(user.authProvider ? { authProvider: user.authProvider } : {}),
-    ...(user.role ? { role: user.role } : {}),
+    id: resolved._id,
+    username: resolved.username,
+    email: resolved.email,
+    phoneNumber: resolved.phoneNumber,
+    emergencyContactName: resolved.emergencyContactName,
+    emergencyContactPhone: resolved.emergencyContactPhone,
+    height: resolved.height,
+    weight: resolved.weight,
+    profileComplete: resolved.profileComplete,
+    ...(resolved.authProvider ? { authProvider: resolved.authProvider } : {}),
+    ...(resolved.role ? { role: resolved.role } : {}),
   };
 }
 
@@ -80,13 +123,18 @@ async function registerUser(payload) {
     throw new AppError("Email already registered", 409, "EMAIL_EXISTS");
   }
 
+  const encryptedContacts = encryptUserSensitiveFields({
+    phoneNumber: String(phoneNumber).trim(),
+    emergencyContactPhone: String(emergencyContactPhone).trim(),
+  });
+
   const user = await User.create({
     username: String(username).trim(),
     password,
     email: sanitizedEmail,
-    phoneNumber: String(phoneNumber).trim(),
+    phoneNumber: encryptedContacts.phoneNumber,
     emergencyContactName: String(emergencyContactName).trim(),
-    emergencyContactPhone: String(emergencyContactPhone).trim(),
+    emergencyContactPhone: encryptedContacts.emergencyContactPhone,
     height: Number(height),
     weight: Number(weight),
     authProvider: "local",
@@ -174,12 +222,17 @@ async function completeProfile(userId, payload) {
     );
   }
 
+  const encryptedContacts = encryptUserSensitiveFields({
+    phoneNumber: String(phoneNumber).trim(),
+    emergencyContactPhone: String(emergencyContactPhone).trim(),
+  });
+
   const user = await User.findByIdAndUpdate(
     String(userId),
     {
-      phoneNumber: String(phoneNumber).trim(),
+      phoneNumber: encryptedContacts.phoneNumber,
       emergencyContactName: String(emergencyContactName).trim(),
-      emergencyContactPhone: String(emergencyContactPhone).trim(),
+      emergencyContactPhone: encryptedContacts.emergencyContactPhone,
       height: Number(height),
       weight: Number(weight),
       profileComplete: true,
@@ -214,11 +267,14 @@ async function getCurrentUser(userId) {
   if (!user) {
     throw new AppError("User not found", 404, "USER_NOT_FOUND");
   }
-  return user;
+  return decryptUserSensitiveFields(user);
 }
 
 module.exports = {
   signToken,
+  getFieldEncryptionKeyring,
+  encryptUserSensitiveFields,
+  decryptUserSensitiveFields,
   registerUser,
   loginUser,
   completeProfile,

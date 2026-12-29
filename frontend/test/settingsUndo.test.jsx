@@ -103,6 +103,13 @@ describe("Settings Undo & Delayed Unpair flows", () => {
     await waitFor(() => {
       expect(mockUpdateDeviceStatus).toHaveBeenCalledWith("TG-01", "active");
     });
+
+    const diagToggle = screen.getByRole("button", { name: /Show Advanced Diagnostics/i });
+    expect(diagToggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(diagToggle);
+    expect(
+      screen.getByRole("button", { name: /Hide Advanced Diagnostics/i }).getAttribute("aria-expanded"),
+    ).toBe("true");
   });
 
   it("delays device unpair for 6 seconds and cancels safely when Undo Unpair is clicked", async () => {

@@ -85,6 +85,8 @@ export default function History() {
   const [triageIncident, setTriageIncident] = useState(null);
   const [isTriageOpen, setIsTriageOpen] = useState(false);
   const [updatingFallId, setUpdatingFallId] = useState(null);
+  const [selectedFallIds, setSelectedFallIds] = useState([]);
+  const [bulkUpdating, setBulkUpdating] = useState(false);
   const [actionFeedback, setActionFeedback] = useState(null);
 
   const mapSectionRef = useRef(null);
@@ -237,6 +239,39 @@ export default function History() {
     const timer = setTimeout(() => setActionFeedback(null), 10000);
     return () => clearTimeout(timer);
   }, [actionFeedback]);
+
+  const toggleFallSelection = (fallId) => {
+    if (!fallId) return;
+    setSelectedFallIds((prev) =>
+      prev.includes(fallId) ? prev.filter((id) => id !== fallId) : [...prev, fallId],
+    );
+  };
+
+  const handleBulkUpdateStatus = async (nextStatus) => {
+    if (selectedFallIds.length === 0 || bulkUpdating) return;
+    setBulkUpdating(true);
+    setActionFeedback(null);
+
+    try {
+      const targetIds = [...selectedFallIds];
+      await Promise.all(targetIds.map((id) => fallsApi.updateStatus(id, nextStatus)));
+      for (const id of targetIds) {
+        updateFallLocally(id, { status: nextStatus });
+      }
+      setSelectedFallIds([]);
+      setActionFeedback({
+        type: "success",
+        text: `Updated ${targetIds.length} selected ${targetIds.length === 1 ? "incident" : "incidents"} to ${nextStatus.replace(/_/g, " ")}.`,
+      });
+    } catch (err) {
+      setActionFeedback({
+        type: "error",
+        text: err?.message || "Could not update selected incidents.",
+      });
+    } finally {
+      setBulkUpdating(false);
+    }
+  };
 
   const handleUpdateFallStatus = async (fall, nextStatus) => {
     if (!fall?._id || updatingFallId) return;
@@ -578,6 +613,7 @@ export default function History() {
                       type="button"
                       onClick={() => setActionFeedback(null)}
                       aria-label="Dismiss notification"
+                      title="Dismiss notification"
                       className="flex h-9 w-9 items-center justify-center rounded-(--btn-radius) opacity-70 hover:bg-(--surface-hover) hover:opacity-100 cursor-pointer"
                     >
                       <TbX className="h-4 w-4" strokeWidth={1.85} />
@@ -687,6 +723,44 @@ export default function History() {
                 </div>
               )}
 
+              {selectedFallIds.length > 0 && (
+                <div
+                  role="region"
+                  aria-label="Bulk incident actions"
+                  className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-(--radius-lg) border border-teal-500/35 bg-teal-500/10 px-3 py-2 text-xs"
+                >
+                  <span className="font-semibold text-teal-800 dark:text-teal-200">
+                    {selectedFallIds.length} {selectedFallIds.length === 1 ? "incident" : "incidents"} selected
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={bulkUpdating}
+                      onClick={() => handleBulkUpdateStatus("resolved")}
+                      className="min-h-8 rounded-(--btn-radius) bg-(--action-primary) px-2.5 py-1 text-xs font-bold text-(--text-on-action) hover:bg-(--action-primary-hover) disabled:opacity-50 cursor-pointer"
+                    >
+                      {bulkUpdating ? "Updating…" : "Resolve Selected"}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={bulkUpdating}
+                      onClick={() => handleBulkUpdateStatus("confirmed_false_alarm")}
+                      className="min-h-8 rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) px-2.5 py-1 text-xs font-semibold text-(--text-secondary) hover:bg-(--surface-hover) disabled:opacity-50 cursor-pointer"
+                    >
+                      Mark False Alarm
+                    </button>
+                    <button
+                      type="button"
+                      disabled={bulkUpdating}
+                      onClick={() => setSelectedFallIds([])}
+                      className="min-h-8 rounded-(--btn-radius) px-2 py-1 text-xs text-(--text-muted) hover:text-(--text-primary) cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Timeline Scrollable List */}
               <div className="max-h-105 flex-1 overflow-y-auto rounded-(--radius-lg) border border-(--border-default) bg-(--surface-elevated) p-3.5">
                 {loading ? (
@@ -772,7 +846,17 @@ export default function History() {
                                 />
 
                                 {/* Left: Time & Location */}
-                                <div className="flex flex-col gap-1">
+                                <div className="flex items-start gap-2.5">
+                                  {fall._id && (
+                                    <input
+                                      type="checkbox"
+                                      aria-label={`Select incident ${item.timeLabel}`}
+                                      checked={selectedFallIds.includes(fall._id)}
+                                      onChange={() => toggleFallSelection(fall._id)}
+                                      className="mt-1 h-4 w-4 rounded border-(--border-strong) accent-teal-600 cursor-pointer"
+                                    />
+                                  )}
+                                  <div className="flex flex-col gap-1">
                                   <div className="flex flex-wrap items-center gap-2">
                                     <span className="font-mono text-xs font-bold text-(--text-primary)">
                                       {item.timeLabel}
@@ -813,6 +897,7 @@ export default function History() {
                                         Tilt: <strong>{Number(fall.tiltAngle).toFixed(0)}°</strong>
                                       </span>
                                     )}
+                                  </div>
                                   </div>
                                 </div>
 

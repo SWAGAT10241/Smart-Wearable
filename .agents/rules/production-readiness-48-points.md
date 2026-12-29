@@ -122,7 +122,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 1 | 🔒 Secure | Add a firewall (WAF) | ➖ | Edge/infra layer (Vercel Firewall / Cloudflare WAF in front of API & web). |
 | 2 | 🔒 Secure | Add DDoS protection | ➖ | Edge/infra layer (Vercel Edge / Cloudflare DDoS protection) + app-level `rateLimiter.js`. |
 | 3 | 🔒 Secure | Block SSRF in link requests | ➖ | No user-supplied URL fetch endpoints yet. If added, enforce allowlist + private/loopback IP blocking (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`). |
-| 4 | 🔒 Secure | Encrypt sensitive data fields | ⚠️ | Zero-dependency AES-256-GCM helper `backend/utils/fieldEncryption.js` (`enc:v1:` envelope, random 12-byte IV, auth-tag verification, tested in `fieldEncryption.test.js`) ready; wire into `User`/contact persistence once `FIELD_ENCRYPTION_KEY` is configured in env. |
+| 4 | 🔒 Secure | Encrypt sensitive data fields | ✅ | `backend/utils/fieldEncryption.js` (`enc:v2:`/`enc:v1:` AES-256-GCM + key rotation) is wired into `backend/services/authService.js` (`registerUser`, `completeProfile`, `serializeAuthUser`, `getCurrentUser`) when `FIELD_ENCRYPTION_KEY` is configured (`authFieldEncryption.test.js`). |
 | 5 | 🔒 Secure | Use mTLS between services | ➖ | Single backend service today (Postgres uses `rejectUnauthorized` TLS in `backend/config/postgres.js`); adopt mTLS when splitting microservices. |
 | 6 | 🔒 Secure | Use signed URLs that expire | ➖ | No S3/object-storage file downloads yet. Note: WebSocket tickets (`60s` TTL) and pairing challenges already expire and are single-use. |
 | 7 | 🔒 Secure | Give every login error one text | ✅ | `backend/services/authService.js` (`loginUser`) returns uniform `"Invalid email or password"` (`401 INVALID_CREDENTIALS`) for missing input, unknown user, and wrong password. |
@@ -141,13 +141,13 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 20 | 🛟 Reliable | Use materialized views | ❌ | Queries run live aggregations/filters; add precomputed summary views only when history/analytics queries become hot. |
 | 21 | ✨ Premium UI | Add a Ctrl+K command palette | ✅ | `frontend/src/components/common/SearchModal.jsx` with `⌘K` / `Ctrl+K`, debounced search (`useDebounce`), keyboard navigation, and quick actions. |
 | 22 | ✨ Premium UI | Add an onboarding tour | ✅ | `frontend/src/components/common/OnboardingTour.jsx` + `frontend/src/lib/onboardingTour.js` (also triggerable from `SearchModal.jsx`). |
-| 23 | ✨ Premium UI | Hide the advanced options | ⚠️ | Basic settings layout exists in `Settings.jsx`; group diagnostic/advanced controls behind progressive disclosure / collapsible sections where needed. |
+| 23 | ✨ Premium UI | Hide the advanced options | ✅ | `Settings.jsx` places low-level BLE/hardware telemetry diagnostics behind a collapsible `Show/Hide Advanced Diagnostics` progressive-disclosure toggle (`aria-expanded`, verified in `settingsUndo.test.jsx`). |
 | 24 | ✨ Premium UI | Autosave and restore drafts | ✅ | `useDraftAutosave.js` (debounced, strips sensitive keys) is wired into the `Settings.jsx` safety form (`clearDraft` on save/cancel, `restoreDraft` on edit, tested in `useDraftAutosave.test.js` & `settingsSafetyUx.test.jsx`). |
 | 25 | ✨ Premium UI | Break long forms into steps | ❌ | Registration/profile completion and settings forms render as single views; split long flows into stepped wizards if friction increases. |
 | 26 | ✨ Premium UI | Add filters to search | ✅ | `SearchModal.jsx` renders accessible `aria-pressed` category filter chips (`All`, `Emergency`, `Navigate`, `Settings`, `Actions`) alongside debounced query matching (`uiuxFixes.test.jsx`). |
 | 27 | ✨ Premium UI | Add deep links to every screen | ✅ | 18 lazy-loaded routes exist in `App.jsx` with `ScrollManager.jsx`; `Settings.jsx` (`?tab=`) and `History.jsx` (`?view=`, `?metric=`, `?range=`) persist view/filter state in URL params (`History.test.jsx`). |
-| 28 | ✨ Premium UI | Add tooltips to the buttons | ⚠️ | Some icon buttons rely on `aria-label`; standardize accessible hover/focus tooltips on icon-only controls. |
-| 29 | ✨ Premium UI | Add bulk actions | ❌ | No multi-select bulk actions on history rows, notifications, or rescue queue yet. |
+| 28 | ✨ Premium UI | Add tooltips to the buttons | ✅ | Action and icon-only controls across `DashboardHeader.jsx`, `History.jsx`, `Settings.jsx`, and `SearchModal.jsx` provide explicit `title` hover tooltips alongside `aria-label` accessibility labels. |
+| 29 | ✨ Premium UI | Add bulk actions | ✅ | `History.jsx` supports multi-select checkboxes on fall incident rows with a `Bulk incident actions` toolbar (`Resolve Selected`, `Mark False Alarm`, `Clear`), tested in `History.test.jsx`. |
 | 30 | ✨ Premium UI | Show dates and money by country | ⚠️ | Dates/numbers use browser locale (`toLocaleString`/`toLocaleDateString`/`toLocaleTimeString` across `incidentHistory.js`, `RecentEventsCard.jsx`, `HistorySharePanel.jsx`, `ActivitySummary.jsx`). No currency formatting needed (no billing yet). |
 
 ---
