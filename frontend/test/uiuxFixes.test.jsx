@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Sidebar from "../src/components/Sidebar";
 import DashboardHeader from "../src/components/dashboard/DashboardHeader";
@@ -60,6 +60,14 @@ describe("UI/UX bug fixes & dead-feature cleanup", () => {
     await waitFor(() => {
       expect(screen.getByText("Pair or Manage Wearables")).toBeTruthy();
       expect(screen.queryByText("About TrailGuard")).toBeNull();
+    });
+
+    fireEvent.change(searchInput, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Actions$/i }));
+    const dialog = screen.getByRole("dialog");
+    await waitFor(() => {
+      expect(within(dialog).getByText("Start Guided Control Tour")).toBeTruthy();
+      expect(within(dialog).queryByText("Incident History")).toBeNull();
     });
   });
 

@@ -29,9 +29,18 @@ const CATEGORY_ORDER = [
   "Quick Actions",
 ];
 
+const FILTER_CHIPS = [
+  { id: "All", label: "All" },
+  { id: "Emergency Alert", label: "Emergency" },
+  { id: "Navigation", label: "Navigate" },
+  { id: "Settings & Safety", label: "Settings" },
+  { id: "Quick Actions", label: "Actions" },
+];
+
 export default function SearchModal({ isOpen, onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
   const debouncedQuery = useDebounce(query, 150);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
@@ -52,6 +61,7 @@ export default function SearchModal({ isOpen, onClose }) {
   useEffect(() => {
     if (isOpen) {
       setQuery("");
+      setActiveCategory("All");
       setSelectedIndex(0);
       const timer = setTimeout(() => inputRef.current?.focus(), 40);
       return () => clearTimeout(timer);
@@ -199,14 +209,18 @@ export default function SearchModal({ isOpen, onClose }) {
 
   const filteredItems = useMemo(() => {
     const trimmed = debouncedQuery.trim().toLowerCase();
-    if (!trimmed) return allItems;
-    return allItems.filter(
-      (item) =>
+    return allItems.filter((item) => {
+      if (activeCategory !== "All" && item.category !== activeCategory) {
+        return false;
+      }
+      if (!trimmed) return true;
+      return (
         item.label.toLowerCase().includes(trimmed) ||
         item.description.toLowerCase().includes(trimmed) ||
-        item.category.toLowerCase().includes(trimmed),
-    );
-  }, [allItems, debouncedQuery]);
+        item.category.toLowerCase().includes(trimmed)
+      );
+    });
+  }, [allItems, debouncedQuery, activeCategory]);
 
   const groupedSections = useMemo(() => {
     const byCategory = new Map();
@@ -304,6 +318,35 @@ export default function SearchModal({ isOpen, onClose }) {
           <kbd className="hidden sm:inline-block rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-card)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-text-muted)]">
             ESC
           </kbd>
+        </div>
+
+        {/* Category Filter Chips */}
+        <div
+          className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/25 px-4 py-2"
+          role="group"
+          aria-label="Filter search results by category"
+        >
+          {FILTER_CHIPS.map((chip) => {
+            const isActive = activeCategory === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  setActiveCategory(chip.id);
+                  setSelectedIndex(0);
+                }}
+                className={`rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  isActive
+                    ? "border-[oklch(0.58_0.17_155/0.45)] bg-[oklch(0.58_0.17_155/0.14)] text-[var(--color-primary-700)] dark:text-[var(--color-primary-300)]"
+                    : "border-[var(--border-default)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)]"
+                }`}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Grouped Results List */}
