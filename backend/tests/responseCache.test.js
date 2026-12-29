@@ -1,4 +1,5 @@
 const {
+  computePayloadEtag,
   createMemoryCacheStore,
   createRedisCacheStore,
   createResponseCache,
@@ -10,6 +11,7 @@ function createMockRes() {
     statusCode: 200,
     headers,
     body: null,
+    ended: false,
     setHeader(key, value) {
       headers[key] = value;
     },
@@ -19,6 +21,10 @@ function createMockRes() {
     },
     json(payload) {
       this.body = payload;
+      return this;
+    },
+    end() {
+      this.ended = true;
       return this;
     },
   };
@@ -160,5 +166,34 @@ describe("responseCache middleware", () => {
     await middleware({ method: "GET", originalUrl: "/api/jitter" }, res, jest.fn());
     res.json({ ok: true });
     expect(seenTtls).toEqual([9000]);
+  });
+
+  test("sets deterministic ETag headers and returns 304 Not Modified for matching If-None-Match", async () => {
+    const store = createMemoryCacheStore();
+    const middleware = createResponseCache({ store, ttlMs: 5000 });
+    const next = jest.fn();
+
+    const firstRes = createMockRes();
+    await middleware({ method: "GET", originalUrl: "/api/etag-demo" }, firstRes, next);
+    firstRes.json({ status: "ok", count: 3 });
+
+    const expectedEtag = computePayloadEtag({ status: "ok", count: 3 });
+    expect(firstRes.headers.ETag).toBe(expectedEtag);
+
+    const hit304Res = createMockRes();
+    await middleware(
+      {
+        method: "GET",
+        originalUrl: "/api/etag-demo",
+        headers: { "if-none-match": `W/${expectedEtag}` },
+      },
+      hit304Res,
+      next,
+    );
+    expect(hit304Res.statusCode).toBe(304);
+    expect(hit304Res.ended).toBe(true);
+    expect(hit304Res.body).toBeNull();
+    expect(hit304Res.headers.ETag).toBe(expectedEtag);
+    expect(next).toHaveBeenCalledTimes(1);
   });
 });

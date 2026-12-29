@@ -78,6 +78,14 @@ defined.
 4. Monitor API 5xx rate, readiness failures, WebSocket disconnects, and emergency-alert delivery for 15 minutes before widening traffic.
 5. Perform an external HTTPS/WSS smoke test using a real user flow, not only a health endpoint.
 
+## Blue-green cutover procedure
+
+When deploying container releases onto twin blue/green slots:
+
+1. Deploy the new signed GHCR image digest (`sha-<short>`) into the idle **green** slot while production traffic stays on **blue**.
+2. Verify `/livez`, `/readyz`, OpenAPI `/api/docs/swagger.json`, and an authenticated WebSocket ticket handshake on the green slot before switching ingress.
+3. Shift ingress weight atomically (`blue -> green`) and keep the warm **blue** slot standing by for 15 minutes to allow instant zero-build rollback if any rollback trigger fires.
+
 ## Service level objectives (SLO) & error budget
 
 - **Availability SLO:** `99.9%` monthly availability across emergency session endpoints (`POST /api/emergency/sessions`, status/location updates, `POST /api/emergency/ws-ticket`) and `/readyz` probes (30-day error budget: ~43.2 minutes of outage or `0.1%` failed eligible requests).
