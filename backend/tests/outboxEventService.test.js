@@ -2,6 +2,7 @@ const {
   createOutboxEvent,
   computeRetryDelayMs,
   OutboxRelay,
+  OutboxPoolManager,
   RETRY_MAX_MS,
 } = require("../services/outboxEventService");
 
@@ -164,5 +165,47 @@ describe("Transactional Outbox Service (Polyglot Persistence)", () => {
 
     expect(result).toEqual({ published: 5, retried: 0, skipped: 0 });
     expect(peakInFlight).toBe(2);
+  });
+
+  it("isolates critical/high jobs from slow low-priority jobs via OutboxPoolManager", async () => {
+    const manager = new OutboxPoolManager({
+      criticalConcurrency: 2,
+      standardConcurrency: 1,
+      lowConcurrency: 1,
+    });
+    const t0 = 1_700_000_000_000;
+
+    const slowPush = manager.enqueue({
+      eventId: "low-slow-1",
+      aggregateType: "Vitals",
+      aggregateId: "SWAAS-01",
+      eventType: "vitals.archive",
+      now: t0,
+    });
+    const fastPush = manager.enqueue({
+      eventId: "sos-fast-1",
+      aggregateType: "EmergencySession",
+      aggregateId: "S-9",
+      eventType: "sos.triggered",
+      now: t0 + 1,
+    });
+
+    expect(slowPush.pool).toBe("low");
+    expect(fastPush.pool).toBe("critical");
+
+    const completed = [];
+    const results = await manager.flushAll(
+      async (evt) => {
+        if (evt.eventId === "low-slow-1") {
+          await new Promise((resolve) => setTimeout(resolve, 40));
+        }
+        completed.push(evt.eventId);
+      },
+      { now: t0 + 10 },
+    );
+
+    expect(results.critical.published).toBe(1);
+    expect(results.low.published).toBe(1);
+    expect(completed[0]).toBe("sos-fast-1");
   });
 });

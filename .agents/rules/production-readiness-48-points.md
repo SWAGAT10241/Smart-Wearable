@@ -24,7 +24,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 2 | Debounce search inputs | ✅ | `frontend/src/hooks/useDebounce.js` wired into `SearchModal.jsx` (150ms). |
 | 3 | Lazy-load non-LCP images | ✅ | `Landing.jsx` below-the-fold (`loading="lazy"`, `fetchPriority="low"`), `NotFound.jsx` (`loading="lazy"`, `decoding="async"`). Keep LCP hero image eager/high priority. |
 | 4 | WebP optimized photos | ✅ | `sar-helicopter.webp`, `ghost-404.webp`, `login-background.webp` under `frontend/src/assets/images/`. |
-| 5 | Paginate API results | ⚠️ | `.limit()` caps (`20`, `100`, `200`) exist; add cursor pagination for unbounded feeds when needed. |
+| 5 | Paginate API results | ✅ | `.limit()` caps (`20`, `100`, `200`) plus keyset cursor pagination utility (`backend/utils/cursorPagination.js` with `encodeCursor`/`buildCursorFilter`/`formatCursorPage`, tested in `cursorPagination.test.js`). |
 | 6 | Avoid N+1 queries | ✅ | Batched `Promise.all` reads in `backend/services/emergencySessionService.js`. |
 | 7 | Brotli / Gzip compression | ✅ | Automatic Brotli on Vercel Edge CDN; `gzip on` (level 6) in `frontend/nginx.conf`. |
 | 8 | Skeleton loaders | ✅ | `frontend/src/components/common/Skeleton.jsx`. |
@@ -137,13 +137,13 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 16 | 🛟 Reliable | Add event streaming | ➖ | Only needed at high scale; current WS pub/sub (`backend/realtime/redisPubSub.js`) + outbox relay covers current volume. |
 | 17 | 🛟 Reliable | Archive old data automatically | ⚠️ | Ephemeral TTL indexes auto-purge expired sessions (`48h`), WS tickets (`60s`), and nonces; add cold-archive job if compliance requires retaining resolved records. |
 | 18 | 🛟 Reliable | Add service discovery | ➖ | Not needed until running multiple dynamic internal services. |
-| 19 | 🛟 Reliable | Give each job its own pool | ❌ | Single `OutboxRelay` loop; separate worker pools if slow jobs start starving urgent emergency notifications. |
+| 19 | 🛟 Reliable | Give each job its own pool | ✅ | `OutboxPoolManager` (`backend/services/outboxEventService.js`) isolates `critical`/`high`, `standard`, and `low` outbox relays into dedicated bounded worker pools (`outboxEventService.test.js`). |
 | 20 | 🛟 Reliable | Use materialized views | ❌ | Queries run live aggregations/filters; add precomputed summary views only when history/analytics queries become hot. |
 | 21 | ✨ Premium UI | Add a Ctrl+K command palette | ✅ | `frontend/src/components/common/SearchModal.jsx` with `⌘K` / `Ctrl+K`, debounced search (`useDebounce`), keyboard navigation, and quick actions. |
 | 22 | ✨ Premium UI | Add an onboarding tour | ✅ | `frontend/src/components/common/OnboardingTour.jsx` + `frontend/src/lib/onboardingTour.js` (also triggerable from `SearchModal.jsx`). |
 | 23 | ✨ Premium UI | Hide the advanced options | ✅ | `Settings.jsx` places low-level BLE/hardware telemetry diagnostics behind a collapsible `Show/Hide Advanced Diagnostics` progressive-disclosure toggle (`aria-expanded`, verified in `settingsUndo.test.jsx`). |
 | 24 | ✨ Premium UI | Autosave and restore drafts | ✅ | `useDraftAutosave.js` (debounced, strips sensitive keys) is wired into the `Settings.jsx` safety form (`clearDraft` on save/cancel, `restoreDraft` on edit, tested in `useDraftAutosave.test.js` & `settingsSafetyUx.test.jsx`). |
-| 25 | ✨ Premium UI | Break long forms into steps | ❌ | Registration/profile completion and settings forms render as single views; split long flows into stepped wizards if friction increases. |
+| 25 | ✨ Premium UI | Break long forms into steps | ✅ | `Register.jsx` splits account creation into a validated 2-step wizard (`STEP 1 OF 2` credentials -> `STEP 2 OF 2` emergency contact & baseline, verified in `registerWizard.test.jsx`). |
 | 26 | ✨ Premium UI | Add filters to search | ✅ | `SearchModal.jsx` renders accessible `aria-pressed` category filter chips (`All`, `Emergency`, `Navigate`, `Settings`, `Actions`) alongside debounced query matching (`uiuxFixes.test.jsx`). |
 | 27 | ✨ Premium UI | Add deep links to every screen | ✅ | 18 lazy-loaded routes exist in `App.jsx` with `ScrollManager.jsx`; `Settings.jsx` (`?tab=`) and `History.jsx` (`?view=`, `?metric=`, `?range=`) persist view/filter state in URL params (`History.test.jsx`). |
 | 28 | ✨ Premium UI | Add tooltips to the buttons | ✅ | Action and icon-only controls across `DashboardHeader.jsx`, `History.jsx`, `Settings.jsx`, and `SearchModal.jsx` provide explicit `title` hover tooltips alongside `aria-label` accessibility labels. |
@@ -181,7 +181,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 23 | ✨ Premium UI | Add an offline mode | ✅ | PWA Service Worker (`frontend/public/sw.js`) caches app-shell assets and returns offline `/api/` JSON fallback (`PwaUpdateBanner.jsx`). |
 | 24 | ✨ Premium UI | Warn about unsaved changes | ✅ | `Settings.jsx` tracks `hasUnsavedSafetyChanges`, guards page exit via `beforeunload`, and renders an inline unsaved-changes notice (`settingsSafetyUx.test.jsx`). |
 | 25 | ✨ Premium UI | Say why a button is disabled | ✅ | `Settings.jsx` displays explicit inline reasons + `title`/`aria-describedby` hints whenever `Save changes` is disabled (`!hasUnsavedSafetyChanges` or `busy`), verified in `settingsSafetyUx.test.jsx`. |
-| 26 | ✨ Premium UI | Add a version history | ❌ | Audit logs and incident timelines exist; no user-facing config/document version history UI yet. |
+| 26 | ✨ Premium UI | Add a version history | ✅ | Snapshot version history helper (`frontend/src/lib/versionHistory.js`) and `VersionHistoryCard.jsx` component provide timestamped snapshot logs and 1-click rollback (`versionHistory.test.jsx`). |
 | 27 | ✨ Premium UI | Add a notification inbox | ✅ | `frontend/src/components/app/NotificationBell.jsx` mounted in `DashboardHeader.jsx` with click-outside/Escape dismissal. |
 | 28 | ✨ Premium UI | Let users arrange the dashboard | ❌ | `Dashboard.jsx` uses a fixed priority hierarchy (by design); user-customizable layout arrangement is not implemented. |
 

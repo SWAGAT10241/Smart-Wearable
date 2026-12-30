@@ -250,12 +250,81 @@ class OutboxRelay {
   }
 }
 
+/**
+ * Isolates job queues into dedicated worker pools per priority lane
+ * so slow low-priority analytics/telemetry jobs cannot starve urgent SOS events.
+ */
+class OutboxPoolManager {
+  constructor({
+    criticalConcurrency = 4,
+    standardConcurrency = 2,
+    lowConcurrency = 1,
+    maxQueueSize = 1000,
+    maxRetries = 5,
+    onDeadLetter = null,
+  } = {}) {
+    this.pools = {
+      critical: new OutboxRelay({
+        maxConcurrent: criticalConcurrency,
+        maxQueueSize,
+        maxRetries,
+        onDeadLetter,
+      }),
+      standard: new OutboxRelay({
+        maxConcurrent: standardConcurrency,
+        maxQueueSize,
+        maxRetries,
+        onDeadLetter,
+      }),
+      low: new OutboxRelay({
+        maxConcurrent: lowConcurrency,
+        maxQueueSize,
+        maxRetries,
+        onDeadLetter,
+      }),
+    };
+  }
+
+  #resolvePoolName(eventType, explicitPriority) {
+    const priority = resolveEventPriority(eventType, explicitPriority);
+    if (priority === "critical" || priority === "high") return "critical";
+    if (priority === "low") return "low";
+    return "standard";
+  }
+
+  enqueue(input) {
+    const poolName = this.#resolvePoolName(input?.eventType, input?.priority);
+    return {
+      pool: poolName,
+      event: this.pools[poolName].enqueue(input),
+    };
+  }
+
+  async flushPool(poolName, publishFn, options = {}) {
+    const target = this.pools[poolName];
+    if (!target) {
+      throw new Error(`Unknown outbox pool '${poolName}'`);
+    }
+    return target.flush(publishFn, options);
+  }
+
+  async flushAll(publishFn, options = {}) {
+    const [critical, standard, low] = await Promise.all([
+      this.pools.critical.flush(publishFn, options),
+      this.pools.standard.flush(publishFn, options),
+      this.pools.low.flush(publishFn, options),
+    ]);
+    return { critical, standard, low };
+  }
+}
+
 module.exports = {
   createOutboxEvent,
   computeRetryDelayMs,
   resolveEventPriority,
   PRIORITY_RANKS,
   OutboxRelay,
+  OutboxPoolManager,
   RETRY_BASE_MS,
   RETRY_MAX_MS,
 };
