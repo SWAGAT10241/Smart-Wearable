@@ -72,6 +72,25 @@ export default function Register() {
 
   const countDigits = (value) => String(value || "").replace(/\D/g, "").length;
 
+  const goToNextStep = () => {
+    const cleanedEmail = cleanEmail(form.email);
+    if (!String(form.username || "").trim()) {
+      setError("Username is required to continue.");
+      return;
+    }
+    if (!cleanedEmail || !cleanedEmail.includes("@")) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (String(form.password || "").length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+    setError("");
+    setForm((f) => ({ ...f, email: cleanedEmail }));
+    setStep(2);
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
     if (step === 1) {
