@@ -36,29 +36,41 @@ export default function Register() {
   const [form, setForm] = useState(EMPTY);
   const [step, setStep] = useState(1);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
-  const onChange = (e) =>
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: value }));
+    setFieldErrors((prev) => (prev[name] ? { ...prev, [name]: "" } : prev));
+  };
 
   const goToNextStep = () => {
     const cleanedEmail = cleanEmail(form.email);
+    const nextErrors = {};
     if (!String(form.username || "").trim()) {
-      setError("Username is required to continue.");
-      return;
+      nextErrors.username = "Username is required to continue.";
     }
     if (!cleanedEmail || !cleanedEmail.includes("@")) {
-      setError("Enter a valid email address.");
-      return;
+      nextErrors.email = "Enter a valid email address.";
     }
     if (String(form.password || "").length < 6) {
-      setError("Password must be at least 6 characters.");
+      nextErrors.password = "Password must be at least 6 characters.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError(
+        nextErrors.username || nextErrors.email || nextErrors.password,
+      );
       return;
     }
+    setFieldErrors({});
     setError("");
     setForm((f) => ({ ...f, email: cleanedEmail }));
     setStep(2);
   };
+
+  const countDigits = (value) => String(value || "").replace(/\D/g, "").length;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -66,6 +78,28 @@ export default function Register() {
       goToNextStep();
       return;
     }
+    const nextErrors = {};
+    if (countDigits(form.phoneNumber) < 8) {
+      nextErrors.phoneNumber = "Enter a complete phone number with country code.";
+    }
+    if (!String(form.emergencyContactName || "").trim()) {
+      nextErrors.emergencyContactName = "Emergency contact name is required.";
+    }
+    if (countDigits(form.emergencyContactPhone) < 8) {
+      nextErrors.emergencyContactPhone = "Enter a complete emergency contact number.";
+    }
+    if (!form.height || Number(form.height) <= 0) {
+      nextErrors.height = "Enter your height in cm.";
+    }
+    if (!form.weight || Number(form.weight) <= 0) {
+      nextErrors.weight = "Enter your weight in kg.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError(Object.values(nextErrors)[0]);
+      return;
+    }
+    setFieldErrors({});
     setError("");
     setBusy(true);
 
@@ -102,12 +136,12 @@ export default function Register() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
               <span>STEP {step} OF 2</span>
-              <span>{step === 1 ? "50%" : "100%"}</span>
+              <span>{step === 1 ? "50%" : "90% · Final details"}</span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-default)]">
               <div
                 className="h-full rounded-full bg-[var(--action-primary)] transition-[width] duration-200"
-                style={{ width: step === 1 ? "50%" : "100%" }}
+                style={{ width: step === 1 ? "50%" : "90%" }}
               />
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -123,7 +157,7 @@ export default function Register() {
 
         <CardContent>
           <form className="flex flex-col space-y-4" onSubmit={onSubmit}>
-            {error && (
+            {error && Object.keys(fieldErrors).length === 0 && (
               <div
                 role="alert"
                 className="rounded-lg border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400"
@@ -139,13 +173,14 @@ export default function Register() {
                   <span>01 / Account & Credentials</span>
                 </div>
 
-                <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
+                <div className="space-y-4">
                   <Field
                     label="Username"
                     name="username"
                     placeholder="trailblazer_23"
                     value={form.username}
                     onChange={onChange}
+                    error={fieldErrors.username}
                     required
                   />
 
@@ -158,6 +193,7 @@ export default function Register() {
                     value={form.email}
                     onChange={onChange}
                     onBlur={() => setForm((f) => ({ ...f, email: cleanEmail(f.email) }))}
+                    error={fieldErrors.email}
                     required
                   />
                 </div>
@@ -170,6 +206,7 @@ export default function Register() {
                   placeholder="••••••••"
                   value={form.password}
                   onChange={onChange}
+                  error={fieldErrors.password}
                   required
                 />
 
@@ -191,27 +228,16 @@ export default function Register() {
                   <span>02 / Emergency Contact & Fall Baseline</span>
                 </div>
 
-                <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
-                  <PhoneField
-                    label="Phone Number"
-                    name="phoneNumber"
-                    value={form.phoneNumber}
-                    onChange={onChange}
-                    placeholder="Enter phone number"
-                    defaultCountry="IN"
-                    required
-                  />
-
-                  <Field
-                    label="Height (cm)"
-                    name="height"
-                    type="number"
-                    placeholder="175"
-                    value={form.height}
-                    onChange={onChange}
-                    required
-                  />
-                </div>
+                <PhoneField
+                  label="Phone Number"
+                  name="phoneNumber"
+                  value={form.phoneNumber}
+                  onChange={onChange}
+                  placeholder="Enter phone number"
+                  defaultCountry="IN"
+                  error={fieldErrors.phoneNumber}
+                  required
+                />
 
                 <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
                   <Field
@@ -220,6 +246,31 @@ export default function Register() {
                     placeholder="Priya Nair"
                     value={form.emergencyContactName}
                     onChange={onChange}
+                    error={fieldErrors.emergencyContactName}
+                    required
+                  />
+
+                  <PhoneField
+                    label="Emergency contact phone"
+                    name="emergencyContactPhone"
+                    value={form.emergencyContactPhone}
+                    onChange={onChange}
+                    placeholder="Emergency contact number"
+                    defaultCountry="IN"
+                    error={fieldErrors.emergencyContactPhone}
+                    required
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
+                  <Field
+                    label="Height (cm)"
+                    name="height"
+                    type="number"
+                    placeholder="175"
+                    value={form.height}
+                    onChange={onChange}
+                    error={fieldErrors.height}
                     required
                   />
 
@@ -230,19 +281,10 @@ export default function Register() {
                     placeholder="70"
                     value={form.weight}
                     onChange={onChange}
+                    error={fieldErrors.weight}
                     required
                   />
                 </div>
-
-                <PhoneField
-                  label="Emergency contact phone"
-                  name="emergencyContactPhone"
-                  value={form.emergencyContactPhone}
-                  onChange={onChange}
-                  placeholder="Emergency contact number"
-                  defaultCountry="IN"
-                  required
-                />
 
                 <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row">
                   <Button

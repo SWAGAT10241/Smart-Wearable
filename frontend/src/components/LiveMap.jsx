@@ -112,6 +112,27 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
   const isDark = useDarkMode();
   const [styleMenuOpen, setStyleMenuOpen] = useState(false);
+  const styleMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!styleMenuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setStyleMenuOpen(false);
+      }
+    };
+    const handlePointerDown = (event) => {
+      if (styleMenuRef.current && !styleMenuRef.current.contains(event.target)) {
+        setStyleMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [styleMenuOpen]);
 
   // "auto" tracks the app Light/Dark theme dynamically unless overridden by user
   const [stylePref, setStylePref] = useState(() => {
@@ -379,11 +400,13 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
       {/* Top-Left Controls: Style Selector + Re-center */}
       <div className="absolute left-[var(--space-3)] top-[var(--space-3)] z-[10] flex items-start gap-2">
-        <div className="relative">
+        <div ref={styleMenuRef} className="relative">
           <button
             type="button"
             onClick={() => setStyleMenuOpen((value) => !value)}
-            className="flex items-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-sm transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+            aria-expanded={styleMenuOpen}
+            aria-haspopup="menu"
+            className="flex min-h-10 sm:min-h-8 items-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-sm transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
             aria-label="Change map style"
           >
             <TbMap className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
@@ -438,15 +461,28 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
           onClick={handleRecenter}
           title={hasLocation ? "Re-center on live GPS coordinates" : "Re-center map view"}
           aria-label="Re-center map"
-          className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-sm transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
+          className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text)] shadow-sm transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
         >
           <TbCompass className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
           <span className="hidden sm:inline">Re-center</span>
         </button>
       </div>
 
-      {/* Bottom-Left Minimal Legend & GPS Fix Indicator */}
-      <div className="absolute bottom-[var(--space-3)] left-[var(--space-3)] z-[10] flex flex-wrap items-center gap-2">
+      {/* Unpaired / No-Fix Sector Callout (keeps bottom attribution completely clear) */}
+      {!hasLocation && trailPositions.length === 0 && (
+        <div className="pointer-events-none absolute inset-x-3 top-14 sm:top-3 sm:inset-x-auto sm:right-14 z-[10] flex justify-start sm:justify-end">
+          <div className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] shadow-sm">
+            <TbMapPin className="h-3.5 w-3.5 text-amber-500 shrink-0" strokeWidth={1.85} />
+            <span>
+              Awaiting GNSS fix
+              <span className="hidden sm:inline"> · Reference sector</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom-Left Minimal Legend (elevated on narrow viewports so wrapped attribution stays clear) */}
+      <div className="pointer-events-none absolute bottom-14 sm:bottom-[var(--space-3)] left-[var(--space-3)] z-[10] flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-sm">
           <div className="flex items-center gap-1.5">
             <span className="w-4 border-t-2 border-dashed border-[var(--map-trail-color)]" />
@@ -458,13 +494,6 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
             <span>You</span>
           </div>
         </div>
-
-        {!hasLocation && (
-          <div className="flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--color-text-secondary)] shadow-sm">
-            <TbMapPin className="h-3.5 w-3.5 text-amber-500 shrink-0" strokeWidth={1.85} />
-            <span>Awaiting GNSS fix</span>
-          </div>
-        )}
       </div>
     </div>
   );

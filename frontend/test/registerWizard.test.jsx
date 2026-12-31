@@ -34,9 +34,11 @@ describe("Register 2-Step Wizard", () => {
     expect(screen.getByText("STEP 1 OF 2")).toBeInTheDocument();
     expect(screen.queryByLabelText(/Emergency contact name/i)).toBeNull();
 
-    // Missing credentials triggers inline validation error
+    // Missing credentials triggers inline per-field validation errors
     fireEvent.click(screen.getByRole("button", { name: /Continue to Emergency Profile/i }));
-    expect(screen.getByRole("alert")).toHaveTextContent(/Username is required/i);
+    expect(screen.getByLabelText(/Username/i)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText(/Username is required/i)).toBeInTheDocument();
+    expect(screen.getByText(/Enter a valid email address/i)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/Username/i), {
       target: { name: "username", value: "swagat_hike" },

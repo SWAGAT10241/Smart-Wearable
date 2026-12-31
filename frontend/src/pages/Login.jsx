@@ -27,6 +27,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showRecoveryHelp, setShowRecoveryHelp] = useState(false);
 
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -112,16 +113,38 @@ export default function Login() {
                 required
               />
 
-              <Field
-                label="Password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="••••••••"
-                value={form.password}
-                onChange={onChange}
-                required
-              />
+              <div className="space-y-2">
+                <Field
+                  label="Password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  value={form.password}
+                  onChange={onChange}
+                  required
+                />
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowRecoveryHelp((prev) => !prev)}
+                    aria-expanded={showRecoveryHelp}
+                    className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--action-primary)] underline underline-offset-4 cursor-pointer"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                {showRecoveryHelp && (
+                  <p
+                    role="status"
+                    className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-2 text-xs text-[var(--text-secondary)]"
+                  >
+                    If your account uses Google Sign-In, select{" "}
+                    <strong>Continue with Google</strong> below. For local password accounts,
+                    contact your trail coordinator or system administrator to reset credentials.
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Action Button: Deliberate separation */}

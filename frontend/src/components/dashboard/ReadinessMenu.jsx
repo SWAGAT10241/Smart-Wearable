@@ -109,7 +109,7 @@ export default function ReadinessMenu({
         aria-haspopup="dialog"
         aria-label={`Trail Readiness ${readiness.completedCount} of ${readiness.totalCount} (${readiness.readinessScore}%)`}
         title={`Readiness: ${readiness.completedCount}/${readiness.totalCount} (${readiness.readinessScore}%)`}
-        className="inline-flex h-10 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-xs font-semibold text-[var(--color-text)] transition-[color,background-color,border-color,transform] duration-120 active:scale-[0.98] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer"
+        className="inline-flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-xs font-semibold text-[var(--color-text)] transition-[color,background-color,border-color,transform] duration-120 active:scale-[0.98] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 cursor-pointer"
       >
         <span
           aria-hidden="true"
@@ -118,6 +118,7 @@ export default function ReadinessMenu({
           }`}
         />
         <TbShieldCheck className="h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" strokeWidth={1.85} />
+        <span className="hidden sm:inline text-[var(--color-text-secondary)]">Setup</span>
         <span className="font-mono text-sm font-semibold tabular-nums">
           {readiness.completedCount}/{readiness.totalCount}
         </span>

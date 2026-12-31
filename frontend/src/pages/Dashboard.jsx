@@ -347,6 +347,7 @@ export default function Dashboard() {
             <RecentEventsCard
               recentFalls={recentFalls}
               onIncidentUpdated={refreshDashboard}
+              hasDevice={Boolean(selectedDevice)}
             />
           </section>
         )}
@@ -404,7 +405,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setIsActivityOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-text)] hover:bg-[var(--surface-hover)] cursor-pointer"
               >
                 <span>Activity Details</span>
                 <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />

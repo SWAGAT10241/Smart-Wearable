@@ -336,7 +336,7 @@
      ========================================================================= */
   --dash-header-padding-x: var(--space-1);
   --dash-card-min-height: 420px;
-  --dash-events-col-min-width: 300px;
+  --dash-events-col-min-width: 340px;
   --dash-status-group-gap: var(--space-2);
   --dash-status-dot-size: 6px;
   --dash-range-dot-size: 8px;
@@ -1271,7 +1271,7 @@ html.dark .tg-scrollbar::-webkit-scrollbar-track {
   select:focus-visible,
   textarea:focus-visible,
   [role="button"]:focus-visible {
-    outline: 2px solid var(--brand-teal, #14b8a6);
+    outline: 2px solid var(--action-primary);
     outline-offset: 2px;
   }
 }
@@ -1317,7 +1317,7 @@ html.dark .tg-scrollbar::-webkit-scrollbar-track {
   .tg-btn-danger {
     background-color: var(--action-destructive);
     border-color: var(--action-destructive);
-    color: #ffffff;
+    color: var(--text-on-action);
   }
 
   .tg-btn-danger:hover:not(:disabled) {
@@ -1405,4 +1405,41 @@ html.dark,
   .animate-undo-drain {
     animation: none;
   }
+}
+
+/* =========================================================================
+   MAPLIBRE GL DARK MODE CONTROLS & ATTRIBUTION OVERRIDES
+   ========================================================================= */
+html.dark .maplibregl-ctrl-group,
+.dark .maplibregl-ctrl-group {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+}
+
+html.dark .maplibregl-ctrl-group button + button,
+.dark .maplibregl-ctrl-group button + button {
+  border-top-color: var(--border-default);
+}
+
+html.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+html.dark .maplibregl-ctrl-group button:hover,
+.dark .maplibregl-ctrl-group button:hover {
+  background-color: var(--surface-hover);
+}
+
+html.dark .maplibregl-ctrl-attrib,
+.dark .maplibregl-ctrl-attrib {
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+html.dark .maplibregl-ctrl-attrib a,
+.dark .maplibregl-ctrl-attrib a {
+  color: var(--text-primary);
 }

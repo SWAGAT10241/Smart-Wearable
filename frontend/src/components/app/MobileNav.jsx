@@ -1,4 +1,4 @@
-import { TbActivityHeartbeat, TbClock, TbSettings } from "react-icons/tb";
+import { TbActivityHeartbeat, TbClock, TbInfoCircle, TbSettings } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
 import { prefetchRoute } from "../../utils/prefetch";
 
@@ -6,6 +6,7 @@ const items = [
   { to: "/dashboard", label: "Dashboard", Icon: TbActivityHeartbeat },
   { to: "/history", label: "History", Icon: TbClock },
   { to: "/settings", label: "Settings", Icon: TbSettings },
+  { to: "/about", label: "About", Icon: TbInfoCircle },
 ];
 
 export default function MobileNav() {

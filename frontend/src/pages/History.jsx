@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   TbAlertTriangle,
   TbArrowBackUp,
@@ -410,7 +410,15 @@ export default function History() {
               {selectedDevice ? (
                 <span>{selectedDevice.deviceName || selectedDevice.name || "TrailGuard Wearable"}</span>
               ) : (
-                <span>Pick a device to view history</span>
+                <span>
+                  No device selected —{" "}
+                  <Link
+                    to="/settings?tab=wearables"
+                    className="font-semibold text-teal-700 dark:text-teal-400 underline underline-offset-2 hover:opacity-80"
+                  >
+                    Pair a wearable
+                  </Link>
+                </span>
               )}
             </p>
           </div>
@@ -430,7 +438,7 @@ export default function History() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleRangeChange(item.hours)}
-                    className={`min-h-9.5 rounded-sm px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
+                    className={`min-h-10 sm:min-h-9.5 rounded-sm px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                       isActive
                         ? "border border-teal-500/30 bg-(--surface-card) text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                         : "text-(--text-secondary) hover:text-(--text-primary)"
@@ -447,7 +455,7 @@ export default function History() {
               onClick={refreshHistory}
               disabled={loading || !selectedDeviceId}
               aria-label="Refresh history"
-              className="inline-flex min-h-9.5 items-center gap-1.5 rounded-(--btn-radius) border-[1.5px] border-(--border-default) bg-transparent px-3.5 py-2 text-xs font-semibold text-(--text-secondary) transition-colors hover:border-(--border-strong) hover:bg-(--surface-hover) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-10 sm:min-h-9.5 items-center gap-1.5 rounded-(--btn-radius) border-[1.5px] border-(--border-default) bg-transparent px-3.5 py-2 text-xs font-semibold text-(--text-secondary) transition-colors hover:border-(--border-strong) hover:bg-(--surface-hover) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               <TbRefresh
                 className={`h-3.5 w-3.5 ${loading ? "animate-spin motion-reduce:animate-none text-teal-600 dark:text-teal-400" : ""}`}
@@ -521,7 +529,7 @@ export default function History() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleViewChange(view.id)}
-                  className={`min-h-8 rounded-sm px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
+                  className={`min-h-10 sm:min-h-8 rounded-sm px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                     isSelected
                       ? "border border-teal-500/30 bg-(--surface-card) text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                       : "border border-transparent text-(--text-secondary) hover:text-(--text-primary)"
@@ -1049,7 +1057,7 @@ export default function History() {
                   type="button"
                   aria-pressed={metricFilter === tab.id}
                   onClick={() => handleMetricFilterChange(tab.id)}
-                  className={`min-h-8 rounded-(--btn-radius) border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
+                  className={`min-h-10 sm:min-h-8 rounded-(--btn-radius) border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                     metricFilter === tab.id
                       ? "border-teal-500/35 bg-(--surface-elevated) text-teal-700 dark:text-teal-300 font-bold"
                       : "border-transparent text-(--text-secondary) hover:bg-(--surface-hover) hover:text-(--text-primary)"
@@ -1065,7 +1073,7 @@ export default function History() {
                 role="status"
                 className="mb-3 flex items-center gap-2 rounded-md border border-(--border-default) bg-(--surface-elevated) px-3 py-1.5 font-mono text-xs text-(--text-secondary)"
               >
-                <span className="h-2 w-2 animate-pulse motion-reduce:animate-none rounded-full bg-teal-400" />
+                <span className="h-2 w-2 rounded-full bg-teal-600 dark:bg-teal-400" />
                 <span>Syncing {range}h data…</span>
               </div>
             )}

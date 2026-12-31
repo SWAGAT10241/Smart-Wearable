@@ -299,7 +299,7 @@ export default function SearchModal({ isOpen, onClose }) {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search pages, wearables, or actions…"
-            className="flex-1 bg-transparent text-sm font-medium text-[var(--color-text)] placeholder-[var(--color-text-muted)] outline-none"
+            className="flex-1 bg-transparent text-sm font-medium text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus-visible:outline-none"
           />
           {query && (
             <button
