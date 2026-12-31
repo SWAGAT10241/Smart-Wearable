@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 import { historyRequestsApi } from "../../lib/apiClient";
 import {
   TbCalendar,
+  TbChevronDown,
+  TbChevronUp,
   TbCircleCheck,
   TbCircleX,
   TbClock,
@@ -178,9 +180,14 @@ export default function HistorySharePanel({
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="rounded-[var(--btn-radius)] border-[1.5px] border-transparent bg-transparent px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] cursor-pointer"
         >
-          {expanded ? "Hide Range & Requests" : "Custom Range / Request User"}
+          <span>{expanded ? "Hide Range & Requests" : "Custom Range / Request User"}</span>
+          {expanded ? (
+            <TbChevronUp className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />
+          ) : (
+            <TbChevronDown className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />
+          )}
         </button>
       </div>
 

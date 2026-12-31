@@ -204,7 +204,7 @@ export default function Sidebar() {
             className="flex items-center gap-2 group overflow-hidden"
           >
             {/* Precision Geometric Alpine Shield Crest */}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] shadow-[0_0_12px_oklch(0.85_0.16_175/0.25)] ring-1 ring-teal-400/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] group-hover:scale-105">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-teal-400/40 bg-teal-500/15 text-[var(--brand-teal)] ring-1 ring-teal-400/20 transition-[color,background-color,border-color,opacity,transform] group-hover:scale-105">
               <svg
                 className="h-4 w-4"
                 viewBox="0 0 24 24"
@@ -360,7 +360,7 @@ export default function Sidebar() {
             onFocus={() => prefetchRoute("/dashboard")}
             onTouchStart={() => prefetchRoute("/dashboard")}
             title="Active Emergency Fall Detected - Click for live rescue triage"
-            className={`mb-3 block rounded-[var(--radius-lg)] border border-rose-500/70 bg-rose-950/60 p-2.5 shadow-[0_0_15px_oklch(0.65_0.24_25/0.3)] transition hover:border-rose-400 animate-pulse ${
+            className={`mb-3 block rounded-[var(--radius-lg)] border border-rose-500/70 bg-rose-950/60 p-2.5 transition hover:border-rose-400 ${
               isCollapsed ? "text-center" : ""
             }`}
           >
@@ -399,7 +399,7 @@ export default function Sidebar() {
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
-                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold shadow-[0_0_12px_oklch(0.85_0.16_175/0.12)]"
+                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold"
                     : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                 }`
               }
@@ -407,7 +407,7 @@ export default function Sidebar() {
               <div className="relative shrink-0 flex items-center justify-center">
                 <Icon className="text-[18px]" />
                 {hasAlertBadge && activeFall && (
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--brand-navy)] animate-pulse" />
+                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--brand-navy)]" />
                 )}
               </div>
 
@@ -416,7 +416,7 @@ export default function Sidebar() {
                   <span className="truncate">{label}</span>
                   {badge && (
                     <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-1.5 py-0.2 font-mono text-xs font-bold text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       {badge}
                     </span>
                   )}
@@ -449,7 +449,7 @@ export default function Sidebar() {
                   isCollapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
-                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold shadow-[0_0_12px_oklch(0.85_0.16_175/0.12)]"
+                    ? "border border-teal-500/30 bg-teal-500/15 text-teal-300 font-semibold"
                     : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                 }`
               }
@@ -497,7 +497,7 @@ export default function Sidebar() {
                   onClick={() => triggerOnboardingTour("manual")}
                   title="Replay Interactive Control Guide"
                   aria-label="Replay Guided Tour"
-                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-teal-300 transition-colors hover:bg-teal-400/15 hover:text-teal-200 cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-teal-300 transition-colors hover:bg-teal-400/15 hover:text-teal-200 cursor-pointer"
                 >
                   <TbCompass className="h-4 w-4" strokeWidth={1.85} />
                 </button>
@@ -508,7 +508,7 @@ export default function Sidebar() {
                   onClick={toggleTheme}
                   title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
                   aria-label="Toggle Theme"
-                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   {isDark ? (
                     <TbSun className="h-4 w-4" strokeWidth={1.85} />
@@ -523,7 +523,7 @@ export default function Sidebar() {
                   onClick={logout}
                   title="Sign out of console"
                   aria-label="Sign out"
-                  className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-[var(--btn-radius)] border border-transparent bg-transparent text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-400 cursor-pointer"
                 >
                   <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </button>

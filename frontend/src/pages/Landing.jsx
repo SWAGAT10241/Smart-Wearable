@@ -44,9 +44,12 @@ function HeroTelemetryConsole({ isDark = true }) {
       {/* Console Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-3.5 text-xs">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           <span className="font-semibold tracking-wide">
-            ESP32-S3 Live Console
+            ESP32-S3 Console
+          </span>
+          <span className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+            Simulated Preview
           </span>
         </div>
         <div className="flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
@@ -964,17 +967,24 @@ export default function Landing() {
         "faq",
       ];
       const scrollPos = window.scrollY + 140;
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveSection("faq");
+        return;
+      }
+      let current = "overview";
       for (const sectionId of sectionIds) {
         const el = document.getElementById(sectionId);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
-            break;
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (scrollPos >= top) {
+            current = sectionId;
           }
         }
       }
+      setActiveSection(current);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

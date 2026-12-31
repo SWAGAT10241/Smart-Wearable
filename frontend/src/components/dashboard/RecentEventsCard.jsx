@@ -4,7 +4,11 @@ import { TbArrowRight, TbGauge, TbShieldCheck } from "react-icons/tb";
 import ActiveRescueQueueModal from "../rescue/ActiveRescueQueueModal";
 import { prefetchRoute } from "../../utils/prefetch";
 
-export default function RecentEventsCard({ recentFalls = [], onIncidentUpdated = null }) {
+export default function RecentEventsCard({
+  recentFalls = [],
+  onIncidentUpdated = null,
+  hasDevice = true,
+}) {
   const [selectedIncident, setSelectedIncident] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -19,21 +23,21 @@ export default function RecentEventsCard({ recentFalls = [], onIncidentUpdated =
         data-tour="recent-events"
         className="flex h-full min-h-[var(--dash-card-min-height)] flex-col rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-[var(--card-padding)] shadow-[var(--shadow-card)] transition-colors"
       >
-        <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between">
+        <div className="mb-[var(--space-3)] flex shrink-0 flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <TbShieldCheck className="h-5 w-5 text-teal-400 shrink-0" strokeWidth={1.85} />
-            <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
+            <TbShieldCheck className="h-5 w-5 text-teal-600 dark:text-teal-400 shrink-0" strokeWidth={1.85} />
+            <h2 className="whitespace-nowrap text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
               Incident Monitor
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => openTriage(recentFalls[0] || null)}
-              className="flex items-center gap-1 rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 font-mono text-xs font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-white dark:hover:text-slate-950 transition-colors cursor-pointer"
+              className="flex min-h-9 items-center gap-1 whitespace-nowrap rounded-[var(--btn-radius)] border-[1.5px] border-teal-600 dark:border-teal-400 bg-transparent px-2.5 py-1 font-mono text-xs font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-600 dark:hover:bg-teal-400 hover:text-white dark:hover:text-slate-950 transition-colors cursor-pointer"
             >
-              <TbGauge className="h-3 w-3" strokeWidth={1.85} />
+              <TbGauge className="h-3 w-3 shrink-0" strokeWidth={1.85} />
               <span>Triage & Risk</span>
             </button>
 
@@ -42,13 +46,13 @@ export default function RecentEventsCard({ recentFalls = [], onIncidentUpdated =
               onMouseEnter={() => prefetchRoute("/history")}
               onFocus={() => prefetchRoute("/history")}
               onTouchStart={() => prefetchRoute("/history")}
-              className="flex items-center gap-1 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
+              className="flex min-h-9 items-center gap-1 whitespace-nowrap rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--color-text)] transition-colors"
             >
               <span>History</span>
-              <TbArrowRight className="h-3 w-3" strokeWidth={1.85} />
+              <TbArrowRight className="h-3 w-3 shrink-0" strokeWidth={1.85} />
             </Link>
 
-            <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
+            <span className="whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] font-mono text-[var(--dash-badge-text-size)] font-semibold text-[var(--color-text-secondary)]">
               {recentFalls.length} recent
             </span>
           </div>
@@ -72,8 +76,20 @@ export default function RecentEventsCard({ recentFalls = [], onIncidentUpdated =
               </div>
 
               <p className="mt-1 text-xs text-[var(--color-text-muted)] max-w-[230px] mx-auto">
-                Fall alerts will appear here when triggered.
+                {hasDevice
+                  ? "Fall alerts will appear here when triggered."
+                  : "Pair a TrailGuard wearable to monitor fall impact events."}
               </p>
+
+              {!hasDevice && (
+                <Link
+                  to="/settings?tab=wearables"
+                  className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-[var(--btn-radius)] border border-teal-600/40 dark:border-teal-400/40 bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors hover:bg-teal-500/20"
+                >
+                  <span>Pair Wearable</span>
+                  <TbArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+                </Link>
+              )}
             </div>
           </div>
         ) : (

@@ -79,9 +79,9 @@ export default function Field({
                 ? "border-[var(--border-error)] focus:border-[var(--border-error)] focus:ring-[var(--border-error)]/20"
                 : "border-[var(--color-border)] focus:border-[var(--color-accent)] focus:ring-[var(--color-accent)]/15"
             }
-            bg-[var(--color-surface)] px-[var(--input-padding-x)] text-[15px] text-[var(--color-text)] outline-none
+            bg-[var(--color-surface)] px-[var(--input-padding-x)] text-[15px] text-[var(--color-text)] focus-visible:outline-none
             transition-colors placeholder:text-[var(--color-text-muted)]
-            focus:ring-2
+            focus-visible:ring-2 focus:ring-2
             disabled:cursor-not-allowed disabled:opacity-60
             ${isEmail || isPassword ? "pl-10" : ""}
             ${isPassword || (isEmail && isEmailValid) ? "pr-11" : ""}

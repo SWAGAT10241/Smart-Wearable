@@ -104,7 +104,7 @@ export default function DeviceCard({
                 </h4>
 
                 {selected && (
-                  <span className="rounded-full border border-teal-400/20 bg-teal-400/10 px-2 py-0.5 text-xs font-bold uppercase text-teal-400">
+                  <span className="rounded-full border border-teal-600/25 dark:border-teal-400/25 bg-teal-500/10 px-2 py-0.5 text-xs font-bold uppercase text-teal-700 dark:text-teal-400">
                     Selected
                   </span>
                 )}

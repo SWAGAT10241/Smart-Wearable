@@ -125,7 +125,8 @@ export default function Docs() {
                 onMouseEnter={() => prefetchRoute("/privacy")}
                 className="inline-flex min-h-11 sm:min-h-0 items-center whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--action-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
               >
-                Privacy<span className="hidden sm:inline"> Policy</span>
+                <span className="sm:hidden">Privacy</span>
+                <span className="hidden sm:inline">Privacy Policy</span>
               </Link>
               <Link
                 to="/compliance"

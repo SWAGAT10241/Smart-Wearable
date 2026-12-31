@@ -419,7 +419,7 @@ export default function Settings() {
           </div>
 
           {/* Safety Readiness Progress Pill */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto rounded-sm border border-(--color-border) bg-(--color-surface-alt) px-3 py-1 text-xs font-semibold text-text-secondary">
+          <div className="flex shrink-0 whitespace-nowrap items-center gap-1.5 self-start sm:self-auto rounded-sm border border-(--color-border) bg-(--color-surface-alt) px-3 py-1 text-xs font-semibold text-text-secondary">
             <span
               className={`h-2 w-2 rounded-full ${
                 readinessPercent === 100 ? "bg-(--status-optimal)" : "bg-amber-500"
@@ -520,7 +520,7 @@ export default function Settings() {
 
         {/* Tab Navigation with WAI-ARIA and Keyboard Arrow support */}
         <div
-          className="flex items-center gap-2 border-b border-(--color-border) pb-2 overflow-x-auto"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-2 border-b border-(--color-border) pb-2.5"
           role="tablist"
           aria-label="Settings sections"
         >
@@ -547,7 +547,9 @@ export default function Settings() {
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.85} />
                 <span>{tab.label}</span>
                 {tab.badge != null && (
-                  <span
+                  <>
+                    {" "}
+                    <span
                     className={`ml-0.5 rounded-sm px-2 py-0.5 text-xs font-mono font-bold ${
                       active
                         ? "bg-[oklch(1_0_0/0.2)] text-(--text-on-action)"
@@ -556,6 +558,7 @@ export default function Settings() {
                   >
                     {tab.badge}
                   </span>
+                  </>
                 )}
               </button>
             );
@@ -615,7 +618,12 @@ export default function Settings() {
                 </div>
 
                 {!editingSafety && (
-                  <Button variant="secondary" size="sm" onClick={() => setEditingSafety(true)}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setEditingSafety(true)}
+                    className="whitespace-nowrap shrink-0 min-h-10 sm:min-h-8"
+                  >
                     Edit Info
                   </Button>
                 )}
@@ -756,8 +764,8 @@ export default function Settings() {
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-text-secondary">
                     Bluetooth link status:
-                  </span>
-                  <span className="font-mono font-bold uppercase text-teal-400">
+                  </span>{" "}
+                  <span className="font-mono font-bold uppercase text-teal-700 dark:text-teal-400">
                     {bleConnectionState.toLowerCase().replaceAll("_", " ")}
                   </span>
                 </div>
@@ -825,7 +833,7 @@ export default function Settings() {
                   </div>
                   <div className="rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3">
                     <dt className="text-text-secondary text-xs uppercase font-bold tracking-wider">Battery Health</dt>
-                    <dd className="mt-1 font-bold text-sm text-teal-400">
+                    <dd className="mt-1 font-bold text-sm text-teal-700 dark:text-teal-400">
                       {deviceStatus.batteryHealth === "not_integrated"
                         ? "N/A"
                         : deviceStatus.batteryPercent === null
@@ -854,7 +862,7 @@ export default function Settings() {
                     Authorized sensor bands linked to this account
                   </p>
                 </div>
-                <span className="rounded-full bg-(--color-surface-alt) px-2.5 py-0.5 font-mono text-xs font-bold text-teal-400 border border-(--color-border)">
+                <span className="rounded-full bg-(--color-surface-alt) px-2.5 py-0.5 font-mono text-xs font-bold text-teal-700 dark:text-teal-400 border border-(--color-border)">
                   {devices.length} {devices.length === 1 ? "device" : "devices"}
                 </span>
               </div>
@@ -891,8 +899,8 @@ export default function Settings() {
 
               {/* Active Selected Device Pill */}
               {selectedDevice && (
-                <div className="mt-4 rounded-md border border-teal-400/30 bg-teal-400/5 px-4 py-3">
-                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-teal-400">
+                <div className="mt-4 rounded-md border border-teal-500/30 bg-teal-500/5 px-4 py-3">
+                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
                     Active Primary Sensor
                   </div>
                   <div className="mt-0.5 text-xs font-bold text-(--color-text) truncate">

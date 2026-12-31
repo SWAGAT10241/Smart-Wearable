@@ -256,7 +256,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
                       placeholder="000000"
                       aria-label="6-digit authenticator verification code"
                       aria-invalid={Boolean(errorMessage)}
-                      className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--action-primary) focus:outline-none focus:ring-2 focus:ring-(--action-primary)/20"
+                      className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--action-primary) focus-visible:outline-none focus:ring-2 focus:ring-(--action-primary)/20"
                     />
                     <Button type="submit" disabled={busy}>
                       {busy ? "Verifying..." : "Confirm & Enable"}
@@ -296,7 +296,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
               placeholder="000000"
               aria-label="6-digit code to disable 2FA"
               aria-invalid={Boolean(errorMessage)}
-              className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-error) focus:outline-none focus:ring-2 focus:ring-(--border-error)/20"
+              className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-error) focus-visible:outline-none focus:ring-2 focus:ring-(--border-error)/20"
             />
             <Button type="submit" variant="danger" disabled={busy} className="w-full sm:w-auto">
               {busy ? "Disabling..." : "Disable 2FA"}

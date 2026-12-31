@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { TbCompass, TbSearch } from "react-icons/tb";
 import NotificationBell from "../app/NotificationBell";
 import ReadinessMenu from "./ReadinessMenu";
@@ -88,19 +89,19 @@ export default function DashboardHeader({
   };
 
   return (
-    <header className="flex shrink-0 items-center justify-between gap-[var(--space-4)] px-[var(--dash-header-padding-x)]">
+    <header className="flex shrink-0 flex-wrap items-center justify-between gap-[var(--space-3)] px-[var(--dash-header-padding-x)]">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-[var(--space-3)]">
-          <h1 className="truncate text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">
+        <div className="flex flex-wrap items-center gap-[var(--space-2-5)]">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">
             Safety Overview
           </h1>
 
           <div className="flex items-center gap-[var(--dash-status-group-gap)]">
             <div
-              className={`inline-flex items-center gap-[var(--space-1-5)] rounded-full border px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider ${status.badgeClass}`}
+              className={`inline-flex whitespace-nowrap items-center gap-[var(--space-1-5)] rounded-full border px-[var(--dash-badge-padding-x)] py-[var(--dash-badge-padding-y)] text-[var(--dash-badge-text-size)] font-bold tracking-wider ${status.badgeClass}`}
             >
               <span
-                className={`inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] rounded-full ${status.dotClass}`}
+                className={`inline-flex h-[var(--dash-status-dot-size)] w-[var(--dash-status-dot-size)] shrink-0 rounded-full ${status.dotClass}`}
               />
               <span>{status.label}</span>
             </div>
@@ -112,12 +113,22 @@ export default function DashboardHeader({
         </div>
 
         <p className="mt-[var(--space-0-5)] text-sm text-[var(--color-text-secondary)] font-medium">
-          {selectedDevice
-            ? selectedDevice.deviceName ||
-              selectedDevice.name ||
-              selectedDevice.deviceId ||
-              "Paired device"
-            : "No device selected"}
+          {selectedDevice ? (
+            selectedDevice.deviceName ||
+            selectedDevice.name ||
+            selectedDevice.deviceId ||
+            "Paired device"
+          ) : (
+            <>
+              No device selected —{" "}
+              <Link
+                to="/settings?tab=wearables"
+                className="font-semibold text-teal-700 dark:text-teal-400 underline underline-offset-2 hover:opacity-80"
+              >
+                Pair wearable
+              </Link>
+            </>
+          )}
         </p>
       </div>
 

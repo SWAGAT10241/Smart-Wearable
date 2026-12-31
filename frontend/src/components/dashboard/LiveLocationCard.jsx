@@ -79,13 +79,13 @@ export default function LiveLocationCard({
       }
     >
       {/* Header with GNSS Status & Expand Control */}
-      <div className="mb-[var(--space-3)] flex shrink-0 items-center justify-between gap-2">
+      <div className="mb-[var(--space-3)] flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <TbNavigation
             className="h-5 w-5 text-teal-500 dark:text-teal-400 shrink-0"
             strokeWidth={1.85}
           />
-          <h2 className="truncate text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
             Live Field Location
           </h2>
         </div>
@@ -124,7 +124,7 @@ export default function LiveLocationCard({
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-label={isExpanded ? "Collapse map view" : "Expand map view"}
             title={isExpanded ? "Collapse map (Esc)" : "Expand map"}
-            className="flex h-9 w-9 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
+            className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)] cursor-pointer"
           >
             {isExpanded ? (
               <TbMinimize className="h-4 w-4" strokeWidth={1.85} />

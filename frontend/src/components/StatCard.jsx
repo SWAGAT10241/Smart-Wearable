@@ -273,20 +273,15 @@ export default function StatCard({
         }}
       >
         <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <div
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors"
-              style={{
-                background: iconBoxBg,
-                borderColor: iconBoxBorder,
-                color: iconColor,
-              }}
-            >
-              {icon}
-            </div>
-            <span className="truncate text-xs font-bold tracking-wider text-[var(--color-text)] uppercase font-mono">
-              {label}
-            </span>
+          <div
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors"
+            style={{
+              background: iconBoxBg,
+              borderColor: iconBoxBorder,
+              color: iconColor,
+            }}
+          >
+            {icon}
           </div>
 
           <span
@@ -305,18 +300,23 @@ export default function StatCard({
           </span>
         </div>
 
-        <div className="my-2.5 flex items-baseline gap-1.5">
-          <span
-            key={value}
-            className="animate-telemetry-flash text-2xl sm:text-3xl font-black leading-none tracking-tight tabular-nums text-[var(--color-text)]"
-          >
-            {value}
-          </span>
-          {unit && (
-            <span className="text-xs font-semibold font-mono text-[var(--color-text-secondary)]">
-              {unit}
+        <div className="mt-2.5">
+          <div className="text-xs font-bold tracking-wider text-[var(--color-text-secondary)] uppercase font-mono">
+            {label}
+          </div>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span
+              key={value}
+              className="animate-telemetry-flash text-2xl sm:text-3xl font-black leading-none tracking-tight tabular-nums text-[var(--color-text)]"
+            >
+              {value}
             </span>
-          )}
+            {unit && (
+              <span className="text-xs font-semibold font-mono text-[var(--color-text-secondary)]">
+                {unit}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-default)] pt-2 text-xs font-medium text-[var(--color-text-muted)] font-mono">

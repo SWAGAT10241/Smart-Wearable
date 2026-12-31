@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import loginBackground from "../../assets/images/login-background.webp";
 import {
+  PiArrowLeft,
   PiHeartbeat,
   PiMapPin,
   PiPersonSimpleThrow,
@@ -49,15 +51,28 @@ export default function AuthLayout({ headline, children }) {
         {/* Left content (Branding & Features) */}
         <div className="flex w-full flex-col justify-center px-[var(--space-6)] py-[var(--space-8)] sm:px-[var(--space-10)] lg:w-[50%] lg:px-[var(--space-10)] xl:w-[52%] xl:px-[var(--space-16)] lg:py-[var(--space-10)]">
         
-        {/* Logo */}
-        <div className="flex items-center gap-[var(--space-3)] text-[var(--font-size-2xl)] font-bold tracking-tight text-[var(--text-primary)]">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-focus)]/50 bg-[var(--action-primary)]/15 text-[var(--action-primary)]">
-            <PiShieldCheck className="h-6 w-6" aria-hidden="true" />
-          </span>
+        {/* Top bar with clickable Home brand mark & explicit exit */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-[var(--space-3)] rounded-[var(--btn-radius)] text-[var(--font-size-2xl)] font-bold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-focus)]/50 bg-[var(--action-primary)]/15 text-[var(--action-primary)]">
+              <PiShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
 
-          <span>
-            Trail<span className="text-[var(--action-primary)]">Guard</span>
-          </span>
+            <span>
+              Trail<span className="text-[var(--action-primary)]">Guard</span>
+            </span>
+          </Link>
+
+          <Link
+            to="/"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-default)] bg-[var(--surface-card)]/80 px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <PiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
         </div>
 
         {/* Main headline */}
