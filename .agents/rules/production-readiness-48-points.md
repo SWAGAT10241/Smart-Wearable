@@ -193,11 +193,11 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | 🔒 Secure | Add SAST scans to CI/CD | ✅ | GitHub CodeQL SAST workflow active in `.github/workflows/codeql.yml`. |
 | 2 | 🔒 Secure | Run DAST scans on staging | ❌ | Add automated OWASP ZAP/Nuclei staging scan job once staging URL secrets are provisioned. |
-| 3 | 🔒 Secure | Allow only my sites in CORS | ✅ | `backend/app.js` enforces strict `config.clientUrls.includes(origin)` allowlist with `CLIENT_URLS` required in production. |
+| 3 | 🔒 Secure | Allow only my sites in CORS | ✅ | `backend/app.js` enforces strict `config.clientUrls.includes(origin)` allowlist configured via `CLIENT_URLS`. |
 | 4 | 🔒 Secure | Check webhook time and event ID | ➖ | No incoming third-party webhooks yet. Device ingestion already validates `X-Device-Timestamp` (±5m) + `DeviceAuthNonce` replay guard. |
 | 5 | 🔒 Secure | Hide passwords & secrets in logs | ✅ | `backend/utils/logger.js` redacts passwords, tokens, nonces, signatures, phone numbers, and vitals/GPS coordinates. |
 | 6 | 🔒 Secure | Make an SBOM and scan packages | ⚠️ | `dependency-review.yml` + `dependabot.yml` scan packages on PRs; add CycloneDX/Syft SBOM artifact step to `.github/workflows/cd-ghcr.yml` when shipping containers. |
-| 7 | 📈 Scalable | Add a transactional outbox | ✅ | `backend/services/outboxEventService.js` provides idempotent outbox envelopes, retry backoff, and DLQ handling. |
+| 7 | 📈 Scalable | Add a transactional outbox | ⚠️ | `backend/services/outboxEventService.js` provides idempotent outbox envelopes, retry backoff, and DLQ handling (defaults to in-memory storage; DB-transaction wiring in production callers pending). |
 | 8 | 📈 Scalable | Use the saga pattern | ➖ | Single-primary MongoDB core today; adopt orchestrated sagas only if splitting distributed multi-service transactions. |
 | 9 | 📈 Scalable | Add API versioning | ⚠️ | REST endpoints sit under `/api/*` (`swagger.js`); introduce `/api/v1/*` alias prefix before making breaking schema changes. |
 | 10 | 📈 Scalable | Merge identical requests | ✅ | `inFlightGetRequests` deduplication in `frontend/src/lib/apiClient.js` + single-flight `COALESCED` in `backend/middleware/responseCache.js`. |
@@ -234,7 +234,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 6 | 📈 Scalable | Add read-your-writes | ➖ | Single-primary MongoDB cluster serves strong primary reads today; route post-write reads to primary if read replicas are added. |
 | 7 | 🛟 Reliable | Turn on point-in-time recovery | ➖ | Atlas PITR (`RPO <= 5m`) configured at MongoDB Atlas tier (`docs/DEPLOYMENT_RUNBOOK.md`). |
 | 8 | 🛟 Reliable | Add request deadlines | ✅ | `AbortController` timeouts (`12000ms` default) in `apiClient.js`, MongoDB `socketTimeoutMS`, and caller `AbortSignal` cancellation. |
-| 9 | ⚡ Fast | Use `content-visibility: auto` | ✅ | Utility `.tg-cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 360px`) applied to heavy below-the-fold sections in `frontend/src/index.css` / pages. |
+| 9 | ⚡ Fast | Use `content-visibility: auto` | ✅ | Utility `.tg-cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 360px`) defined in `frontend/src/index.css` and applied to below-the-fold sections in `frontend/src/pages/Landing.jsx`. |
 | 10 | ⚡ Fast | Run small jobs in idle time | ⚠️ | Prefetching uses explicit hover/focus triggers; defer non-urgent client telemetry cleanup via `requestIdleCallback` where supported. |
 | 11 | ✨ Premium UI | Use container queries | ⚠️ | Responsive breakpoints handle cards well; adopt `@container` queries when embedding reusable telemetry cards in variable-width drawers. |
 | 12 | ✨ Premium UI | Test pages at 400% zoom | ⚠️ | Documented in `.agents/rules/anti-slop-ui.md` (`320px` CSS / 400% reflow check); add Playwright 400% zoom assertion to `accessibility.spec.js`. |
@@ -247,13 +247,13 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | 🔒 Secure | Add step-up login for sensitive edits | ❌ | Require current-password or fresh TOTP re-verification before email/password changes or 2FA disablement (verify/harden in `authRoutes.js`). |
 | 2 | 🔒 Secure | Allow only own login redirect links | ✅ | Backend `CLIENT_URLS` allowlist + client router restrict OAuth redirects strictly to TrailGuard origins. |
-| 3 | 📈 Scalable | Add load shedding | ✅ | Critical SOS/emergency lanes prioritized in `OutboxPoolManager`; `rateLimiter.js` sheds abusive/non-critical traffic first (`429`). |
+| 3 | 📈 Scalable | Add load shedding | ⚠️ | `rateLimiter.js` sheds abusive traffic (`429`) and `OutboxPoolManager` defines isolated priority lanes, while production caller priority wiring and emergency-route exemption remain partial. |
 | 4 | 📈 Scalable | Add DB `UNIQUE` rules | ✅ | Unique indexes on `User.email`, `Device.deviceId`, `EmergencySession.sessionId`, and compound `DeviceAuthNonce` (`deviceId + nonce`). |
 | 5 | 🛟 Reliable | Run smoke tests on every update | ✅ | CI (`ci.yml`) + Playwright E2E + `apiContract.test.js` verify every push/PR; Vercel previews verify live builds. |
-| 6 | 🛟 Reliable | Check all keys at startup | ✅ | `backend/config/env.js` validates required secrets/URLs (`CLIENT_URLS`, `JWT_SECRET`, `MONGO_URI`) and fails fast on startup misconfiguration. |
+| 6 | 🛟 Reliable | Check all keys at startup | ⚠️ | `backend/config/env.js` validates `JWT_SECRET` in production; `CLIENT_URLS` falls back to `localhost` if unset and `MONGODB_URI` is checked during DB connection rather than env parsing. |
 | 7 | ⚡ Fast | Animate only with `transform` & `opacity` | ✅ | Enforced in `.agents/rules/motion-standards.md` & `.agents/rules/anti-slop-ui.md` (zero `width`/`height`/`top`/`left` keyframe jitter). |
 | 8 | ⚡ Fast | Keep big data in `IndexedDB` | ⚠️ | Mobile uses SQLite rolling target; web uses lightweight `localStorage` caches/drafts (`useDraftAutosave.js`). Move to `IndexedDB` if web stores >5MB telemetry offline. |
-| 9 | ✨ Premium UI | Write a summary on every chart | ✅ | `frontend/src/components/charts/ChartCard.jsx` renders an accessible live-metrics summary (`Latest`, `Min`, `Avg`, `Max`, reading count) for screen readers and users. |
+| 9 | ✨ Premium UI | Write a summary on every chart | ⚠️ | `frontend/src/components/charts/ChartCard.jsx` renders accessible live-metrics summaries; `ActivitySummary` SVG graphs in `Activity.jsx` remain decorative (`aria-hidden`) without equivalent summaries. |
 | 10 | ✨ Premium UI | Turn on autofill in forms | ✅ | Explicit semantic `autoComplete` (`email`, `current-password`, `new-password`, `username`, `name`, `tel`, `one-time-code`) across `Login`, `Register`, `CompleteProfile`, `Contact`, and `TwoFactorCard`. |
 
 ---
@@ -261,7 +261,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 ## Core Cross-Tier Engineering Rules (`Dhi-p3UxtaT` & `Dg82jrFMPNV`)
 
 1. **Timeout ≠ Failure (`Dhi-p3UxtaT`):** A network timeout on any mutating operation (`SOS trigger`, `2FA setup`, `outbox webhook`) means *"status unknown"*, never automatic failure. Always enforce idempotency keys / status checks before retrying so critical actions never execute twice.
-2. **Expand → Dual-Write + Backfill → Contract (`Dg82jrFMPNV`):** Never rename or drop active database columns/fields in one step. Add the new field, dual-write + backfill existing records, verify parity, then remove the legacy field last.
+2. **Expand → Dual-Write + Backfill → Contract (`Dg82jrFMPNV`):** Never rename or drop active database columns/fields in one step. Add the new field, dual-write + backfill existing records, verify parity, switch all readers to the new field, retire old writers, wait for the canary/rollback window (`docs/DEPLOYMENT_RUNBOOK.md`) to expire, and only then contract/drop the legacy field.
 
 ---
 

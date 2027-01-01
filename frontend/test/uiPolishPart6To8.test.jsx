@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -24,9 +24,10 @@ vi.mock("../src/lib/apiClient", () => ({
   authApi: { completeProfile: vi.fn() },
 }));
 
-function DialogHost() {
+function DialogHost({ suppressNextRestore = false }) {
   const [open, setOpen] = useState(false);
-  useDialogFocusRestore(open);
+  const skipRestoreRef = useRef(false);
+  useDialogFocusRestore(open, { skipRestoreRef });
   return (
     <div>
       <button type="button" onClick={() => setOpen(true)}>
@@ -34,7 +35,15 @@ function DialogHost() {
       </button>
       {open && (
         <div role="dialog" aria-modal="true">
-          <button type="button" onClick={() => setOpen(false)}>
+          <button
+            type="button"
+            onClick={() => {
+              if (suppressNextRestore) {
+                skipRestoreRef.current = true;
+              }
+              setOpen(false);
+            }}
+          >
             Close Dialog
           </button>
         </div>
@@ -101,14 +110,36 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     );
   });
 
-  it("enforces scrollbar-gutter: stable and dark-mode optical readability in index.css", () => {
+  it("suppresses trigger focus restore when handing off to another modal", () => {
+    render(<DialogHost suppressNextRestore />);
+    const trigger = screen.getByRole("button", { name: "Open Dialog" });
+    trigger.focus();
+
+    fireEvent.click(trigger);
+    const closeBtn = screen.getByRole("button", { name: "Close Dialog" });
+    closeBtn.focus();
+    fireEvent.click(closeBtn);
+    expect(document.activeElement).not.toBe(trigger);
+  });
+
+  it("enforces scrollbar-gutter: stable, tg-cv-auto sections, and dark-mode optical readability", () => {
     const css = fs.readFileSync(
       path.resolve(process.cwd(), "src/index.css"),
+      "utf8",
+    );
+    const landing = fs.readFileSync(
+      path.resolve(process.cwd(), "src/pages/Landing.jsx"),
+      "utf8",
+    );
+    const fallAlertModal = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/FallAlertModal.jsx"),
       "utf8",
     );
     expect(css).toContain("scrollbar-gutter: stable;");
     expect(css).toContain("--color-grayscale-120: oklch(0.92 0.006 240);");
     expect(css).toContain("font-weight: 380;");
     expect(css).toContain("content-visibility: auto;");
+    expect(landing).toContain("tg-cv-auto");
+    expect(fallAlertModal).toContain("hasStableGutter");
   });
 });

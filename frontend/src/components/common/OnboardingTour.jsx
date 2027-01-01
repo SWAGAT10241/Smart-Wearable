@@ -135,6 +135,17 @@ export default function OnboardingTour() {
   const [readinessVersion, setReadinessVersion] = useState(0);
   const [targetRect, setTargetRect] = useState(null);
   const hasAutoEvaluatedRef = useRef(false);
+  const tourDialogRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      const id = requestAnimationFrame(() => {
+        tourDialogRef.current?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(id);
+    }
+    return undefined;
+  }, [isOpen, viewMode]);
 
   const userId = user?.id || user?._id || null;
   const currentStep = ONBOARDING_STEPS[stepIndex] || ONBOARDING_STEPS[0];
@@ -328,10 +339,12 @@ export default function OnboardingTour() {
   if (viewMode === "recheck") {
     return (
       <div
+        ref={tourDialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="TrailGuard Returning Operator Safety Check"
-        className="fixed inset-0 z-[130] pointer-events-auto"
+        className="fixed inset-0 z-[130] pointer-events-auto outline-none"
       >
         <button
           type="button"
@@ -444,10 +457,12 @@ export default function OnboardingTour() {
 
   return (
     <div
+      ref={tourDialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="TrailGuard Interactive Control Tour"
-      className="fixed inset-0 z-[130] pointer-events-auto"
+      className="fixed inset-0 z-[130] pointer-events-auto outline-none"
     >
       {/* Dimmed Backdrop (when target isn't spotlighted) */}
       {!targetRect && (

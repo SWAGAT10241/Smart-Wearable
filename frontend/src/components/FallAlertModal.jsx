@@ -43,10 +43,15 @@ export default function FallAlertModal() {
     if (!activeFall) return;
     const originalOverflow = document.body.style.overflow;
     const originalPaddingRight = document.body.style.paddingRight;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const scrollbarGutter =
+      rootStyle.scrollbarGutter || rootStyle.getPropertyValue("scrollbar-gutter") || "";
+    const hasStableGutter = scrollbarGutter.includes("stable");
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
+    // Avoid double horizontal compensation when `html { scrollbar-gutter: stable }` already reserves space
+    if (scrollbarWidth > 0 && !hasStableGutter) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
 

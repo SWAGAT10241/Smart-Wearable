@@ -1288,7 +1288,7 @@ export default function Landing() {
       {/* Interactive Bento Grid (Sensor Specifications) */}
       <section
         id="sensors"
-        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
+        className="tg-cv-auto relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
@@ -1314,7 +1314,7 @@ export default function Landing() {
       {/* Simulator Section with 360° Rotating Radar */}
       <section
         id="simulator"
-        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
+        className="tg-cv-auto relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
@@ -1339,7 +1339,7 @@ export default function Landing() {
       {/* Privacy Architecture */}
       <section
         id="privacy"
-        className="relative z-10 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
+        className="tg-cv-auto relative z-10 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
@@ -1401,7 +1401,7 @@ export default function Landing() {
       {/* FAQ */}
       <section
         id="faq"
-        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
+        className="tg-cv-auto relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <script
           type="application/ld+json"
