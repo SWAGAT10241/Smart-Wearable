@@ -36,3 +36,23 @@ All frontend UI motion in TrailGuard must follow these 10 classical-turned-tacti
 
 ### 10. Exaggerated Feedback (Restrained & Purposeful)
 - **Rule:** Reserve expressive emphasis for state changes that matter (active SOS/Fall triage, live telemetry updates, tactile press detents). Strictly prohibit AI-slop loops (`animate-ping` pill eyebrows above headings, 60 FPS background canvas orbs, or spinning conic borders).
+
+---
+
+### 11. GPU-Only Compositing (`transform` & `opacity`)
+- **Rule:** Animate exclusively via `transform` and `opacity` (plus `clip-path` only when hardware-composited). Never keyframe-animate layout geometry (`width`, `height`, `margin`, `padding`, `top`, `left`) on interactive surfaces. (`Part 8 #7`)
+
+---
+
+### 12. Named Microinteraction Catalog (`Dhhvf5OPSLj` + TrailGuard Safety UI)
+Use explicit pattern names in specs and PRs so tactile motion stays intentional and testable:
+1. **Search expand** — Compact search trigger smoothly scales/expands into focused palette (`SearchModal`).
+2. **Skeleton handoff** — Exact geometry match from `Skeleton` placeholder into hydrated card (`opacity` crossfade, zero CLS).
+3. **Tab pill glide** — Active filter/tab pill glides via `transform` or shared indicator rather than jarring color snap.
+4. **Toggle squash** — Micro press detent (`scaleX(1.03) scaleY(0.96)`) on `:active` for tactile confirmation.
+5. **Origin-aware menu** — Popovers/menus (`ReadinessMenu`, `NotificationBell`) scale out from their anchor edge (`transform-origin: top right`).
+6. **Magnetic button** — Subtle desktop-only micro-nudge within container bounds (disabled on touch & `prefers-reduced-motion`).
+7. **Button to progress** — Primary submit buttons morph cleanly into inline progress/spinner state without shifting width.
+8. **Velocity tilt** — Reserved strictly for non-clinical showcase cards (`Motion3DCard`), never telemetry readouts.
+9. **Hold to confirm** — High-risk safety/destructive triggers (e.g., SOS cancel or unpair confirmation) guard against accidental taps with progressive fill or delayed undo window.
+10. **Tactile state pulse** — Discrete one-shot feedback pulse on state commit (never infinite decorative glow).

@@ -64,3 +64,20 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
 ### 13. Touch Target Floor & CTA Restraint
 - **Rule:** Mobile touch targets must measure at least `44px` (`min-h-11` / `h-11 w-11` on `<sm` viewports) and avoid competing primary CTAs in the same viewport.
 - **Enforcement:** Audit icon-only buttons, header links, and modal close controls at `390x844` so interactive targets never drop below `44px` on touch screens.
+
+---
+
+### 14. Zero Sideways Jump (`scrollbar-gutter: stable`)
+- **Rule:** Reserve the scrollbar lane at the document root (`html { scrollbar-gutter: stable; }`) so switching between short and long tabs/routes or locking scroll in modals never causes a ~15px horizontal layout shift. (`DhkseMYIz3m`)
+
+### 15. Dark Mode Optical Weight & Soft Contrast
+- **Rule:** Light text bleeds visually on dark backgrounds. Avoid pure `#FFFFFF` text on pure `#000000`; use soft off-white (`oklch(0.92 0.006 240)` / `#E6E6E6`) on deep charcoal (`#0D1117`/`#161B22`) and subtly reduce optical body font-weight (`360–380` on variable fonts or crisp font-smoothing) in dark mode so body copy matches light-mode visual stroke thickness. (`DhjcrqBgggr`)
+
+### 16. Dialog Focus Restoration & 400% Zoom Reflow
+- **Rule:** Every modal or dialog (`role="dialog"`) must capture the invoking element (`document.activeElement`) on open and restore focus to it on close/Escape (`useDialogFocusRestore`). Keep all pages legible and horizontally unbroken at `400%` browser zoom (`320px` CSS width). (`Part 6 #24`, `Part 7 #12`)
+
+### 17. Accessible Chart Summaries & Form Autofill
+- **Rule:** Every data visualization (`ChartCard`) must expose a plain-language summary (latest value, min/avg/max range, reading count) for assistive tech and quick scanning (`Part 8 #9`). User-facing form inputs should carry explicit semantic `autoComplete` tokens (`email`, `current-password`, `new-password`, `name`, `tel`, `one-time-code`), or `autoComplete="off"` when no standard token applies (such as custom height/weight metrics). (`Part 8 #10`)
+
+### 18. GPU-Composited Animation & `content-visibility: auto`
+- **Rule:** Animate strictly with `transform` and `opacity` (and hardware-composited `clip-path` only where explicitly justified in `motion-standards.md`; never layout-thrashing `width`, `height`, `top`, `left` in continuous keyframes), and apply `content-visibility: auto` (`.tg-cv-auto`) on long below-the-fold sections to keep initial render fast. (`Part 7 #9`, `Part 8 #7`)

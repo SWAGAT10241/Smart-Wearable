@@ -10,6 +10,7 @@ export default function PhoneField({
   placeholder = "Enter phone number",
   defaultCountry = "IN",
   required = false,
+  autoComplete = "tel",
 }) {
   const hasError = Boolean(error);
   const errorId = hasError && name ? `${name}-error` : undefined;
@@ -45,6 +46,7 @@ export default function PhoneField({
           }
           placeholder={placeholder}
           required={required}
+          autoComplete={autoComplete}
           aria-invalid={hasError ? "true" : undefined}
           aria-describedby={errorId}
         />

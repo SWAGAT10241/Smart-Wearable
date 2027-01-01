@@ -12,6 +12,7 @@ import {
 import { fallsApi } from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 import { useLiveData } from "../context/LiveDataContext";
+import { useDialogFocusRestore } from "../hooks/useDialogFocusRestore";
 
 // Per design.md §4.6 — full-screen emergency modal, cannot be dismissed by clicking outside,
 // auto-escalates to SOS if the wearer doesn't respond in time.
@@ -23,6 +24,7 @@ export default function FallAlertModal() {
   const [pendingAction, setPendingAction] = useState(null);
   const [error, setError] = useState("");
   const [undoEntry, setUndoEntry] = useState(null);
+  useDialogFocusRestore(Boolean(activeFall));
 
   const activeFallId = activeFall?._id || activeFall?.id || null;
 
@@ -41,10 +43,15 @@ export default function FallAlertModal() {
     if (!activeFall) return;
     const originalOverflow = document.body.style.overflow;
     const originalPaddingRight = document.body.style.paddingRight;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const scrollbarGutter =
+      rootStyle.scrollbarGutter || rootStyle.getPropertyValue("scrollbar-gutter") || "";
+    const hasStableGutter = scrollbarGutter.includes("stable");
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
+    // Avoid double horizontal compensation when `html { scrollbar-gutter: stable }` already reserves space
+    if (scrollbarWidth > 0 && !hasStableGutter) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
 

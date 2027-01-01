@@ -21,6 +21,7 @@ import { useLiveData } from "../../context/LiveDataContext";
 import { useDevices } from "../../context/DeviceContext";
 import { useTheme } from "../../context/ThemeContext";
 import { useDebounce } from "../../hooks/useDebounce";
+import { useDialogFocusRestore } from "../../hooks/useDialogFocusRestore";
 
 const CATEGORY_ORDER = [
   "Emergency Alert",
@@ -45,6 +46,8 @@ export default function SearchModal({ isOpen, onClose }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const itemRefs = useRef([]);
+  const skipFocusRestoreRef = useRef(false);
+  useDialogFocusRestore(isOpen, { skipRestoreRef: skipFocusRestoreRef });
 
   // Safe context access for isolated test environments
   const liveData = useLiveData({ optional: true }) || {};
@@ -198,6 +201,7 @@ export default function SearchModal({ isOpen, onClose }) {
         description: "Interactive walkthrough of key dashboard controls",
         icon: TbCompass,
         action: () => {
+          skipFocusRestoreRef.current = true;
           onClose();
           triggerOnboardingTour("manual");
         },

@@ -1401,7 +1401,7 @@ export default function Landing() {
       {/* FAQ */}
       <section
         id="faq"
-        className="relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
+        className="tg-cv-auto relative z-10 border-b border-[var(--border-default)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 transition-colors duration-300"
       >
         <script
           type="application/ld+json"

@@ -14,6 +14,7 @@ import { emergencyApi, fallsApi } from "../../lib/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import { RescueQueueSkeleton } from "../common/Skeleton";
 import KinematicRiskBreakdown from "./KinematicRiskBreakdown";
+import { useDialogFocusRestore } from "../../hooks/useDialogFocusRestore";
 
 const SESSION_BADGE_STYLES = {
   escalated: {
@@ -47,6 +48,7 @@ export default function ActiveRescueQueueModal({
   const [errorMsg, setErrorMsg] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
   const [localFallStatus, setLocalFallStatus] = useState(null);
+  useDialogFocusRestore(isOpen);
 
   useEffect(() => {
     setLocalFallStatus(initialIncident?.status || null);

@@ -1,0 +1,21 @@
+{
+  "name": "trailguard-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Root task orchestrator for SWAAS / TrailGuard (Vercel CI & Turborepo without cross-tier lockfile drift)",
+  "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "lint": "node scripts/ci/run-tier-task.mjs frontend lint",
+    "typecheck": "node scripts/ci/run-tier-task.mjs frontend typecheck",
+    "test:frontend": "node scripts/ci/run-tier-task.mjs frontend test:run",
+    "test:backend": "node scripts/ci/run-tier-task.mjs backend test",
+    "test:mobile": "node scripts/ci/run-tier-task.mjs mobile verify",
+    "build": "node scripts/ci/run-tier-task.mjs frontend build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7"
+  }
+}

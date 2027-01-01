@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { TbArrowRight, TbGauge, TbMountain, TbWalk, TbX } from "react-icons/tb";
 import ActivitySummary from "../ActivitySummary";
+import { useDialogFocusRestore } from "../../hooks/useDialogFocusRestore";
 
 function formatPace(distanceKm, durationMs) {
   if (!Number.isFinite(distanceKm) || distanceKm <= 0.05 || !durationMs || durationMs <= 0) {
@@ -33,6 +34,7 @@ export default function ActivityDetailModal({
   calories = null,
   trail = [],
 }) {
+  useDialogFocusRestore(isOpen);
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e) => {
