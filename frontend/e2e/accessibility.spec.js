@@ -32,3 +32,31 @@ test.describe("Safari/WebKit WCAG Accessibility Audits", () => {
     });
   }
 });
+
+test.describe("WCAG 1.4.10 Reflow at 400% Zoom (320px CSS Viewport)", () => {
+  const reflowRoutes = [
+    { name: "Landing", path: "/" },
+    { name: "Docs", path: "/docs" },
+    { name: "Pricing", path: "/pricing" },
+    { name: "Contact", path: "/contact" },
+    { name: "Login", path: "/login" },
+    { name: "Register", path: "/register" },
+  ];
+
+  for (const { name, path } of reflowRoutes) {
+    test(`avoids horizontal overflow at 320px width on ${name} (${path})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(path);
+      await page.waitForLoadState("domcontentloaded");
+
+      const metrics = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth + 1);
+    });
+  }
+});

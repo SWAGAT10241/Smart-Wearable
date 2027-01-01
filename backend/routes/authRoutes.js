@@ -3,6 +3,7 @@ const passport = require("passport");
 const authController = require("../controllers/authController");
 const authService = require("../services/authService");
 const protect = require("../middleware/authMiddleware");
+const requireStepUpAuth = require("../middleware/stepUpAuthMiddleware");
 const { authLimiter } = require("../middleware/rateLimiter");
 const { authBotGuard } = require("../middleware/botProtection");
 const config = require("../config/env");
@@ -72,5 +73,15 @@ router.post("/2fa/disable", protect, authLimiter, authController.disableTwoFacto
 // Active session management (logged-in devices list & revoke)
 router.get("/sessions", protect, authLimiter, authController.listSessions);
 router.delete("/sessions/:familyId", protect, authLimiter, authController.revokeSession);
+
+// Step-up re-authentication & sensitive credential updates
+router.post("/step-up", protect, authLimiter, authController.verifyStepUp);
+router.post(
+  "/change-password",
+  protect,
+  authLimiter,
+  requireStepUpAuth,
+  authController.changePassword,
+);
 
 module.exports = router;

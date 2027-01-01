@@ -2,6 +2,7 @@ const authService = require("../services/authService");
 const googleOneTapService = require("../services/googleOneTapService");
 const twoFactorService = require("../services/twoFactorService");
 const refreshTokenService = require("../services/refreshTokenService");
+const stepUpAuthService = require("../services/stepUpAuthService");
 const config = require("../config/env");
 const asyncHandler = require("../utils/asyncHandler");
 
@@ -87,6 +88,21 @@ const revokeSession = asyncHandler(async (req, res) => {
   res.json(result);
 });
 
+const verifyStepUp = asyncHandler(async (req, res) => {
+  const result = await stepUpAuthService.issueStepUpToken(req.userId, {
+    currentPassword: req.body?.currentPassword,
+    totpCode: req.body?.totpCode,
+  });
+  res.json(result);
+});
+
+const changePassword = asyncHandler(async (req, res) => {
+  const result = await stepUpAuthService.changePassword(req.userId, {
+    newPassword: req.body?.newPassword,
+  });
+  res.json(result);
+});
+
 module.exports = {
   register,
   login,
@@ -99,4 +115,6 @@ module.exports = {
   disableTwoFactor,
   listSessions,
   revokeSession,
+  verifyStepUp,
+  changePassword,
 };
