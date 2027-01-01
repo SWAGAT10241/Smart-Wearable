@@ -29,8 +29,15 @@ export default function ChartCard({
     return Number.isInteger(value) ? String(value) : value.toFixed(1);
   };
 
+  const unitSuffix = unit ? ` ${unit}` : "";
+  const summaryText =
+    values.length > 0
+      ? `${title}: latest ${formatValue(latest)}${unitSuffix}, ranging ${formatValue(minimum)} to ${formatValue(maximum)}${unitSuffix} (avg ${formatValue(average)}${unitSuffix}) across ${values.length} readings.`
+      : `${title}: no readings recorded yet.`;
+
   return (
-    <div
+    <figure
+      aria-label={summaryText}
       className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
     >
       {/* Header */}
@@ -99,6 +106,9 @@ export default function ChartCard({
           </div>
         </div>
       </div>
-    </div>
+      <figcaption className="mt-2.5 border-t border-[var(--color-border)]/60 pt-2 text-xs leading-snug text-[var(--color-text-muted)]">
+        {summaryText}
+      </figcaption>
+    </figure>
   );
 }

@@ -7,6 +7,7 @@ import {
   TbX,
 } from "react-icons/tb";
 import useUpdatedTime from "../../hooks/useUpdatedTime";
+import { useDialogFocusRestore } from "../../hooks/useDialogFocusRestore";
 import { useTheme } from "../../context/ThemeContext";
 import MiniStats from "../common/MiniStats";
 import { LineTrace, BarTrace, GaugeBar, TemperatureGauge } from "../charts";
@@ -25,6 +26,7 @@ export default function SensorDetailModal({
     activeIndex != null &&
     activeIndex >= 0 &&
     activeIndex < sensors.length;
+  useDialogFocusRestore(isOpen);
   const sensor = isOpen ? sensors[activeIndex] : null;
 
   const themeContext = useTheme({ optional: true });

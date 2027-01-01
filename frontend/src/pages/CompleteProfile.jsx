@@ -102,18 +102,18 @@ export default function CompleteProfile() {
             1. Biometrics &amp; Operator Line
           </p>
           <div className="tg-formcard__row">
-            <PhoneField label="Phone number" name="phoneNumber" placeholder="Enter phone number" value={form.phoneNumber} onChange={onChange} defaultCountry="IN" required />
-            <Field label="Height (cm)" name="height" type="number" placeholder="175" value={form.height} onChange={onChange} required />
+            <PhoneField label="Phone number" name="phoneNumber" placeholder="Enter phone number" value={form.phoneNumber} onChange={onChange} defaultCountry="IN" autoComplete="tel" required />
+            <Field label="Height (cm)" name="height" type="number" placeholder="175" value={form.height} onChange={onChange} autoComplete="off" required />
           </div>
-          <Field label="Weight (kg)" name="weight" type="number" placeholder="70" value={form.weight} onChange={onChange} required />
+          <Field label="Weight (kg)" name="weight" type="number" placeholder="70" value={form.weight} onChange={onChange} autoComplete="off" required />
         </div>
 
         <div className="mt-3 space-y-1 border-t border-[var(--color-border)] pt-3">
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
             2. Emergency Response Contact
           </p>
-          <Field label="Emergency contact name" name="emergencyContactName" placeholder="Priya Nair" value={form.emergencyContactName} onChange={onChange} required />
-          <PhoneField label="Emergency contact phone" name="emergencyContactPhone" placeholder="Emergency contact number" value={form.emergencyContactPhone} onChange={onChange} defaultCountry="IN" required />
+          <Field label="Emergency contact name" name="emergencyContactName" placeholder="Priya Nair" value={form.emergencyContactName} onChange={onChange} autoComplete="off" required />
+          <PhoneField label="Emergency contact phone" name="emergencyContactPhone" placeholder="Emergency contact number" value={form.emergencyContactPhone} onChange={onChange} defaultCountry="IN" autoComplete="off" required />
         </div>
 
         <Button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Complete profile & continue'}</Button>

@@ -101,6 +101,8 @@ export default function Contact() {
                 Name
                 <input
                   className={inputCls}
+                  name="name"
+                  autoComplete="name"
                   placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -111,6 +113,8 @@ export default function Contact() {
                 Email
                 <input
                   type="email"
+                  name="email"
+                  autoComplete="email"
                   className={inputCls}
                   placeholder="you@example.com"
                   value={from}

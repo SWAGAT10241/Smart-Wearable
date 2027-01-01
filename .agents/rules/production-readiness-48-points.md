@@ -1,8 +1,8 @@
-# Production Readiness Checklist (Persistent Agent Rule — 136 Controls Total)
+# Production Readiness Checklist (Persistent Agent Rule — 186 Controls Total)
 
-Every AI agent and developer working on **TrailGuard / SWAAS** must keep these production-readiness controls (Parts 1–5: **136 total** = 32 + 16 + 30 + 30 + 28 from `@samajhgaya.tech`) intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
+Every AI agent and developer working on **TrailGuard / SWAAS** must keep these production-readiness controls (Parts 1–8: **186 total** = 32 + 16 + 30 + 30 + 28 + 28 + 12 + 10 from `@samajhgaya.tech`) intact and never regress them. When introducing a new route, component, service, or deployment change, verify every applicable item below.
 
-> **Source Audit:** Consolidated and verified against all 5 `@samajhgaya.tech` production-readiness reels (`DhVvJr-RRra`, `DhXLoaKxlLA`, `DhYU5dTRw6N`, `Dha6RFbxOyD`, `Dhdg3RNx46G`) and audited against `SWAAS` (`2026-12-28`).
+> **Source Audit:** Consolidated and verified against all 8 `@samajhgaya.tech` production-readiness reels (`DhVvJr-RRra`, `DhXLoaKxlLA`, `DhYU5dTRw6N`, `Dha6RFbxOyD`, `Dhdg3RNx46G`, `DhgO569xS4_`, `DhiudZFxte2`, `DhmoudOR4-e`) plus cross-stack resilience/UI reels (`Dhi-p3UxtaT`, `Dg82jrFMPNV`, `Dhhvf5OPSLj`, `DhjcrqBgggr`, `DgzvNDeG7qa`, `DhkseMYIz3m`) and audited against `SWAAS` (`2026-12-31`).
 > **Legend:** `✅ Implemented` · `⚠️ Partial / Optional Enhancement` · `❌ Pending (Requires Package or Wiring)` · `➖ Infra / N/A`
 
 ---
@@ -184,6 +184,84 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 26 | ✨ Premium UI | Add a version history | ✅ | Snapshot version history helper (`frontend/src/lib/versionHistory.js`) and `VersionHistoryCard.jsx` component provide timestamped snapshot logs and 1-click rollback (`versionHistory.test.jsx`). |
 | 27 | ✨ Premium UI | Add a notification inbox | ✅ | `frontend/src/components/app/NotificationBell.jsx` mounted in `DashboardHeader.jsx` with click-outside/Escape dismissal. |
 | 28 | ✨ Premium UI | Let users arrange the dashboard | ❌ | `Dashboard.jsx` uses a fixed priority hierarchy (by design); user-customizable layout arrangement is not implemented. |
+
+---
+
+## Part 6 — 28 Extended Production Controls (`samajhgaya.tech` Reel `DhgO569xS4_`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | 🔒 Secure | Add SAST scans to CI/CD | ✅ | GitHub CodeQL SAST workflow active in `.github/workflows/codeql.yml`. |
+| 2 | 🔒 Secure | Run DAST scans on staging | ❌ | Add automated OWASP ZAP/Nuclei staging scan job once staging URL secrets are provisioned. |
+| 3 | 🔒 Secure | Allow only my sites in CORS | ✅ | `backend/app.js` enforces strict `config.clientUrls.includes(origin)` allowlist with `CLIENT_URLS` required in production. |
+| 4 | 🔒 Secure | Check webhook time and event ID | ➖ | No incoming third-party webhooks yet. Device ingestion already validates `X-Device-Timestamp` (±5m) + `DeviceAuthNonce` replay guard. |
+| 5 | 🔒 Secure | Hide passwords & secrets in logs | ✅ | `backend/utils/logger.js` redacts passwords, tokens, nonces, signatures, phone numbers, and vitals/GPS coordinates. |
+| 6 | 🔒 Secure | Make an SBOM and scan packages | ⚠️ | `dependency-review.yml` + `dependabot.yml` scan packages on PRs; add CycloneDX/Syft SBOM artifact step to `.github/workflows/cd-ghcr.yml` when shipping containers. |
+| 7 | 📈 Scalable | Add a transactional outbox | ✅ | `backend/services/outboxEventService.js` provides idempotent outbox envelopes, retry backoff, and DLQ handling. |
+| 8 | 📈 Scalable | Use the saga pattern | ➖ | Single-primary MongoDB core today; adopt orchestrated sagas only if splitting distributed multi-service transactions. |
+| 9 | 📈 Scalable | Add API versioning | ⚠️ | REST endpoints sit under `/api/*` (`swagger.js`); introduce `/api/v1/*` alias prefix before making breaking schema changes. |
+| 10 | 📈 Scalable | Merge identical requests | ✅ | `inFlightGetRequests` deduplication in `frontend/src/lib/apiClient.js` + single-flight `COALESCED` in `backend/middleware/responseCache.js`. |
+| 11 | 📈 Scalable | Set up CDC on database | ➖ | Not needed at current single-cluster scale. |
+| 12 | 📈 Scalable | Add a BFF for web & mobile | ➖ | Express API directly serves React web + Expo mobile cleanly without extra BFF hops. |
+| 13 | 🛟 Reliable | Add graceful degradation | ✅ | Critical vs non-critical isolation: PWA offline shell (`sw.js`), `CircuitBreaker` fallbacks, and cached dashboard telemetry (`Dhi-p3UxtaT`). |
+| 14 | 🛟 Reliable | Use expand-contract migrations | ⚠️ | Documented rule (`Expand → Dual-Write + Backfill → Contract` from `Dg82jrFMPNV`); apply to any future non-additive Mongo/Postgres column renames. |
+| 15 | 🛟 Reliable | Add synthetic monitoring | ➖ | Point external uptime/synthetic probes (BetterStack / Checkly) at `/livez`, `/readyz`, and `/login`. |
+| 16 | 🛟 Reliable | Run disaster recovery drills | ⚠️ | RTO (`<= 15m`) & RPO (`<= 5m`) targets documented in `docs/DEPLOYMENT_RUNBOOK.md`; schedule quarterly restore drill verification. |
+| 17 | 🛟 Reliable | Monitor queue age and lag | ⚠️ | `OutboxRelay` tracks queue depth/dead letters; expose `oldestPendingAgeMs` gauge if worker lag alerts are wired. |
+| 18 | 🛟 Reliable | Reconcile data every night | ➖ | Ephemeral 48h TTL emergency sessions minimize drift; add nightly ledger reconciliation only if billing/external sinks are added. |
+| 19 | ⚡ Fast | Set Core Web Vitals budgets | ⚠️ | `vite build` bundles + `@axe-core/playwright` E2E run in CI; add Lighthouse CI assertions for LCP/CLS/INP budgets. |
+| 20 | ⚡ Fast | Load hero photo first (`fetchpriority="high"`) | ✅ | `frontend/src/pages/Landing.jsx` sets `fetchPriority="high"` on LCP hero media and `fetchPriority="low"` + `loading="lazy"` on below-the-fold media. |
+| 21 | ⚡ Fast | Remove unused JS and CSS | ✅ | Route-level `React.lazy()` code splitting (18 pages) + Tailwind v4 CSS purging. |
+| 22 | ⚡ Fast | Turn on HTTP/3 | ✅ | Enabled automatically via Vercel Edge CDN (`www.teaminfinitylabs.tech`). |
+| 23 | ✨ Premium UI | Add breadcrumbs to pages | ⚠️ | Deep doc/section navigation uses back links & sidebar highlighting; add `Breadcrumb` trail on nested detail views as hierarchy grows. |
+| 24 | ✨ Premium UI | Restore focus after a dialog | ✅ | `frontend/src/hooks/useDialogFocusRestore.js` captures `document.activeElement` on open and restores focus on close across `SearchModal`, `SensorDetailModal`, `ActivityDetailModal`, `ActiveRescueQueueModal`, and `FallAlertModal`. |
+| 25 | ✨ Premium UI | Add saved views to tables | ⚠️ | `History.jsx` & `Settings.jsx` persist view/filter state in URL query params (`?view=`, `?metric=`, `?range=`, `?tab=`). |
+| 26 | ✨ Premium UI | Support many languages (i18n) | ❌ | UI copy is English-only today; add `i18next` / locale dictionaries before multi-region consumer launch. |
+| 27 | ✨ Premium UI | Add notification preferences | ⚠️ | Alert channels and emergency contact settings exist in `Settings.jsx`; add granular per-channel quiet-hours toggles when push channels expand. |
+| 28 | ✨ Premium UI | Show who is editing right now | ➖ | Single-owner safety profile + responder session assignment; collaborative multi-editor locks are not required. |
+
+---
+
+## Part 7 — 12 Extended Production Controls (`samajhgaya.tech` Reel `DhiudZFxte2`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | 🔒 Secure | Add PKCE to login | ⚠️ | Google OAuth runs via server-side Passport flow (`api.teaminfinitylabs.tech`); enforce PKCE (`code_challenge` `S256`) on any public-client/mobile OAuth flow. |
+| 2 | 🔒 Secure | Check permission on every field | ✅ | Auth/profile/session controllers validate explicit allowlisted fields and ignore client-supplied `role` / `userId` / privilege escalations. |
+| 3 | 🔒 Secure | Limit unzipped upload size | ➖ | `express.json({ limit: "100kb" })` caps JSON bodies; no archive/zip upload endpoints exist. |
+| 4 | 📈 Scalable | Add workers when queue grows | ⚠️ | `OutboxPoolManager` isolates bounded worker pools (`maxConcurrent`); add external queue autoscaling if async throughput outgrows single process. |
+| 5 | 📈 Scalable | Add a version column | ⚠️ | Mongoose schemas carry default `__v`; enable `optimisticConcurrency: true` on `EmergencySession` / `User` if concurrent multi-responder edits contend. |
+| 6 | 📈 Scalable | Add read-your-writes | ➖ | Single-primary MongoDB cluster serves strong primary reads today; route post-write reads to primary if read replicas are added. |
+| 7 | 🛟 Reliable | Turn on point-in-time recovery | ➖ | Atlas PITR (`RPO <= 5m`) configured at MongoDB Atlas tier (`docs/DEPLOYMENT_RUNBOOK.md`). |
+| 8 | 🛟 Reliable | Add request deadlines | ✅ | `AbortController` timeouts (`12000ms` default) in `apiClient.js`, MongoDB `socketTimeoutMS`, and caller `AbortSignal` cancellation. |
+| 9 | ⚡ Fast | Use `content-visibility: auto` | ✅ | Utility `.tg-cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 360px`) applied to heavy below-the-fold sections in `frontend/src/index.css` / pages. |
+| 10 | ⚡ Fast | Run small jobs in idle time | ⚠️ | Prefetching uses explicit hover/focus triggers; defer non-urgent client telemetry cleanup via `requestIdleCallback` where supported. |
+| 11 | ✨ Premium UI | Use container queries | ⚠️ | Responsive breakpoints handle cards well; adopt `@container` queries when embedding reusable telemetry cards in variable-width drawers. |
+| 12 | ✨ Premium UI | Test pages at 400% zoom | ⚠️ | Documented in `.agents/rules/anti-slop-ui.md` (`320px` CSS / 400% reflow check); add Playwright 400% zoom assertion to `accessibility.spec.js`. |
+
+---
+
+## Part 8 — 10 Extended Production Controls (`samajhgaya.tech` Reel `DhmoudOR4-e`)
+
+| # | Category | Control | Status | TrailGuard Implementation / Next Step |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | 🔒 Secure | Add step-up login for sensitive edits | ❌ | Require current-password or fresh TOTP re-verification before email/password changes or 2FA disablement (verify/harden in `authRoutes.js`). |
+| 2 | 🔒 Secure | Allow only own login redirect links | ✅ | Backend `CLIENT_URLS` allowlist + client router restrict OAuth redirects strictly to TrailGuard origins. |
+| 3 | 📈 Scalable | Add load shedding | ✅ | Critical SOS/emergency lanes prioritized in `OutboxPoolManager`; `rateLimiter.js` sheds abusive/non-critical traffic first (`429`). |
+| 4 | 📈 Scalable | Add DB `UNIQUE` rules | ✅ | Unique indexes on `User.email`, `Device.deviceId`, `EmergencySession.sessionId`, and compound `DeviceAuthNonce` (`deviceId + nonce`). |
+| 5 | 🛟 Reliable | Run smoke tests on every update | ✅ | CI (`ci.yml`) + Playwright E2E + `apiContract.test.js` verify every push/PR; Vercel previews verify live builds. |
+| 6 | 🛟 Reliable | Check all keys at startup | ✅ | `backend/config/env.js` validates required secrets/URLs (`CLIENT_URLS`, `JWT_SECRET`, `MONGO_URI`) and fails fast on startup misconfiguration. |
+| 7 | ⚡ Fast | Animate only with `transform` & `opacity` | ✅ | Enforced in `.agents/rules/motion-standards.md` & `.agents/rules/anti-slop-ui.md` (zero `width`/`height`/`top`/`left` keyframe jitter). |
+| 8 | ⚡ Fast | Keep big data in `IndexedDB` | ⚠️ | Mobile uses SQLite rolling target; web uses lightweight `localStorage` caches/drafts (`useDraftAutosave.js`). Move to `IndexedDB` if web stores >5MB telemetry offline. |
+| 9 | ✨ Premium UI | Write a summary on every chart | ✅ | `frontend/src/components/charts/ChartCard.jsx` renders an accessible live-metrics summary (`Latest`, `Min`, `Avg`, `Max`, reading count) for screen readers and users. |
+| 10 | ✨ Premium UI | Turn on autofill in forms | ✅ | Explicit semantic `autoComplete` (`email`, `current-password`, `new-password`, `username`, `name`, `tel`, `one-time-code`) across `Login`, `Register`, `CompleteProfile`, `Contact`, and `TwoFactorCard`. |
+
+---
+
+## Core Cross-Tier Engineering Rules (`Dhi-p3UxtaT` & `Dg82jrFMPNV`)
+
+1. **Timeout ≠ Failure (`Dhi-p3UxtaT`):** A network timeout on any mutating operation (`SOS trigger`, `2FA setup`, `outbox webhook`) means *"status unknown"*, never automatic failure. Always enforce idempotency keys / status checks before retrying so critical actions never execute twice.
+2. **Expand → Dual-Write + Backfill → Contract (`Dg82jrFMPNV`):** Never rename or drop active database columns/fields in one step. Add the new field, dual-write + backfill existing records, verify parity, then remove the legacy field last.
 
 ---
 
