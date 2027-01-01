@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const RefreshToken = require("../models/RefreshToken");
-const AppError = require("../utils/AppError");
+const AppError = require("../utils/appError");
 
 const DEFAULT_REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 

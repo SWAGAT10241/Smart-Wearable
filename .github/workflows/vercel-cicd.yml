@@ -1,0 +1,96 @@
+name: Vercel Deployment Checks & Live Smoke CI/CD
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.ready]
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Vercel deployment URL to verify"
+        required: false
+        default: "https://www.teaminfinitylabs.tech"
+
+concurrency:
+  group: vercel-cicd-${{ github.event.client_payload.git.sha || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+  statuses: write
+
+jobs:
+  vercel-smoke-and-e2e:
+    name: Vercel Live Smoke, SPA Routes & WCAG Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      TARGET_URL: ${{ github.event.client_payload.url || inputs.target_url || 'https://www.teaminfinitylabs.tech' }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+
+    steps:
+      - name: Report Deployment Check Status to Vercel
+        if: github.event_name == 'repository_dispatch'
+        uses: vercel/repository-dispatch/actions/status@v1
+
+      - name: Checkout deployed commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.client_payload.git.sha || github.sha }}
+
+      - name: Verify live SPA routes & static assets (no 404 or redirect strip)
+        run: |
+          node -e '
+          const base = process.env.TARGET_URL.replace(/\/+$/, "");
+          const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+          const headers = bypass
+            ? { "x-vercel-protection-bypass": bypass, "x-vercel-set-bypass-cookie": "true" }
+            : {};
+
+          const routes = ["/", "/login", "/register", "/oauth-success?token=smoke", "/dashboard", "/favicon.svg"];
+          (async () => {
+            for (const route of routes) {
+              const res = await fetch(`${base}${route}`, { headers, redirect: "manual" });
+              if (res.status !== 200) {
+                throw new Error(`Expected HTTP 200 for ${route}, got ${res.status} (location: ${res.headers.get("location") || "none"})`);
+              }
+              const body = await res.text();
+              if (route === "/favicon.svg") {
+                if (!body.includes("<svg")) throw new Error("Expected SVG payload for /favicon.svg");
+              } else if (!body.includes("<div id=\"root\"")) {
+                throw new Error(`Expected SPA root HTML on ${route}`);
+              }
+              console.log(`PASS ${route} -> ${res.status}`);
+            }
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          '
+
+      - name: Setup Node.js
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.20.0
+          run_install: false
+
+      - name: Install frontend dependencies
+        env:
+          COREPACK_ENABLE_STRICT: "0"
+          pnpm_config_manage_package_manager_versions: "false"
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run WCAG Accessibility E2E against Vercel deployment
+        env:
+          BASE_URL: ${{ env.TARGET_URL }}
+        run: pnpm exec playwright test --project=chromium

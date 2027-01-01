@@ -28,7 +28,7 @@
     "expo-speech": "~58.0.4",
     "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
-    "node-forge": "^1.4.4",
+    "node-forge": "^1.5.0",
     "react": "19.3.1",
     "react-native": "0.88.1",
     "react-native-ble-manager": "^13.0.2",

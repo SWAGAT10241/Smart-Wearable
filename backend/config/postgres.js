@@ -12,7 +12,13 @@ function parsePositiveInt(value, fallback) {
 }
 
 function getPostgresPoolOptions(env = process.env) {
-  const connectionString = env.POSTGRES_URI || config.postgres?.uri || "";
+  const hasExplicitUri = Object.prototype.hasOwnProperty.call(
+    env,
+    "POSTGRES_URI",
+  );
+  const connectionString = hasExplicitUri
+    ? env.POSTGRES_URI || ""
+    : config.postgres?.uri || "";
   if (!connectionString) {
     return null;
   }

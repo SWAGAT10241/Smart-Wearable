@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const targetBaseUrl = process.env.BASE_URL || "http://localhost:4173";
+const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -8,8 +11,16 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL: targetBaseUrl,
     trace: "on-first-retry",
+    ...(bypassSecret
+      ? {
+          extraHTTPHeaders: {
+            "x-vercel-protection-bypass": bypassSecret,
+            "x-vercel-set-bypass-cookie": "true",
+          },
+        }
+      : {}),
   },
   projects: [
     {
@@ -21,10 +32,12 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
-    command: "pnpm run preview --port 4173",
-    port: 4173,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60000,
-  },
+  webServer: process.env.BASE_URL
+    ? undefined
+    : {
+        command: "pnpm run preview --port 4173",
+        port: 4173,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60000,
+      },
 });
