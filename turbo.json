@@ -6,6 +6,8 @@
         "frontend/src/**",
         "frontend/eslint.config.js",
         "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
       "tags": ["ci"]
@@ -15,6 +17,8 @@
         "frontend/src/**",
         "frontend/jsconfig.json",
         "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
       "tags": ["ci"]
@@ -25,6 +29,8 @@
         "frontend/test/**",
         "frontend/vite.config.js",
         "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
       "tags": ["ci"]
@@ -34,6 +40,7 @@
         "backend/**/*.js",
         "backend/package.json",
         "backend/pnpm-lock.yaml",
+        "backend/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
       "tags": ["ci"]
@@ -45,6 +52,7 @@
         "mobile/tests/**",
         "mobile/package.json",
         "mobile/pnpm-lock.yaml",
+        "mobile/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
       "tags": ["ci"]
@@ -57,9 +65,11 @@
         "frontend/index.html",
         "frontend/vite.config.js",
         "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
         "scripts/ci/run-tier-task.mjs"
       ],
-      "outputs": ["frontend/dist/**"],
+      "outputs": ["frontend/dist/**", "dist/**"],
       "tags": ["ci"]
     }
   }

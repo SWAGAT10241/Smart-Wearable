@@ -8,9 +8,8 @@ import { cpSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-function binPath(tierDir, binName) {
-  const exe = process.platform === "win32" ? `${binName}.cmd` : binName;
-  return path.join(tierDir, "node_modules", ".bin", exe);
+function nmPath(tierDir, ...segments) {
+  return path.join(tierDir, "node_modules", ...segments);
 }
 
 function listMobileTests(tierDir) {
@@ -24,18 +23,24 @@ function listMobileTests(tierDir) {
 
 function getSteps(tier, task, tierDir) {
   if (tier === "frontend") {
-    if (task === "lint") return [[binPath(tierDir, "eslint"), ["src"]]];
-    if (task === "typecheck") {
-      return [[binPath(tierDir, "tsc"), ["--noEmit", "-p", "jsconfig.json"]]];
+    if (task === "lint") {
+      return [[process.execPath, [nmPath(tierDir, "eslint", "bin", "eslint.js"), "src"]]];
     }
-    if (task === "test:run") return [[binPath(tierDir, "vitest"), ["run"]]];
-    if (task === "build") return [[binPath(tierDir, "vite"), ["build"]]];
+    if (task === "typecheck") {
+      return [[process.execPath, [nmPath(tierDir, "typescript", "bin", "tsc"), "--noEmit", "-p", "jsconfig.json"]]];
+    }
+    if (task === "test:run") {
+      return [[process.execPath, [nmPath(tierDir, "vitest", "vitest.mjs"), "run"]]];
+    }
+    if (task === "build") {
+      return [[process.execPath, [nmPath(tierDir, "vite", "bin", "vite.js"), "build"]]];
+    }
   }
 
   if (tier === "backend" && task === "test") {
     return [
       [process.execPath, ["--check", "server.js"]],
-      [binPath(tierDir, "jest"), ["--runInBand"]],
+      [process.execPath, [nmPath(tierDir, "jest", "bin", "jest.js"), "--runInBand"]],
     ];
   }
 
@@ -55,7 +60,8 @@ function runCommand(command, args, cwd, env) {
     cwd,
     env,
     stdio: "inherit",
-    shell: false,
+    // Execute JS CLI entrypoints directly via process.execPath; only Windows pnpm.cmd needs cmd shell.
+    shell: process.platform === "win32" && command === "pnpm",
   });
 
   if (result.error) {

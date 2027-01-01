@@ -18,6 +18,7 @@ import {
 } from "react-icons/tb";
 import { useAuth } from "../../context/AuthContext";
 import { useDevices } from "../../context/DeviceContext";
+import { useDialogFocusRestore } from "../../hooks/useDialogFocusRestore";
 import {
   ONBOARDING_STEPS,
   TOUR_OPEN_EVENT,
@@ -136,6 +137,9 @@ export default function OnboardingTour() {
   const [targetRect, setTargetRect] = useState(null);
   const hasAutoEvaluatedRef = useRef(false);
   const tourDialogRef = useRef(null);
+  const skipFocusRestoreRef = useRef(false);
+
+  useDialogFocusRestore(isOpen, { skipRestoreRef: skipFocusRestoreRef });
 
   useEffect(() => {
     if (isOpen) {
@@ -328,6 +332,7 @@ export default function OnboardingTour() {
       return;
     }
     if (currentStep.actionRoute) {
+      skipFocusRestoreRef.current = true;
       const nextStep = Math.min(stepIndex + 1, ONBOARDING_STEPS.length - 1);
       pauseTourAtStep(nextStep, Date.now(), undefined, userId);
       setIsOpen(false);

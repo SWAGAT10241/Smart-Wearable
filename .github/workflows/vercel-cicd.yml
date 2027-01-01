@@ -44,12 +44,16 @@ jobs:
         run: |
           node -e '
           const base = process.env.TARGET_URL.replace(/\/+$/, "");
+          const parsedTarget = new URL(base);
+          if (parsedTarget.protocol !== "https:") {
+            throw new Error(`TARGET_URL must use https:// (received ${parsedTarget.protocol})`);
+          }
           const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
           const headers = bypass
             ? { "x-vercel-protection-bypass": bypass, "x-vercel-set-bypass-cookie": "true" }
             : {};
 
-          const routes = ["/", "/login", "/register", "/oauth-success?token=smoke", "/dashboard", "/favicon.svg"];
+          const routes = ["/", "/login", "/register", "/oauth-success?token=smoke", "/dashboard", "/icons/icon-192.svg"];
           (async () => {
             for (const route of routes) {
               const res = await fetch(`${base}${route}`, { headers, redirect: "manual" });
@@ -57,8 +61,8 @@ jobs:
                 throw new Error(`Expected HTTP 200 for ${route}, got ${res.status} (location: ${res.headers.get("location") || "none"})`);
               }
               const body = await res.text();
-              if (route === "/favicon.svg") {
-                if (!body.includes("<svg")) throw new Error("Expected SVG payload for /favicon.svg");
+              if (route === "/icons/icon-192.svg") {
+                if (!body.includes("<svg")) throw new Error("Expected SVG payload for /icons/icon-192.svg");
               } else if (!body.includes("<div id=\"root\"")) {
                 throw new Error(`Expected SPA root HTML on ${route}`);
               }
@@ -79,6 +83,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11.20.0
+          package_json_file: frontend/package.json
           run_install: false
 
       - name: Install frontend dependencies

@@ -261,7 +261,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 ## Core Cross-Tier Engineering Rules (`Dhi-p3UxtaT` & `Dg82jrFMPNV`)
 
 1. **Timeout ≠ Failure (`Dhi-p3UxtaT`):** A network timeout on any mutating operation (`SOS trigger`, `2FA setup`, `outbox webhook`) means *"status unknown"*, never automatic failure. Always enforce idempotency keys / status checks before retrying so critical actions never execute twice.
-2. **Expand → Dual-Write + Backfill → Contract (`Dg82jrFMPNV`):** Never rename or drop active database columns/fields in one step. Add the new field, dual-write + backfill existing records, verify parity, switch all readers to the new field, retire old writers, wait for the canary/rollback window (`docs/DEPLOYMENT_RUNBOOK.md`) to expire, and only then contract/drop the legacy field.
+2. **Expand → Dual-Write + Backfill → Contract (`Dg82jrFMPNV`):** Never rename or drop active database columns/fields in one step. Add the new field, dual-write + backfill existing records, retire legacy-only writers and wait for the canary/rollback window (`docs/DEPLOYMENT_RUNBOOK.md`) to expire, reconcile and verify parity, switch all readers to the new field (keeping dual-writes while any reader relies on the legacy field), and only then contract/drop the legacy field.
 
 ---
 

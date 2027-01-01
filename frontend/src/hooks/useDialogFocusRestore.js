@@ -41,6 +41,7 @@ export function useDialogFocusRestore(isOpen, options = {}) {
   useEffect(() => {
     return () => {
       if (!wasOpenRef.current) return;
+      wasOpenRef.current = false;
       const target = triggerRef.current;
       triggerRef.current = null;
       const shouldSkip = Boolean(skipRestoreRef?.current);
