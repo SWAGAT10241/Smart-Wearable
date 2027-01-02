@@ -88,7 +88,7 @@ const emergencySessionSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-    versionKey: false,
+    optimisticConcurrency: true,
   },
 );
 

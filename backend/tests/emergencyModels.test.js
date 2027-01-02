@@ -75,6 +75,11 @@ describe("Phase 1 Day 4: Risk & Emergency Models", () => {
       expect(session.activeResponders).toHaveLength(1);
       expect(session.activeResponders[0].responderId).toEqual(responderId);
     });
+
+    it("enables optimistic concurrency version key (__v) for concurrent responder updates", () => {
+      expect(EmergencySession.schema.options.optimisticConcurrency).toBe(true);
+      expect(EmergencySession.schema.options.versionKey).toBe("__v");
+    });
   });
 
   describe("RiskAssessment Model", () => {

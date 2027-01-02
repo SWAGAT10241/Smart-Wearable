@@ -230,14 +230,14 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 2 | 🔒 Secure | Check permission on every field | ✅ | Auth/profile/session controllers validate explicit allowlisted fields and ignore client-supplied `role` / `userId` / privilege escalations. |
 | 3 | 🔒 Secure | Limit unzipped upload size | ➖ | `express.json({ limit: "100kb" })` caps JSON bodies; no archive/zip upload endpoints exist. |
 | 4 | 📈 Scalable | Add workers when queue grows | ⚠️ | `OutboxPoolManager` isolates bounded worker pools (`maxConcurrent`); add external queue autoscaling if async throughput outgrows single process. |
-| 5 | 📈 Scalable | Add a version column | ⚠️ | Mongoose schemas carry default `__v`; enable `optimisticConcurrency: true` on `EmergencySession` / `User` if concurrent multi-responder edits contend. |
+| 5 | 📈 Scalable | Add a version column | ✅ | `EmergencySession` schema enables `optimisticConcurrency: true` and Mongoose `__v` version tracking (`backend/models/EmergencySession.js`), verified in `emergencyModels.test.js`. |
 | 6 | 📈 Scalable | Add read-your-writes | ➖ | Single-primary MongoDB cluster serves strong primary reads today; route post-write reads to primary if read replicas are added. |
 | 7 | 🛟 Reliable | Turn on point-in-time recovery | ➖ | Atlas PITR (`RPO <= 5m`) configured at MongoDB Atlas tier (`docs/DEPLOYMENT_RUNBOOK.md`). |
 | 8 | 🛟 Reliable | Add request deadlines | ✅ | `AbortController` timeouts (`12000ms` default) in `apiClient.js`, MongoDB `socketTimeoutMS`, and caller `AbortSignal` cancellation. |
 | 9 | ⚡ Fast | Use `content-visibility: auto` | ✅ | Utility `.tg-cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 360px`) defined in `frontend/src/index.css` and applied to below-the-fold sections in `frontend/src/pages/Landing.jsx`. |
 | 10 | ⚡ Fast | Run small jobs in idle time | ⚠️ | Prefetching uses explicit hover/focus triggers; defer non-urgent client telemetry cleanup via `requestIdleCallback` where supported. |
 | 11 | ✨ Premium UI | Use container queries | ⚠️ | Responsive breakpoints handle cards well; adopt `@container` queries when embedding reusable telemetry cards in variable-width drawers. |
-| 12 | ✨ Premium UI | Test pages at 400% zoom | ⚠️ | Documented in `.agents/rules/anti-slop-ui.md` (`320px` CSS / 400% reflow check); add Playwright 400% zoom assertion to `accessibility.spec.js`. |
+| 12 | ✨ Premium UI | Test pages at 400% zoom | ✅ | `frontend/e2e/accessibility.spec.js` enforces WCAG 1.4.10 `320px` (400% zoom) zero horizontal overflow checks across public/auth routes. |
 
 ---
 
@@ -245,7 +245,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 
 | # | Category | Control | Status | TrailGuard Implementation / Next Step |
 | :-: | :--- | :--- | :---: | :--- |
-| 1 | 🔒 Secure | Add step-up login for sensitive edits | ❌ | Require current-password or fresh TOTP re-verification before email/password changes or 2FA disablement (verify/harden in `authRoutes.js`). |
+| 1 | 🔒 Secure | Add step-up login for sensitive edits | ✅ | `POST /api/auth/step-up`, `stepUpAuthMiddleware.js`, and `POST /api/auth/change-password` enforce 5-minute step-up re-authentication (verified in `stepUpAuth.test.js`), alongside live TOTP verification on `/api/auth/2fa/disable`. |
 | 2 | 🔒 Secure | Allow only own login redirect links | ✅ | Backend `CLIENT_URLS` allowlist + client router restrict OAuth redirects strictly to TrailGuard origins. |
 | 3 | 📈 Scalable | Add load shedding | ⚠️ | `rateLimiter.js` sheds abusive traffic (`429`) and `OutboxPoolManager` defines isolated priority lanes, while production caller priority wiring and emergency-route exemption remain partial. |
 | 4 | 📈 Scalable | Add DB `UNIQUE` rules | ✅ | Unique indexes on `User.email`, `Device.deviceId`, `EmergencySession.sessionId`, and compound `DeviceAuthNonce` (`deviceId + nonce`). |
