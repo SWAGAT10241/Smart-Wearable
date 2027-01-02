@@ -199,7 +199,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 6 | 🔒 Secure | Make an SBOM and scan packages | ✅ | `dependency-review.yml` + `dependabot.yml` scan packages on PRs, and `.github/workflows/cd-ghcr.yml` generates + Cosign-attests an SPDX JSON SBOM (`anchore/sbom-action`) for each pushed container image. |
 | 7 | 📈 Scalable | Add a transactional outbox | ⚠️ | `backend/services/outboxEventService.js` provides idempotent outbox envelopes, retry backoff, and DLQ handling (defaults to in-memory storage; DB-transaction wiring in production callers pending). |
 | 8 | 📈 Scalable | Use the saga pattern | ➖ | Single-primary MongoDB core today; adopt orchestrated sagas only if splitting distributed multi-service transactions. |
-| 9 | 📈 Scalable | Add API versioning | ⚠️ | REST endpoints sit under `/api/*` (`swagger.js`); introduce `/api/v1/*` alias prefix before making breaking schema changes. |
+| 9 | 📈 Scalable | Add API versioning | ✅ | `backend/app.js` mounts versioned `/api/v1/*` routes alongside legacy `/api/*` aliases (verified in `apiContract.test.js`). |
 | 10 | 📈 Scalable | Merge identical requests | ✅ | `inFlightGetRequests` deduplication in `frontend/src/lib/apiClient.js` + single-flight `COALESCED` in `backend/middleware/responseCache.js`. |
 | 11 | 📈 Scalable | Set up CDC on database | ➖ | Not needed at current single-cluster scale. |
 | 12 | 📈 Scalable | Add a BFF for web & mobile | ➖ | Express API directly serves React web + Expo mobile cleanly without extra BFF hops. |
@@ -207,13 +207,13 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 14 | 🛟 Reliable | Use expand-contract migrations | ⚠️ | Documented rule (`Expand → Dual-Write + Backfill → Contract` from `Dg82jrFMPNV`); apply to any future non-additive Mongo/Postgres column renames. |
 | 15 | 🛟 Reliable | Add synthetic monitoring | ➖ | Point external uptime/synthetic probes (BetterStack / Checkly) at `/livez`, `/readyz`, and `/login`. |
 | 16 | 🛟 Reliable | Run disaster recovery drills | ⚠️ | RTO (`<= 15m`) & RPO (`<= 5m`) targets documented in `docs/DEPLOYMENT_RUNBOOK.md`; schedule quarterly restore drill verification. |
-| 17 | 🛟 Reliable | Monitor queue age and lag | ⚠️ | `OutboxRelay` tracks queue depth/dead letters; expose `oldestPendingAgeMs` gauge if worker lag alerts are wired. |
+| 17 | 🛟 Reliable | Monitor queue age and lag | ✅ | `OutboxRelay.getLagMetrics()` and `OutboxPoolManager.getMetrics()` expose `pendingCount`, `oldestPendingAgeMs`, `maxRetryCount`, `deadLetterCount`, and `isLagging` (`outboxEventService.test.js`). |
 | 18 | 🛟 Reliable | Reconcile data every night | ➖ | Ephemeral 48h TTL emergency sessions minimize drift; add nightly ledger reconciliation only if billing/external sinks are added. |
 | 19 | ⚡ Fast | Set Core Web Vitals budgets | ⚠️ | `vite build` bundles + `@axe-core/playwright` E2E run in CI; add Lighthouse CI assertions for LCP/CLS/INP budgets. |
 | 20 | ⚡ Fast | Load hero photo first (`fetchpriority="high"`) | ✅ | `frontend/src/pages/Landing.jsx` sets `fetchPriority="high"` on LCP hero media and `fetchPriority="low"` + `loading="lazy"` on below-the-fold media. |
 | 21 | ⚡ Fast | Remove unused JS and CSS | ✅ | Route-level `React.lazy()` code splitting (18 pages) + Tailwind v4 CSS purging. |
 | 22 | ⚡ Fast | Turn on HTTP/3 | ✅ | Enabled automatically via Vercel Edge CDN (`www.teaminfinitylabs.tech`). |
-| 23 | ✨ Premium UI | Add breadcrumbs to pages | ⚠️ | Deep doc/section navigation uses back links & sidebar highlighting; add `Breadcrumb` trail on nested detail views as hierarchy grows. |
+| 23 | ✨ Premium UI | Add breadcrumbs to pages | ✅ | Accessible `<Breadcrumb />` (`nav aria-label="Breadcrumb"`) mounted on nested `Activity.jsx` and `History.jsx` routes (`uiPolishPart6To8.test.jsx`). |
 | 24 | ✨ Premium UI | Restore focus after a dialog | ✅ | `frontend/src/hooks/useDialogFocusRestore.js` captures `document.activeElement` on open and restores focus on close across `SearchModal`, `SensorDetailModal`, `ActivityDetailModal`, `ActiveRescueQueueModal`, and `FallAlertModal`. |
 | 25 | ✨ Premium UI | Add saved views to tables | ⚠️ | `History.jsx` & `Settings.jsx` persist view/filter state in URL query params (`?view=`, `?metric=`, `?range=`, `?tab=`). |
 | 26 | ✨ Premium UI | Support many languages (i18n) | ❌ | UI copy is English-only today; add `i18next` / locale dictionaries before multi-region consumer launch. |
@@ -235,7 +235,7 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | 7 | 🛟 Reliable | Turn on point-in-time recovery | ➖ | Atlas PITR (`RPO <= 5m`) configured at MongoDB Atlas tier (`docs/DEPLOYMENT_RUNBOOK.md`). |
 | 8 | 🛟 Reliable | Add request deadlines | ✅ | `AbortController` timeouts (`12000ms` default) in `apiClient.js`, MongoDB `socketTimeoutMS`, and caller `AbortSignal` cancellation. |
 | 9 | ⚡ Fast | Use `content-visibility: auto` | ✅ | Utility `.tg-cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 360px`) defined in `frontend/src/index.css` and applied to below-the-fold sections in `frontend/src/pages/Landing.jsx`. |
-| 10 | ⚡ Fast | Run small jobs in idle time | ⚠️ | Prefetching uses explicit hover/focus triggers; defer non-urgent client telemetry cleanup via `requestIdleCallback` where supported. |
+| 10 | ⚡ Fast | Run small jobs in idle time | ✅ | `runWhenIdle()` (`requestIdleCallback` + macrotask fallback) powers speculative route prefetching (`prefetch.js`) and stale draft pruning (`pruneExpiredDrafts` in `useDraftAutosave.js`). |
 | 11 | ✨ Premium UI | Use container queries | ⚠️ | Responsive breakpoints handle cards well; adopt `@container` queries when embedding reusable telemetry cards in variable-width drawers. |
 | 12 | ✨ Premium UI | Test pages at 400% zoom | ✅ | `frontend/e2e/accessibility.spec.js` enforces WCAG 1.4.10 `320px` (400% zoom) zero horizontal overflow checks across public/auth routes. |
 

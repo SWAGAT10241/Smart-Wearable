@@ -208,4 +208,38 @@ describe("Transactional Outbox Service (Polyglot Persistence)", () => {
     expect(results.low.published).toBe(1);
     expect(completed[0]).toBe("sos-fast-1");
   });
+
+  it("exposes oldestPendingAgeMs and lag status gauges on OutboxRelay and OutboxPoolManager", async () => {
+    const manager = new OutboxPoolManager();
+    const t0 = 1_700_000_000_000;
+
+    expect(manager.getMetrics(t0)).toMatchObject({
+      totalPending: 0,
+      maxPendingAgeMs: 0,
+      totalDeadLetters: 0,
+      isLagging: false,
+    });
+
+    manager.enqueue({
+      eventId: "sos-lag-1",
+      aggregateType: "EmergencySession",
+      aggregateId: "S-LAG",
+      eventType: "sos.triggered",
+      now: t0,
+    });
+    manager.enqueue({
+      eventId: "telemetry-lag-2",
+      aggregateType: "Vitals",
+      aggregateId: "S-LAG",
+      eventType: "vitals.archive",
+      now: t0 + 10_000,
+    });
+
+    const metrics = manager.getMetrics(t0 + 45_000, { lagThresholdMs: 30_000 });
+    expect(metrics.totalPending).toBe(2);
+    expect(metrics.critical.oldestPendingAgeMs).toBe(45_000);
+    expect(metrics.low.oldestPendingAgeMs).toBe(35_000);
+    expect(metrics.maxPendingAgeMs).toBe(45_000);
+    expect(metrics.isLagging).toBe(true);
+  });
 });

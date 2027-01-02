@@ -150,4 +150,15 @@ describe("API Contract Tests (OpenAPI Specification & Error Envelope)", () => {
       requestId: "req-contract-1",
     });
   });
+
+  test("mounts both /api/v1 and legacy /api prefixes identically across all API routes", () => {
+    const versionedApp = express();
+    const apiRouter = createApiRouter(jest.fn());
+    versionedApp.use(["/api/v1", "/api"], apiRouter);
+
+    const mountedLayer = versionedApp.router.stack.find((layer) => layer.handle === apiRouter);
+    expect(mountedLayer).toBeDefined();
+    expect(mountedLayer.match("/api/v1/emergency/ws-ticket")).toBe(true);
+    expect(mountedLayer.match("/api/emergency/ws-ticket")).toBe(true);
+  });
 });

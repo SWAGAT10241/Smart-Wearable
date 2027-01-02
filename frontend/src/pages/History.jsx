@@ -16,6 +16,7 @@ import {
   TbX,
 } from "react-icons/tb";
 import AppLayout from "../components/app/AppLayout";
+import Breadcrumb from "../components/common/Breadcrumb";
 import { useDevices } from "../context/DeviceContext";
 import ChartCard from "../components/charts/ChartCard";
 import {
@@ -383,6 +384,12 @@ export default function History() {
   return (
     <AppLayout>
       <div className="flex flex-col gap-3.5">
+        <Breadcrumb
+          items={[
+            { label: "Dashboard", to: "/dashboard" },
+            { label: "History" },
+          ]}
+        />
         {/* HEADER & CONTROLS */}
         <div className="flex flex-col gap-3 rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-4 shadow-(--shadow-card) sm:flex-row sm:items-center sm:justify-between">
           <div>
