@@ -28,16 +28,26 @@ function createLimiter(options = {}) {
 }
 
 /**
+ * Sheds abusive non-critical /api traffic while keeping emergency dispatch, health probes,
+ * and continuous device sensor ingestion on isolated high-priority paths.
+ */
+function shouldSkipApiLimiter(req, testMode = config.isTest) {
+  if (testMode) return true;
+  const reqPath = String(req?.path || "");
+  if (/^\/emergency(\/|$)/i.test(reqPath)) return true;
+  if (/^\/(health|livez|readyz)(\/|$)/i.test(reqPath)) return true;
+  return req?.method === "POST" && /^\/device\/readings\/?$/i.test(reqPath);
+}
+
+/**
  * General API Limiter (applied to all /api routes).
- * Allows 300 requests per 15 minutes per IP; device telemetry uses telemetryLimiter instead
- * so continuous wearable/simulator ingestion does not starve user auth/dashboard API calls.
+ * Allows 300 requests per 15 minutes per IP; sheds non-critical dashboard/analytics bursts
+ * before emergency routes, health probes, or device telemetry ingestion.
  */
 const apiLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 300,
-  skip: (req) =>
-    config.isTest ||
-    (req.method === "POST" && /^\/device\/readings\/?$/i.test(req.path)),
+  skip: (req) => shouldSkipApiLimiter(req, config.isTest),
   message: {
     success: false,
     error: "Too many API requests. Please try again later.",
@@ -164,6 +174,7 @@ module.exports = {
   createLimiter,
   createRedisRateLimitStore,
   customerKeyGenerator,
+  shouldSkipApiLimiter,
   apiLimiter,
   authLimiter,
   telemetryLimiter,

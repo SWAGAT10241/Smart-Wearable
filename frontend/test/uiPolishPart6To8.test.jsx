@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import fs from "node:fs";
 import path from "node:path";
 import ChartCard from "../src/components/charts/ChartCard";
+import ActivitySummary from "../src/components/ActivitySummary";
 import { useDialogFocusRestore } from "../src/hooks/useDialogFocusRestore";
 import Contact from "../src/pages/Contact";
 import CompleteProfile from "../src/pages/CompleteProfile";
@@ -65,6 +66,34 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     rerender(<ChartCard title="SpO2" points={[]} unit="%" />);
     expect(
       screen.getByText("SpO2: no readings recorded yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("renders accessible metric trend summaries on ActivitySummary figures", () => {
+    render(
+      <ActivitySummary
+        distance={6.4}
+        duration="1h 20m"
+        elevationGain={320}
+        calories={450}
+        distancePoints={[1.2, 3.8, 6.4]}
+        caloriePoints={[120, 290, 450]}
+      />,
+    );
+    expect(
+      screen.getByRole("figure", {
+        name: "DISTANCE: 6.4 km, trend range 1.2 to 6.4 across 3 samples.",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "CALORIES: 450 kcal, trend range 120 to 450 across 3 samples.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("figure", {
+        name: "DURATION: 1h 20m, no trend samples recorded.",
+      }),
     ).toBeInTheDocument();
   });
 

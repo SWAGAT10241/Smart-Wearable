@@ -114,6 +114,16 @@ const METRIC_PALETTES = {
  * Summary Item
  * ======================================================= */
 
+function buildTrendSummary(label, value, unit, graphPoints) {
+  const unitSuffix = value != null && unit ? ` ${unit}` : "";
+  if (Array.isArray(graphPoints) && graphPoints.length >= 2) {
+    const min = Math.min(...graphPoints);
+    const max = Math.max(...graphPoints);
+    return `${label}: ${value ?? "--"}${unitSuffix}, trend range ${min} to ${max} across ${graphPoints.length} samples.`;
+  }
+  return `${label}: ${value ?? "no data"}${unitSuffix}, no trend samples recorded.`;
+}
+
 function SummaryItem({
   label,
   value,
@@ -124,9 +134,14 @@ function SummaryItem({
   graphPoints,
 }) {
   const gradientId = useId();
+  const trendSummary = buildTrendSummary(label, value, unit, graphPoints);
 
   return (
-    <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-500/5 cursor-default">
+    <figure
+      aria-label={trendSummary}
+      className="group m-0 flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-500/5 cursor-default"
+    >
+      <figcaption className="sr-only">{trendSummary}</figcaption>
       {/* Tactical Icon Box */}
       <div
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
@@ -167,7 +182,7 @@ function SummaryItem({
           gradientId={gradientId}
         />
       </div>
-    </div>
+    </figure>
   );
 }
 

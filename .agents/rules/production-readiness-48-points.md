@@ -193,10 +193,10 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | 🔒 Secure | Add SAST scans to CI/CD | ✅ | GitHub CodeQL SAST workflow active in `.github/workflows/codeql.yml`. |
 | 2 | 🔒 Secure | Run DAST scans on staging | ❌ | Add automated OWASP ZAP/Nuclei staging scan job once staging URL secrets are provisioned. |
-| 3 | 🔒 Secure | Allow only my sites in CORS | ✅ | `backend/app.js` enforces strict `config.clientUrls.includes(origin)` allowlist configured via `CLIENT_URLS`. |
+| 3 | 🔒 Secure | Allow only my sites in CORS | ✅ | `backend/app.js` enforces `config.clientUrls.includes(origin)` allowlist validated in production via `validateProductionEnv()`. |
 | 4 | 🔒 Secure | Check webhook time and event ID | ➖ | No incoming third-party webhooks yet. Device ingestion already validates `X-Device-Timestamp` (±5m) + `DeviceAuthNonce` replay guard. |
 | 5 | 🔒 Secure | Hide passwords & secrets in logs | ✅ | `backend/utils/logger.js` redacts passwords, tokens, nonces, signatures, phone numbers, and vitals/GPS coordinates. |
-| 6 | 🔒 Secure | Make an SBOM and scan packages | ⚠️ | `dependency-review.yml` + `dependabot.yml` scan packages on PRs; add CycloneDX/Syft SBOM artifact step to `.github/workflows/cd-ghcr.yml` when shipping containers. |
+| 6 | 🔒 Secure | Make an SBOM and scan packages | ✅ | `dependency-review.yml` + `dependabot.yml` scan packages on PRs, and `.github/workflows/cd-ghcr.yml` generates + Cosign-attests an SPDX JSON SBOM (`anchore/sbom-action`) for each pushed container image. |
 | 7 | 📈 Scalable | Add a transactional outbox | ⚠️ | `backend/services/outboxEventService.js` provides idempotent outbox envelopes, retry backoff, and DLQ handling (defaults to in-memory storage; DB-transaction wiring in production callers pending). |
 | 8 | 📈 Scalable | Use the saga pattern | ➖ | Single-primary MongoDB core today; adopt orchestrated sagas only if splitting distributed multi-service transactions. |
 | 9 | 📈 Scalable | Add API versioning | ⚠️ | REST endpoints sit under `/api/*` (`swagger.js`); introduce `/api/v1/*` alias prefix before making breaking schema changes. |
@@ -247,13 +247,13 @@ Every AI agent and developer working on **TrailGuard / SWAAS** must keep these p
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | 🔒 Secure | Add step-up login for sensitive edits | ✅ | `POST /api/auth/step-up`, `stepUpAuthMiddleware.js`, and `POST /api/auth/change-password` enforce 5-minute step-up re-authentication (verified in `stepUpAuth.test.js`), alongside live TOTP verification on `/api/auth/2fa/disable`. |
 | 2 | 🔒 Secure | Allow only own login redirect links | ✅ | Backend `CLIENT_URLS` allowlist + client router restrict OAuth redirects strictly to TrailGuard origins. |
-| 3 | 📈 Scalable | Add load shedding | ⚠️ | `rateLimiter.js` sheds abusive traffic (`429`) and `OutboxPoolManager` defines isolated priority lanes, while production caller priority wiring and emergency-route exemption remain partial. |
+| 3 | 📈 Scalable | Add load shedding | ✅ | `rateLimiter.js` (`shouldSkipApiLimiter`) sheds abusive traffic (`429`) on `/api/*` while exempting `/emergency/*`, `/livez`, `/readyz`, and device telemetry ingestion (`rateLimiterPriority.test.js`); `OutboxPoolManager` provides isolated async priority lanes. |
 | 4 | 📈 Scalable | Add DB `UNIQUE` rules | ✅ | Unique indexes on `User.email`, `Device.deviceId`, `EmergencySession.sessionId`, and compound `DeviceAuthNonce` (`deviceId + nonce`). |
 | 5 | 🛟 Reliable | Run smoke tests on every update | ✅ | CI (`ci.yml`) + Playwright E2E + `apiContract.test.js` verify every push/PR; Vercel previews verify live builds. |
-| 6 | 🛟 Reliable | Check all keys at startup | ⚠️ | `backend/config/env.js` validates `JWT_SECRET` in production; `CLIENT_URLS` falls back to `localhost` if unset and `MONGODB_URI` is checked during DB connection rather than env parsing. |
+| 6 | 🛟 Reliable | Check all keys at startup | ✅ | `backend/config/env.js` (`validateProductionEnv`) validates `JWT_SECRET`, `MONGODB_URI`, and `CLIENT_URLS` at startup in production (`envConfig.test.js`). |
 | 7 | ⚡ Fast | Animate only with `transform` & `opacity` | ✅ | Enforced in `.agents/rules/motion-standards.md` & `.agents/rules/anti-slop-ui.md` (zero `width`/`height`/`top`/`left` keyframe jitter). |
 | 8 | ⚡ Fast | Keep big data in `IndexedDB` | ⚠️ | Mobile uses SQLite rolling target; web uses lightweight `localStorage` caches/drafts (`useDraftAutosave.js`). Move to `IndexedDB` if web stores >5MB telemetry offline. |
-| 9 | ✨ Premium UI | Write a summary on every chart | ⚠️ | `frontend/src/components/charts/ChartCard.jsx` renders accessible live-metrics summaries; `ActivitySummary` SVG graphs in `Activity.jsx` remain decorative (`aria-hidden`) without equivalent summaries. |
+| 9 | ✨ Premium UI | Write a summary on every chart | ✅ | Both `ChartCard.jsx` and `ActivitySummary.jsx` render semantic `<figure>` summaries (`Latest`, `Min`/`Avg`/`Max`, or trend range & sample count) verified in `uiPolishPart6To8.test.jsx`. |
 | 10 | ✨ Premium UI | Turn on autofill in forms | ✅ | Explicit semantic `autoComplete` (`email`, `current-password`, `new-password`, `username`, `name`, `tel`, `one-time-code`) across `Login`, `Register`, `CompleteProfile`, `Contact`, and `TwoFactorCard`. |
 
 ---

@@ -3,13 +3,43 @@ require("dotenv").config();
 const isProduction = process.env.NODE_ENV === "production";
 const isTest = process.env.NODE_ENV === "test";
 
-if (
-  isProduction &&
-  (!process.env.JWT_SECRET ||
-    process.env.JWT_SECRET.trim().length < 16 ||
-    process.env.JWT_SECRET.includes("default-dev-secret"))
-) {
-  throw new Error("A strong JWT_SECRET (min 16 chars) must be configured in production");
+/**
+ * Fail-fast validation for mandatory secrets and connection strings when booting in production.
+ */
+function validateProductionEnv(env = process.env) {
+  const jwtSecret = String(env.JWT_SECRET || "").trim();
+  if (
+    !jwtSecret ||
+    jwtSecret.length < 16 ||
+    jwtSecret.includes("default-dev-secret")
+  ) {
+    throw new Error("A strong JWT_SECRET (min 16 chars) must be configured in production");
+  }
+
+  const mongoUri = String(env.MONGODB_URI || "").trim();
+  if (!/^mongodb(\+srv)?:\/\/.+/i.test(mongoUri)) {
+    throw new Error(
+      "A valid MONGODB_URI (mongodb:// or mongodb+srv://) must be configured in production",
+    );
+  }
+
+  const rawOrigins = String(env.CLIENT_URLS || env.CLIENT_URL || "").trim();
+  const parsedOrigins = rawOrigins
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  if (
+    parsedOrigins.length === 0 ||
+    parsedOrigins.some((origin) => !/^https?:\/\/.+/i.test(origin))
+  ) {
+    throw new Error(
+      "Valid CLIENT_URLS or CLIENT_URL origin(s) must be configured in production",
+    );
+  }
+}
+
+if (isProduction) {
+  validateProductionEnv(process.env);
 }
 
 const clientUrls = (process.env.CLIENT_URLS || process.env.CLIENT_URL || "http://localhost:5173")
@@ -59,5 +89,10 @@ const config = {
     whatsappFrom: process.env.TWILIO_WHATSAPP_FROM || "",
   },
 };
+
+Object.defineProperty(config, "validateProductionEnv", {
+  value: validateProductionEnv,
+  enumerable: false,
+});
 
 module.exports = config;
