@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { prefetchRoute } from "../utils/prefetch";
 import InstallAppButton from "../components/common/InstallAppButton";
-import Motion3DCard from "../components/ui/Motion3DCard";
 import loginBg from "../assets/images/login-background.webp";
 import sarHelicopterImg from "../assets/images/sar-helicopter.webp";
 import {
@@ -11,7 +10,6 @@ import {
   PiBroadcast,
   PiCaretDown,
   PiCompass,
-  PiCpu,
   PiGauge,
   PiHeartbeat,
   PiList,
@@ -39,22 +37,20 @@ function HeroTelemetryConsole({ isDark = true }) {
   }, []);
 
   return (
-    <Motion3DCard maxTilt={8} scale={1.015}>
-      <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 sm:p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300">
+    <div className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-5 sm:p-6 text-[var(--text-primary)] shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color] duration-200">
       {/* Console Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-3.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          <span className="font-semibold tracking-wide">
+          <span className="font-semibold tracking-tight">
             ESP32-S3 Console
           </span>
-          <span className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Simulated Preview
+          <span className="text-xs text-[var(--text-muted)]">
+            · Preview
           </span>
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          <span>Ed25519 Verified</span>
+        <div className="flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+          <span>Ed25519</span>
           <span>·</span>
           <span>868 MHz Mesh</span>
         </div>
@@ -300,8 +296,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           </div>
         </div>
       )}
-      </div>
-    </Motion3DCard>
+    </div>
   );
 }
 
@@ -344,11 +339,7 @@ function HowItWorksSection() {
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">
-            <PiShieldCheck className="h-4 w-4" />
-            <span>Workflow</span>
-          </div>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
             How TrailGuard protects you in 3 steps
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -356,42 +347,27 @@ function HowItWorksSection() {
           </p>
         </div>
 
-        {/* 3-Step Timeline Grid */}
+        {/* 3-Step Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <Motion3DCard key={step.number} maxTilt={9} scale={1.02}>
-                <div className="h-full group relative rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-teal-500/40">
-                  {/* Step Pill & Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-black text-teal-600 dark:text-teal-400">
-                      {step.number}
-                    </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="mt-4 text-base font-bold tracking-tight text-[var(--text-primary)]">
-                    {step.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {step.description}
-                  </p>
-
-                  {/* Bottom Technical Spec Pill */}
-                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border-default)] pt-3 text-xs font-mono text-[var(--text-muted)]">
-                    <span className="text-xs">Spec:</span>
-                    <span className="rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-xs font-semibold text-teal-700 dark:text-teal-300">
-                      {step.specTag}
-                    </span>
-                  </div>
+              <div
+                key={step.number}
+                className="h-full rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-teal-500/40"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                  <Icon className="h-5 w-5" />
                 </div>
-              </Motion3DCard>
+
+                <h3 className="mt-4 text-base font-bold tracking-tight text-[var(--text-primary)]">
+                  {step.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {step.description}
+                </p>
+              </div>
             );
           })}
         </div>
@@ -414,13 +390,13 @@ function InteractiveBentoGrid() {
     <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* Featured Bento 1: Optical PPG Pulse Vitals */}
       <div className={`md:col-span-2 rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
-        <div className={`flex items-center justify-between font-mono text-xs text-emerald-600 dark:text-emerald-400 border-b pb-3 ${headerBorder}`}>
-          <span className="flex items-center gap-1.5">
+        <div className={`flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 border-b pb-3 ${headerBorder}`}>
+          <span className="flex items-center gap-1.5 font-medium">
             <PiHeartbeat className="h-4 w-4" />
             <span>MAX30100 Optical Biosensor</span>
           </span>
-          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5">
-            Realtime 100Hz
+          <span className="font-mono text-[var(--text-muted)] tabular-nums">
+            100 Hz
           </span>
         </div>
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
@@ -858,11 +834,7 @@ function SarAirborneExtractionSection() {
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-amber-600 dark:text-amber-400 font-medium">
-            <PiShieldCheck className="h-4 w-4" />
-            <span>Mountain Search & Rescue (SAR) Support</span>
-          </div>
-          <h2 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
             Direct alerts for mountain rescue
           </h2>
           <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
@@ -871,9 +843,9 @@ function SarAirborneExtractionSection() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Real Photograph with Taste-Skill Micro-Hover Zoom */}
+          {/* Real Photograph */}
           <div className="lg:col-span-7">
-            <div className="group relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500">
+            <div className="group relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] shadow-[var(--shadow-card-lg)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={sarHelicopterImg}
@@ -883,30 +855,17 @@ function SarAirborneExtractionSection() {
                   decoding="async"
                   fetchPriority="low"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
-
-                {/* Telemetry Tag */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-200">
-                  <div className="flex items-center gap-2 rounded-md bg-black/70 px-3 py-1.5 border border-white/10">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    <span className="font-medium">Airborne SAR Unit · Standby</span>
-                  </div>
-                  <div className="hidden sm:flex items-center gap-1.5 rounded-md bg-black/70 px-3 py-1.5 border border-white/10 text-slate-300">
-                    <span>Mountain Flight Coordination</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Tactical Specs List */}
+          {/* Dispatch Capabilities */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
-              <div className="flex items-center justify-between font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold">
-                <span>01 · AUTONOMOUS DISPATCH</span>
-                <span className="tabular-nums">&lt; 60 SECONDS</span>
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+              <div className="font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold tabular-nums">
+                &lt; 60s LoRa Dispatch
               </div>
-              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
+              <h3 className="mt-1.5 text-base font-bold text-[var(--text-primary)]">
                 Works without cell towers
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -914,12 +873,11 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
-              <div className="flex items-center justify-between font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                <span>02 · BIOMETRIC TRIAGE</span>
-                <span>FAIL-CLOSED AUDIT</span>
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+              <div className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums">
+                6h Fail-Closed Window
               </div>
-              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
+              <h3 className="mt-1.5 text-base font-bold text-[var(--text-primary)]">
                 Pre-arrival vitals
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -927,12 +885,11 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
-              <div className="flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold">
-                <span>03 · MULTI-CONSTELLATION GNSS</span>
-                <span className="tabular-nums">2.5M RADIAL ACCURACY</span>
+            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+              <div className="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
+                2.5 m Radial Lock
               </div>
-              <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
+              <h3 className="mt-1.5 text-base font-bold text-[var(--text-primary)]">
                 Canyon &amp; canopy GPS
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -1213,12 +1170,8 @@ export default function Landing() {
         <div className="relative z-10 mx-auto max-w-7xl w-full">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                Autonomous Fall Rescue · 15 km LoRa Mesh · Zero Cellular
-              </p>
-
               {/* Bold Headline in High-Contrast Negative Space */}
-              <h1 className="mt-3 max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
+              <h1 className="max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
                 Off-Grid Telemetry and Fall Rescue for Wilderness Operations
               </h1>
 
@@ -1292,11 +1245,7 @@ export default function Landing() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
-              <PiCpu className="h-4 w-4" />
-              <span>Hardware Specification</span>
-            </div>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
               Hardware built for long battery &amp; zero signal
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -1318,11 +1267,7 @@ export default function Landing() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
-              <PiBroadcast className="h-4 w-4" />
-              <span>Interactive Incident Simulator</span>
-            </div>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
               Try a simulated fall
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -1343,11 +1288,7 @@ export default function Landing() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium">
-              <PiLock className="h-4 w-4" />
-              <span>Complete Biometric Privacy</span>
-            </div>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
               No continuous tracking
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -1456,11 +1397,7 @@ export default function Landing() {
         />
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-teal-600 dark:text-teal-400 font-medium mb-1.5">
-              <PiShieldCheck className="h-4 w-4" />
-              <span>Field Operations FAQ</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
               Operational & Technical Clarifications
             </h2>
           </div>

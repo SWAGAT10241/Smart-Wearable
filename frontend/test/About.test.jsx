@@ -30,7 +30,7 @@ describe("About Page", () => {
       screen.getByText("Protection That Goes Where Cell Towers Can't")
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/SWAAS \/ TrailGuard Ecosystem/i)
+      screen.getByText(/TrailGuard \(SWAAS\) pairs wrist vitals/i)
     ).toBeInTheDocument();
   });
 

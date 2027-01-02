@@ -47,23 +47,13 @@ export default function About() {
             1. HERO BANNER: PHOTO-DRIVEN NEGATIVE SPACE & TACTICAL BACKDROP
             ========================================================================= */}
         <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
-          <div className="relative z-10 flex flex-col gap-5">
-            <div>
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                <PiShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>SWAAS / TrailGuard Ecosystem</span>
-              </p>
-            </div>
-
-            {/* Editorial Headline */}
-            <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[var(--color-text)] [text-wrap:balance]">
-                Protection That Goes Where Cell Towers Can't
-              </h1>
-              <p className="mt-3 max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
-                TrailGuard (SWAAS) pairs wrist vitals, fall detection, and long-range LoRa radio so hikers and mountain rescue teams stay connected where cell towers drop out.
-              </p>
-            </div>
+          <div className="relative z-10 flex flex-col gap-3">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[var(--color-text)] [text-wrap:balance]">
+              Protection That Goes Where Cell Towers Can't
+            </h1>
+            <p className="max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">
+              TrailGuard (SWAAS) pairs wrist vitals, fall detection, and long-range LoRa radio so hikers and mountain rescue teams stay connected where cell towers drop out.
+            </p>
           </div>
         </div>
 

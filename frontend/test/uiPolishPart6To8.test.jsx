@@ -176,7 +176,12 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     expect(css).toContain("--color-grayscale-120: oklch(0.92 0.006 240);");
     expect(css).toContain("font-weight: 380;");
     expect(css).toContain("content-visibility: auto;");
+    expect(css).toContain("::selection");
+    expect(css).toContain("caret-color:");
+    expect(css).toContain("scrollbar-color:");
     expect(landing).toContain("tg-cv-auto");
+    expect(landing).not.toContain("Motion3DCard");
+    expect(landing).not.toContain("01 · AUTONOMOUS DISPATCH");
     expect(fallAlertModal).toContain("hasStableGutter");
   });
 });

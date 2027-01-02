@@ -99,13 +99,13 @@ export function LiveMapSkeleton() {
         <div className="absolute inset-0 bg-[radial-gradient(oklch(0.75_0.14_175/0.12)_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
         <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/[0.05] to-transparent pointer-events-none" />
 
-        {/* Center Target Crosshair & Steady Radar Ring */}
+        {/* Center Map Loading Indicator */}
         <div className="relative flex flex-col items-center gap-3 text-center">
           <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-500/35 bg-teal-500/10">
-            <span className="h-3 w-3 rounded-full bg-teal-400 animate-pulse" />
+            <span className="h-2.5 w-2.5 rounded-full bg-teal-500" />
           </div>
-          <span className="font-mono text-xs text-teal-500 dark:text-teal-400 font-semibold tracking-wider uppercase">
-            Acquiring GNSS Ephemeris…
+          <span className="text-xs font-medium text-[var(--text-secondary)]">
+            Loading GPS map…
           </span>
         </div>
       </div>
