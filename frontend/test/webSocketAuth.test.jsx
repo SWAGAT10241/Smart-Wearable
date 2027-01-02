@@ -82,3 +82,28 @@ it("preserves freshness on fall status changes and updates it on device activity
   expect(liveData.lastSeen).toBe(heartbeat);
   expect(updateDeviceHeartbeat).toHaveBeenLastCalledWith("device-1", heartbeat);
 });
+
+it("defers closing a CONNECTING WebSocket until handshake completes on unmount", async () => {
+  emergencyApi.getWsTicket.mockResolvedValue({ ticket: "single-use" });
+  const wsMock = vi.fn(function () {
+    this.readyState = 0; // WebSocket.CONNECTING
+    this.close = vi.fn();
+  });
+  wsMock.CONNECTING = 0;
+  wsMock.OPEN = 1;
+  vi.stubGlobal("WebSocket", wsMock);
+
+  let unmount;
+  await act(async () => {
+    ({ unmount } = render(<LiveDataProvider><div /></LiveDataProvider>));
+  });
+  const socket = wsMock.mock.instances[0];
+  expect(socket).toBeDefined();
+
+  unmount();
+  expect(socket.close).not.toHaveBeenCalled();
+
+  socket.readyState = 1;
+  socket.onopen();
+  expect(socket.close).toHaveBeenCalledExactlyOnceWith(1000, "Client unmounted");
+});

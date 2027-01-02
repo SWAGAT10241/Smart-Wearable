@@ -270,7 +270,7 @@ export default function SearchModal({ isOpen, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label="Incident Search & Command Palette"
-      className="fixed inset-0 z-[120] flex items-start justify-center p-4 pt-16 sm:pt-24 animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-start justify-center p-4 pt-16 sm:pt-24"
     >
       {/* Backdrop */}
       <button
@@ -278,14 +278,14 @@ export default function SearchModal({ isOpen, onClose }) {
         tabIndex={-1}
         aria-label="Close search modal"
         data-lenis-prevent="true"
-        className="fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm transition-opacity cursor-default"
+        className="animate-search-scrim fixed inset-0 bg-[oklch(0_0_0/0.60)] backdrop-blur-sm cursor-default"
         onClick={onClose}
       />
 
       {/* Matte Command Palette Container */}
       <div
         data-lenis-prevent="true"
-        className="relative z-10 w-full max-w-lg overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
+        className="animate-search-expand relative z-10 w-full max-w-lg overflow-hidden rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--color-text)] shadow-2xl"
       >
         {/* Search Input Row */}
         <div className="flex items-center gap-3 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/40 px-4 py-3.5 focus-within:ring-2 focus-within:ring-[var(--border-focus)]/50 focus-within:ring-inset">
@@ -326,7 +326,7 @@ export default function SearchModal({ isOpen, onClose }) {
 
         {/* Category Filter Chips */}
         <div
-          className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/25 px-4 py-2"
+          className="animate-search-follow flex flex-wrap items-center gap-1.5 border-b border-[var(--border-default)] bg-[var(--surface-elevated)]/25 px-4 py-2"
           role="group"
           aria-label="Filter search results by category"
         >
@@ -356,7 +356,7 @@ export default function SearchModal({ isOpen, onClose }) {
         {/* Grouped Results List */}
         <div
           data-lenis-prevent="true"
-          className="max-h-[360px] overflow-y-auto p-2 scrollbar-thin space-y-3"
+          className="animate-search-follow max-h-[360px] overflow-y-auto p-2 scrollbar-thin space-y-3"
         >
           {filteredItems.length === 0 ? (
             <div className="py-10 text-center">
@@ -412,7 +412,7 @@ export default function SearchModal({ isOpen, onClose }) {
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border ${
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border ${
                               isSelected
                                 ? "border-teal-500/40 bg-[var(--surface-card)] text-teal-600 dark:text-teal-400"
                                 : "border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--color-text-secondary)]"

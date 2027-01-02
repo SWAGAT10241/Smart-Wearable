@@ -95,7 +95,7 @@ export default function Login() {
         <CardContent>
           <form className="flex flex-col space-y-4" onSubmit={onSubmit}>
             {error && (
-              <div className="rounded-lg border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400">
+              <div className="rounded-[var(--radius-md)] border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400">
                 {error}
               </div>
             )}
@@ -137,7 +137,7 @@ export default function Login() {
                 {showRecoveryHelp && (
                   <p
                     role="status"
-                    className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-2 text-xs text-[var(--text-secondary)]"
+                    className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] px-3 py-2 text-xs text-[var(--text-secondary)]"
                   >
                     If your account uses Google Sign-In, select{" "}
                     <strong>Continue with Google</strong> below. For local password accounts,

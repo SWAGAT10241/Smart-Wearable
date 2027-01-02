@@ -708,8 +708,8 @@ export default function History() {
                   </div>
 
                   {/* Quick Search Input */}
-                  <div className="relative flex items-center">
-                    <TbSearch className="absolute left-2.5 h-3.5 w-3.5 text-(--text-muted) pointer-events-none" strokeWidth={1.85} />
+                  <div className="group relative flex items-center">
+                    <TbSearch className="absolute left-2.5 h-3.5 w-3.5 text-(--text-muted) pointer-events-none transition-[color,transform,scale] duration-150 group-focus-within:scale-110 group-focus-within:text-teal-600 dark:group-focus-within:text-teal-400" strokeWidth={1.85} />
                     <input
                       type="text"
                       aria-label="Search fall incidents"
@@ -719,7 +719,11 @@ export default function History() {
                         setCurrentPage(1);
                       }}
                       placeholder="Search incidents..."
-                      className="w-full lg:w-52 rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) py-1.5 pl-8 pr-8 text-xs text-(--text-primary) placeholder-(--text-muted) focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--border-focus)/50"
+                      className="w-full lg:w-52 rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) py-1.5 pl-8 pr-8 text-xs text-(--text-primary) placeholder-(--text-muted) transition-[border-color,background-color] duration-150 focus:border-teal-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--border-focus)/50"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="tg-search-rail pointer-events-none absolute inset-x-2 bottom-0 h-[1.5px] rounded-full bg-teal-500"
                     />
                     {fallSearchQuery && (
                       <button

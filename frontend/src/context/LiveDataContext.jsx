@@ -305,7 +305,7 @@ export function LiveDataProvider({ children }) {
     wsRef.current = ws;
     ws.onopen = () => {
       if (stoppedRef.current) {
-        ws.close();
+        ws.close(1000, "Client unmounted");
         return;
       }
 
@@ -369,15 +369,19 @@ export function LiveDataProvider({ children }) {
       const ws = wsRef.current;
       wsRef.current = null;
       if (ws) {
-        ws.onopen = null;
         ws.onmessage = null;
         ws.onerror = null;
         ws.onclose = null;
-        if (
-          ws.readyState === WebSocket.CONNECTING ||
-          ws.readyState === WebSocket.OPEN
-        ) {
-          ws.close();
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.onopen = null;
+          ws.close(1000, "Client unmounted");
+        } else if (ws.readyState === WebSocket.CONNECTING) {
+          // Defer closing until handshake finishes to avoid browser console error
+          ws.onopen = () => {
+            ws.close(1000, "Client unmounted");
+          };
+        } else {
+          ws.onopen = null;
         }
       }
       setConnected(false);

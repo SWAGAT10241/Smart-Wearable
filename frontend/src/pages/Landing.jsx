@@ -121,7 +121,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           </div>
 
           <div
-            className={`rounded-xl border p-3.5 ${
+            className={`rounded-[var(--radius-md)] border p-3.5 ${
               isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
             }`}
           >
@@ -162,7 +162,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           </div>
 
           <div
-            className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-mono text-xs ${
+            className={`flex items-center justify-between rounded-[var(--radius-md)] border px-3.5 py-2.5 font-mono text-xs ${
               isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
             }`}
           >
@@ -182,7 +182,7 @@ function HeroTelemetryConsole({ isDark = true }) {
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div
-              className={`rounded-xl border p-3 ${
+              className={`rounded-[var(--radius-md)] border p-3 ${
                 isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
               }`}
             >
@@ -193,7 +193,7 @@ function HeroTelemetryConsole({ isDark = true }) {
               <div className="text-xs text-emerald-500 mt-0.5">● Nominal Gravity Vector</div>
             </div>
             <div
-              className={`rounded-xl border p-3 ${
+              className={`rounded-[var(--radius-md)] border p-3 ${
                 isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
               }`}
             >
@@ -206,7 +206,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           </div>
 
           <div
-            className={`rounded-xl border p-3.5 font-mono text-xs ${
+            className={`rounded-[var(--radius-md)] border p-3.5 font-mono text-xs ${
               isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
             }`}
           >
@@ -253,7 +253,7 @@ function HeroTelemetryConsole({ isDark = true }) {
       {activeTab === "mesh" && (
         <div className="mt-4 space-y-4">
           <div
-            className={`rounded-xl border p-3.5 ${
+            className={`rounded-[var(--radius-md)] border p-3.5 ${
               isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
             }`}
           >
@@ -284,7 +284,7 @@ function HeroTelemetryConsole({ isDark = true }) {
           </div>
 
           <div
-            className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-mono text-xs ${
+            className={`flex items-center justify-between rounded-[var(--radius-md)] border px-3.5 py-2.5 font-mono text-xs ${
               isDark ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-50"
             }`}
           >
@@ -356,7 +356,7 @@ function HowItWorksSection() {
                 key={step.number}
                 className="h-full rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-card)] transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-teal-500/40"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-teal-600 dark:text-teal-400">
                   <Icon className="h-5 w-5" />
                 </div>
 
@@ -408,7 +408,7 @@ function InteractiveBentoGrid() {
               Optical PPG tracks pulse and SpO2 on your wrist to catch sudden fatigue or hypoxia early.
             </p>
           </div>
-          <div className={`rounded-lg border p-4 ${statBoxCls}`}>
+          <div className={`rounded-[var(--radius-md)] border p-4 ${statBoxCls}`}>
             <div className="flex items-center justify-between font-mono text-xs mb-2">
               <span className={descCls}>Optical Waveform</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">74 BPM · 99% SpO2</span>
@@ -456,7 +456,7 @@ function InteractiveBentoGrid() {
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
             Sends alerts on 868MHz LoRa through dense forest and ridges with zero cellular plan.
           </p>
-          <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
+          <div className={`mt-4 flex items-center justify-between rounded-[var(--radius-md)] border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Sensitivity:</span>
             <span className="text-cyan-700 dark:text-cyan-300 font-bold">-148 dBm</span>
           </div>
@@ -481,7 +481,7 @@ function InteractiveBentoGrid() {
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
             Watches freefall (&lt;0.2g), hard impact (&gt;3.0g), and stillness to ignore simple stumbles.
           </p>
-          <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
+          <div className={`mt-4 flex items-center justify-between rounded-[var(--radius-md)] border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Current Shock:</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-bold">0.98g Nominal</span>
           </div>
@@ -506,7 +506,7 @@ function InteractiveBentoGrid() {
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
             Keeps 2.5m location accuracy even inside deep canyons or under heavy tree cover.
           </p>
-          <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
+          <div className={`mt-4 flex items-center justify-between rounded-[var(--radius-md)] border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Satellites Tracked:</span>
             <span className="text-amber-700 dark:text-amber-300 font-bold">12 Locked</span>
           </div>
@@ -531,7 +531,7 @@ function InteractiveBentoGrid() {
           <p className={`mt-2 text-xs leading-relaxed ${descCls}`}>
             Signs distress packets with Ed25519 keys and keeps everyday vitals out of the cloud.
           </p>
-          <div className={`mt-4 flex items-center justify-between rounded-xl border p-3 font-mono text-xs ${statBoxCls}`}>
+          <div className={`mt-4 flex items-center justify-between rounded-[var(--radius-md)] border p-3 font-mono text-xs ${statBoxCls}`}>
             <span className={descCls}>Crypto Engine:</span>
             <span className="text-rose-700 dark:text-rose-300 font-bold">AES-256-GCM</span>
           </div>
@@ -646,19 +646,19 @@ function TacticalRadarTerminal({ isDark = true }) {
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-3 font-mono text-xs">
-                <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
+                <div className={`rounded-[var(--radius-md)] border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>HEART RATE</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>74 BPM</div>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Optical PPG</div>
                 </div>
 
-                <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
+                <div className={`rounded-[var(--radius-md)] border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>BLOOD SPO2</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-cyan-400" : "text-cyan-700"}`}>99%</div>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Steady</div>
                 </div>
 
-                <div className={`rounded-xl border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
+                <div className={`rounded-[var(--radius-md)] border p-3.5 ${isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-200 bg-slate-50"}`}>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>KINEMATICS</div>
                   <div className={`mt-1 text-xl font-bold ${isDark ? "text-blue-400" : "text-blue-700"}`}>0.98g</div>
                   <div className={`text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>Rest Posture</div>
@@ -679,7 +679,7 @@ function TacticalRadarTerminal({ isDark = true }) {
                 Detected impact above 3.0g followed by stillness. Your wrist vibrates so you can cancel if you are fine.
               </p>
 
-              <div className={`mt-5 rounded-lg border p-4 ${
+              <div className={`mt-5 rounded-[var(--radius-md)] border p-4 ${
                 isDark ? "border-amber-500/30 bg-amber-950/15" : "border-amber-300 bg-amber-50"
               }`}>
                 <div className={`flex items-center justify-between font-mono text-xs ${
@@ -735,13 +735,13 @@ function TacticalRadarTerminal({ isDark = true }) {
               </p>
 
               <div className="mt-5 space-y-2 font-mono text-xs">
-                <div className={`flex items-center justify-between rounded-lg border px-3 py-2 ${
+                <div className={`flex items-center justify-between rounded-[var(--radius-md)] border px-3 py-2 ${
                   isDark ? "border-rose-500/20 bg-rose-950/20 text-rose-300" : "border-rose-300 bg-rose-50 text-rose-900"
                 }`}>
                   <span>Coordinates:</span>
                   <span className="font-medium">45.8326° N, 6.8652° E</span>
                 </div>
-                <div className={`flex items-center justify-between rounded-lg border px-3 py-2 ${
+                <div className={`flex items-center justify-between rounded-[var(--radius-md)] border px-3 py-2 ${
                   isDark ? "border-rose-500/20 bg-rose-950/20 text-rose-300" : "border-rose-300 bg-rose-50 text-rose-900"
                 }`}>
                   <span>Authentication:</span>
