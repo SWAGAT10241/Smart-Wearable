@@ -1,3 +1,5 @@
+const crypto = require("crypto");
+const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const User = require("../models/User");
@@ -6,6 +8,25 @@ const config = require("../config/env");
 const { encryptFields, decryptFields } = require("../utils/fieldEncryption");
 
 const SENSITIVE_USER_FIELDS = ["phoneNumber", "emergencyContactPhone"];
+const DUMMY_BCRYPT_ROUNDS = 10;
+
+let dummyPasswordHashPromise = null;
+
+function getDummyPasswordHash() {
+  if (!dummyPasswordHashPromise) {
+    dummyPasswordHashPromise = bcrypt
+      .hash(crypto.randomBytes(32).toString("hex"), DUMMY_BCRYPT_ROUNDS)
+      .catch((err) => {
+        dummyPasswordHashPromise = null;
+        throw err;
+      });
+  }
+  return dummyPasswordHashPromise;
+}
+
+if (process.env.NODE_ENV !== "test") {
+  getDummyPasswordHash().catch(() => {});
+}
 
 function getFieldEncryptionKeyring() {
   const activeKey = String(process.env.FIELD_ENCRYPTION_KEY || "").trim();
@@ -172,6 +193,9 @@ async function loginUser({ email, password }) {
   const user = await User.findOne({ email: sanitizedEmail }).select("+password");
 
   if (!user || !user.password) {
+    // Run a dummy cost-matched bcrypt comparison to equalize timing and prevent account enumeration
+    const dummyHash = await getDummyPasswordHash();
+    await bcrypt.compare(password, dummyHash);
     throw new AppError("Invalid email or password", 401, "INVALID_CREDENTIALS");
   }
 
