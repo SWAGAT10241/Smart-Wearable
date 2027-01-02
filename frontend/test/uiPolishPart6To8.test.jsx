@@ -305,6 +305,11 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
       "gap-[var(--space-3)]",
     );
     expect(read("src/pages/Activity.jsx")).not.toContain("var(--space-3-5)");
+    const chartCard = read("src/components/charts/ChartCard.jsx");
+    expect(chartCard).toContain("mb-3 flex items-start justify-between gap-3");
+    expect(chartCard).toContain("mt-3 grid grid-cols-3 border-t");
+    expect(chartCard).not.toContain("mb-3.5");
+    expect(chartCard).not.toContain("mt-3.5");
     expect(css).toContain(".tg-concentric-card");
     expect(css).toContain(".tg-concentric-tile");
     expect(css).toContain(".tg-concentric-slot");
@@ -332,5 +337,30 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     };
     walk(srcRoot);
     expect(offenders).toEqual([]);
+  });
+
+  it("enforces size-based headline letter-spacing tokens and eliminates fractional app gaps", () => {
+    const read = (relPath) =>
+      fs.readFileSync(path.resolve(process.cwd(), relPath), "utf8");
+    const css = read("src/index.css");
+
+    expect(css).toContain("--tracking-80: -0.015em;");
+    expect(css).toContain("--tracking-40: 0em;");
+    expect(css).toContain("--tracking-24: 0.009em;");
+    expect(read("src/components/dashboard/DashboardHeader.jsx")).not.toContain(
+      "tracking-[-0.03em]",
+    );
+    expect(read("src/pages/Activity.jsx")).not.toContain("tracking-[-0.03em]");
+    expect(read("src/pages/Landing.jsx")).toContain("tracking-[var(--tracking-48)]");
+
+    for (const rel of [
+      "src/pages/Dashboard.jsx",
+      "src/pages/Activity.jsx",
+      "src/pages/Settings.jsx",
+      "src/pages/History.jsx",
+    ]) {
+      const content = read(rel);
+      expect(content).not.toMatch(/\bgap-(?:1\.5|2\.5)\b/);
+    }
   });
 });

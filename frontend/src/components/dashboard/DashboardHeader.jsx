@@ -92,7 +92,7 @@ export default function DashboardHeader({
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-[var(--space-3)] px-[var(--dash-header-padding-x)]">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-[var(--space-2-5)]">
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-[var(--tracking-21)] sm:tracking-[var(--tracking-24)] text-[var(--color-text)]">
             Safety Overview
           </h1>
 

@@ -48,7 +48,7 @@ export default function About() {
             ========================================================================= */}
         <div className="relative overflow-hidden rounded-[var(--card-radius)] border border-[var(--color-border)] bg-[var(--surface-card)] p-6 sm:p-10 shadow-[var(--shadow-card)] transition-[color,background-color,border-color,opacity,transform,box-shadow]">
           <div className="relative z-10 flex flex-col gap-3">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[var(--color-text)] [text-wrap:balance]">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-[var(--tracking-24)] sm:tracking-[var(--tracking-32)] lg:tracking-[var(--tracking-40)] text-[var(--color-text)] [text-wrap:balance]">
               Protection That Goes Where Cell Towers Can't
             </h1>
             <p className="max-w-3xl text-xs sm:text-sm lg:text-base leading-relaxed text-[var(--color-text-secondary)] [text-wrap:pretty]">

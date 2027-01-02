@@ -198,7 +198,7 @@ export default function FallAlertModal() {
 
         {/* Main Alert Headline */}
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text)]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[var(--tracking-24)] sm:tracking-[var(--tracking-32)] text-[var(--color-text)]">
             Fall Detected
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-medium text-[var(--color-text-secondary)]">

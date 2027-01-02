@@ -149,7 +149,7 @@ export function DeviceCardSkeleton() {
 export function ChartCardSkeleton({ className = "" }) {
   return (
     <div
-      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3 ${className}`}
+      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm space-y-3 ${className}`}
     >
       {/* Chart Title and Metric Header */}
       <div className="flex items-start justify-between gap-3">

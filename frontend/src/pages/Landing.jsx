@@ -1171,7 +1171,7 @@ export default function Landing() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               {/* Bold Headline in High-Contrast Negative Space */}
-              <h1 className="max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
+              <h1 className="max-w-[680px] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-[var(--tracking-32)] sm:tracking-[var(--tracking-40)] lg:tracking-[var(--tracking-48)] xl:tracking-[var(--tracking-56)] leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
                 Off-Grid Telemetry and Fall Rescue for Wilderness Operations
               </h1>
 

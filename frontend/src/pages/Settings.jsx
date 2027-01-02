@@ -407,7 +407,7 @@ export default function Settings() {
         {/* Page Header with Readiness Badge */}
         <header className="flex flex-col gap-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <h1 className="text-2xl font-black tracking-tight text-(--color-text) font-sans">
                 Settings
               </h1>
@@ -421,7 +421,7 @@ export default function Settings() {
           </div>
 
           {/* Safety Readiness Progress Pill */}
-          <div className="flex shrink-0 whitespace-nowrap items-center gap-1.5 self-start sm:self-auto rounded-sm border border-(--color-border) bg-(--color-surface-alt) px-3 py-1 text-xs font-semibold text-text-secondary">
+          <div className="flex shrink-0 whitespace-nowrap items-center gap-2 self-start sm:self-auto rounded-sm border border-(--color-border) bg-(--color-surface-alt) px-3 py-1 text-xs font-semibold text-text-secondary">
             <span
               className={`h-2 w-2 rounded-full ${
                 readinessPercent === 100 ? "bg-(--status-optimal)" : "bg-amber-500"
@@ -463,7 +463,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={cancelPendingUnpair}
-              className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-amber-600/40 bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) cursor-pointer"
+              className="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-(--btn-radius) border border-amber-600/40 bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) cursor-pointer"
             >
               <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
               <span>Undo Unpair</span>
@@ -502,7 +502,7 @@ export default function Settings() {
                   type="button"
                   disabled={undoBusy}
                   onClick={handleUndoFeedback}
-                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-(--btn-radius) border border-(--border-strong) bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-(--btn-radius) border border-(--border-strong) bg-(--surface-card) px-3 py-1.5 text-xs font-semibold text-(--color-text) transition-colors hover:bg-(--surface-hover) disabled:opacity-60 cursor-pointer"
                 >
                   <TbArrowBackUp className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>{undoBusy ? "Undoing…" : feedback.undoLabel || "Undo"}</span>
@@ -605,7 +605,7 @@ export default function Settings() {
             {/* Safety Parameters & Emergency Contact Card */}
             <section className={cardStyle}>
               <div className="mb-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                     <TbShieldCheck className="h-4 w-4" strokeWidth={1.85} />
                   </div>
@@ -738,7 +738,7 @@ export default function Settings() {
             {/* Pair New Device Card (Lazy loaded with skeleton fallback) */}
             <section className={cardStyle}>
               <div className="mb-4 px-2 pt-2 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                     <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
                   </div>
@@ -1045,7 +1045,7 @@ export default function Settings() {
             className="relative z-10 w-full max-w-md rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-4 shadow-2xl animate-card-entrance motion-reduce:animate-none"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   <TbAlertTriangle className="h-5 w-5" strokeWidth={1.85} />
                 </div>
