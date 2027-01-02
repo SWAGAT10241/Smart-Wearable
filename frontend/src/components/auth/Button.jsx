@@ -1,7 +1,7 @@
 const SIZE_CLASSES = {
-  sm: "inline-flex w-auto h-8 px-3 text-xs gap-1.5",
-  md: "inline-flex w-auto h-10 px-4 text-sm gap-2",
-  lg: "flex w-full h-[var(--btn-height)] px-[var(--btn-padding-x)] text-[var(--font-size-sm)] gap-[var(--btn-gap)]",
+  sm: "inline-flex w-auto h-8 px-3 text-xs gap-1.5 rounded-[var(--btn-radius-sm)]",
+  md: "inline-flex w-auto h-10 px-4 text-sm gap-2 rounded-[var(--btn-radius)]",
+  lg: "flex w-full h-[var(--btn-height)] px-[var(--btn-padding-x)] text-[var(--font-size-sm)] gap-[var(--btn-gap)] rounded-[var(--btn-radius-lg)]",
 };
 
 export default function Button({
@@ -16,7 +16,6 @@ export default function Button({
   const baseButtonLayout = `
     ${sizeClass}
     items-center justify-center
-    rounded-[var(--btn-radius)]
     border-[1.5px]
     font-semibold tracking-[0.02em]
     shadow-none

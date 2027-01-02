@@ -268,7 +268,7 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     );
     expect(pricing).toContain("rounded-[var(--card-radius)] border border-(--border-success)");
     expect(pricing).toContain("rounded-[var(--card-radius)] border border-(--border-default)");
-    expect(deviceCard).toContain("rounded-[var(--radius-md)] border p-4");
+    expect(deviceCard).toContain("rounded-[var(--tile-radius)] border p-4");
     expect(skeleton).toContain('rounded = "rounded-[var(--radius-md)]"');
     expect(authLayout).toContain("rounded-[var(--radius-md)] border-[1.5px]");
     expect(searchModal).toContain("rounded-[var(--radius-sm)] border");
@@ -282,5 +282,48 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     expect(css).toContain(".tg-search-rail");
     expect(historyPage).toContain("tg-search-rail");
     expect(docsPage).toContain("tg-search-rail");
+  });
+
+  it("replaces undefined animate-fadeIn and animate-in classes and restores Settings confirm focus", () => {
+    const read = (relPath) =>
+      fs.readFileSync(path.resolve(process.cwd(), relPath), "utf8");
+    const css = read("src/index.css");
+    const settings = read("src/pages/Settings.jsx");
+    const offlineBanner = read("src/components/common/OfflineBanner.jsx");
+
+    expect(css).toContain(".animate-fade-in");
+    expect(css).toContain(".animate-surface-in");
+    expect(css).toContain("@keyframes tg-surface-in");
+    expect(css).toContain("--radius-card: 1.5rem;");
+    expect(css).toContain("--concentric-outer: var(--radius-card);");
+    expect(css).toContain("--concentric-pad: 0.75rem;");
+    expect(css).toContain("--concentric-border: 0.0625rem;");
+    expect(css).toContain(".tg-concentric-card");
+    expect(css).toContain(".tg-concentric-tile");
+    expect(css).toContain(".tg-concentric-slot");
+    expect(css).toContain("--btn-radius-lg: var(--radius-tile);");
+    expect(css).toContain("corner-shape: superellipse(1.4);");
+    expect(settings).toContain("tg-concentric-card");
+    expect(settings).toContain("tg-concentric-tile");
+    expect(settings).toContain("tg-concentric-slot");
+    expect(settings).toContain("useDialogFocusRestore(Boolean(pendingDeviceConfirm))");
+    expect(offlineBanner).toContain("rounded-[var(--radius-md)]");
+
+    const srcRoot = path.resolve(process.cwd(), "src");
+    const offenders = [];
+    const walk = (dir) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) walk(full);
+        else if (/\.(js|jsx|ts|tsx)$/.test(ent.name)) {
+          const content = fs.readFileSync(full, "utf8");
+          if (/\banimate-fadeIn\b|\banimate-in\b/.test(content)) {
+            offenders.push(path.relative(srcRoot, full));
+          }
+        }
+      }
+    };
+    walk(srcRoot);
+    expect(offenders).toEqual([]);
   });
 });

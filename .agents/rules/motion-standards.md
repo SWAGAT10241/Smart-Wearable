@@ -56,3 +56,19 @@ Use explicit pattern names in specs and PRs so tactile motion stays intentional 
 8. **Velocity tilt** — Reserved strictly for non-clinical showcase cards (`Motion3DCard`), never telemetry readouts.
 9. **Hold to confirm** — High-risk safety/destructive triggers (e.g., SOS cancel or unpair confirmation) guard against accidental taps with progressive fill or delayed undo window.
 10. **Tactile state pulse** — Discrete one-shot feedback pulse on state commit (never infinite decorative glow).
+
+---
+
+### 13. Platform-Scoped Liquid Glass & Part 2 Patterns (`DhoFRd0xijT`)
+Use this matrix to keep Apple-only liquid glass strictly separated from cross-platform functional motion:
+
+| Pattern | Scope | Platform Gating |
+| :--- | :--- | :--- |
+| **Liquid glass pill / lens** | **Apple devices only** | `Platform.OS === "ios"` (`mobile/`) / `data-platform="apple"` (`frontend/`). Solid matte on Android, Windows, Linux. |
+| **Progressive blur header (`0 → 20px`)** | **Apple devices only** (over map/photo/scroll content) | Same strict Apple gating; solid sticky header elsewhere. |
+| **Island morph (status pill → live card)** | **Apple devices glass / cross-platform layout** | Glass styling Apple-only; matte surface on non-Apple. |
+| **Hold to confirm (`1s` fill, drain on release)** | **All platforms** (Web, iOS, Android) | Cross-platform safety guard (`FallAlertModal`, `Unpair Device`). |
+| **Search expand / Origin-aware menu / Toggle squash** | **All platforms** (Web, iOS, Android) | Cross-platform GPU-only (`transform` + `opacity`). |
+| **Momentum projection / Rubber banding / Specular tilt** | **Skip on telemetry UI** | Do not apply tilt or physics gimmicks to clinical safety readouts. |
+
+- **Zero Leakage:** Never use bare `@supports (backdrop-filter: blur(...))` to gate liquid glass; always honor `prefers-reduced-transparency: reduce` and `prefers-reduced-motion: reduce`.

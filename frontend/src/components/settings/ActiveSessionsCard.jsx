@@ -65,7 +65,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
 
   return (
     <section className={cardStyle} aria-labelledby="active-sessions-heading">
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-4 px-2 pt-2 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-(--text-secondary)">
             <TbDeviceDesktop className="h-4.5 w-4.5" strokeWidth={1.85} />
@@ -87,7 +87,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
           onClick={() => loadSessions({ silent: true })}
           disabled={loading || refreshing}
           aria-label="Refresh active sessions"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition-colors hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-(--btn-radius-sm) border border-(--border-default) bg-(--surface-elevated) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition-colors hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:cursor-not-allowed disabled:opacity-60"
         >
           <TbRefresh
             className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -135,7 +135,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
             return (
               <li
                 key={id}
-                className="flex flex-col gap-3 rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 tg-concentric-tile border-(--border-default) bg-(--surface-elevated) px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold text-(--text-primary)">
@@ -153,7 +153,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
                       type="button"
                       onClick={() => handleRevoke(id)}
                       disabled={isRevoking}
-                      className="rounded-(--radius-md) border border-(--border-error) bg-(--surface-error) px-2.5 py-1.5 text-xs font-semibold text-(--text-error) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:opacity-60"
+                      className="rounded-(--btn-radius-sm) border border-(--border-error) bg-(--surface-error) px-2.5 py-1.5 text-xs font-semibold text-(--text-error) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) disabled:opacity-60"
                     >
                       {isRevoking ? "Revoking..." : "Confirm revoke"}
                     </button>
@@ -161,7 +161,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
                       type="button"
                       onClick={() => setPendingFamilyId(null)}
                       disabled={isRevoking}
-                      className="rounded-(--radius-md) border border-(--border-default) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
+                      className="rounded-(--btn-radius-sm) border border-(--border-default) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
                     >
                       Cancel
                     </button>
@@ -171,7 +171,7 @@ export default function ActiveSessionsCard({ cardStyle = "" }) {
                     type="button"
                     onClick={() => setPendingFamilyId(id)}
                     aria-label={`Revoke session ${formatShortSessionId(id)}`}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-(--radius-md) border border-(--border-default) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition-colors hover:border-(--border-error) hover:text-(--text-error) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-(--btn-radius-sm) border border-(--border-default) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition-colors hover:border-(--border-error) hover:text-(--text-error) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
                   >
                     <TbTrash className="h-3.5 w-3.5" strokeWidth={2} />
                     <span>Revoke</span>
