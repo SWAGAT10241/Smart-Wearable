@@ -380,7 +380,7 @@ export default function Sidebar() {
             SECTION: OPERATIONS
             ======================================================= */}
         {!isCollapsed && (
-          <div className="px-2 pt-1 pb-1.5 font-mono text-xs font-bold tracking-widest text-slate-400/80 uppercase">
+          <div className="px-2 pt-1 pb-1.5 text-[11px] font-semibold tracking-[0.06em] text-slate-400/80 uppercase">
             OPERATIONS
           </div>
         )}
@@ -430,7 +430,7 @@ export default function Sidebar() {
             SECTION: CONFIGURATION
             ======================================================= */}
         {!isCollapsed && (
-          <div className="px-2 pt-3 pb-1.5 font-mono text-xs font-bold tracking-widest text-slate-400/80 uppercase">
+          <div className="px-2 pt-3 pb-1.5 text-[11px] font-semibold tracking-[0.06em] text-slate-400/80 uppercase">
             CONFIGURATION
           </div>
         )}

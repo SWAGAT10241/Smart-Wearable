@@ -56,7 +56,8 @@ describe("Loading state & UX laws checklist fixes", () => {
 
     const { container: mapContainer } = render(<LiveMapSkeleton />);
     expect(mapContainer.querySelector(".animate-ping")).toBeNull();
-    expect(screen.getByText(/Acquiring GNSS Ephemeris/i)).toBeInTheDocument();
+    expect(mapContainer.querySelector(".animate-pulse")).toBeNull();
+    expect(screen.getByText(/Loading GPS map/i)).toBeInTheDocument();
   });
 
   it("shows stepped progress and failure recovery in OAuthSuccess when verification fails", async () => {
