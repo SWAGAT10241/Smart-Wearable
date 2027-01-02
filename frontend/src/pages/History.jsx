@@ -383,7 +383,7 @@ export default function History() {
 
   return (
     <AppLayout>
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-6">
         <Breadcrumb
           items={[
             { label: "Dashboard", to: "/dashboard" },
@@ -393,7 +393,7 @@ export default function History() {
         {/* HEADER & CONTROLS */}
         <div className="flex flex-col gap-3 rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-4 shadow-(--shadow-card) sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-(--text-primary)">
                 History
               </h1>
@@ -781,7 +781,7 @@ export default function History() {
               )}
 
               {/* Timeline Scrollable List */}
-              <div className="max-h-105 flex-1 overflow-y-auto rounded-(--radius-lg) border border-(--border-default) bg-(--surface-elevated) p-3.5">
+              <div className="max-h-105 flex-1 overflow-y-auto rounded-(--radius-lg) border border-(--border-default) bg-(--surface-elevated) p-4">
                 {loading ? (
                   <IncidentTimelineSkeleton rows={3} />
                 ) : error && falls.length === 0 ? (
@@ -831,7 +831,7 @@ export default function History() {
                         </div>
 
                         {/* Timeline Node List */}
-                        <div className="relative pl-5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-(--border-default) space-y-2.5">
+                        <div className="relative pl-5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-(--border-default) space-y-3">
                           {items.map((item) => {
                             const fall = item.raw;
                             const isSevere = item.severity === "severe";
@@ -847,7 +847,7 @@ export default function History() {
                             return (
                               <div
                                 key={item.key}
-                                className={`relative flex flex-col gap-2.5 rounded-(--radius-lg) border bg-(--surface-card) p-3 text-xs shadow-xs transition sm:flex-row sm:items-center sm:justify-between ${
+                                className={`relative flex flex-col gap-2 rounded-(--radius-lg) border bg-(--surface-card) p-3 text-xs shadow-xs transition sm:flex-row sm:items-center sm:justify-between ${
                                   isFocused
                                     ? "border-teal-500/50 ring-1 ring-teal-500/30"
                                     : "border-(--border-default) hover:border-teal-500/30"
@@ -865,7 +865,7 @@ export default function History() {
                                 />
 
                                 {/* Left: Time & Location */}
-                                <div className="flex items-start gap-2.5">
+                                <div className="flex items-start gap-2">
                                   {fall._id && (
                                     <input
                                       type="checkbox"
@@ -1060,8 +1060,8 @@ export default function History() {
 
         {/* VIEW 3: TELEMETRY TREND CHARTS */}
         {showCharts && (
-          <div className="space-y-3.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
               {CHART_FILTERS.map((tab) => (
                 <button
                   key={tab.id}

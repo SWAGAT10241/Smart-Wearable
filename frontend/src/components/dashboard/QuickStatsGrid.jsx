@@ -2,7 +2,7 @@ import StatCard from "../StatCard";
 
 export default function QuickStatsGrid({ stats = [], compact = true, onInspect }) {
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-[var(--space-3-5)]">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-[var(--space-3)]">
       {stats.map((card, index) => (
         <div
           key={card.label}

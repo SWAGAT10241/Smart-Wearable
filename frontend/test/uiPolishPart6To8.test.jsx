@@ -298,6 +298,13 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     expect(css).toContain("--concentric-outer: var(--radius-card);");
     expect(css).toContain("--concentric-pad: 0.75rem;");
     expect(css).toContain("--concentric-border: 0.0625rem;");
+    expect(css).toContain("--card-padding: var(--space-4);");
+    expect(css).toContain("--card-gap: var(--space-3);");
+    expect(css).toContain("--page-section-gap: var(--space-6);");
+    expect(read("src/components/dashboard/QuickStatsGrid.jsx")).toContain(
+      "gap-[var(--space-3)]",
+    );
+    expect(read("src/pages/Activity.jsx")).not.toContain("var(--space-3-5)");
     expect(css).toContain(".tg-concentric-card");
     expect(css).toContain(".tg-concentric-tile");
     expect(css).toContain(".tg-concentric-slot");
