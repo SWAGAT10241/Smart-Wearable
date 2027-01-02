@@ -68,7 +68,7 @@ export default function Activity() {
         />
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">
+            <h1 className="text-2xl font-extrabold tracking-[var(--tracking-24)] text-[var(--color-text)]">
               Trail Activity
             </h1>
             <p className="mt-0.5 text-sm text-[var(--color-text-secondary)] font-medium">
@@ -81,7 +81,7 @@ export default function Activity() {
           <div className="flex items-center gap-2">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)]"
+              className="inline-flex items-center gap-2 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-2 text-xs font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--surface-hover)]"
             >
               <TbArrowLeft className="h-3.5 w-3.5" strokeWidth={1.85} />
               <span>Dashboard</span>
@@ -89,7 +89,7 @@ export default function Activity() {
 
             <Link
               to="/history"
-              className="inline-flex items-center gap-1.5 rounded-[var(--btn-radius)] border border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-2 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)]"
+              className="inline-flex items-center gap-2 rounded-[var(--btn-radius)] border border-[var(--action-primary)] bg-[var(--action-primary)] px-3 py-2 text-xs font-semibold text-[var(--text-on-action)] transition-colors hover:bg-[var(--action-primary-hover)]"
             >
               <TbClock className="h-3.5 w-3.5" strokeWidth={1.85} />
               <span>Incident History</span>

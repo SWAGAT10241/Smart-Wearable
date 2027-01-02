@@ -38,10 +38,10 @@ export default function ChartCard({
   return (
     <figure
       aria-label={summaryText}
-      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
+      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm transition hover:border-[var(--color-accent)]/30 hover:shadow-md ${className}`}
     >
       {/* Header */}
-      <div className="mb-3.5 flex items-start justify-between gap-3">
+      <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm sm:text-base font-bold tracking-tight text-[var(--color-text)]">
@@ -80,7 +80,7 @@ export default function ChartCard({
       </div>
 
       {/* Statistics */}
-      <div className="mt-3.5 grid grid-cols-3 border-t border-[var(--color-border)] pt-3 text-center">
+      <div className="mt-3 grid grid-cols-3 border-t border-[var(--color-border)] pt-3 text-center">
         <div className="pr-2">
           <div className="text-xs sm:text-sm font-bold tabular-nums text-[var(--color-text)]">
             {minimum != null ? formatValue(minimum) : "--"}

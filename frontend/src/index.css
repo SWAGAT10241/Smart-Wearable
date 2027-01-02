@@ -286,6 +286,18 @@
   --leading-relaxed: 1.65;
   --leading-mono: 1.45;
 
+  /* Optical Headline Letter-Spacing Scale (Apple.com measured curve, DhcrGufM57h)
+     Tighten large display titles progressively; 40px sits at 0; smaller titles open slightly. */
+  --tracking-80: -0.015em;                   /* 80px (5rem): -1.5% */
+  --tracking-56: -0.005em;                   /* 56px (3.5rem): -0.5% */
+  --tracking-48: -0.003em;                   /* 48px (3rem): -0.3% */
+  --tracking-40: 0em;                        /* 40px (2.5rem): 0% */
+  --tracking-32: 0.004em;                    /* 32px (2rem): +0.4% */
+  --tracking-28: 0.007em;                    /* 28px (1.75rem): +0.7% */
+  --tracking-24: 0.009em;                    /* 24px (1.5rem): +0.9% */
+  --tracking-21: 0.011em;                    /* 21px (1.3125rem): +1.1% */
+  --tracking-19: 0.012em;                    /* 19px (1.1875rem): +1.2% */
+
   /* =========================================================================
      LAYER 4: SEMANTIC COMPONENT & LAYOUT TOKENS (Single Source of Truth)
      Modify any value below to update padding, radius, and sizing across

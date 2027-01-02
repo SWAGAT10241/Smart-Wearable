@@ -90,3 +90,17 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
 - **Background Rule:** Only layer liquid glass over rich content (maps, photography, or colored gradients) — never over plain white or flat charcoal pages/cards.
 - **Accessibility Fallbacks:** Respect `@media (prefers-reduced-transparency: reduce)` (fall back immediately to solid matte surface tokens) and `@media (prefers-reduced-motion: reduce)` (disable morph/lens transitions).
 - **Cross-Platform Split:** Functional safety micro-interactions — including **Hold to confirm** (`1s` fill, drain on early release), **Search expand**, **Origin-aware menu**, and subtle **Toggle squash** — ship across **all** platforms (Web, iOS, and Android) using each platform's standard matte or Apple-glass surface.
+
+### 20. 4-Number Dashboard Spacing System (Pure `rem`)
+- **Rule:** When a dashboard feels cluttered, fix spacing hierarchy before touching colors or features. Apply **4 canonical numbers** consistently across every view (`Dashboard`, `History`, `Activity`, `Settings`, `Docs`, modals) using pure `rem` tokens (`@tamimalarafat` `DhqerzKh5Qh`):
+  - **`0.5rem` (`8px` · `--space-2` · `gap-2`):** Inside a single group (icon + label, title + badge, paired action controls).
+  - **`0.75rem` (`12px` · `--space-3` · `gap-3` / `space-y-3`):** Between groups (cards in a grid, stacked rows, toolbar clusters, form fields).
+  - **`1rem` (`16px` · `--space-4` · `p-4`):** Around content inside cards, panels, and mobile viewports (`--card-padding`, `--page-padding-mobile`).
+  - **`1.5rem` (`24px` · `--space-6` · `gap-6` / `space-y-6` / `mt-6`):** Before a new major section starts (`--page-section-gap`).
+- **Enforcement:** Avoid arbitrary fractional structural gaps (`gap-2.5`, `gap-3.5`, `space-y-3.5`, `var(--space-3-5)`) on dashboard/card layouts so visual grouping stays unmistakable and developers stop guessing.
+
+### 21. Size-Based Headline Letter-Spacing Scale (`DhcrGufM57h`)
+- **Rule:** Do not apply a blunt negative `tracking-tight` / `tracking-[-0.03em]` across all headline sizes. Scale `letter-spacing` by font size using semantic `--tracking-*` tokens in `frontend/src/index.css` (modeled on Apple's measured optical curve, tuned gently by eye for Inter):
+  - `80px`: `-0.015em` (`--tracking-80`), `56px`: `-0.005em` (`--tracking-56`), `48px`: `-0.003em` (`--tracking-48`)
+  - `40px`: `0em` (`--tracking-40`)
+  - `32px`: `+0.004em` (`--tracking-32`), `28px`: `+0.007em` (`--tracking-28`), `24px`: `+0.009em` (`--tracking-24`), `21px`: `+0.011em` (`--tracking-21`), `19px`: `+0.012em` (`--tracking-19`)
