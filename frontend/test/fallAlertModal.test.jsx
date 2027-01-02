@@ -59,16 +59,35 @@ describe("FallAlertModal UX error & busy states", () => {
     expect(mockDismissFall).not.toHaveBeenCalled();
   });
 
-  it("dismisses modal when false alarm confirmation succeeds", async () => {
-    mockUpdateStatus.mockResolvedValueOnce({ ok: true });
+  it("does not dismiss on early release and dismisses after holding 1s for false alarm", async () => {
+    vi.useFakeTimers();
+    try {
+      mockUpdateStatus.mockResolvedValueOnce({ ok: true });
 
-    render(<FallAlertModal />);
+      render(<FallAlertModal />);
 
-    fireEvent.click(screen.getByRole("button", { name: /I'm Safe · False Alarm/i }));
+      const safeBtn = screen.getByRole("button", { name: /I'm Safe · False Alarm/i });
 
-    await waitFor(() => {
+      // Early release at 300ms must drain without dismissing
+      fireEvent.pointerDown(safeBtn, { button: 0, pointerType: "mouse" });
+      expect(safeBtn.getAttribute("data-holding")).toBe("true");
+      vi.advanceTimersByTime(300);
+      fireEvent.pointerUp(safeBtn);
+      expect(safeBtn.getAttribute("data-holding")).toBe("false");
+      vi.advanceTimersByTime(1000);
+      expect(mockUpdateStatus).not.toHaveBeenCalled();
+
+      // Full 1000ms hold confirms false alarm
+      fireEvent.pointerDown(safeBtn, { button: 0, pointerType: "mouse" });
+      vi.advanceTimersByTime(1000);
+      fireEvent.pointerUp(safeBtn);
+
+      await Promise.resolve();
+      await Promise.resolve();
       expect(mockUpdateStatus).toHaveBeenCalledWith("fall-123", "confirmed_false_alarm");
       expect(mockDismissFall).toHaveBeenCalledTimes(1);
-    });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

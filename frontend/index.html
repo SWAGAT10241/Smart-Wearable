@@ -55,6 +55,10 @@
           document.documentElement.classList.remove("light", "dark");
           document.documentElement.classList.add(resolved);
           document.documentElement.style.backgroundColor = resolved === "dark" ? "#070D1B" : "#F8FAFC";
+          var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+          var ua = navigator.userAgent || "";
+          var isApple = /Mac|iPhone|iPad|iPod/i.test(plat) || /iPhone|iPad|iPod|Macintosh/i.test(ua);
+          document.documentElement.dataset.platform = isApple ? "apple" : "standard";
         } catch (e) {}
       })();
     </script>

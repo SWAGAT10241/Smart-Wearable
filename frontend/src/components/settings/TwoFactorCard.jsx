@@ -10,6 +10,7 @@ import {
 } from "react-icons/tb";
 import Button from "../auth/Button";
 import { authApi } from "../../lib/apiClient";
+import OtpCodeInput from "./OtpCodeInput";
 
 export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }) {
   const [enabled, setEnabled] = useState(Boolean(initialEnabled));
@@ -19,6 +20,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
   const [copied, setCopied] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [shakeKey, setShakeKey] = useState(0);
   const copyTimerRef = useRef(null);
 
   useEffect(() => {
@@ -60,6 +62,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
     const trimmed = code.trim();
     if (!/^\d{6}$/.test(trimmed)) {
       setErrorMessage("Enter a valid 6-digit authenticator code.");
+      setShakeKey((k) => k + 1);
       return;
     }
 
@@ -75,6 +78,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
       setStatusMessage("Two-factor authentication is now enabled.");
     } catch (err) {
       setErrorMessage(err?.message || "Verification failed. Check the code and retry.");
+      setShakeKey((k) => k + 1);
     } finally {
       setBusy(false);
     }
@@ -85,6 +89,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
     const trimmed = code.trim();
     if (!/^\d{6}$/.test(trimmed)) {
       setErrorMessage("Enter your current 6-digit code to disable 2FA.");
+      setShakeKey((k) => k + 1);
       return;
     }
 
@@ -98,6 +103,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
       setStatusMessage("Two-factor authentication has been disabled.");
     } catch (err) {
       setErrorMessage(err?.message || "Could not disable two-factor authentication.");
+      setShakeKey((k) => k + 1);
     } finally {
       setBusy(false);
     }
@@ -244,31 +250,30 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
                   >
                     Enter the 6-digit code shown in your app
                   </label>
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <input
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <OtpCodeInput
                       id="totp-enable-code"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
                       value={code}
-                      onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                      placeholder="000000"
-                      aria-label="6-digit authenticator verification code"
-                      aria-invalid={Boolean(errorMessage)}
-                      className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--action-primary) focus-visible:outline-none focus:ring-2 focus:ring-(--action-primary)/20"
-                    />
-                    <Button type="submit" disabled={busy}>
-                      {busy ? "Verifying..." : "Confirm & Enable"}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      onClick={handleCancelSetup}
+                      onChange={setCode}
+                      ariaLabel="6-digit authenticator verification code"
+                      invalid={Boolean(errorMessage)}
+                      shakeKey={shakeKey}
                       disabled={busy}
-                    >
-                      Cancel
-                    </Button>
+                      tone="primary"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button type="submit" disabled={busy}>
+                        {busy ? "Verifying..." : "Confirm & Enable"}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        onClick={handleCancelSetup}
+                        disabled={busy}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -284,19 +289,17 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
           </p>
           <form
             onSubmit={handleDisable}
-            className="flex flex-col gap-2 border-t border-(--border-default) pt-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-3 border-t border-(--border-default) pt-4 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
+            <OtpCodeInput
+              id="totp-disable-code"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-              placeholder="000000"
-              aria-label="6-digit code to disable 2FA"
-              aria-invalid={Boolean(errorMessage)}
-              className="h-10 w-full sm:w-40 rounded-(--input-radius) border border-(--border-default) bg-(--surface-card) px-3 text-center font-mono text-sm font-semibold tracking-[0.25em] tabular-nums text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-error) focus-visible:outline-none focus:ring-2 focus:ring-(--border-error)/20"
+              onChange={setCode}
+              ariaLabel="6-digit code to disable 2FA"
+              invalid={Boolean(errorMessage)}
+              shakeKey={shakeKey}
+              disabled={busy}
+              tone="danger"
             />
             <Button type="submit" variant="danger" disabled={busy} className="w-full sm:w-auto">
               {busy ? "Disabling..." : "Disable 2FA"}

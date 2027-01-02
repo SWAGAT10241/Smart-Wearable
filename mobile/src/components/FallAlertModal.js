@@ -12,6 +12,7 @@ import * as Speech from "expo-speech";
 import { useEdgeRisk } from "../context/EdgeRiskContext";
 import { useAppTheme } from "../theme/theme";
 import { WarningIcon } from "./Icons";
+import HoldToConfirmButton from "./HoldToConfirmButton";
 
 const COUNTDOWN_SECONDS = 30;
 
@@ -187,17 +188,16 @@ export default function FallAlertModal() {
           ) : null}
 
           <View style={styles.actions}>
-            <TouchableOpacity
-              accessibilityRole="button"
+            <HoldToConfirmButton
+              label="Hold · I'm OK"
+              holdingLabel="Keep holding..."
+              holdMs={1000}
               disabled={isSubmitting}
-              style={[
-                styles.okButton,
-                { backgroundColor: theme.primary, opacity: isSubmitting ? 0.6 : 1 },
-              ]}
-              onPress={dismissFalseAlarm}
-            >
-              <Text style={styles.okText}>I'm OK</Text>
-            </TouchableOpacity>
+              backgroundColor={theme.primary}
+              accessibilityLabel="I'm OK. Hold 1 second to cancel fall alert."
+              onConfirm={dismissFalseAlarm}
+              style={styles.okButtonSlot}
+            />
 
             <TouchableOpacity
               accessibilityRole="button"
@@ -208,7 +208,7 @@ export default function FallAlertModal() {
               ]}
               onPress={sendEmergency}
             >
-              <Text style={styles.alertText}>
+              <Text numberOfLines={1} adjustsFontSizeToFit style={styles.alertText}>
                 {isSubmitting ? "Sending..." : "SOS Now"}
               </Text>
             </TouchableOpacity>
@@ -300,21 +300,15 @@ const styles = StyleSheet.create({
     gap: 12,
     width: "100%",
   },
-  okButton: {
-    flex: 1.2,
-    height: 52,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  okText: {
-    color: "#fff",
-    fontWeight: "700",
-    fontSize: 14,
+  okButtonSlot: {
+    flex: 1.25,
+    minWidth: 0,
   },
   alertButton: {
     flex: 0.9,
-    height: 52,
+    minWidth: 0,
+    minHeight: 52,
+    paddingHorizontal: 12,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
@@ -323,5 +317,6 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "800",
     fontSize: 14,
+    textAlign: "center",
   },
 });
