@@ -13,6 +13,7 @@ import { fallsApi } from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 import { useLiveData } from "../context/LiveDataContext";
 import { useDialogFocusRestore } from "../hooks/useDialogFocusRestore";
+import HoldToConfirmButton from "./common/HoldToConfirmButton";
 
 // Per design.md §4.6 — full-screen emergency modal, cannot be dismissed by clicking outside,
 // auto-escalates to SOS if the wearer doesn't respond in time.
@@ -241,29 +242,31 @@ export default function FallAlertModal() {
           </div>
         ) : null}
 
-        {/* Action Controls */}
+        {/* Action Controls — Safe dismissal requires 1s hold; SOS stays instant tap */}
         <div className="mt-1 flex w-full flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={handleUserOkay}
+          <HoldToConfirmButton
+            variant="safe"
+            holdMs={1000}
+            onConfirm={handleUserOkay}
             disabled={busy}
-            className="flex-1 min-h-[var(--btn-height)] flex whitespace-nowrap items-center justify-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-emerald-600 dark:border-emerald-500 bg-transparent py-2.5 px-4 font-bold text-sm text-emerald-700 dark:text-emerald-400 transition-colors hover:bg-emerald-600 dark:hover:bg-emerald-500 hover:text-white dark:hover:text-slate-950 cursor-pointer disabled:opacity-50"
+            ariaLabel="I'm Safe · False Alarm (hold 1 second to confirm)"
+            className="flex-1 min-w-0"
           >
-            <TbCircleCheck className="text-lg" strokeWidth={1.85} />
+            <TbCircleCheck className="h-4 w-4 shrink-0" strokeWidth={1.85} />
             <span>
               {busy && pendingAction === "confirmed_false_alarm"
                 ? "Confirming Safe..."
-                : "I'm Safe · False Alarm"}
+                : "Hold 1s · I'm Safe"}
             </span>
-          </button>
+          </HoldToConfirmButton>
 
           <button
             type="button"
             onClick={handleAlertReceived}
             disabled={busy}
-            className="flex-1 min-h-[var(--btn-height)] flex whitespace-nowrap items-center justify-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] py-2.5 px-4 font-bold text-sm text-white transition-colors hover:bg-transparent hover:text-[var(--action-destructive)] cursor-pointer disabled:opacity-50"
+            className="flex-1 min-w-0 min-h-[var(--btn-height)] flex whitespace-nowrap items-center justify-center gap-2 rounded-[var(--btn-radius)] border-[1.5px] border-[var(--action-destructive)] bg-[var(--action-destructive)] py-2.5 px-4 font-bold text-sm text-white transition-colors hover:bg-transparent hover:text-[var(--action-destructive)] cursor-pointer disabled:opacity-50"
           >
-            <TbUrgent className="text-lg" strokeWidth={1.85} />
+            <TbUrgent className="h-4 w-4 shrink-0" strokeWidth={1.85} />
             <span>
               {busy && pendingAction === "resolved"
                 ? "Dispatching SOS..."

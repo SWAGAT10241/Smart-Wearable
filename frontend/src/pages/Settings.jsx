@@ -16,6 +16,7 @@ import { DeviceCardSkeleton, PairScannerSkeleton } from "../components/common/Sk
 import Row from "../components/common/InfoRow";
 import TwoFactorCard from "../components/settings/TwoFactorCard";
 import ActiveSessionsCard from "../components/settings/ActiveSessionsCard";
+import HoldToConfirmButton from "../components/common/HoldToConfirmButton";
 import {
   TbAlertTriangle,
   TbArrowBackUp,
@@ -389,6 +390,35 @@ export default function Settings() {
     { id: "preferences", label: "System & Theme", icon: TbPalette },
   ];
 
+  const tabListRef = useRef(null);
+  const tabButtonRefs = useRef({});
+  const [pillRect, setPillRect] = useState(null);
+
+  const measureActivePill = useCallback(() => {
+    const activeBtn = tabButtonRefs.current[activeTab];
+    const listEl = tabListRef.current;
+    if (!activeBtn || !listEl) return;
+    if (activeBtn.offsetWidth === 0) return;
+    setPillRect({
+      x: activeBtn.offsetLeft,
+      y: activeBtn.offsetTop,
+      w: activeBtn.offsetWidth,
+      h: activeBtn.offsetHeight,
+    });
+  }, [activeTab]);
+
+  useEffect(() => {
+    measureActivePill();
+    const listEl = tabListRef.current;
+    if (!listEl || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(measureActivePill);
+    ro.observe(listEl);
+    Object.values(tabButtonRefs.current).forEach((el) => {
+      if (el) ro.observe(el);
+    });
+    return () => ro.disconnect();
+  }, [measureActivePill, devices.length]);
+
   const onTabKeyDown = (e, index) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
@@ -520,51 +550,68 @@ export default function Settings() {
           </div>
         )}
 
-        {/* Tab Navigation with WAI-ARIA and Keyboard Arrow support */}
-        <div
-          className="flex flex-wrap sm:flex-nowrap items-center gap-2 border-b border-(--color-border) pb-2.5"
-          role="tablist"
-          aria-label="Settings sections"
-        >
-          {tabs.map((tab, idx) => {
-            const active = activeTab === tab.id;
-            const Icon = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                id={`tab-${tab.id}`}
-                aria-selected={active}
-                aria-controls={`panel-${tab.id}`}
-                tabIndex={active ? 0 : -1}
-                type="button"
-                onClick={() => handleTabChange(tab.id)}
-                onKeyDown={(e) => onTabKeyDown(e, idx)}
-                className={`flex min-h-11 sm:min-h-0 items-center gap-2 rounded-(--btn-radius) border-[1.5px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  active
-                    ? "border-(--action-primary) bg-(--action-primary) text-(--text-on-action)"
-                    : "border-transparent text-text-secondary hover:border-(--border-strong) hover:text-(--color-text)"
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.85} />
-                <span>{tab.label}</span>
-                {tab.badge != null && (
-                  <>
-                    {" "}
-                    <span
-                    className={`ml-0.5 rounded-sm px-2 py-0.5 text-xs font-mono font-bold ${
-                      active
-                        ? "bg-[oklch(1_0_0/0.2)] text-(--text-on-action)"
-                        : "bg-(--color-surface-alt) text-text-muted border border-(--color-border)"
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
-                  </>
-                )}
-              </button>
-            );
-          })}
+        {/* Tab Navigation with WAI-ARIA, Keyboard Arrow support & Sliding Pill */}
+        <div className="overflow-x-auto pb-1 -mx-1 px-1">
+          <div
+            ref={tabListRef}
+            className="tg-tab-pill-shell relative inline-flex min-w-full sm:min-w-0 items-center gap-1 p-1"
+            role="tablist"
+            aria-label="Settings sections"
+          >
+            {pillRect && (
+              <span
+                aria-hidden="true"
+                className="tg-tab-pill-thumb pointer-events-none absolute top-0 left-0"
+                style={{
+                  width: `${pillRect.w}px`,
+                  height: `${pillRect.h}px`,
+                  transform: `translate3d(${pillRect.x}px, ${pillRect.y}px, 0)`,
+                }}
+              />
+            )}
+            {tabs.map((tab, idx) => {
+              const active = activeTab === tab.id;
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    tabButtonRefs.current[tab.id] = el;
+                  }}
+                  role="tab"
+                  id={`tab-${tab.id}`}
+                  aria-selected={active}
+                  aria-controls={`panel-${tab.id}`}
+                  tabIndex={active ? 0 : -1}
+                  type="button"
+                  onClick={() => handleTabChange(tab.id)}
+                  onKeyDown={(e) => onTabKeyDown(e, idx)}
+                  className={`relative z-10 flex min-h-11 sm:min-h-10 shrink-0 items-center justify-center gap-2 rounded-(--btn-radius) px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) ${
+                    active
+                      ? `${pillRect ? "bg-transparent" : "bg-(--action-primary)"} text-(--text-on-action)`
+                      : "text-text-secondary hover:text-(--color-text)"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.85} />
+                  <span>{tab.label}</span>
+                  {tab.badge != null && (
+                    <>
+                      {" "}
+                      <span
+                        className={`ml-0.5 rounded-sm px-2 py-0.5 text-xs font-mono font-bold tabular-nums ${
+                          active
+                            ? "bg-[oklch(1_0_0/0.2)] text-(--text-on-action)"
+                            : "bg-(--surface-card) text-text-muted border border-(--border-default)"
+                        }`}
+                      >
+                        {tab.badge}
+                      </span>
+                    </>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* TAB 1: Account & Safety Information */}
@@ -1087,26 +1134,36 @@ export default function Settings() {
               >
                 Cancel
               </Button>
-              <Button
-                type="button"
-                variant={
-                  pendingDeviceConfirm.kind === "remove" ||
-                  pendingDeviceConfirm.nextStatus === "inactive"
-                    ? "danger"
-                    : "primary"
-                }
-                disabled={confirmBusy}
-                onClick={executeDeviceConfirm}
-                className="w-auto px-4"
-              >
-                {confirmBusy
-                  ? "Updating…"
-                  : pendingDeviceConfirm.kind === "remove"
-                    ? "Unpair Device"
+              {pendingDeviceConfirm.kind === "remove" ? (
+                <HoldToConfirmButton
+                  variant="danger"
+                  holdMs={1000}
+                  disabled={confirmBusy}
+                  onConfirm={executeDeviceConfirm}
+                  ariaLabel="Unpair Device (hold 1 second to confirm)"
+                  className="px-4"
+                >
+                  {confirmBusy ? "Updating…" : "Hold 1s · Unpair"}
+                </HoldToConfirmButton>
+              ) : (
+                <Button
+                  type="button"
+                  variant={
+                    pendingDeviceConfirm.nextStatus === "inactive"
+                      ? "danger"
+                      : "primary"
+                  }
+                  disabled={confirmBusy}
+                  onClick={executeDeviceConfirm}
+                  className="w-auto px-4"
+                >
+                  {confirmBusy
+                    ? "Updating…"
                     : pendingDeviceConfirm.nextStatus === "inactive"
                       ? "Deactivate"
                       : "Activate"}
-              </Button>
+                </Button>
+              )}
             </div>
           </div>
         </div>

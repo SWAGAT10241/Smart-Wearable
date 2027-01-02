@@ -50,7 +50,19 @@ describe("TwoFactorCard", () => {
     });
 
     const input = screen.getByLabelText(/6-digit authenticator verification code/i);
-    fireEvent.change(input, { target: { value: "123456" } });
+
+    // Invalid short code shows alert and invalid state
+    fireEvent.change(input, { target: { value: "12" } });
+    fireEvent.click(screen.getByRole("button", { name: /confirm & enable/i }));
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("alert")).toHaveTextContent(/valid 6-digit/i);
+
+    // Pasting formatted code strips whitespace cleanly
+    fireEvent.paste(input, {
+      clipboardData: { getData: () => "123 456" },
+    });
+    expect(input).toHaveValue("123456");
+
     fireEvent.click(screen.getByRole("button", { name: /confirm & enable/i }));
 
     await waitFor(() => {

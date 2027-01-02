@@ -124,7 +124,22 @@ describe("Settings Undo & Delayed Unpair flows", () => {
       );
 
       fireEvent.click(screen.getByRole("button", { name: /^Unpair$/i }));
-      fireEvent.click(screen.getByRole("button", { name: /^Unpair Device$/i }));
+      const holdUnpairBtn = screen.getByRole("button", { name: /Unpair Device/i });
+
+      // Early release must NOT start delayed unpair
+      fireEvent.pointerDown(holdUnpairBtn, { button: 0, pointerType: "mouse" });
+      act(() => {
+        vi.advanceTimersByTime(400);
+      });
+      fireEvent.pointerUp(holdUnpairBtn);
+      expect(screen.queryByText(/Unpairing/i)).toBeNull();
+
+      // Full 1s hold triggers delayed 6-second Undo Unpair countdown
+      fireEvent.pointerDown(holdUnpairBtn, { button: 0, pointerType: "mouse" });
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      fireEvent.pointerUp(holdUnpairBtn);
 
       expect(mockRemoveDevice).not.toHaveBeenCalled();
       expect(screen.getByText(/Unpairing/i)).toBeTruthy();
