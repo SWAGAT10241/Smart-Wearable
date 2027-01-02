@@ -247,7 +247,7 @@ export function ActivitySummarySkeleton() {
       {/* 4-Column Metric Grid with Dividers */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
         {[1, 2, 3, 4].map((idx) => (
-          <div key={idx} className="p-4 space-y-3">
+          <div key={idx} className="p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <Skeleton className="h-3 w-20" rounded="rounded-md" />
               <Skeleton className="h-6 w-6" rounded="rounded-md" />
