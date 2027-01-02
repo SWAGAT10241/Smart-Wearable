@@ -10,6 +10,7 @@ import AppLayout from "../components/app/AppLayout";
 import ActivitySummary from "../components/ActivitySummary";
 import ChartCard from "../components/charts/ChartCard";
 import { ActivitySummarySkeleton } from "../components/common/Skeleton";
+import Breadcrumb from "../components/common/Breadcrumb";
 import ErrorMessage from "../components/common/ErrorMessage";
 import { useDevices } from "../context/DeviceContext";
 import { useDashboardData } from "../hooks/useDashboardData";
@@ -59,6 +60,12 @@ export default function Activity() {
   return (
     <AppLayout>
       <div className="flex flex-1 flex-col gap-[var(--page-section-gap)]">
+        <Breadcrumb
+          items={[
+            { label: "Dashboard", to: "/dashboard" },
+            { label: "Activity" },
+          ]}
+        />
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">
@@ -117,7 +124,7 @@ export default function Activity() {
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-3-5)]">
           <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                 Pace & Speed
               </span>
               <TbGauge className="h-4 w-4 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
@@ -135,7 +142,7 @@ export default function Activity() {
 
           <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+              <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                 Elevation & Waypoints
               </span>
               <TbMountain className="h-4 w-4 text-emerald-500" strokeWidth={1.85} />

@@ -77,9 +77,9 @@ app.use(
 
 app.use(passport.initialize());
 
-// Authentication rate limiting to prevent brute-force attacks
-app.use("/api/auth/login", authLimiter);
-app.use("/api/auth/register", authLimiter);
+// Authentication rate limiting to prevent brute-force attacks (v1 and legacy unversioned aliases)
+app.use(["/api/v1/auth/login", "/api/auth/login"], authLimiter);
+app.use(["/api/v1/auth/register", "/api/auth/register"], authLimiter);
 
 // Health & status endpoints
 app.get("/", (req, res) => {
@@ -88,10 +88,11 @@ app.get("/", (req, res) => {
   });
 });
 
-app.get("/api/health", (req, res) => {
+app.get(["/api/v1/health", "/api/health"], (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.status(200).json({
     status: "ok",
+    version: "v1",
     message: "TrailGuard backend running",
     uptime: process.uptime(),
     latency: getLatencySnapshot(),
@@ -116,8 +117,8 @@ app.get("/readyz", (req, res) => {
   });
 });
 
-// Scalable API Router protected by global API rate limiter
-app.use("/api", apiLimiter, createApiRouter(broadcast));
+// Scalable versioned (/api/v1) and backwards-compatible (/api) API routers protected by apiLimiter
+app.use(["/api/v1", "/api"], apiLimiter, createApiRouter(broadcast));
 
 
 // 404 Route Handler

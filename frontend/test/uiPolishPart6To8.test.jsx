@@ -6,6 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import ChartCard from "../src/components/charts/ChartCard";
 import ActivitySummary from "../src/components/ActivitySummary";
+import Breadcrumb from "../src/components/common/Breadcrumb";
+import { pruneExpiredDrafts } from "../src/hooks/useDraftAutosave";
+import { runWhenIdle } from "../src/utils/prefetch";
 import { useDialogFocusRestore } from "../src/hooks/useDialogFocusRestore";
 import Contact from "../src/pages/Contact";
 import CompleteProfile from "../src/pages/CompleteProfile";
@@ -183,5 +186,59 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     expect(landing).not.toContain("Motion3DCard");
     expect(landing).not.toContain("01 · AUTONOMOUS DISPATCH");
     expect(fallAlertModal).toContain("hasStableGutter");
+  });
+
+  it("renders accessible Breadcrumb navigation and prunes expired drafts when idle", async () => {
+    render(
+      <MemoryRouter>
+        <Breadcrumb
+          items={[
+            { label: "Dashboard", to: "/dashboard" },
+            { label: "Trail Activity" },
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(nav).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/dashboard",
+    );
+    expect(screen.getByText("Trail Activity")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    const store = new Map([
+      ["trailguard:draft:old", JSON.stringify({ value: { a: 1 }, savedAt: 1000 })],
+      ["trailguard:draft:fresh", JSON.stringify({ value: { a: 2 }, savedAt: 9_999_999 })],
+      ["unrelated:key", "keep"],
+    ]);
+    const fakeStorage = {
+      get length() {
+        return store.size;
+      },
+      key: (i) => Array.from(store.keys())[i],
+      getItem: (k) => store.get(k) ?? null,
+      removeItem: (k) => store.delete(k),
+    };
+
+    const pruned = await new Promise((resolve) => {
+      runWhenIdle(() => {
+        resolve(
+          pruneExpiredDrafts({
+            maxAgeMs: 60_000,
+            now: 10_000_000,
+            storage: fakeStorage,
+          }),
+        );
+      });
+    });
+
+    expect(pruned).toBe(1);
+    expect(store.has("trailguard:draft:old")).toBe(false);
+    expect(store.has("trailguard:draft:fresh")).toBe(true);
+    expect(store.has("unrelated:key")).toBe(true);
   });
 });

@@ -1,7 +1,47 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { runWhenIdle } from "../utils/prefetch";
 
 const STORAGE_PREFIX = "trailguard:draft:";
 const DEFAULT_EXCLUDE_KEYS = ["password", "currentPassword", "newPassword", "token", "code"];
+const DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Prunes expired draft entries older than maxAgeMs so localStorage stays lean.
+ */
+export function pruneExpiredDrafts({
+  maxAgeMs = DRAFT_MAX_AGE_MS,
+  now = Date.now(),
+  storage = getDefaultStorage(),
+} = {}) {
+  if (!storage || typeof storage.length !== "number" || typeof storage.key !== "function") {
+    return 0;
+  }
+
+  const expiredKeys = [];
+  for (let i = 0; i < storage.length; i += 1) {
+    const key = storage.key(i);
+    if (!key || !key.startsWith(STORAGE_PREFIX)) continue;
+    try {
+      const parsed = JSON.parse(storage.getItem(key) || "{}");
+      const savedAt = Number(parsed?.savedAt);
+      if (Number.isFinite(savedAt) && now - savedAt > maxAgeMs) {
+        expiredKeys.push(key);
+      }
+    } catch {
+      expiredKeys.push(key);
+    }
+  }
+
+  for (const key of expiredKeys) {
+    try {
+      storage.removeItem(key);
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+  }
+
+  return expiredKeys.length;
+}
 
 function getDefaultStorage() {
   if (typeof window === "undefined") return null;
@@ -84,6 +124,13 @@ export function useDraftAutosave({
   const [hasRestoredDraft, setHasRestoredDraft] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState(null);
   const didRestoreRef = useRef(false);
+
+  useEffect(() => {
+    if (!storage) return undefined;
+    return runWhenIdle(() => {
+      pruneExpiredDrafts({ storage });
+    });
+  }, [storage]);
 
   useEffect(() => {
     if (!enabled || !key || didRestoreRef.current) return;

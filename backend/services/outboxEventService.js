@@ -174,6 +174,50 @@ class OutboxRelay {
     return this.deadLetters.slice();
   }
 
+  /**
+   * Computes queue depth, retry pressure, and age of the oldest pending event
+   * so worker lag alerts can trigger before SLA budgets degrade.
+   */
+  getLagMetrics(now = Date.now(), { lagThresholdMs = 30_000 } = {}) {
+    const allRecords =
+      typeof this.store.getAll === "function"
+        ? this.store.getAll().filter((evt) => evt?.status === "pending")
+        : [];
+    const pendingList =
+      allRecords.length > 0 ? allRecords : this.store.listPending(now) || [];
+
+    let oldestCreatedMs = Infinity;
+    let maxRetryCount = 0;
+    let readyCount = 0;
+
+    for (const evt of pendingList) {
+      const createdMs = new Date(evt.createdAt || now).getTime();
+      if (Number.isFinite(createdMs) && createdMs < oldestCreatedMs) {
+        oldestCreatedMs = createdMs;
+      }
+      const retries = Number(evt.retryCount) || 0;
+      if (retries > maxRetryCount) maxRetryCount = retries;
+      const availableMs = new Date(evt.availableAt || 0).getTime();
+      if (Number.isFinite(availableMs) && availableMs <= now) {
+        readyCount += 1;
+      }
+    }
+
+    const oldestPendingAgeMs =
+      pendingList.length > 0 && Number.isFinite(oldestCreatedMs)
+        ? Math.max(0, now - oldestCreatedMs)
+        : 0;
+
+    return {
+      pendingCount: pendingList.length,
+      readyCount,
+      oldestPendingAgeMs,
+      maxRetryCount,
+      deadLetterCount: this.deadLetters.length,
+      isLagging: oldestPendingAgeMs >= lagThresholdMs,
+    };
+  }
+
   async #deliverEvent(event, publishFn, now) {
     if (this.publishedIds.has(event.eventId)) {
       await this.store.markPublished(event.eventId, now);
@@ -315,6 +359,27 @@ class OutboxPoolManager {
       this.pools.low.flush(publishFn, options),
     ]);
     return { critical, standard, low };
+  }
+
+  getMetrics(now = Date.now(), options = {}) {
+    const critical = this.pools.critical.getLagMetrics(now, options);
+    const standard = this.pools.standard.getLagMetrics(now, options);
+    const low = this.pools.low.getLagMetrics(now, options);
+
+    return {
+      critical,
+      standard,
+      low,
+      totalPending: critical.pendingCount + standard.pendingCount + low.pendingCount,
+      maxPendingAgeMs: Math.max(
+        critical.oldestPendingAgeMs,
+        standard.oldestPendingAgeMs,
+        low.oldestPendingAgeMs,
+      ),
+      totalDeadLetters:
+        critical.deadLetterCount + standard.deadLetterCount + low.deadLetterCount,
+      isLagging: critical.isLagging || standard.isLagging || low.isLagging,
+    };
   }
 }
 
