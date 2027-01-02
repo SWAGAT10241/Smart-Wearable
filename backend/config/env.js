@@ -1,4 +1,5 @@
 require("dotenv").config();
+const { MongoClient } = require("mongodb");
 
 const isProduction = process.env.NODE_ENV === "production";
 const isTest = process.env.NODE_ENV === "test";
@@ -8,10 +9,12 @@ const isTest = process.env.NODE_ENV === "test";
  */
 function validateProductionEnv(env = process.env) {
   const jwtSecret = String(env.JWT_SECRET || "").trim();
+  const normalizedJwt = jwtSecret.toLowerCase();
   if (
     !jwtSecret ||
     jwtSecret.length < 16 ||
-    jwtSecret.includes("default-dev-secret")
+    normalizedJwt.includes("default-dev-secret") ||
+    normalizedJwt.startsWith("replace-with")
   ) {
     throw new Error("A strong JWT_SECRET (min 16 chars) must be configured in production");
   }
@@ -22,18 +25,37 @@ function validateProductionEnv(env = process.env) {
       "A valid MONGODB_URI (mongodb:// or mongodb+srv://) must be configured in production",
     );
   }
+  try {
+    // Parse and validate host list/options synchronously without opening any network connection.
+    new MongoClient(mongoUri);
+  } catch (err) {
+    throw new Error(`Invalid MONGODB_URI in production: ${err.message}`);
+  }
 
   const rawOrigins = String(env.CLIENT_URLS || env.CLIENT_URL || "").trim();
   const parsedOrigins = rawOrigins
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
-  if (
-    parsedOrigins.length === 0 ||
-    parsedOrigins.some((origin) => !/^https?:\/\/.+/i.test(origin))
-  ) {
+  const isStrictHttpOrigin = (entry) => {
+    try {
+      const parsed = new URL(entry);
+      return (
+        (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+        !parsed.username &&
+        !parsed.password &&
+        parsed.pathname === "/" &&
+        !parsed.search &&
+        !parsed.hash &&
+        entry === parsed.origin
+      );
+    } catch {
+      return false;
+    }
+  };
+  if (parsedOrigins.length === 0 || parsedOrigins.some((origin) => !isStrictHttpOrigin(origin))) {
     throw new Error(
-      "Valid CLIENT_URLS or CLIENT_URL origin(s) must be configured in production",
+      "Valid CLIENT_URLS or CLIENT_URL exact HTTP(S) origin(s) must be configured in production",
     );
   }
 }

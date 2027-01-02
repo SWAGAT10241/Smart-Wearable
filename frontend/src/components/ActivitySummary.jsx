@@ -5,6 +5,7 @@ import {
   TbTrendingUp,
   TbWalk,
 } from "react-icons/tb";
+import { formatDuration } from "../utils/formatters";
 
 /* =======================================================
  * Mini Sparkline with Area Fill & Live Trend Pulse
@@ -114,12 +115,13 @@ const METRIC_PALETTES = {
  * Summary Item
  * ======================================================= */
 
-function buildTrendSummary(label, value, unit, graphPoints) {
+function buildTrendSummary(label, value, unit, graphPoints, formatPoint) {
   const unitSuffix = value != null && unit ? ` ${unit}` : "";
   if (Array.isArray(graphPoints) && graphPoints.length >= 2) {
     const min = Math.min(...graphPoints);
     const max = Math.max(...graphPoints);
-    return `${label}: ${value ?? "--"}${unitSuffix}, trend range ${min} to ${max} across ${graphPoints.length} samples.`;
+    const formatValue = typeof formatPoint === "function" ? formatPoint : (v) => String(v);
+    return `${label}: ${value ?? "--"}${unitSuffix}, trend range ${formatValue(min)} to ${formatValue(max)} across ${graphPoints.length} samples.`;
   }
   return `${label}: ${value ?? "no data"}${unitSuffix}, no trend samples recorded.`;
 }
@@ -132,9 +134,10 @@ function SummaryItem({
   icon,
   palette,
   graphPoints,
+  formatPoint,
 }) {
   const gradientId = useId();
-  const trendSummary = buildTrendSummary(label, value, unit, graphPoints);
+  const trendSummary = buildTrendSummary(label, value, unit, graphPoints, formatPoint);
 
   return (
     <figure
@@ -220,6 +223,7 @@ export default function ActivitySummary({
       icon: <TbClock strokeWidth={1.85} />,
       palette: METRIC_PALETTES.duration,
       graphPoints: durationPoints,
+      formatPoint: (ms) => formatDuration(ms) || "00:00:00",
     },
     {
       key: "elevation",

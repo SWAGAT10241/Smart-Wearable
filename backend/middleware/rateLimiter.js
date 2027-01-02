@@ -30,10 +30,12 @@ function createLimiter(options = {}) {
 /**
  * Sheds abusive non-critical /api traffic while keeping emergency dispatch, health probes,
  * and continuous device sensor ingestion on isolated high-priority paths.
+ * Public WebSocket ticket verification (/emergency/ws-ticket/verify) stays rate-limited.
  */
 function shouldSkipApiLimiter(req, testMode = config.isTest) {
   if (testMode) return true;
   const reqPath = String(req?.path || "");
+  if (/^\/emergency\/ws-ticket\/verify\/?$/i.test(reqPath)) return false;
   if (/^\/emergency(\/|$)/i.test(reqPath)) return true;
   if (/^\/(health|livez|readyz)(\/|$)/i.test(reqPath)) return true;
   return req?.method === "POST" && /^\/device\/readings\/?$/i.test(reqPath);
@@ -170,6 +172,20 @@ function createRedisRateLimitStore(
   };
 }
 
+/**
+ * Public WebSocket Ticket Verification Limiter.
+ * Prevents anonymous floods against MongoDB findOneAndDelete on /api/emergency/ws-ticket/verify.
+ * Allows 30 requests per minute per IP.
+ */
+const wsTicketVerifyLimiter = createLimiter({
+  windowMs: 60 * 1000,
+  limit: 30,
+  message: {
+    success: false,
+    error: "Too many ticket verification requests. Please slow down.",
+  },
+});
+
 module.exports = {
   createLimiter,
   createRedisRateLimitStore,
@@ -181,4 +197,5 @@ module.exports = {
   deviceLimiter,
   adminLimiter,
   queryLimiter,
+  wsTicketVerifyLimiter,
 };

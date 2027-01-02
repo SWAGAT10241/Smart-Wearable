@@ -70,13 +70,14 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
   });
 
   it("renders accessible metric trend summaries on ActivitySummary figures", () => {
-    render(
+    const { rerender } = render(
       <ActivitySummary
         distance={6.4}
-        duration="1h 20m"
+        duration="01:20:00"
         elevationGain={320}
         calories={450}
         distancePoints={[1.2, 3.8, 6.4]}
+        durationPoints={[0, 2400000, 4800000]}
         caloriePoints={[120, 290, 450]}
       />,
     );
@@ -86,10 +87,17 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
       }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole("figure", {
+        name: "DURATION: 01:20:00, trend range 00:00:00 to 01:20:00 across 3 samples.",
+      }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(
         "CALORIES: 450 kcal, trend range 120 to 450 across 3 samples.",
       ),
     ).toBeInTheDocument();
+
+    rerender(<ActivitySummary duration="1h 20m" />);
     expect(
       screen.getByRole("figure", {
         name: "DURATION: 1h 20m, no trend samples recorded.",

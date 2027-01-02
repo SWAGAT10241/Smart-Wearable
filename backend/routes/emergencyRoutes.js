@@ -1,5 +1,6 @@
 const express = require("express");
 const protect = require("../middleware/authMiddleware");
+const { wsTicketVerifyLimiter } = require("../middleware/rateLimiter");
 const webSocketTicketService = require("../services/webSocketTicketService");
 const emergencySessionController = require("../controllers/emergencySessionController");
 
@@ -20,7 +21,7 @@ function emergencyRoutes() {
   });
 
   // POST /api/emergency/ws-ticket/verify — Single-use ticket verification for Go gateway / internal services
-  router.post("/ws-ticket/verify", async (req, res, next) => {
+  router.post("/ws-ticket/verify", wsTicketVerifyLimiter, async (req, res, next) => {
     try {
       const ticket = req.body?.ticket;
       if (!ticket) {
