@@ -62,7 +62,7 @@ export default function DeviceCard({
 
   return (
     <div
-      className={`rounded-[var(--radius-md)] border p-4 transition ${
+      className={`rounded-[var(--tile-radius)] border p-4 transition ${
         selected
           ? "border-teal-400/60 bg-teal-400/5 shadow-sm"
           : "border-[var(--color-border)] bg-[var(--color-surface-alt)]"

@@ -112,7 +112,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
   return (
     <section className={cardStyle} aria-labelledby="two-factor-heading">
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-4 px-2 pt-2 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div
             className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border ${
@@ -172,7 +172,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
       {!enabled && !setupData && (
         <div className="space-y-4">
-          <p className="text-xs text-(--text-secondary) leading-relaxed">
+          <p className="px-2 text-xs text-(--text-secondary) leading-relaxed">
             Adds a second verification step at sign-in using Google Authenticator, 1Password, Authy, or Apple Passwords.
           </p>
           <Button
@@ -188,7 +188,7 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
 
       {!enabled && setupData && (
         <form onSubmit={handleEnable} className="space-y-4">
-          <div className="space-y-3 rounded-(--radius-lg) border border-(--border-default) bg-(--surface-elevated) p-4">
+          <div className="space-y-3 tg-concentric-tile border-(--border-default) bg-(--surface-elevated) p-4">
             <div className="flex items-start gap-2.5">
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--surface-card) font-mono text-[11px] font-bold text-(--text-primary) border border-(--border-default)">
                 1
@@ -198,13 +198,13 @@ export default function TwoFactorCard({ initialEnabled = false, cardStyle = "" }
                   Add this setup key to your authenticator app
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <code className="block flex-1 break-all rounded-sm border border-(--border-default) bg-(--surface-card) px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-(--text-primary) select-all">
+                  <code className="block flex-1 break-all rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-(--text-primary) select-all">
                     {setupData.secret}
                   </code>
                   <button
                     type="button"
                     onClick={handleCopySecret}
-                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-(--border-default) bg-(--surface-card) px-3 text-xs font-semibold text-(--text-primary) transition-colors hover:bg-(--surface-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
+                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-(--btn-radius) border border-(--border-default) bg-(--surface-card) px-3 text-xs font-semibold text-(--text-primary) transition-colors hover:bg-(--surface-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary)"
                     aria-label={copied ? "Setup key copied" : "Copy setup key"}
                   >
                     {copied ? (

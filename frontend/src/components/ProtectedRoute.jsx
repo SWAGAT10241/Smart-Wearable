@@ -18,9 +18,9 @@ export default function ProtectedRoute() {
         >
           <div className="h-8 w-36 rounded-md bg-white/10" />
           <div className="mt-4 space-y-2.5">
-            <div className="h-9 w-full rounded-lg bg-white/10" />
-            <div className="h-9 w-full rounded-lg bg-white/5" />
-            <div className="h-9 w-full rounded-lg bg-white/5" />
+            <div className="h-9 w-full rounded-[var(--btn-radius)] bg-white/10" />
+            <div className="h-9 w-full rounded-[var(--btn-radius)] bg-white/5" />
+            <div className="h-9 w-full rounded-[var(--btn-radius)] bg-white/5" />
           </div>
         </aside>
 

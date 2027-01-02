@@ -125,7 +125,7 @@ export function LiveMapSkeleton() {
    ========================================================================= */
 export function DeviceCardSkeleton() {
   return (
-    <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+    <div className="flex items-center justify-between rounded-[var(--tile-radius)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
       <div className="flex items-center gap-3">
         <Skeleton className="h-10 w-10" rounded="rounded-[var(--radius-md)]" />
         <div className="space-y-1.5">

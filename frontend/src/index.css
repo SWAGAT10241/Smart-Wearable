@@ -163,78 +163,101 @@
      CORE 4PX SPACING GRID
      Predictable harmonic rhythm: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64px
      ========================================================================= */
-  --space-1: 4px;                            /* Tight gap, badge padding */
-  --space-2: 8px;                            /* Standard inline element gap */
-  --space-3: 12px;                           /* Form field gap, card inner margin */
-  --space-4: 16px;                           /* Card compact padding, section gaps */
-  --space-5: 20px;                           /* Standard card padding */
-  --space-6: 24px;                           /* Page header separation */
-  --space-8: 32px;                           /* Spacious section divider */
-  --space-10: 40px;                          /* Large container padding */
-  --space-12: 48px;                          /* Modal dialog padding */
-  --space-16: 64px;                          /* Hero vertical rhythm */
+  --space-1: 0.25rem;                        /* 4px at 16px root: Tight gap, badge padding */
+  --space-2: 0.5rem;                         /* 8px at 16px root: Standard inline element gap */
+  --space-3: 0.75rem;                        /* 12px at 16px root: Form field gap, card inner margin */
+  --space-4: 1rem;                           /* 16px at 16px root: Card compact padding, section gaps */
+  --space-5: 1.25rem;                        /* 20px at 16px root: Standard card padding */
+  --space-6: 1.5rem;                         /* 24px at 16px root: Page header separation */
+  --space-8: 2rem;                           /* 32px at 16px root: Spacious section divider */
+  --space-10: 2.5rem;                        /* 40px at 16px root: Large container padding */
+  --space-12: 3rem;                          /* 48px at 16px root: Modal dialog padding */
+  --space-16: 4rem;                          /* 64px at 16px root: Hero vertical rhythm */
 
-  /* Backward-Compatible Fractional / Legacy Spacers */
-  --space-0: 0px;
-  --space-0-5: 2px;
-  --space-1-5: 6px;
-  --space-2-5: 10px;
-  --space-3-5: 14px;
-  --space-4-5: 18px;
-  --space-7: 28px;
-  --space-9: 36px;
-  --space-14: 56px;
-  --space-20: 80px;
-  --space-24: 96px;
+  /* Backward-Compatible Fractional / Legacy Spacers (pure rem) */
+  --space-0: 0rem;
+  --space-0-5: 0.125rem;
+  --space-1-5: 0.375rem;
+  --space-2-5: 0.625rem;
+  --space-3-5: 0.875rem;
+  --space-4-5: 1.125rem;
+  --space-7: 1.75rem;
+  --space-9: 2.25rem;
+  --space-14: 3.5rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
   /* =========================================================================
-     CORE RADIUS TOKENS (Concentric Curvature System)
-     Formula: R_inner = max(0px, R_outer - Padding - BorderWidth)
-     1. Share the Center: R_inner shares focal center with R_outer
+     CORE RADIUS TOKENS (Concentric Curvature System — Pure rem)
+     Formula: R_inner = max(0rem, R_outer - Padding - BorderWidth)
+     1. Share the Center: R_inner shares exact focal center with R_outer
      2. Count the Border: Subtract border width along with padding
-     3. The Exception: When Padding >= R_outer, use micro radius (4-6px) or pill
+     3. Pure rem scaling: Adapts automatically to root font-size & zoom
      ========================================================================= */
-  --radius-xs: 4px;                          /* Micro: kbd shortcuts, tiny chips */
-  --radius-sm: 6px;                          /* 1. Micro: Badges, tags, tight inner sub-elements */
-  --radius-md: 8px;                          /* 2. Concentric Inner: Elements inside 20px cards with 12-16px padding */
-  --radius-lg: 12px;                         /* 3. Interactive: Inputs, search fields, secondary containers */
-  --radius-xl: 16px;                         /* 4. Medium Surfaces: Sub-cards, banners, elevated panels */
-  --radius-2xl: 20px;                        /* 5. Standard Surfaces: Dashboard cards, modals, charts */
-  --radius-3xl: 24px;                        /* 6. Hero Surfaces: Landing bento tiles, spacious sections */
-  --radius-card: var(--radius-2xl);          /* Unified primary card radius (20px) */
-  --radius-full: 9999px;                     /* 7. Pill: Round badges, circular avatars, status dots */
+  /* =========================================================================
+     GLOBAL UNIFORM LAYER & CONCENTRIC RADIUS SYSTEM (Pure rem — 0px Drift)
+     Every outer card/modal/canvas across Dashboard, History, Settings, About,
+     Docs, Landing, Pricing, Contact, Legal, and Modals shares ONE single token:
+       --radius-card: 1.5rem (24px at 16px root; scales with font-size/zoom)
+     Concentric proof for Settings cards -> tiles -> icon slots:
+       Outer card : R = 1.5rem (24px), P = 0.75rem (12px), B = 0.0625rem -> Center = (1.5rem, 1.5rem)
+       Inner tile : R = 1.5 - 0.75 - 0.0625 = 0.6875rem (11px) -> Center = (1.5rem, 1.5rem)
+       Icon slot  : R = max(0.375rem, 0.6875 - 0.375 - 0.0625) = 0.375rem (6px)
+     ========================================================================= */
+  --radius-xs: 0.25rem;                      /* 4px: kbd shortcuts, tiny chips */
+  --radius-sm: 0.375rem;                     /* 6px: Badges, tags, nested icon slots (R/H = 0.25) */
+  --radius-md: 0.5rem;                       /* 8px: Compact 32px buttons, compact card inner boxes (R/H = 0.25) */
+  --radius-control: 0.625rem;                /* 10px: Standard 40px buttons, tabs, triggers (R/H = 0.25) */
+  --radius-lg: 0.75rem;                      /* 12px: Popovers, notices, secondary containers */
+  --radius-xl: 1rem;                         /* 16px: Standalone inline panels */
+  --radius-card: 1.5rem;                     /* GLOBAL primary surface radius (24px — ALL pages & modals) */
+  --radius-2xl: var(--radius-card);          /* Unified alias -> 1.5rem */
+  --radius-3xl: var(--radius-card);          /* Unified alias -> 1.5rem */
+  --radius-full: 9999px;
 
-  /* Mathematical Concentric Curve (R_inner = R_outer - Padding - Border, capped at R_outer / 2, floor 6px) */
-  --radius-card-inner: min(calc(var(--radius-card) / 2), max(6px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px)));
+  --concentric-outer: var(--radius-card);
+  --concentric-pad: 0.75rem;
+  --concentric-border: 0.0625rem;
+  --concentric-tile-pad: 0.5rem;
+  --concentric-tile-border: 0.0625rem;
+
+  --radius-tile: max(var(--radius-sm), calc(var(--concentric-outer) - var(--concentric-pad) - var(--concentric-border)));
+  --radius-tile-icon: max(var(--radius-sm), calc(var(--radius-tile) - var(--concentric-tile-pad) - var(--concentric-tile-border)));
+
+  /* Mathematical Concentric Curve (R_inner = R_outer - Padding - Border, capped at R_outer / 2, floor 0.5rem) */
+  --radius-card-inner: min(calc(var(--radius-card) / 2), max(var(--radius-md), calc(var(--radius-card) - var(--card-padding, 1rem) - var(--concentric-border))));
   --radius-inner: var(--radius-card-inner);
 
-  /* Unified Semantic Aliases (Zero Collisions Across Codebase) */
-  --radius-none: 0px;
-  --radius-button: var(--radius-md);
+  /* Unified Semantic Aliases (Global Pure rem Tokens) */
+  --radius-none: 0rem;
+  --radius-button: var(--radius-control);
   --radius-stat-card: var(--radius-card);
   --radius-section-card: var(--radius-card);
   --radius-auth-card: var(--radius-card);
   --card-radius: var(--radius-card);
   --card-radius-compact: var(--radius-card);
-  --card-radius-expanded: var(--radius-3xl);
+  --card-radius-expanded: var(--radius-card);
   --card-radius-inner: var(--radius-inner);
   --card-radius-inner-compact: var(--radius-inner);
-  --btn-radius: var(--radius-md);
-  --input-radius: var(--radius-md);
+  --tile-radius: var(--radius-tile);
+  --btn-radius-sm: var(--radius-md);         /* 0.5rem (32px H -> 0.25) */
+  --btn-radius: var(--radius-control);       /* 0.625rem (40px H -> 0.25) */
+  --btn-radius-lg: var(--radius-tile);       /* 0.6875rem (44px H -> 0.25, center-locked) */
+  --input-radius: var(--radius-tile);        /* 0.6875rem (44px H, matches primary buttons 1:1) */
   --modal-radius: var(--radius-card);
   --popover-radius: var(--radius-lg);
   --auth-notice-radius: var(--radius-lg);
   --auth-badge-radius: var(--radius-full);
   --auth-meter-radius: var(--radius-full);
 
-  /* Component Dimensions & Layout Constraints */
-  --sidebar-width: 250px;
-  --mobile-nav-height: 72px;
-  --input-height: 44px;
-  --button-height-lg: 44px;
-  --map-min-height: 320px;
-  --chart-height-sm: 64px;
-  --chart-height-md: 76px;
+  /* Component Dimensions & Layout Constraints (rem-proportional where scalable) */
+  --sidebar-width: 15.625rem;
+  --mobile-nav-height: 4.5rem;
+  --input-height: 2.75rem;
+  --button-height-lg: 2.75rem;
+  --map-min-height: 20rem;
+  --chart-height-sm: 4rem;
+  --chart-height-md: 4.75rem;
 
   /* =========================================================================
      CORE TYPOGRAPHY SCALE (7-Step Industry Standard: Modular 1.25 Major Third)
@@ -497,7 +520,9 @@ html.dark {
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
+  --radius-control: var(--radius-control);
   --radius-lg: var(--radius-lg);
+  --radius-tile: var(--radius-tile);
   --radius-xl: var(--radius-xl);
   --radius-2xl: var(--radius-2xl);
   --radius-3xl: var(--radius-3xl);
@@ -505,11 +530,12 @@ html.dark {
   --radius-full: var(--radius-full);
 
   /* Semantic Theme Aliases */
-  --radius-button: var(--radius-md);
+  --radius-button: var(--radius-control);
   --radius-stat: var(--radius-card);
   --radius-auth: var(--radius-card);
   --radius-modal: var(--radius-card);
   --radius-popover: var(--radius-lg);
+  --radius-tile-surface: var(--radius-tile);
 
   /* Spacing theme mappings */
   --spacing-card-p: var(--card-padding);
@@ -1020,6 +1046,26 @@ html.theme-transitioning::view-transition-new(root) {
   opacity: 1;
 }
 
+/* Reusable GPU-only overlay & tab panel entrances */
+@keyframes tg-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: tg-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-surface-in {
+  animation: tg-surface-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -1029,6 +1075,8 @@ html.theme-transitioning::view-transition-new(root) {
 
   .tg-modal-backdrop,
   .tg-modal-card,
+  .animate-fade-in,
+  .animate-surface-in,
   .animate-search-scrim,
   .animate-search-expand,
   .animate-search-follow,
@@ -1359,13 +1407,65 @@ html.dark .tg-scrollbar::-webkit-scrollbar-track {
   }
 }
 
+/* Progressive Apple G2 continuous corner curvature (superellipse)
+   Falls back seamlessly to size-proportional circular border-radius tokens. */
+@supports (corner-shape: superellipse(1.4)) {
+  :where(
+    button,
+    input,
+    select,
+    textarea,
+    section,
+    article,
+    dialog,
+    [role="dialog"],
+    [role="alertdialog"],
+    .tg-btn,
+    .tg-concentric-card,
+    .tg-concentric-tile,
+    .tg-concentric-slot,
+    .rounded-2xl,
+    .rounded-3xl,
+    .rounded-xl,
+    [class*="tile-radius"],
+    [class*="card-radius"],
+    [class*="radius-card-inner"]
+  ) {
+    corner-shape: superellipse(1.4);
+  }
+
+  .rounded-full,
+  [class*="rounded-full"] {
+    corner-shape: round;
+  }
+}
+
 @layer components {
+  /* True shared-center concentric shells (0px corner center drift) */
+  .tg-concentric-card {
+    --radius-card-inner: var(--radius-tile);
+    border-radius: var(--concentric-outer);
+    padding: var(--concentric-pad);
+    border-width: var(--concentric-border);
+    border-style: solid;
+  }
+
+  .tg-concentric-tile {
+    border-radius: var(--radius-tile);
+    border-width: var(--concentric-tile-border);
+    border-style: solid;
+  }
+
+  .tg-concentric-slot {
+    border-radius: var(--radius-tile-icon);
+  }
+
   .tg-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 8px;
+    border-radius: var(--btn-radius);
     border: 1.5px solid transparent;
     box-shadow: none;
     font-weight: 600;

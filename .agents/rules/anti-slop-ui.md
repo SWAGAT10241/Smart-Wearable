@@ -81,3 +81,12 @@ All AI agents (Google Antigravity, GitHub Copilot, Cursor, Claude Code, etc.) mo
 
 ### 18. GPU-Composited Animation & `content-visibility: auto`
 - **Rule:** Animate strictly with `transform` and `opacity` (and hardware-composited `clip-path` only where explicitly justified in `motion-standards.md`; never layout-thrashing `width`, `height`, `top`, `left` in continuous keyframes), and apply `content-visibility: auto` (`.tg-cv-auto`) on long below-the-fold sections to keep initial render fast. (`Part 7 #9`, `Part 8 #7`)
+
+### 19. Apple-Only Liquid Glass Policy (Non-Apple Stays Matte)
+- **Rule:** Liquid glass treatments (translucent lens tab pills, progressive `0 → 20px` blur headers, frosted floating bars) are **strictly restricted to Apple devices only** (iPhone, iPad, macOS, visionOS) and **must NOT appear on Android, Windows, Linux, or non-Apple browsers**. (`@samajhgaya.tech` Part 2 `DhoFRd0xijT`)
+- **Platform Gating (Zero Leakage):**
+  - **Mobile (`mobile/` — React Native / Expo):** Gate strictly behind `Platform.OS === "ios"`. Android (`Platform.OS === "android"`) must render crisp, solid matte surfaces with zero liquid-glass blur or lens distortion. Note: native `expo-blur` requires explicit user approval before installation.
+  - **Web (`frontend/`):** Gate via explicit Apple platform detection (`data-platform="apple"` set for iOS/iPadOS/macOS, or `@supports (-webkit-touch-callout: none)` for iOS Safari/WebKit specifically). **NEVER** gate liquid glass on generic `@supports (backdrop-filter: blur(...))`, because Chrome on Android/Windows/Linux also supports `backdrop-filter`.
+- **Background Rule:** Only layer liquid glass over rich content (maps, photography, or colored gradients) — never over plain white or flat charcoal pages/cards.
+- **Accessibility Fallbacks:** Respect `@media (prefers-reduced-transparency: reduce)` (fall back immediately to solid matte surface tokens) and `@media (prefers-reduced-motion: reduce)` (disable morph/lens transitions).
+- **Cross-Platform Split:** Functional safety micro-interactions — including **Hold to confirm** (`1s` fill, drain on early release), **Search expand**, **Origin-aware menu**, and subtle **Toggle squash** — ship across **all** platforms (Web, iOS, and Android) using each platform's standard matte or Apple-glass surface.

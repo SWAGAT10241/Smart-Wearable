@@ -87,7 +87,7 @@ export default function About() {
         {/* =========================================================================
             3. TAB CONTENTS
             ========================================================================= */}
-        <div className="animate-in fade-in duration-200">
+        <div className="animate-surface-in">
           {activeTab === "overview" && <OverviewTab />}
           {activeTab === "how-it-works" && <HowItWorksTab />}
           {activeTab === "hardware" && <HardwareTab selectedDevice={selectedDevice} />}

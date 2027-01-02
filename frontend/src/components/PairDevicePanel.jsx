@@ -401,7 +401,7 @@ export default function PairDevicePanel({
       )}
 
       {qrData && (
-        <p className="mt-3 break-all rounded-lg bg-[var(--color-surface-alt)] p-2 font-mono text-xs">
+        <p className="mt-3 break-all rounded-[var(--radius-md)] bg-[var(--color-surface-alt)] p-2 font-mono text-xs">
           Device: {qrData.deviceId}
         </p>
       )}

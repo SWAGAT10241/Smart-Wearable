@@ -61,7 +61,7 @@ export default function Contact() {
               </p>
             </header>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] px-4 py-3">
               <div className="flex min-w-0 items-center gap-2.5">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--action-primary)]">
                   <TbMail className="h-4 w-4" strokeWidth={1.85} />
@@ -95,7 +95,7 @@ export default function Contact() {
 
             <form
               onSubmit={submit}
-              className="mt-6 space-y-4 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6"
+              className="mt-6 space-y-4 rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6"
             >
               <label className="block text-sm font-medium text-[var(--text-primary)]">
                 Name

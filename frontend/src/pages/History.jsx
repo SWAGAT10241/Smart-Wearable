@@ -445,7 +445,7 @@ export default function History() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleRangeChange(item.hours)}
-                    className={`min-h-10 sm:min-h-9.5 rounded-sm px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
+                    className={`min-h-10 sm:min-h-9.5 rounded-(--btn-radius) px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                       isActive
                         ? "border border-teal-500/30 bg-(--surface-card) text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                         : "text-(--text-secondary) hover:text-(--text-primary)"
@@ -536,7 +536,7 @@ export default function History() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleViewChange(view.id)}
-                  className={`min-h-10 sm:min-h-8 rounded-sm px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
+                  className={`min-h-10 sm:min-h-8 rounded-(--btn-radius-sm) px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--action-primary) cursor-pointer ${
                     isSelected
                       ? "border border-teal-500/30 bg-(--surface-card) text-teal-700 dark:text-teal-300 shadow-xs font-bold"
                       : "border border-transparent text-(--text-secondary) hover:text-(--text-primary)"

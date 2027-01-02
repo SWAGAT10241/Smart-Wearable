@@ -45,7 +45,7 @@ export default function Pilot() {
             {ACCESS_ITEMS.map(({ icon: Icon, title, description }) => (
               <section
                 key={title}
-                className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5"
+                className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] text-[var(--action-primary)]">
                   <Icon className="h-4.5 w-4.5" strokeWidth={1.85} />

@@ -8,6 +8,7 @@ import { useAuth } from "../context/AuthContext";
 import { useDevices } from "../context/DeviceContext";
 import { useLiveData } from "../context/LiveDataContext";
 import { useDraftAutosave } from "../hooks/useDraftAutosave";
+import { useDialogFocusRestore } from "../hooks/useDialogFocusRestore";
 import { authApi } from "../lib/apiClient";
 import PhoneField from "../components/auth/PhoneField";
 import DeviceCard from "../components/devices/DeviceCard";
@@ -72,6 +73,7 @@ export default function Settings() {
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [pendingDeviceConfirm, setPendingDeviceConfirm] = useState(null);
+  useDialogFocusRestore(Boolean(pendingDeviceConfirm));
   const [confirmBusy, setConfirmBusy] = useState(false);
   const [pendingUnpair, setPendingUnpair] = useState(null);
   const [undoBusy, setUndoBusy] = useState(false);
@@ -367,10 +369,10 @@ export default function Settings() {
   const weight = user?.weight != null ? `${user.weight} kg` : "Not provided";
 
   const cardStyle =
-    "rounded-2xl border border-(--color-border) bg-(--color-surface) p-5 sm:p-6 shadow-(--shadow-card)";
+    "tg-concentric-card border border-(--color-border) bg-(--color-surface) shadow-(--shadow-card)";
 
   const themeOption = (active) =>
-    `flex-1 rounded-(--btn-radius) border p-4 text-left transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
+    `tg-concentric-tile flex-1 border p-2 pr-3 text-left transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
       active
         ? "border-teal-400/80 bg-teal-500/15 ring-2 ring-teal-400/20 shadow-xs"
         : "border-(--color-border) bg-(--color-surface-alt) hover:border-teal-400/40 hover:bg-(--color-surface)"
@@ -571,11 +573,11 @@ export default function Settings() {
             id="panel-account"
             role="tabpanel"
             aria-labelledby="tab-account"
-            className="space-y-6 animate-in fade-in duration-200"
+            className="space-y-6 animate-surface-in"
           >
             {/* Account Profile Card */}
             <section className={cardStyle}>
-              <div className="mb-4 flex items-center gap-2.5">
+              <div className="mb-4 px-2 pt-2 flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                   <TbUser className="h-4 w-4" strokeWidth={1.85} />
                 </div>
@@ -731,11 +733,11 @@ export default function Settings() {
             id="panel-wearables"
             role="tabpanel"
             aria-labelledby="tab-wearables"
-            className="space-y-6 animate-in fade-in duration-200"
+            className="space-y-6 animate-surface-in"
           >
             {/* Pair New Device Card (Lazy loaded with skeleton fallback) */}
             <section className={cardStyle}>
-              <div className="mb-4 flex items-center justify-between gap-3">
+              <div className="mb-4 px-2 pt-2 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                     <TbDeviceWatch className="h-4 w-4" strokeWidth={1.85} />
@@ -760,7 +762,7 @@ export default function Settings() {
                 />
               </Suspense>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 tg-concentric-tile border-(--color-border) bg-(--color-surface-alt) p-3 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-text-secondary">
                     Bluetooth link status:
@@ -873,7 +875,7 @@ export default function Settings() {
                   <DeviceCardSkeleton />
                 </div>
               ) : devices.length === 0 ? (
-                <div className="rounded-md border border-dashed border-(--color-border) bg-(--color-surface-alt) p-6 text-center">
+                <div className="tg-concentric-tile border-dashed border-(--color-border) bg-(--color-surface-alt) p-6 text-center">
                   <div className="text-xs font-semibold text-(--color-text)">
                     No wearables paired yet
                   </div>
@@ -921,11 +923,11 @@ export default function Settings() {
             id="panel-preferences"
             role="tabpanel"
             aria-labelledby="tab-preferences"
-            className="space-y-6 animate-in fade-in duration-200"
+            className="space-y-6 animate-surface-in"
           >
             {/* Appearance Theme Selector Card */}
             <section className={cardStyle}>
-              <div className="mb-4">
+              <div className="mb-4 px-2 pt-2">
                 <h2 className="text-base font-bold text-(--color-text)">
                   Console Theme
                 </h2>
@@ -942,7 +944,7 @@ export default function Settings() {
                   aria-pressed={theme === "light"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
+                    <div className="tg-concentric-slot flex h-10 w-10 shrink-0 items-center justify-center border border-amber-400/30 bg-amber-400/10 text-amber-600 dark:text-amber-400">
                       <TbSun className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -959,7 +961,7 @@ export default function Settings() {
                   aria-pressed={theme === "dark"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
+                    <div className="tg-concentric-slot flex h-10 w-10 shrink-0 items-center justify-center border border-teal-400/30 bg-teal-400/10 text-teal-600 dark:text-teal-300">
                       <TbMoon className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -976,7 +978,7 @@ export default function Settings() {
                   aria-pressed={theme === "system"}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border border-(--color-border) bg-(--color-surface) text-(--color-text)">
+                    <div className="tg-concentric-slot flex h-10 w-10 shrink-0 items-center justify-center border border-(--color-border) bg-(--color-surface) text-(--color-text)">
                       <TbDeviceDesktop className="h-5 w-5" strokeWidth={1.85} />
                     </div>
                     <div>
@@ -996,7 +998,7 @@ export default function Settings() {
 
             {/* Session & Station Security Card */}
             <section className={cardStyle}>
-              <div className="mb-3 flex items-center gap-2.5">
+              <div className="mb-3 px-2 pt-2 flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
                   <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </div>
@@ -1010,7 +1012,7 @@ export default function Settings() {
                 </div>
               </div>
 
-              <p className="mb-4 text-xs text-text-secondary leading-relaxed">
+              <p className="mb-4 px-2 text-xs text-text-secondary leading-relaxed">
                 Ending your session immediately terminates local cryptographic tokens, revokes the single-use ticket buffer, and locks this workstation.
               </p>
 

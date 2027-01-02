@@ -306,7 +306,7 @@ export default function Docs() {
           </aside>
 
           {/* Right Document Reader */}
-          <article className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-7 lg:col-span-8">
+          <article className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-7 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-success)]/40 bg-[var(--surface-accent)] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[var(--action-primary)]">
@@ -484,7 +484,7 @@ export default function Docs() {
         {/* Run Locally & Reference Links */}
         <section
           aria-labelledby="local-setup-heading"
-          className="mt-10 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6"
+          className="mt-10 rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>

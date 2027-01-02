@@ -155,7 +155,7 @@ export default function FallAlertModal() {
       aria-modal="true"
       aria-label="Critical Fall Detection Alert"
       data-lenis-prevent="true"
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 backdrop-blur-sm bg-[oklch(0_0_0/0.65)] animate-fadeIn"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 backdrop-blur-sm bg-[oklch(0_0_0/0.65)] animate-fade-in"
     >
       <div
         data-lenis-prevent="true"
