@@ -389,7 +389,7 @@ function InteractiveBentoGrid() {
   return (
     <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* Featured Bento 1: Optical PPG Pulse Vitals */}
-      <div className={`md:col-span-2 rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
+      <div className={`md:col-span-2 rounded-[var(--card-radius)] border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5 font-medium">
             <PiHeartbeat className="h-4 w-4" />
@@ -439,7 +439,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Featured Bento 2: LoRa SX1278 Sub-GHz Radio */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-blue-500/40 ${cardCls}`}>
+      <div className={`rounded-[var(--card-radius)] border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-blue-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-blue-600 dark:text-blue-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiBroadcast className="h-4 w-4" />
@@ -464,7 +464,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 3: MPU6050 6-DoF Kinematics */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
+      <div className={`rounded-[var(--card-radius)] border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-cyan-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-cyan-700 dark:text-cyan-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiGauge className="h-4 w-4" />
@@ -489,7 +489,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 4: NEO-6M Multi-GNSS Satellite */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-amber-500/40 ${cardCls}`}>
+      <div className={`rounded-[var(--card-radius)] border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-amber-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-amber-600 dark:text-amber-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiCompass className="h-4 w-4" />
@@ -514,7 +514,7 @@ function InteractiveBentoGrid() {
       </div>
 
       {/* Bento 5: ESP32-S3 Compute & Cryptography */}
-      <div className={`rounded-3xl border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-rose-500/40 ${cardCls}`}>
+      <div className={`rounded-[var(--card-radius)] border p-6 sm:p-7 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-rose-500/40 ${cardCls}`}>
         <div className={`flex items-center justify-between font-mono text-xs text-rose-600 dark:text-rose-400 border-b pb-3 ${headerBorder}`}>
           <span className="flex items-center gap-1.5">
             <PiStack className="h-4 w-4" />
@@ -566,7 +566,7 @@ function TacticalRadarTerminal({ isDark = true }) {
   }, [simMode]);
 
   return (
-    <div className="rounded-3xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300">
+    <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-card-lg)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300">
       {/* Simulation Stage Pills */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-default)] pb-5 font-mono text-xs">
         <div className="flex items-center gap-2">
@@ -861,7 +861,7 @@ function SarAirborneExtractionSection() {
 
           {/* Dispatch Capabilities */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+            <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
               <div className="font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold tabular-nums">
                 &lt; 60s LoRa Dispatch
               </div>
@@ -873,7 +873,7 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+            <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
               <div className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums">
                 6h Fail-Closed Window
               </div>
@@ -885,7 +885,7 @@ function SarAirborneExtractionSection() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
+            <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5 shadow-[var(--shadow-card)]">
               <div className="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
                 2.5 m Radial Lock
               </div>

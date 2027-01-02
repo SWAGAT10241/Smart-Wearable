@@ -223,7 +223,7 @@ export default function ActiveRescueQueueModal({
       aria-modal="true"
       aria-label="Rescue Dispatch and Triage"
       data-lenis-prevent="true"
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fade-in"
     >
       <button
         type="button"

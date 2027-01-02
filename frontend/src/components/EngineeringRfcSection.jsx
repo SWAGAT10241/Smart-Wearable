@@ -152,7 +152,7 @@ export default function EngineeringRfcSection({ isDark = true }) {
           </div>
 
           {/* Right RFC Detail Panel */}
-          <article className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] sm:p-7 lg:col-span-7">
+          <article className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-[var(--text-primary)] sm:p-7 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-4">
               <div className="flex items-center gap-2 font-mono text-xs">
                 <PiStack className="h-4 w-4 text-[var(--action-primary)]" />

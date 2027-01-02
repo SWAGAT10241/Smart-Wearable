@@ -79,7 +79,7 @@ export default function Privacy() {
             {SECTIONS.map((section, idx) => (
               <section
                 key={section.title}
-                className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5"
+                className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-5"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--surface-elevated)] font-mono text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]">

@@ -69,7 +69,7 @@ export default function ActivityDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label="Today's Trail Activity Details"
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fade-in"
     >
       <button
         type="button"

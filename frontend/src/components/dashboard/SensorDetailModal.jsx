@@ -81,7 +81,7 @@ export default function SensorDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${sensor.label} Telemetry Details`}
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fade-in"
     >
       {/* Backdrop */}
       <button

@@ -30,7 +30,7 @@ export default function Compliance() {
             </p>
           </header>
 
-          <div className="mt-8 overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-card)]">
+          <div className="mt-8 overflow-x-auto rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)]">
             <table className="w-full text-left text-sm">
               <thead className="bg-[var(--surface-elevated)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
                 <tr>
