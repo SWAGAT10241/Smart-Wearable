@@ -267,7 +267,7 @@ export default function HistorySharePanel({
               {pending.map((reqItem) => (
                 <div
                   key={reqItem.requestId}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-[var(--text-primary)]">
@@ -313,7 +313,7 @@ export default function HistorySharePanel({
                 {outgoing.slice(0, 4).map((item) => (
                   <div
                     key={item.requestId}
-                    className="flex items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text-primary)]">

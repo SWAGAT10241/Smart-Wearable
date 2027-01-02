@@ -263,6 +263,17 @@ export default function LiveMap({ latitude, longitude, trail = [] }) {
 
     mapRef.current = map;
 
+    // Resolve optional missing OpenFreeMap POI sprite icons cleanly without console warnings
+    map.on("styleimagemissing", (event) => {
+      const id = event?.id;
+      if (!id || map.hasImage(id)) return;
+      map.addImage(id, {
+        width: 1,
+        height: 1,
+        data: new Uint8Array(4),
+      });
+    });
+
     map.addControl(
       new maplibregl.NavigationControl({
         showCompass: true,

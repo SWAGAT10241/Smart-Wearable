@@ -160,7 +160,7 @@ export default function Register() {
             {error && Object.keys(fieldErrors).length === 0 && (
               <div
                 role="alert"
-                className="rounded-lg border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400"
+                className="rounded-[var(--radius-md)] border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400"
               >
                 {error}
               </div>

@@ -49,9 +49,9 @@ export default function AppLayout({ children }) {
               onClick={openGlobalSearch}
               aria-label="Open command search"
               title="Search (⌘K)"
-              className="flex h-11 w-11 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
+              className="group flex h-11 w-11 items-center justify-center rounded-[var(--btn-radius)] text-[var(--color-text-secondary)] transition-[color,background-color,transform,scale] duration-120 active:scale-x-[1.03] active:scale-y-[0.96] hover:bg-[var(--surface-hover)] hover:text-[var(--color-text)] cursor-pointer"
             >
-              <TbSearch className="h-4.5 w-4.5" strokeWidth={1.85} />
+              <TbSearch className="h-4.5 w-4.5 transition-[transform,scale] duration-150 group-hover:scale-105" strokeWidth={1.85} />
             </button>
             {toggleTheme && (
               <button

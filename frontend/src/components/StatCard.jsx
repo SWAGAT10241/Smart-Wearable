@@ -274,7 +274,7 @@ export default function StatCard({
       >
         <div className="flex w-full items-center justify-between gap-2">
           <div
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border transition-colors"
             style={{
               background: iconBoxBg,
               borderColor: iconBoxBorder,
@@ -346,7 +346,7 @@ export default function StatCard({
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border transition-colors duration-200"
               style={{
                 background: iconBoxBg,
                 borderColor: iconBoxBorder,

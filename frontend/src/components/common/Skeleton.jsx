@@ -3,7 +3,7 @@ import React from "react";
 /* =========================================================================
    1. BASE SHIMMER SKELETON
    ========================================================================= */
-export function Skeleton({ className = "", rounded = "rounded-xl" }) {
+export function Skeleton({ className = "", rounded = "rounded-[var(--radius-md)]" }) {
   return (
     <div
       className={`relative overflow-hidden bg-slate-200/90 dark:bg-slate-800/80 ${rounded} ${className}`}
@@ -25,7 +25,7 @@ export function StatCardSkeleton() {
         {/* Top Row: Icon Box & Live Status Pill */}
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-[var(--radius-md)]" />
+            <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-[var(--radius-sm)]" />
             <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
           </div>
           <Skeleton className="h-5 w-14 shrink-0" rounded="rounded-full" />
@@ -125,7 +125,7 @@ export function LiveMapSkeleton() {
    ========================================================================= */
 export function DeviceCardSkeleton() {
   return (
-    <div className="flex items-center justify-between rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+    <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
       <div className="flex items-center gap-3">
         <Skeleton className="h-10 w-10" rounded="rounded-[var(--radius-md)]" />
         <div className="space-y-1.5">
@@ -254,7 +254,7 @@ export function ActivitySummarySkeleton() {
             </div>
             <Skeleton className="h-7 w-24" rounded="rounded-md" />
             <Skeleton className="h-3 w-32" rounded="rounded-md" />
-            <Skeleton className="h-9 w-full" rounded="rounded-lg" />
+            <Skeleton className="h-9 w-full" rounded="rounded-[var(--radius-md)]" />
           </div>
         ))}
       </div>
@@ -333,8 +333,8 @@ export function PairScannerSkeleton() {
         <Skeleton className="h-3 w-60" rounded="rounded-md" />
       </div>
       <div className="flex flex-wrap gap-2 pt-1">
-        <Skeleton className="h-9 w-36" rounded="rounded-lg" />
-        <Skeleton className="h-9 w-40" rounded="rounded-lg" />
+        <Skeleton className="h-9 w-36" rounded="rounded-[var(--radius-md)]" />
+        <Skeleton className="h-9 w-40" rounded="rounded-[var(--radius-md)]" />
       </div>
     </div>
   );
@@ -355,8 +355,8 @@ export function RescueQueueSkeleton() {
         <Skeleton className="h-5 w-24" rounded="rounded-full" />
       </div>
       <div className="grid gap-3 md:grid-cols-2">
-        <Skeleton className="h-28 w-full" rounded="rounded-lg" />
-        <Skeleton className="h-28 w-full" rounded="rounded-lg" />
+        <Skeleton className="h-28 w-full" rounded="rounded-[var(--radius-md)]" />
+        <Skeleton className="h-28 w-full" rounded="rounded-[var(--radius-md)]" />
       </div>
       <Skeleton className="h-3.5 w-48" rounded="rounded-md" />
     </div>

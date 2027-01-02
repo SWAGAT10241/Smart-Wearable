@@ -204,8 +204,8 @@
   --radius-card: var(--radius-2xl);          /* Unified primary card radius (20px) */
   --radius-full: 9999px;                     /* 7. Pill: Round badges, circular avatars, status dots */
 
-  /* Mathematical Concentric Curve (R_inner = R_outer - Padding - Border, capped at R_outer / 2, floor 4px) */
-  --radius-card-inner: min(calc(var(--radius-card) / 2), max(4px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px)));
+  /* Mathematical Concentric Curve (R_inner = R_outer - Padding - Border, capped at R_outer / 2, floor 6px) */
+  --radius-card-inner: min(calc(var(--radius-card) / 2), max(6px, calc(var(--radius-card) - var(--card-padding, 16px) - 1px)));
   --radius-inner: var(--radius-card-inner);
 
   /* Unified Semantic Aliases (Zero Collisions Across Codebase) */
@@ -963,6 +963,63 @@ html.theme-transitioning::view-transition-new(root) {
   }
 }
 
+/* GPU-only Search Expand choreography (motion-standards.md #11 & #12.1) */
+@keyframes tg-search-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tg-search-expand-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleX(0.84) scaleY(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes tg-search-follow-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-search-scrim {
+  animation: tg-search-scrim-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-search-expand {
+  transform-origin: top center;
+  animation: tg-search-expand-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-search-follow {
+  animation: tg-search-follow-in 180ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.tg-search-rail {
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:focus-within .tg-search-rail {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -972,6 +1029,10 @@ html.theme-transitioning::view-transition-new(root) {
 
   .tg-modal-backdrop,
   .tg-modal-card,
+  .animate-search-scrim,
+  .animate-search-expand,
+  .animate-search-follow,
+  .tg-search-rail,
   .animate-cardiac-pulse,
   .animate-card-entrance,
   .animate-telemetry-flash,

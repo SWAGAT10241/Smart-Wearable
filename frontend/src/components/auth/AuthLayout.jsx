@@ -57,7 +57,7 @@ export default function AuthLayout({ headline, children }) {
             to="/"
             className="inline-flex items-center gap-[var(--space-3)] rounded-[var(--btn-radius)] text-[var(--font-size-2xl)] font-bold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
           >
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-focus)]/50 bg-[var(--action-primary)]/15 text-[var(--action-primary)]">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border-[1.5px] border-[var(--border-focus)]/50 bg-[var(--action-primary)]/15 text-[var(--action-primary)]">
               <PiShieldCheck className="h-6 w-6" aria-hidden="true" />
             </span>
 

@@ -38,7 +38,7 @@ export default function Pricing() {
           </header>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            <section className="flex flex-col rounded-xl border border-(--border-success) bg-(--surface-card) p-6">
+            <section className="flex flex-col rounded-[var(--card-radius)] border border-(--border-success) bg-(--surface-card) p-6">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border border-(--border-success) bg-(--surface-accent) text-(--text-success)">
                   <TbShieldCheck className="h-4.5 w-4.5" strokeWidth={1.85} />
@@ -80,7 +80,7 @@ export default function Pricing() {
               </div>
             </section>
 
-            <section className="flex flex-col rounded-xl border border-(--border-default) bg-(--surface-card) p-6">
+            <section className="flex flex-col rounded-[var(--card-radius)] border border-(--border-default) bg-(--surface-card) p-6">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-(--text-secondary)">
                   <TbCpu className="h-4.5 w-4.5" strokeWidth={1.85} />

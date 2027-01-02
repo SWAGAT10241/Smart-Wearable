@@ -227,15 +227,19 @@ export default function Docs() {
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <PiMagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+          <div className="group relative w-full sm:w-72">
+            <PiMagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)] transition-[color,transform,scale] duration-150 group-focus-within:scale-110 group-focus-within:text-[var(--action-primary)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search RFC, bottleneck, stack..."
               aria-label="Search engineering RFCs and ADRs"
-              className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] py-2 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+              className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-canvas)] py-2 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-[border-color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-primary)]"
+            />
+            <span
+              aria-hidden="true"
+              className="tg-search-rail pointer-events-none absolute inset-x-2 bottom-0 h-[1.5px] rounded-full bg-[var(--action-primary)]"
             />
           </div>
         </section>

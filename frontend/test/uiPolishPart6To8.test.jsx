@@ -241,4 +241,46 @@ describe("Parts 6-8 UI/UX & Accessibility Polish", () => {
     expect(store.has("trailguard:draft:fresh")).toBe(true);
     expect(store.has("unrelated:key")).toBe(true);
   });
+
+  it("enforces concentric corner radii without nested mismatched rounded-xl/lg collisions", () => {
+    const read = (relPath) =>
+      fs.readFileSync(path.resolve(process.cwd(), relPath), "utf8");
+
+    const landing = read("src/pages/Landing.jsx");
+    const historyShare = read("src/components/history/HistorySharePanel.jsx");
+    const pricing = read("src/pages/Pricing.jsx");
+    const deviceCard = read("src/components/devices/DeviceCard.jsx");
+    const skeleton = read("src/components/common/Skeleton.jsx");
+    const authLayout = read("src/components/auth/AuthLayout.jsx");
+    const searchModal = read("src/components/common/SearchModal.jsx");
+    const css = read("src/index.css");
+    const historyPage = read("src/pages/History.jsx");
+    const docsPage = read("src/pages/Docs.jsx");
+
+    expect(landing).not.toContain("rounded-xl border p-3");
+    expect(landing).not.toContain("rounded-lg border p-4");
+    expect(landing).not.toContain("rounded-xl border px-3.5");
+    expect(historyShare).toContain(
+      "rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-card)] p-2.5",
+    );
+    expect(historyShare).toContain(
+      "rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2.5",
+    );
+    expect(pricing).toContain("rounded-[var(--card-radius)] border border-(--border-success)");
+    expect(pricing).toContain("rounded-[var(--card-radius)] border border-(--border-default)");
+    expect(deviceCard).toContain("rounded-[var(--radius-md)] border p-4");
+    expect(skeleton).toContain('rounded = "rounded-[var(--radius-md)]"');
+    expect(authLayout).toContain("rounded-[var(--radius-md)] border-[1.5px]");
+    expect(searchModal).toContain("rounded-[var(--radius-sm)] border");
+    expect(searchModal).toContain("animate-search-expand");
+    expect(searchModal).toContain("animate-search-scrim");
+    expect(searchModal).toContain("animate-search-follow");
+    expect(searchModal).not.toContain("animate-fadeIn");
+    expect(css).toContain("@keyframes tg-search-expand-in");
+    expect(css).toContain("@keyframes tg-search-scrim-in");
+    expect(css).toContain("@keyframes tg-search-follow-in");
+    expect(css).toContain(".tg-search-rail");
+    expect(historyPage).toContain("tg-search-rail");
+    expect(docsPage).toContain("tg-search-rail");
+  });
 });
