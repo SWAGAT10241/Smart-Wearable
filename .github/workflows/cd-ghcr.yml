@@ -83,6 +83,18 @@ jobs:
           IMAGE_REF: ${{ env.REGISTRY }}/${{ steps.repo.outputs.owner }}/trailguard-${{ matrix.service }}@${{ steps.build.outputs.digest }}
         run: cosign sign --yes "$IMAGE_REF"
 
+      - name: Generate SPDX SBOM for pushed container image
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          image: ${{ env.REGISTRY }}/${{ steps.repo.outputs.owner }}/trailguard-${{ matrix.service }}@${{ steps.build.outputs.digest }}
+          format: spdx-json
+          output-file: sbom-${{ matrix.service }}.spdx.json
+
+      - name: Attest SPDX SBOM to container image with Cosign (OIDC)
+        env:
+          IMAGE_REF: ${{ env.REGISTRY }}/${{ steps.repo.outputs.owner }}/trailguard-${{ matrix.service }}@${{ steps.build.outputs.digest }}
+        run: cosign attest --yes --predicate "sbom-${{ matrix.service }}.spdx.json" --type spdxjson "$IMAGE_REF"
+
   promote-staging:
     name: Staging Promotion Gate
     needs: build-and-push

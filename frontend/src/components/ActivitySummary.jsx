@@ -5,6 +5,7 @@ import {
   TbTrendingUp,
   TbWalk,
 } from "react-icons/tb";
+import { formatDuration } from "../utils/formatters";
 
 /* =======================================================
  * Mini Sparkline with Area Fill & Live Trend Pulse
@@ -114,6 +115,17 @@ const METRIC_PALETTES = {
  * Summary Item
  * ======================================================= */
 
+function buildTrendSummary(label, value, unit, graphPoints, formatPoint) {
+  const unitSuffix = value != null && unit ? ` ${unit}` : "";
+  if (Array.isArray(graphPoints) && graphPoints.length >= 2) {
+    const min = Math.min(...graphPoints);
+    const max = Math.max(...graphPoints);
+    const formatValue = typeof formatPoint === "function" ? formatPoint : (v) => String(v);
+    return `${label}: ${value ?? "--"}${unitSuffix}, trend range ${formatValue(min)} to ${formatValue(max)} across ${graphPoints.length} samples.`;
+  }
+  return `${label}: ${value ?? "no data"}${unitSuffix}, no trend samples recorded.`;
+}
+
 function SummaryItem({
   label,
   value,
@@ -122,11 +134,17 @@ function SummaryItem({
   icon,
   palette,
   graphPoints,
+  formatPoint,
 }) {
   const gradientId = useId();
+  const trendSummary = buildTrendSummary(label, value, unit, graphPoints, formatPoint);
 
   return (
-    <div className="group flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-500/5 cursor-default">
+    <figure
+      aria-label={trendSummary}
+      className="group m-0 flex min-w-0 items-center gap-3.5 p-4 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-500/5 cursor-default"
+    >
+      <figcaption className="sr-only">{trendSummary}</figcaption>
       {/* Tactical Icon Box */}
       <div
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-200"
@@ -167,7 +185,7 @@ function SummaryItem({
           gradientId={gradientId}
         />
       </div>
-    </div>
+    </figure>
   );
 }
 
@@ -205,6 +223,7 @@ export default function ActivitySummary({
       icon: <TbClock strokeWidth={1.85} />,
       palette: METRIC_PALETTES.duration,
       graphPoints: durationPoints,
+      formatPoint: (ms) => formatDuration(ms) || "00:00:00",
     },
     {
       key: "elevation",
