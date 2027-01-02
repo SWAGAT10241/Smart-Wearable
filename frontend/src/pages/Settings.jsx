@@ -447,7 +447,7 @@ export default function Settings() {
           <div
             role="alert"
             aria-live="polite"
-            className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs font-medium text-amber-800 dark:text-amber-300 animate-undo-enter motion-reduce:animate-none"
+            className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border border-amber-500/35 bg-amber-500/10 p-4 text-xs font-medium text-amber-800 dark:text-amber-300 animate-undo-enter motion-reduce:animate-none"
           >
             <div
               aria-hidden="true"
@@ -475,7 +475,7 @@ export default function Settings() {
         {feedback && (
           <div
             role="alert"
-            className={`relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border p-3.5 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
+            className={`relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-(--radius-lg) border p-4 text-xs font-medium animate-undo-enter motion-reduce:animate-none ${
               feedback.type === "success"
                 ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
                 : "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
@@ -577,7 +577,7 @@ export default function Settings() {
           >
             {/* Account Profile Card */}
             <section className={cardStyle}>
-              <div className="mb-4 px-2 pt-2 flex items-center gap-2.5">
+              <div className="mb-4 px-2 pt-2 flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-(--border-default) bg-(--surface-elevated) text-teal-600 dark:text-teal-400">
                   <TbUser className="h-4 w-4" strokeWidth={1.85} />
                 </div>
@@ -998,7 +998,7 @@ export default function Settings() {
 
             {/* Session & Station Security Card */}
             <section className={cardStyle}>
-              <div className="mb-3 px-2 pt-2 flex items-center gap-2.5">
+              <div className="mb-3 px-2 pt-2 flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-(--radius-md) border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
                   <TbLogout className="h-4 w-4" strokeWidth={1.85} />
                 </div>
@@ -1042,7 +1042,7 @@ export default function Settings() {
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
           />
           <div
-            className="relative z-10 w-full max-w-md rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-5 shadow-2xl animate-card-entrance motion-reduce:animate-none"
+            className="relative z-10 w-full max-w-md rounded-(--card-radius) border border-(--border-default) bg-(--surface-card) p-4 shadow-2xl animate-card-entrance motion-reduce:animate-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -1077,7 +1077,7 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <div className="mt-6 flex flex-wrap justify-end gap-2">
               <Button
                 type="button"
                 variant="secondary"

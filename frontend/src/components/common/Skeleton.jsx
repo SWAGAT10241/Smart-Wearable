@@ -24,7 +24,7 @@ export function StatCardSkeleton() {
       <div>
         {/* Top Row: Icon Box & Live Status Pill */}
         <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-[var(--radius-sm)]" />
             <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
           </div>
@@ -60,7 +60,7 @@ export function StatCardSkeleton() {
 export function QuickStatsGridSkeleton({ count = 5 }) {
   return (
     <section
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-[var(--space-3-5)]"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-[var(--space-3)]"
       aria-label="Loading telemetry metrics"
       role="status"
     >
@@ -83,7 +83,7 @@ export function LiveMapSkeleton() {
       aria-label="Loading satellite radar and GPS fix"
     >
       {/* Map Header */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] p-4 sm:p-5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] p-4">
         <div className="space-y-1.5">
           <Skeleton className="h-5 w-40" rounded="rounded-md" />
           <Skeleton className="h-3 w-56" rounded="rounded-md" />
@@ -149,7 +149,7 @@ export function DeviceCardSkeleton() {
 export function ChartCardSkeleton({ className = "" }) {
   return (
     <div
-      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3.5 ${className}`}
+      className={`rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 shadow-sm space-y-3 ${className}`}
     >
       {/* Chart Title and Metric Header */}
       <div className="flex items-start justify-between gap-3">
@@ -267,7 +267,7 @@ export function ActivitySummarySkeleton() {
    ========================================================================= */
 export function IncidentTimelineSkeleton({ rows = 3 }) {
   return (
-    <div className="space-y-2.5" role="status" aria-label="Loading fall incident timeline">
+    <div className="space-y-3" role="status" aria-label="Loading fall incident timeline">
       <div className="flex items-center gap-2 py-1">
         <Skeleton className="h-3 w-28" rounded="rounded-md" />
         <Skeleton className="h-4 w-16" rounded="rounded-full" />

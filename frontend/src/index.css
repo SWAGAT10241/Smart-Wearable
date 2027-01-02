@@ -292,20 +292,20 @@
      all matching components simultaneously!
      ========================================================================= */
 
-  /* Card Surfaces (SectionCard, LiveLocationCard, RecentEventsCard, PageHeader) */
-  --card-padding: var(--space-5);            /* Standard padding for all main cards */
-  --card-padding-compact: var(--space-4);    /* Padding for metric/stat cards */
-  --card-padding-expanded: var(--space-8);   /* Padding for auth cards & spacious containers */
-  --card-gap: var(--space-4);                /* Internal element spacing within cards */
+  /* Card Surfaces — 4-Number Spacing System (8 / 12 / 16 / 24 in pure rem) */
+  --card-padding: var(--space-4);            /* 1rem (16px): Around content inside cards */
+  --card-padding-compact: var(--space-4);    /* 1rem (16px): Metric/stat cards */
+  --card-padding-expanded: var(--space-6);   /* 1.5rem (24px): Spacious auth/hero containers */
+  --card-gap: var(--space-3);                /* 0.75rem (12px): Between groups inside cards */
 
   /* Page Layout & Container Spacing */
-  --page-padding-mobile: var(--space-3-5);   /* Padding on mobile screens */
-  --page-padding-tablet: var(--space-5);     /* Padding on tablet screens */
-  --page-padding-desktop: var(--space-6);    /* Padding on desktop screens */
-  --page-section-gap: var(--space-4);        /* Spacing between major layout sections */
+  --page-padding-mobile: var(--space-4);     /* 1rem (16px): Mobile viewport margin */
+  --page-padding-tablet: var(--space-4);     /* 1rem (16px): Tablet viewport margin */
+  --page-padding-desktop: var(--space-6);    /* 1.5rem (24px): Desktop viewport margin */
+  --page-section-gap: var(--space-6);        /* 1.5rem (24px): Before a new section starts */
 
   /* Interactive Elements (Buttons & Inputs) */
-  --btn-height: var(--button-height-lg);     /* Action button height (64px) */
+  --btn-height: var(--button-height-lg);     /* Action button height (44px / 2.75rem) */
   --btn-padding-x: var(--space-5);           /* Button horizontal padding */
   --btn-gap: var(--space-2);                 /* Button icon-to-label gap */
   --input-padding-x: var(--space-4);         /* Textfield horizontal padding */

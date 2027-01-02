@@ -121,7 +121,7 @@ export default function Activity() {
           />
         )}
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-3-5)]">
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-3)]">
           <div className="rounded-[var(--card-radius)] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
@@ -129,7 +129,7 @@ export default function Activity() {
               </span>
               <TbGauge className="h-4 w-4 text-teal-600 dark:text-teal-400" strokeWidth={1.85} />
             </div>
-            <div className="mt-2.5 flex items-baseline gap-3 font-mono">
+            <div className="mt-2 flex items-baseline gap-3 font-mono">
               <span className="text-2xl font-black tabular-nums text-[var(--color-text)]">
                 {avgSpeed} <span className="text-xs font-medium text-[var(--color-text-secondary)]">km/h</span>
               </span>
@@ -147,7 +147,7 @@ export default function Activity() {
               </span>
               <TbMountain className="h-4 w-4 text-emerald-500" strokeWidth={1.85} />
             </div>
-            <div className="mt-2.5 flex items-baseline gap-3 font-mono">
+            <div className="mt-2 flex items-baseline gap-3 font-mono">
               <span className="text-2xl font-black tabular-nums text-[var(--color-text)]">
                 {trailDetails.minAlt != null && trailDetails.maxAlt != null
                   ? `${Math.round(trailDetails.minAlt)}–${Math.round(trailDetails.maxAlt)} m`
